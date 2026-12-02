@@ -5,6 +5,7 @@ plugins {
 
 // Optional local-only input. CI and ordinary source builds contain no accessory identity.
 val localAuthenticationAssets = providers.environmentVariable("DIPLAY_AUTH_ASSETS_DIR")
+    .orElse(providers.gradleProperty("diplay.authAssetsDir"))
     .orNull?.let { file(it).canonicalFile }
 
 // tianwen | Build the Geely package under a name that is distinguishable from the upstream build.
