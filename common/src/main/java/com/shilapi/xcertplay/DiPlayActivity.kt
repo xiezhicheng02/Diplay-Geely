@@ -2,14 +2,10 @@
 // UI copy and visual language adapted from DiAuto. See docs/THIRD_PARTY_NOTICES.md.
 package com.shilapi.xcertplay
 
-import androidx.core.widget.doAfterTextChanged
-import com.shilapi.xcertplay.media.AudioOutputDevice
-
 import android.Manifest
 import android.app.AlertDialog
 import android.app.Dialog
 import android.app.TimePickerDialog
-import android.view.Window
 import android.bluetooth.BluetoothAdapter
 import android.bluetooth.BluetoothManager
 import android.content.ComponentName
@@ -38,17 +34,30 @@ import android.view.Gravity
 import android.view.KeyEvent
 import android.view.View
 import android.view.ViewGroup
-import android.widget.*
+import android.view.Window
+import android.widget.Button
+import android.widget.CheckBox
+import android.widget.EditText
+import android.widget.GridLayout
+import android.widget.ImageButton
+import android.widget.ImageView
+import android.widget.LinearLayout
+import android.widget.PopupWindow
+import android.widget.ScrollView
+import android.widget.SeekBar
+import android.widget.Switch
+import android.widget.TextView
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.FileProvider
-import androidx.core.widget.doAfterTextChanged
-import androidx.core.view.doOnLayout
-import androidx.core.view.WindowCompat
 import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
+import androidx.core.view.doOnLayout
+import androidx.core.widget.doAfterTextChanged
 import com.shilapi.xcertplay.adb.LocalAdb
 import com.shilapi.xcertplay.airplay.AirPlayDisplaySettings
 import com.shilapi.xcertplay.airplay.CarPlayClusterDisplay
@@ -60,22 +69,22 @@ import com.shilapi.xcertplay.backup.SettingsBackupEndpoint
 import com.shilapi.xcertplay.backup.SettingsBackupServer
 import com.shilapi.xcertplay.backup.SettingsQrCode
 import com.shilapi.xcertplay.compat.closeCompat
+import com.shilapi.xcertplay.host.R
 import com.shilapi.xcertplay.hud.BydAdbAccess
-import com.shilapi.xcertplay.hud.BydNavigationOutputs
 import com.shilapi.xcertplay.hud.BydFieldSource
+import com.shilapi.xcertplay.hud.BydNavigationOutputs
 import com.shilapi.xcertplay.hud.BydOutputSettings
 import com.shilapi.xcertplay.hud.BydVehicleCapabilities
-import com.shilapi.xcertplay.telecom.PhoneAudioRoute
 import com.shilapi.xcertplay.hud.BydVehicleField
 import com.shilapi.xcertplay.hud.BydVehicleFieldStore
 import com.shilapi.xcertplay.hud.BydVehicleProbeOutcome
-import com.shilapi.xcertplay.host.R
 import com.shilapi.xcertplay.media.AmbientColorMode
+import com.shilapi.xcertplay.media.AmbientColorSource
 import com.shilapi.xcertplay.media.AmbientColorSpeed
 import com.shilapi.xcertplay.media.AmbientIdleBehavior
 import com.shilapi.xcertplay.media.AmbientMusicController
-import com.shilapi.xcertplay.media.AmbientColorSource
 import com.shilapi.xcertplay.media.AmbientMusicSettings
+import com.shilapi.xcertplay.media.AudioOutputDevice
 import com.shilapi.xcertplay.media.MtkDecoderTuning
 import com.shilapi.xcertplay.network.CarHotspotConfigRead
 import com.shilapi.xcertplay.network.CarHotspotConfigWrite
@@ -93,6 +102,7 @@ import com.shilapi.xcertplay.settings.SettingsTheme
 import com.shilapi.xcertplay.settings.SettingsWidgets
 import com.shilapi.xcertplay.setup.DiLinkGeneration
 import com.shilapi.xcertplay.setup.SetupGuide
+import com.shilapi.xcertplay.telecom.PhoneAudioRoute
 import com.shilapi.xcertplay.transport.EvChargingConnectors
 import com.shilapi.xcertplay.update.BackgroundUpdateScheduler
 import com.shilapi.xcertplay.update.UpdateApkExport
@@ -155,7 +165,11 @@ internal object SettingsInformationArchitecture {
         ),
         SettingsCategory.DISPLAY to setOf(SettingsSection.DISPLAY_AND_PERFORMANCE),
         SettingsCategory.AUDIO to setOf(SettingsSection.AUDIO_ROUTING),
-        SettingsCategory.NAVIGATION to setOf(SettingsSection.LOCATION, SettingsSection.BYD_NAVIGATION, SettingsSection.GEELY_NAVIGATION),
+        SettingsCategory.NAVIGATION to setOf(
+            SettingsSection.LOCATION,
+            SettingsSection.BYD_NAVIGATION,
+            SettingsSection.GEELY_NAVIGATION
+        ),
         SettingsCategory.VEHICLE to setOf(
             SettingsSection.CARPLAY_CONTROLS,
             SettingsSection.WHEEL_KEYS,
@@ -191,7 +205,8 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
     private val windowLearningPresses = WheelKeyPresses()
     private val endWindowLearning = Runnable { cancelKeyLearning() }
     private var page = "home"
-    internal var ambientSupportCheck: (Context) -> java.util.concurrent.CompletableFuture<Boolean> = AmbientMusicController::checkSupport
+    internal var ambientSupportCheck: (Context) -> java.util.concurrent.CompletableFuture<Boolean> =
+        AmbientMusicController::checkSupport
     internal var carRhythmSupportCheck: (Context) -> java.util.concurrent.CompletableFuture<Boolean> =
         com.shilapi.xcertplay.hud.BydCarMusicRhythm::checkSupport
     private var settingsCategory = SettingsCategory.OVERVIEW
@@ -261,16 +276,31 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
     private var availableUpdate: UpdateRelease? = null
     private var updateSavedPath: String? = null
     private var updateSavedUri: Uri? = null
+
     /** Runs the check of the public update copy; tests run it inline. */
-    internal var updateInstallWorker: (Runnable) -> Unit = { Thread(it, "diplay-update-install").start() }
-    @Volatile private var updateStage = UpdateStage.IDLE
-    @Volatile private var backupServer: SettingsBackupServer? = null
-    @Volatile private var backupEndpoint: SettingsBackupEndpoint? = null
+    internal var updateInstallWorker: (Runnable) -> Unit =
+        { Thread(it, "diplay-update-install").start() }
+
+    @Volatile
+    private var updateStage = UpdateStage.IDLE
+
+    @Volatile
+    private var backupServer: SettingsBackupServer? = null
+
+    @Volatile
+    private var backupEndpoint: SettingsBackupEndpoint? = null
+
     /** The Settings category that opened the phone page, and the one to go back to. */
     private var backupOpenedFrom = SettingsCategory.ABOUT
-    @Volatile private var backupSummary: String? = null
-    @Volatile private var updateGeneration = 0
-    @Volatile private var updateProgress: Int? = null
+
+    @Volatile
+    private var backupSummary: String? = null
+
+    @Volatile
+    private var updateGeneration = 0
+
+    @Volatile
+    private var updateProgress: Int? = null
     private var updateRelease: UpdateRelease? = null
     private var updateFile: File? = null
     private var updateMessage: String? = null
@@ -282,14 +312,21 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
     private val adbSwitches = mutableMapOf<Int, Pair<Switch, () -> Boolean>>()
     private var hotspotStartupResult: CarHotspotTethering.Result? = null
     private var hotspotJoinControls: HotspotJoinControls? = null
-    @Volatile private var startupHotspotCancelled = false
-    @Volatile private var vehicleProbeGeneration = 0
-    @Volatile private var vehicleValidationGeneration = 0
+
+    @Volatile
+    private var startupHotspotCancelled = false
+
+    @Volatile
+    private var vehicleProbeGeneration = 0
+
+    @Volatile
+    private var vehicleValidationGeneration = 0
     private val vehicleOperationLock = Any()
     private var automaticVehicleValidationStarted = false
     private var automaticVehicleValidationInProgress = false
     private var automaticVehicleValidationPending = false
     private var pendingVehicleReplacement: BydVehicleCapabilities? = null
+
     // The saved snapshot [pendingVehicleReplacement] was compared with.
     private var pendingVehicleReplacementExpected: BydVehicleCapabilities? = null
     private var pendingVehicleLostFields: Set<BydVehicleField> = emptySet()
@@ -299,6 +336,7 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         automaticVehicleValidationPending = false
         validateSavedVehicleConfigurationAutomatically()
     }
+
     private data class VehicleProbeAttempt(
         val outcome: BydVehicleProbeOutcome,
         val heldCandidate: BydVehicleCapabilities? = null,
@@ -315,11 +353,15 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         val snapshotChanged: Boolean = false,
         val savedFieldsReadable: Boolean = false,
     )
-    private val notificationPermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) {
-        connect(notificationTransport)
-    }
+
+    private val notificationPermission =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) {
+            connect(notificationTransport)
+        }
     private val tick = object : Runnable {
-        override fun run() { refreshStatus(); handler.postDelayed(this, 1000) }
+        override fun run() {
+            refreshStatus(); handler.postDelayed(this, 1000)
+        }
     }
     private val appearancePoll = object : Runnable {
         override fun run() {
@@ -327,57 +369,82 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
             if (appearanceUpdatesResumed) handler.postDelayed(this, APPEARANCE_POLL_MILLIS)
         }
     }
-    private val bluetoothPermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-        if (granted) choosePhone() else permissionHelp(getString(R.string.nearby_devices), getString(R.string.allow_nearby_devices_so_diplay_can_connect_to_your_paired))
-    }
-    private val bluetoothAutoConnectPermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-        if (granted) {
-            if (DiPlayPreferences.phoneAddress(this) == null) choosePhone()
-        } else {
-            DiPlayPreferences.saveConnectOnPhoneBluetooth(this, false)
-            render()
-            permissionHelp(getString(R.string.nearby_devices), getString(R.string.allow_nearby_devices_so_diplay_can_connect_to_your_paired))
-        }
-    }
-    private val locationPermission = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
-        if (hasPreciseLocation()) {
-            applyLocationReporting(true)
-        } else {
-            render()
-            permissionHelp(getString(R.string.location), getString(R.string.allow_precise_location_for_diplay_in_the_head_unit_s_app_p))
-        }
-    }
-    private val iconPicker = registerForActivityResult(ActivityResultContracts.GetContent(), ::cropIcon)
-    private val iconDocumentPicker = registerForActivityResult(ActivityResultContracts.OpenDocument(), ::cropIcon)
-    private fun cropIcon(uri: Uri?) {
-        if (uri != null) iconCrop.launch(Intent(this, ImageCropActivity::class.java).setData(uri).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION))
-    }
-    private val iconCrop = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-        if (result.resultCode != RESULT_OK) return@registerForActivityResult
-        refreshCarButton()
-        carButtonSaved()
-    }
-    private val export = registerForActivityResult(ActivityResultContracts.CreateDocument("text/plain")) { uri ->
-        if (uri != null) exportDiagnostics(uri)
-    }
-    // Android 9: storage access puts the report in the visible Downloads/DiPlay folder.
-    // A denial still saves the report, only in DiPlay's own storage.
-    private val reportStoragePermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) {
-        exportDiagnostics()
-    }
-
-    private val iconImageCrop = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-        if (result.resultCode == RESULT_OK) render()
-    }
-    private val iconImagePicker = registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
-        if (uri != null) {
-            iconImageCrop.launch(
-                Intent(this, ImageCropActivity::class.java)
-                    .setData(uri)
-                    .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION),
+    private val bluetoothPermission =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+            if (granted) choosePhone() else permissionHelp(
+                getString(R.string.nearby_devices),
+                getString(R.string.allow_nearby_devices_so_diplay_can_connect_to_your_paired)
             )
         }
+    private val bluetoothAutoConnectPermission =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+            if (granted) {
+                if (DiPlayPreferences.phoneAddress(this) == null) choosePhone()
+            } else {
+                DiPlayPreferences.saveConnectOnPhoneBluetooth(this, false)
+                render()
+                permissionHelp(
+                    getString(R.string.nearby_devices),
+                    getString(R.string.allow_nearby_devices_so_diplay_can_connect_to_your_paired)
+                )
+            }
+        }
+    private val locationPermission =
+        registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
+            if (hasPreciseLocation()) {
+                applyLocationReporting(true)
+            } else {
+                render()
+                permissionHelp(
+                    getString(R.string.location),
+                    getString(R.string.allow_precise_location_for_diplay_in_the_head_unit_s_app_p)
+                )
+            }
+        }
+    private val iconPicker =
+        registerForActivityResult(ActivityResultContracts.GetContent(), ::cropIcon)
+    private val iconDocumentPicker =
+        registerForActivityResult(ActivityResultContracts.OpenDocument(), ::cropIcon)
+
+    private fun cropIcon(uri: Uri?) {
+        if (uri != null) iconCrop.launch(
+            Intent(this, ImageCropActivity::class.java).setData(uri)
+                .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        )
     }
+
+    private val iconCrop =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            if (result.resultCode != RESULT_OK) return@registerForActivityResult
+            refreshCarButton()
+            carButtonSaved()
+        }
+    private val export =
+        registerForActivityResult(ActivityResultContracts.CreateDocument("text/plain")) { uri ->
+            if (uri != null) exportDiagnostics(uri)
+        }
+
+    // Android 9: storage access puts the report in the visible Downloads/DiPlay folder.
+    // A denial still saves the report, only in DiPlay's own storage.
+    private val reportStoragePermission =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) {
+            exportDiagnostics()
+        }
+
+    private val iconImageCrop =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            if (result.resultCode == RESULT_OK) render()
+        }
+    private val iconImagePicker =
+        registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
+            if (uri != null) {
+                iconImageCrop.launch(
+                    Intent(this, ImageCropActivity::class.java)
+                        .setData(uri)
+                        .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION),
+                )
+            }
+        }
 
     private var languagePreferenceAtCreate = AppLocale.SYSTEM
 
@@ -391,7 +458,10 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         val override = interfaceOverride ?: return language
         val found = resources.displayMetrics.densityDpi
         if (!InterfaceSize.enforce(resources, override)) return language
-        android.util.Log.i("DiPlayUi", "interface size re-applied: $found -> ${override.densityDpi} dpi")
+        android.util.Log.i(
+            "DiPlayUi",
+            "interface size re-applied: $found -> ${override.densityDpi} dpi"
+        )
         return true
     }
 
@@ -422,11 +492,17 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         WindowCompat.setDecorFitsSystemWindows(window, false)
         if (Build.VERSION.SDK_INT >= 28) {
             window.attributes = window.attributes.apply {
-                layoutInDisplayCutoutMode = android.view.WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+                layoutInDisplayCutoutMode =
+                    android.view.WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
             }
         }
         applyWindowAppearance()
-        setupError = runCatching { DiPlayBootstrap.ensure(this, AirPlayPersistence.loadMfiTarget(this)) }.exceptionOrNull()?.let {
+        setupError = runCatching {
+            DiPlayBootstrap.ensure(
+                this,
+                AirPlayPersistence.loadMfiTarget(this)
+            )
+        }.exceptionOrNull()?.let {
             android.util.Log.e("DiPlaySetup", "CarPlay authentication could not be loaded", it)
             getString(R.string.setup_error_auth)
         }
@@ -436,13 +512,17 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         settingsCategory = savedInstanceState?.getString("settings_category")
             ?.let { runCatching { SettingsCategory.valueOf(it) }.getOrNull() }
             ?: SettingsCategory.OVERVIEW
-        connectionSettingsReturnCategory = savedInstanceState?.getString("connection_settings_return_category")
-            ?.let { runCatching { SettingsCategory.valueOf(it) }.getOrNull() }
+        connectionSettingsReturnCategory =
+            savedInstanceState?.getString("connection_settings_return_category")
+                ?.let { runCatching { SettingsCategory.valueOf(it) }.getOrNull() }
         setupStep = savedInstanceState?.getInt("setup_step") ?: SetupGuide.STEP_CAR
         setupFromSettings = savedInstanceState?.getBoolean("setup_from_settings") ?: false
         page = savedInstanceState?.getString("page") ?: requestedPage(intent)
-            ?: if (setupError == null && SetupGuide.shouldOpenOnLaunch(SetupGuide.seen(this),
-                    DiPlayPreferences.phoneAddress(this) != null)) "setup" else "home"
+                ?: if (setupError == null && SetupGuide.shouldOpenOnLaunch(
+                SetupGuide.seen(this),
+                DiPlayPreferences.phoneAddress(this) != null
+            )
+        ) "setup" else "home"
         render()
         scheduleAutomaticVehicleValidation()
         handleWirelessRecovery()
@@ -456,7 +536,9 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
                 if (page != "home") navigateBack()
-                else { isEnabled = false; onBackPressedDispatcher.onBackPressed(); isEnabled = true }
+                else {
+                    isEnabled = false; onBackPressedDispatcher.onBackPressed(); isEnabled = true
+                }
             }
         })
     }
@@ -481,25 +563,34 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
             handler.post { connect(true) }
         }
     }
+
     private fun consumeBluetoothAutoConnectIntent(intent: Intent): Boolean {
-        val requested = intent.getStringExtra(PhoneBluetoothReceiver.EXTRA_AUTO_CONNECT) == PhoneBluetoothReceiver.launchToken
+        val requested =
+            intent.getStringExtra(PhoneBluetoothReceiver.EXTRA_AUTO_CONNECT) == PhoneBluetoothReceiver.launchToken
         intent.removeExtra(PhoneBluetoothReceiver.EXTRA_AUTO_CONNECT)
         return requested && DiPlayPreferences.connectOnPhoneBluetooth(this) &&
-            DiPlayPreferences.phoneAddress(this) != null && setupError == null &&
-            !CarPlayBackgroundSession.hasSession()
+                DiPlayPreferences.phoneAddress(this) != null && setupError == null &&
+                !CarPlayBackgroundSession.hasSession()
     }
+
     override fun onSaveInstanceState(outState: Bundle) {
         reportIssueDescription = reportIssueInput?.text?.toString() ?: reportIssueDescription
         outState.putString("report_issue_description", reportIssueDescription)
         outState.putString("page", page)
         outState.putString("settings_category", settingsCategory.name)
-        connectionSettingsReturnCategory?.let { outState.putString("connection_settings_return_category", it.name) }
+        connectionSettingsReturnCategory?.let {
+            outState.putString(
+                "connection_settings_return_category",
+                it.name
+            )
+        }
         outState.putBoolean("pending_car_hotspot", pendingCarHotspotSetup)
         outState.putBoolean("byd_vehicle_advanced", bydVehicleAdvancedExpanded)
         outState.putInt("setup_step", setupStep)
         outState.putBoolean("setup_from_settings", setupFromSettings)
         super.onSaveInstanceState(outState)
     }
+
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
         if (updateInterfaceSize(newConfig)) return
@@ -515,8 +606,10 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         applicationContext.resources.configuration.densityDpi.takeIf { it > 0 }?.let {
             interfaceSystemDensityDpi = it
         }
-        val next = InterfaceSize.configurationChange(configuration, interfaceSystemDensityDpi,
-            InterfaceSize.preference(this))
+        val next = InterfaceSize.configurationChange(
+            configuration, interfaceSystemDensityDpi,
+            InterfaceSize.preference(this)
+        )
         if (InterfaceSize.needsRecreate(interfaceOverride, next)) {
             interfaceRecreateRequested = true
             recreate()
@@ -525,10 +618,16 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         interfaceOverride = next
         return false
     }
+
     private fun openOverlayPermission() {
-        val intent = Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName"))
+        val intent =
+            Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName"))
         if (runCatching { startActivity(intent) }.isFailure) {
-            android.widget.Toast.makeText(this, R.string.center_map_no_permission_screen, android.widget.Toast.LENGTH_LONG).show()
+            android.widget.Toast.makeText(
+                this,
+                R.string.center_map_no_permission_screen,
+                android.widget.Toast.LENGTH_LONG
+            ).show()
         }
     }
 
@@ -565,7 +664,10 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         }
         handler.removeCallbacks(tick); handler.post(tick)
         // Back with the hotspot access now allowed: the start-up attempt that lacked it runs again.
-        if (hotspotStartupResult == CarHotspotTethering.Result.PERMISSION_REQUIRED && CarHotspotTethering.permitted(this)) {
+        if (hotspotStartupResult == CarHotspotTethering.Result.PERMISSION_REQUIRED && CarHotspotTethering.permitted(
+                this
+            )
+        ) {
             hotspotStartupResult = null
             startupHotspotCancelled = false
             startCarHotspotOnLaunch()
@@ -575,18 +677,21 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         availableUpdate = UpdateAvailability.available(this, version())
         // Back from the car settings: refresh the car hotspot reminder on the home page.
         if (!initialLaunch && !adbSwitchChangePending && !pausedForAdbSwitchChange &&
-            (page == "home" || page == "settings" || page == "connection" || page == "setup")) render()
+            (page == "home" || page == "settings" || page == "connection" || page == "setup")
+        ) render()
         startAppearanceUpdates()
         pausedForAdbSwitchChange = false
         if (initialLaunch) {
             initialLaunch = false
             startCarHotspotOnLaunch()
             if (setupError == null && !CarPlayBackgroundSession.hasSession() &&
-                DiPlayPreferences.autoConnect(this) && requestedPage(intent) == null && page != "setup") {
+                DiPlayPreferences.autoConnect(this) && requestedPage(intent) == null && page != "setup"
+            ) {
                 handler.post { connect(DiPlayPreferences.autoConnectWireless(this)) }
             }
         }
     }
+
     override fun onPause() {
         appearanceUpdatesResumed = false
         appearanceObserverRemoval?.invoke()
@@ -631,7 +736,7 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         // Window size only: a multi-window task can fill the whole screen, and in multi-window the
         // configuration already reports the window's own size.
         get() = resources.configuration.screenWidthDp < 550 ||
-            resources.configuration.screenHeightDp < 450
+                resources.configuration.screenHeightDp < 450
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)
@@ -642,7 +747,11 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
 
     private fun applyFullscreenMode() {
         // Preserve the vehicle immersive flags while the themed content owns its safe insets.
-        applyVehicleSystemBars(this, AirPlayPersistence.loadHideTopBar(this), AirPlayPersistence.loadHideBottomBar(this))
+        applyVehicleSystemBars(
+            this,
+            AirPlayPersistence.loadHideTopBar(this),
+            AirPlayPersistence.loadHideBottomBar(this)
+        )
         WindowCompat.setDecorFitsSystemWindows(window, false)
         WindowInsetsControllerCompat(window, window.decorView).apply {
             isAppearanceLightStatusBars = palette.systemBarIconsAreDark
@@ -680,6 +789,7 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         is TextView -> view.text?.toString()
         is ViewGroup -> descendants(view).filterIsInstance<TextView>()
             .firstOrNull { it.text.isNotEmpty() }?.text?.toString()
+
         else -> null
     }
 
@@ -707,23 +817,24 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         } else null
         // A restore still waiting for layout keeps its target: the old page was never laid out.
         val sameDestination = renderedPage == page &&
-            (page != "settings" || renderedSettingsCategory == settingsCategory)
+                (page != "settings" || renderedSettingsCategory == settingsCategory)
         val previousScrollY = (pendingScrollY ?: rootScroll?.scrollY)?.takeIf { sameDestination }
         // The rail is one destination even when its selected category changes.
         val keepRailPosition = renderedPage == "settings" && page == "settings"
         val previousRailScrollY = (pendingRailScrollY ?: settingsRailScroll?.scrollY)
             ?.takeIf { keepRailPosition }
         val restoreRailFocus = keepRailPosition &&
-            (pendingRailFocus || settingsRailScroll?.hasFocus() == true)
+                (pendingRailFocus || settingsRailScroll?.hasFocus() == true)
         settingsRailScroll = null
         // The results hang off the old header; the new header reopens them if the search continues.
         settingsSearchPopup?.dismiss()
         settingsSearchPopup = null
         settingsSearchRestoreFocus = settingsSearchRestoreFocus ||
-            (settingsSearchExpanded && settingsSearchBox?.hasFocus() == true)
+                (settingsSearchExpanded && settingsSearchBox?.hasFocus() == true)
         settingsSearchBox = null
         if (page != "settings") clearSettingsSearchState()
-        status = null; homeLastProblem = null; connectButton = null; disconnectButton = null; lastRunning = null; carButtonCard = null
+        status = null; homeLastProblem = null; connectButton = null; disconnectButton =
+            null; lastRunning = null; carButtonCard = null
         reconnectBar = null
         readinessCard = null
         exportButton = null
@@ -734,7 +845,9 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
             "settings" -> !SettingsLayoutPreferences.isActive(this)
             else -> true
         }
-        val scroll = ScrollView(this).apply { setBackgroundColor(BG); isFillViewport = true; clipToPadding = false }
+        val scroll = ScrollView(this).apply {
+            setBackgroundColor(BG); isFillViewport = true; clipToPadding = false
+        }
         rootScroll = scroll
         val content = column()
         scroll.addView(content)
@@ -747,14 +860,20 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
             if (compact) content.setPadding(dp(12), dp(10), dp(12), dp(12))
             else content.setPadding(dp(32), dp(24), dp(32), dp(32))
             content.addView(header)
-            content.addView(space(when {
-                compact && (page == "settings" || page == "home") -> SETTINGS_BLOCK_GAP_DP
-                compact -> 8
-                else -> 24
-            }))
-            if (page == "settings") content.addView(reconnectBar(), LinearLayout.LayoutParams(-1, -2).apply {
-                bottomMargin = dp(SETTINGS_BLOCK_GAP_DP)
-            })
+            content.addView(
+                space(
+                    when {
+                        compact && (page == "settings" || page == "home") -> SETTINGS_BLOCK_GAP_DP
+                        compact -> 8
+                        else -> 24
+                    }
+                )
+            )
+            if (page == "settings") content.addView(
+                reconnectBar(),
+                LinearLayout.LayoutParams(-1, -2).apply {
+                    bottomMargin = dp(SETTINGS_BLOCK_GAP_DP)
+                })
             when (page) {
                 "connection" -> connectionSetup(content)
                 "setup" -> setupGuide(content)
@@ -773,10 +892,12 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         ViewCompat.setOnApplyWindowInsetsListener(root) { view, insets ->
             val safe = insets.getInsets(
                 WindowInsetsCompat.Type.displayCutout() or
-                    WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.ime()
+                        WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.ime()
             )
-            view.setPadding(baseLeft + safe.left, baseTop + safe.top,
-                baseRight + safe.right, baseBottom + safe.bottom)
+            view.setPadding(
+                baseLeft + safe.left, baseTop + safe.top,
+                baseRight + safe.right, baseBottom + safe.bottom
+            )
             insets
         }
         setContentView(root)
@@ -791,6 +912,7 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                         snapshot.tag != null -> candidate.tag == snapshot.tag
                         snapshot.contentDescription != null ->
                             candidate.contentDescription?.toString() == snapshot.contentDescription
+
                         snapshot.label != null -> focusLabel(candidate) == snapshot.label
                         else -> false
                     }
@@ -819,7 +941,14 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                 .map(destinations::getChildAt).firstOrNull { it.isSelected }
             if (selected != null) {
                 if (restoreRailFocus) selected.requestFocus()
-                selected.requestRectangleOnScreen(android.graphics.Rect(0, 0, selected.width, selected.height), true)
+                selected.requestRectangleOnScreen(
+                    android.graphics.Rect(
+                        0,
+                        0,
+                        selected.width,
+                        selected.height
+                    ), true
+                )
             }
             pendingRailScrollY = null
             pendingRailFocus = false
@@ -833,18 +962,29 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
             setImageResource(R.drawable.ic_carplay)
             contentDescription = getString(R.string.carplay)
         }, LinearLayout.LayoutParams(logoSize, logoSize))
-        addView(label(getString(R.string.diplay), if (compact) 20 else 26, TEXT, true,
-            centreGlyphs = resources.configuration.locales[0].language != "zh").apply {
-            setPadding(if (compact) dp(8) else dp(12), 0, 0, 0)
-        }, LinearLayout.LayoutParams(0, if (compact) dp(44) else dp(52), 1f))
-        addView(appearanceButton(), LinearLayout.LayoutParams(dp(if (compact) 44 else 52), dp(if (compact) 44 else 52)).apply {
-            marginEnd = dp(if (compact) 8 else 12)
-        })
-        addView(headerButton(if (page == "home") getString(R.string.car_home) else getString(R.string.back),
-            if (page == "home") R.drawable.ic_dp_car else R.drawable.ic_dp_back, compact) {
-            if (page == "home") startActivity(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME))
-            else navigateBack()
-        }, LinearLayout.LayoutParams(-2, if (compact) dp(44) else dp(52)))
+        addView(
+            label(
+                getString(R.string.diplay), if (compact) 20 else 26, TEXT, true,
+                centreGlyphs = resources.configuration.locales[0].language != "zh"
+            ).apply {
+                setPadding(if (compact) dp(8) else dp(12), 0, 0, 0)
+            }, LinearLayout.LayoutParams(0, if (compact) dp(44) else dp(52), 1f)
+        )
+        addView(
+            appearanceButton(),
+            LinearLayout.LayoutParams(dp(if (compact) 44 else 52), dp(if (compact) 44 else 52))
+                .apply {
+                    marginEnd = dp(if (compact) 8 else 12)
+                })
+        addView(
+            headerButton(
+                if (page == "home") getString(R.string.car_home) else getString(R.string.back),
+                if (page == "home") R.drawable.ic_dp_car else R.drawable.ic_dp_back, compact
+            ) {
+                if (page == "home") startActivity(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME))
+                else navigateBack()
+            }, LinearLayout.LayoutParams(-2, if (compact) dp(44) else dp(52))
+        )
     }
 
     private fun navigateBack() {
@@ -860,19 +1000,23 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                 page = "settings"
                 settingsCategory = backupOpenedFrom
             }
+
             page == "setup" && setupStep > SetupGuide.STEP_CAR -> setupStep--
             page == "setup" -> {
                 closeSetupGuide()
                 return
             }
+
             page == "connection" && returnCategory != null -> {
                 page = "settings"
                 settingsCategory = returnCategory
                 connectionSettingsReturnCategory = null
             }
+
             page == "settings" && !isExpandedSettingsLayout && settingsCategory != SettingsCategory.OVERVIEW -> {
                 settingsCategory = SettingsCategory.OVERVIEW
             }
+
             else -> {
                 page = "home"
                 connectionSettingsReturnCategory = null
@@ -889,21 +1033,28 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
 
     private fun settingsHeader(compact: Boolean): LinearLayout = row().apply {
         val controlHeight = dp(if (compact) 44 else 52)
-        val iconOnlySearch = compact || resources.configuration.orientation == Configuration.ORIENTATION_PORTRAIT
+        val iconOnlySearch =
+            compact || resources.configuration.orientation == Configuration.ORIENTATION_PORTRAIT
         gravity = Gravity.CENTER_VERTICAL
-        addView(headerButton(getString(R.string.back), R.drawable.ic_dp_back, compact, ::navigateBack),
-            LinearLayout.LayoutParams(-2, if (compact) dp(44) else dp(52)))
-        val settingsTitle = label(getString(R.string.settings), if (compact) 20 else 26, TEXT, true,
-            centreGlyphs = true).apply {
+        addView(
+            headerButton(getString(R.string.back), R.drawable.ic_dp_back, compact, ::navigateBack),
+            LinearLayout.LayoutParams(-2, if (compact) dp(44) else dp(52))
+        )
+        val settingsTitle = label(
+            getString(R.string.settings), if (compact) 20 else 26, TEXT, true,
+            centreGlyphs = true
+        ).apply {
             setPadding(dp(12), 0, dp(12), 0)
             setSingleLine(true)
             ellipsize = android.text.TextUtils.TruncateAt.END
         }
         // Reserve the action buttons first; only the title may shrink in a narrow header.
-        addView(settingsTitle, LinearLayout.LayoutParams(
-            if (settingsSearchExpanded) -2 else 0, controlHeight,
-            if (settingsSearchExpanded) 0f else 1f,
-        ))
+        addView(
+            settingsTitle, LinearLayout.LayoutParams(
+                if (settingsSearchExpanded) -2 else 0, controlHeight,
+                if (settingsSearchExpanded) 0f else 1f,
+            )
+        )
         val searchGap = dp(if (compact) SETTINGS_HEADER_COMPACT_GAP_DP else SETTINGS_HEADER_GAP_DP)
         if (settingsSearchExpanded) {
             val searchField = settingsSearchField(compact)
@@ -913,12 +1064,14 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
             searchField.doOnLayout {
                 // Give a squeezed editor the title's space, using the current locale and font scale.
                 val hintWidth = searchField.paint.measureText(searchField.hint.toString())
-                val requiredWidth = hintWidth + searchField.compoundPaddingLeft + searchField.compoundPaddingRight
+                val requiredWidth =
+                    hintWidth + searchField.compoundPaddingLeft + searchField.compoundPaddingRight
                 if (searchField.width < requiredWidth) {
                     settingsTitle.visibility = View.GONE
-                    searchField.layoutParams = (searchField.layoutParams as LinearLayout.LayoutParams).apply {
-                        marginStart = searchGap
-                    }
+                    searchField.layoutParams =
+                        (searchField.layoutParams as LinearLayout.LayoutParams).apply {
+                            marginStart = searchGap
+                        }
                 }
             }
         } else {
@@ -931,26 +1084,40 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                 render()
             }
             val searchButton = if (iconOnlySearch) {
-                iconButton(R.drawable.ic_dp_search, getString(R.string.settings_search), openSearch).apply {
+                iconButton(
+                    R.drawable.ic_dp_search,
+                    getString(R.string.settings_search),
+                    openSearch
+                ).apply {
                     imageTintList = ColorStateList.valueOf(TEXT)
                 }
             } else {
-                headerButton(getString(R.string.settings_search_hint), R.drawable.ic_dp_search, compact, openSearch)
+                headerButton(
+                    getString(R.string.settings_search_hint),
+                    R.drawable.ic_dp_search,
+                    compact,
+                    openSearch
+                )
             }.apply {
                 tag = SETTINGS_SEARCH_BUTTON_TAG
                 contentDescription = getString(R.string.settings_search)
             }
-            addView(searchButton, LinearLayout.LayoutParams(if (iconOnlySearch) controlHeight else -2, controlHeight).apply {
-                marginEnd = searchGap
-            })
+            addView(
+                searchButton,
+                LinearLayout.LayoutParams(if (iconOnlySearch) controlHeight else -2, controlHeight)
+                    .apply {
+                        marginEnd = searchGap
+                    })
         }
         addView(appearanceButton(), LinearLayout.LayoutParams(controlHeight, controlHeight))
     }
 
     private fun appearanceButton(): ImageButton = iconButton(
         icon = if (appNight) R.drawable.ic_dp_night else R.drawable.ic_dp_day,
-        description = getString(if (appNight) R.string.settings_switch_to_light_appearance
-            else R.string.settings_switch_to_dark_appearance),
+        description = getString(
+            if (appNight) R.string.settings_switch_to_light_appearance
+            else R.string.settings_switch_to_dark_appearance
+        ),
     ) {
         AirPlayPersistence.saveAppAppearance(
             this,
@@ -964,19 +1131,48 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
 
     private fun home(content: LinearLayout) {
         val compact = isCompactLayout
-        fun homeButton(title: String, primary: Boolean, click: () -> Unit) = button(title, primary, click)
+        fun homeButton(title: String, primary: Boolean, click: () -> Unit) =
+            button(title, primary, click)
+
         val wide = resources.configuration.screenWidthDp >= 850
         val body = column()
         val left = column()
         if (!compact) {
-            left.addView(label(getString(R.string.your_phone_your_drive), 12, ACCENT, true).apply { letterSpacing = .16f })
-            left.addView(label(getString(R.string.a_familiar_drive), if (wide) 42 else 36, TEXT, true).apply { setPadding(0, dp(12), 0, dp(10)) })
-            left.addView(label(getString(R.string.your_maps_music_and_conversations_carplay_right_here_on_yo), 19, MUTED))
+            left.addView(
+                label(
+                    getString(R.string.your_phone_your_drive),
+                    12,
+                    ACCENT,
+                    true
+                ).apply { letterSpacing = .16f })
+            left.addView(
+                label(
+                    getString(R.string.a_familiar_drive),
+                    if (wide) 42 else 36,
+                    TEXT,
+                    true
+                ).apply { setPadding(0, dp(12), 0, dp(10)) })
+            left.addView(
+                label(
+                    getString(R.string.your_maps_music_and_conversations_carplay_right_here_on_yo),
+                    19,
+                    MUTED
+                )
+            )
         }
         val card = card()
-        homeCardTitle = label(getString(R.string.wireless_carplay), 12, ACCENT, true).apply { letterSpacing = .12f }
+        homeCardTitle = label(getString(R.string.wireless_carplay), 12, ACCENT, true).apply {
+            letterSpacing = .12f
+        }
         card.addView(homeCardTitle)
-        status = label(getString(R.string.ready_when_you_are), 24, TEXT, true).apply { setPadding(0, dp(10), 0, dp(16)) }
+        status = label(getString(R.string.ready_when_you_are), 24, TEXT, true).apply {
+            setPadding(
+                0,
+                dp(10),
+                0,
+                dp(16)
+            )
+        }
         card.addView(status)
         connectButton = homeButton(getString(R.string.connect_phone), true) {
             if (CarPlayBackgroundSession.hasSession()) openProjection()
@@ -989,38 +1185,76 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
             WirelessHotspotMode.LOCAL_ONLY_HOTSPOT -> getString(R.string.hotspot_hint_local)
             else -> getString(R.string.hotspot_hint_p2p)
         }
-        homeConnectionHint = if (compact) null else label(connectionHint, 15, MUTED).apply { setPadding(0, dp(14), 0, 0) }
+        homeConnectionHint = if (compact) null else label(connectionHint, 15, MUTED).apply {
+            setPadding(
+                0,
+                dp(14),
+                0,
+                0
+            )
+        }
         homeConnectionHint?.let(card::addView)
         val startupProblem = hotspotStartupResult?.takeIf {
             it != CarHotspotTethering.Result.READY && it != CarHotspotTethering.Result.CANCELLED &&
-                CarHotspotSettings.shouldEnable(this, true, AirPlayPersistence.loadWirelessHotspotMode(this)) &&
-                com.shilapi.xcertplay.network.CarHotspotStatus.isEnabled(this) != true
+                    CarHotspotSettings.shouldEnable(
+                        this,
+                        true,
+                        AirPlayPersistence.loadWirelessHotspotMode(this)
+                    ) &&
+                    com.shilapi.xcertplay.network.CarHotspotStatus.isEnabled(this) != true
         }
         if (startupProblem != null) {
             // Off BYD units the access is allowed on Android's "Modify system settings" screen; ADB plays no part.
-            val allowOnSystemScreen = startupProblem == CarHotspotTethering.Result.PERMISSION_REQUIRED &&
-                !CarHotspotSetup.isBydHeadUnit(this) && CarHotspotTethering.appStartSupported()
-            card.addView(label(if (allowOnSystemScreen) getString(R.string.settings_write_settings_missing)
-                else hotspotResultText(startupProblem), 15, WARNING))
+            val allowOnSystemScreen =
+                startupProblem == CarHotspotTethering.Result.PERMISSION_REQUIRED &&
+                        !CarHotspotSetup.isBydHeadUnit(this) && CarHotspotTethering.appStartSupported()
+            card.addView(
+                label(
+                    if (allowOnSystemScreen) getString(R.string.settings_write_settings_missing)
+                    else hotspotResultText(startupProblem), 15, WARNING
+                )
+            )
             if (!compact) card.addView(
-                if (allowOnSystemScreen) homeButton(getString(R.string.settings_write_settings_allow), false) { openWriteSettingsAccess() }
-                else homeButton(getString(R.string.open_car_hotspot_settings), false) { openCarWifiSettings() },
-                matchButton(CONTROL_GAP_DP, 56))
+                if (allowOnSystemScreen) homeButton(
+                    getString(R.string.settings_write_settings_allow),
+                    false
+                ) { openWriteSettingsAccess() }
+                else homeButton(
+                    getString(R.string.open_car_hotspot_settings),
+                    false
+                ) { openCarWifiSettings() },
+                matchButton(CONTROL_GAP_DP, 56)
+            )
         } else if (carHotspotOff()) {
             // No name is saved before Connection setup, and the sentence that quotes it would show “”.
             val name = AirPlayPersistence.loadManualHotspotSsid(this)
-            val off = if (name.isBlank()) getString(R.string.hotspot_details_off) else getString(R.string.msg_car_hotspot_off, name)
+            val off = if (name.isBlank()) getString(R.string.hotspot_details_off) else getString(
+                R.string.msg_car_hotspot_off,
+                name
+            )
             card.addView(label(off, 15, WARNING).apply { setPadding(0, dp(14), 0, 0) })
-            if (!compact) card.addView(homeButton(getString(R.string.open_car_hotspot_settings), false) { openCarWifiSettings() }, matchButton(CONTROL_GAP_DP, 56))
+            if (!compact) card.addView(
+                homeButton(
+                    getString(R.string.open_car_hotspot_settings),
+                    false
+                ) { openCarWifiSettings() }, matchButton(CONTROL_GAP_DP, 56)
+            )
         } else {
-            homeLastProblem = label("", 15, MUTED).apply { setPadding(0, dp(14), 0, 0) }.also(card::addView)
+            homeLastProblem =
+                label("", 15, MUTED).apply { setPadding(0, dp(14), 0, 0) }.also(card::addView)
         }
-        card.addView(homeButton(getString(R.string.choose_iphone), false) { choosePhone() }, matchButton(if (compact) CONTROL_GAP_DP else 16, if (compact) 46 else 56))
+        card.addView(
+            homeButton(getString(R.string.choose_iphone), false) { choosePhone() },
+            matchButton(if (compact) CONTROL_GAP_DP else 16, if (compact) 46 else 56)
+        )
         disconnectButton = homeButton(getString(R.string.disconnect), false) {
             disconnectButton?.isEnabled = false
             CarPlayBackgroundSession.stop { runOnUiThread { refreshStatus() } }
         }.apply { visibility = View.GONE }
-        card.addView(disconnectButton, matchButton(if (compact) CONTROL_GAP_DP else 16, if (compact) 46 else 56))
+        card.addView(
+            disconnectButton,
+            matchButton(if (compact) CONTROL_GAP_DP else 16, if (compact) 46 else 56)
+        )
         val right = column().apply { gravity = Gravity.CENTER_HORIZONTAL }
         val logo = ImageView(this).apply {
             setImageResource(R.drawable.ic_carplay)
@@ -1031,13 +1265,33 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
             gravity = Gravity.CENTER
             addView(logo, LinearLayout.LayoutParams(dp(96), dp(96)))
         }
-        right.addView(homeButton(getString(R.string.connect_with_usb), false) { connect(false) }, matchButton(height = if (compact) 54 else 68))
-        if (!compact) right.addView(label(getString(R.string.plug_your_iphone_into_a_usb_data_port_allow_carplay_when_y), 14, MUTED).apply { gravity = Gravity.CENTER; setPadding(dp(8), dp(10), dp(8), dp(24)) })
+        right.addView(
+            homeButton(getString(R.string.connect_with_usb), false) { connect(false) },
+            matchButton(height = if (compact) 54 else 68)
+        )
+        if (!compact) right.addView(
+            label(
+                getString(R.string.plug_your_iphone_into_a_usb_data_port_allow_carplay_when_y),
+                14,
+                MUTED
+            ).apply { gravity = Gravity.CENTER; setPadding(dp(8), dp(10), dp(8), dp(24)) })
         else right.addView(space(16))
-        right.addView(homeButton(getString(R.string.settings), false) { page = "settings"; render() }, matchButton(height = if (compact) 54 else 68))
-        if (!compact) right.addView(label(getString(R.string.make_diplay_feel_right_for_your_car), 14, MUTED).apply { gravity = Gravity.CENTER; setPadding(0, dp(10), 0, dp(24)) })
+        right.addView(homeButton(getString(R.string.settings), false) {
+            page = "settings"; render()
+        }, matchButton(height = if (compact) 54 else 68))
+        if (!compact) right.addView(
+            label(
+                getString(R.string.make_diplay_feel_right_for_your_car),
+                14,
+                MUTED
+            ).apply { gravity = Gravity.CENTER; setPadding(0, dp(10), 0, dp(24)) })
         else right.addView(space(12))
-        right.addView(label(getString(R.string.home_public_preview, version()), 12, MUTED).apply { letterSpacing = .08f })
+        right.addView(
+            label(
+                getString(R.string.home_public_preview, version()),
+                12,
+                MUTED
+            ).apply { letterSpacing = .08f })
         availableUpdate?.let { release ->
             val message = getString(R.string.update_available_home)
             val tint = { alpha: Int -> (WARNING and 0x00FFFFFF) or (alpha shl 24) }
@@ -1056,7 +1310,9 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                 background = RippleDrawable(
                     ColorStateList.valueOf(RIPPLE),
                     chip,
-                    GradientDrawable().apply { setColor(Color.WHITE); cornerRadius = dp(16).toFloat() },
+                    GradientDrawable().apply {
+                        setColor(Color.WHITE); cornerRadius = dp(16).toFloat()
+                    },
                 )
                 foreground = focusRing(radiusDp = 16)
                 setOnClickListener { openAvailableUpdate(release) }
@@ -1098,31 +1354,49 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
             body.addView(space(24))
             body.addView(right)
         }
-        setupError?.let { body.addView(label(it, 16, WARNING).apply { setPadding(0, dp(16), 0, 0) }) }
+        setupError?.let {
+            body.addView(label(it, 16, WARNING).apply {
+                setPadding(
+                    0,
+                    dp(16),
+                    0,
+                    0
+                )
+            })
+        }
         content.addView(body)
     }
 
     // Only the category scrolls, so the rail keeps showing where the driver is.
-    private fun expandedSettingsShell(header: View, categoryScroll: ScrollView): LinearLayout = column().apply {
-        setBackgroundColor(BG)
-        setPadding(dp(32), dp(24), dp(32), 0)
-        addView(header)
-        addView(space(24))
-        addView(reconnectBar(), LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(SETTINGS_BLOCK_GAP_DP) })
-        val split = row().apply { gravity = Gravity.TOP }
-        // The rail scrolls on its own only when the window is too short for every destination.
-        split.addView(ScrollView(this@DiPlayActivity).apply {
-            addView(column().apply {
-                setPadding(0, 0, 0, dp(12))
-                addView(settingsRail())
-            })
-            settingsRailScroll = this
-        },
-            LinearLayout.LayoutParams(dp(SettingsLayoutPolicy.railWidthDp(resources.configuration.fontScale)), -2))
-        split.addView(space(24), LinearLayout.LayoutParams(dp(24), 1))
-        split.addView(categoryScroll, LinearLayout.LayoutParams(0, -1, 1f))
-        addView(split, LinearLayout.LayoutParams(-1, 0, 1f))
-    }
+    private fun expandedSettingsShell(header: View, categoryScroll: ScrollView): LinearLayout =
+        column().apply {
+            setBackgroundColor(BG)
+            setPadding(dp(32), dp(24), dp(32), 0)
+            addView(header)
+            addView(space(24))
+            addView(
+                reconnectBar(),
+                LinearLayout.LayoutParams(-1, -2)
+                    .apply { bottomMargin = dp(SETTINGS_BLOCK_GAP_DP) })
+            val split = row().apply { gravity = Gravity.TOP }
+            // The rail scrolls on its own only when the window is too short for every destination.
+            split.addView(
+                ScrollView(this@DiPlayActivity).apply {
+                    addView(column().apply {
+                        setPadding(0, 0, 0, dp(12))
+                        addView(settingsRail())
+                    })
+                    settingsRailScroll = this
+                },
+                LinearLayout.LayoutParams(
+                    dp(SettingsLayoutPolicy.railWidthDp(resources.configuration.fontScale)),
+                    -2
+                )
+            )
+            split.addView(space(24), LinearLayout.LayoutParams(dp(24), 1))
+            split.addView(categoryScroll, LinearLayout.LayoutParams(0, -1, 1f))
+            addView(split, LinearLayout.LayoutParams(-1, 0, 1f))
+        }
 
     private fun settingsRail(): LinearLayout = column().apply {
         background = rounded(SURFACE, BORDER)
@@ -1166,9 +1440,16 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                 imageTintList = ColorStateList.valueOf(if (selected) ACCENT else TEXT)
                 importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
             }, LinearLayout.LayoutParams(dp(26), dp(26)).apply { marginEnd = dp(12) })
-            addView(label(title, 16, if (selected) ACCENT else TEXT, true,
-                centreGlyphs = usesChineseGlyphAlignment(resources.configuration.locales[0].language, title)),
-                LinearLayout.LayoutParams(0, -1, 1f))
+            addView(
+                label(
+                    title, 16, if (selected) ACCENT else TEXT, true,
+                    centreGlyphs = usesChineseGlyphAlignment(
+                        resources.configuration.locales[0].language,
+                        title
+                    )
+                ),
+                LinearLayout.LayoutParams(0, -1, 1f)
+            )
             setOnClickListener {
                 openSettingsCategory(category)
             }
@@ -1188,18 +1469,20 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         SettingsCategory.ABOUT -> R.drawable.ic_dp_about
     }
 
-    private fun settingsCategoryTitle(category: SettingsCategory): String = getString(when (category) {
-        SettingsCategory.OVERVIEW -> R.string.settings_overview
-        SettingsCategory.CONNECTION -> R.string.connection
-        SettingsCategory.DISPLAY -> R.string.settings_display
-        SettingsCategory.AUDIO -> R.string.audio
-        SettingsCategory.NAVIGATION -> R.string.settings_navigation
-        SettingsCategory.VEHICLE -> R.string.settings_vehicle
-        SettingsCategory.DIAGNOSTICS -> R.string.diagnostics
-        SettingsCategory.ADVANCED -> R.string.settings_advanced
-        SettingsCategory.LANGUAGE -> R.string.language_section_title
-        SettingsCategory.ABOUT -> R.string.about
-    })
+    private fun settingsCategoryTitle(category: SettingsCategory): String = getString(
+        when (category) {
+            SettingsCategory.OVERVIEW -> R.string.settings_overview
+            SettingsCategory.CONNECTION -> R.string.connection
+            SettingsCategory.DISPLAY -> R.string.settings_display
+            SettingsCategory.AUDIO -> R.string.audio
+            SettingsCategory.NAVIGATION -> R.string.settings_navigation
+            SettingsCategory.VEHICLE -> R.string.settings_vehicle
+            SettingsCategory.DIAGNOSTICS -> R.string.diagnostics
+            SettingsCategory.ADVANCED -> R.string.settings_advanced
+            SettingsCategory.LANGUAGE -> R.string.language_section_title
+            SettingsCategory.ABOUT -> R.string.about
+        }
+    )
 
     private fun settingsCategoryContent(content: LinearLayout) {
         when (settingsCategory) {
@@ -1212,23 +1495,38 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
             SettingsCategory.DIAGNOSTICS -> diagnosticsSettings(content)
             SettingsCategory.ADVANCED -> advancedSettings(content)
             SettingsCategory.LANGUAGE -> {
-                settingsPageTitle(content, getString(R.string.language_section_title), getString(R.string.settings_language_summary))
-                renderSections(content, SettingsInformationArchitecture.sectionsByCategory.getValue(SettingsCategory.LANGUAGE))
+                settingsPageTitle(
+                    content,
+                    getString(R.string.language_section_title),
+                    getString(R.string.settings_language_summary)
+                )
+                renderSections(
+                    content,
+                    SettingsInformationArchitecture.sectionsByCategory.getValue(SettingsCategory.LANGUAGE)
+                )
             }
+
             SettingsCategory.ABOUT -> about(content)
         }
     }
 
     private fun settingsOverview(content: LinearLayout) {
-        settingsPageTitle(content, getString(R.string.settings_overview), getString(R.string.settings_overview_subtitle))
+        settingsPageTitle(
+            content,
+            getString(R.string.settings_overview),
+            getString(R.string.settings_overview_subtitle)
+        )
         val readiness = card().apply {
             setPadding(dp(20), dp(16), dp(20), dp(16))
         }
         readinessCard = readiness
         renderedReadiness = null
         refreshReadiness()
-        content.addView(readiness, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(SETTINGS_BLOCK_GAP_DP) })
-        content.addView(button(getString(R.string.setup_guide), false) { openSetupGuide(fromSettings = true) },
+        content.addView(
+            readiness,
+            LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(SETTINGS_BLOCK_GAP_DP) })
+        content.addView(
+            button(getString(R.string.setup_guide), false) { openSetupGuide(fromSettings = true) },
             LinearLayout.LayoutParams(-1, dp(56)).apply { bottomMargin = dp(6) })
         content.addView(label(getString(R.string.setup_guide_description), 14, MUTED).apply {
             setPadding(0, 0, 0, dp(20))
@@ -1254,7 +1552,8 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
             val setup = column()
             setup.addView(settingsSectionHeading(R.string.settings_your_setup))
             destinations.forEach { item ->
-                setup.addView(settingsSummaryCard(item.first, getString(item.second)),
+                setup.addView(
+                    settingsSummaryCard(item.first, getString(item.second)),
                     LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = categoryGap })
             }
             columns.addView(setup, LinearLayout.LayoutParams(0, -2, 1f))
@@ -1263,18 +1562,35 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
             quick.addView(settingsSectionHeading(R.string.settings_quick_settings))
             quick.addView(quickSettingsCard())
             columns.addView(quick, LinearLayout.LayoutParams(0, -2, 1f))
-            content.addView(columns, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(SETTINGS_BLOCK_GAP_DP) })
+            content.addView(
+                columns,
+                LinearLayout.LayoutParams(-1, -2)
+                    .apply { bottomMargin = dp(SETTINGS_BLOCK_GAP_DP) })
         } else {
             content.addView(settingsSectionHeading(R.string.settings_your_setup))
             destinations.forEach { item ->
-                content.addView(settingsSummaryCard(item.first, getString(item.second)),
+                content.addView(
+                    settingsSummaryCard(item.first, getString(item.second)),
                     LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = categoryGap })
             }
-            content.addView(settingsSectionHeading(R.string.settings_quick_settings).apply { setPadding(0, dp(10), 0, dp(8)) })
-            content.addView(quickSettingsCard(), LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(SETTINGS_BLOCK_GAP_DP) })
+            content.addView(settingsSectionHeading(R.string.settings_quick_settings).apply {
+                setPadding(
+                    0,
+                    dp(10),
+                    0,
+                    dp(8)
+                )
+            })
+            content.addView(
+                quickSettingsCard(),
+                LinearLayout.LayoutParams(-1, -2)
+                    .apply { bottomMargin = dp(SETTINGS_BLOCK_GAP_DP) })
         }
 
-        renderSections(content, SettingsInformationArchitecture.sectionsByCategory.getValue(SettingsCategory.OVERVIEW))
+        renderSections(
+            content,
+            SettingsInformationArchitecture.sectionsByCategory.getValue(SettingsCategory.OVERVIEW)
+        )
     }
 
     private fun currentReadiness() = SettingsReadiness.of(
@@ -1284,7 +1600,7 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         wireless = AirPlayPersistence.loadWirelessEnabled(this),
         phoneChosen = DiPlayPreferences.phoneAddress(this) != null,
         hotspotSetupNeeded = AirPlayPersistence.loadWirelessHotspotMode(this) == WirelessHotspotMode.MANUAL &&
-            carHotspotDetailsMissing(),
+                carHotspotDetailsMissing(),
     )
 
     private fun refreshReadiness() {
@@ -1293,20 +1609,26 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         if (state == renderedReadiness) return
         renderedReadiness = state
         card.removeAllViews()
-        val title = getString(when (state) {
-            SettingsReadiness.SETUP_ERROR, SettingsReadiness.HOTSPOT_SETUP -> R.string.setup_needs_attention
-            SettingsReadiness.CONNECTED -> R.string.carplay_connected
-            SettingsReadiness.CONNECTING -> R.string.connecting_to_your_iphone
-            SettingsReadiness.CHOOSE_IPHONE -> R.string.settings_choose_iphone_title
-            SettingsReadiness.READY_WIRELESS, SettingsReadiness.READY_USB -> R.string.ready
-        })
+        val title = getString(
+            when (state) {
+                SettingsReadiness.SETUP_ERROR, SettingsReadiness.HOTSPOT_SETUP -> R.string.setup_needs_attention
+                SettingsReadiness.CONNECTED -> R.string.carplay_connected
+                SettingsReadiness.CONNECTING -> R.string.connecting_to_your_iphone
+                SettingsReadiness.CHOOSE_IPHONE -> R.string.settings_choose_iphone_title
+                SettingsReadiness.READY_WIRELESS, SettingsReadiness.READY_USB -> R.string.ready
+            }
+        )
         val detail = when (state) {
             SettingsReadiness.SETUP_ERROR -> setupError.orEmpty()
             SettingsReadiness.HOTSPOT_SETUP -> getString(R.string.save_the_name_and_password_from_the_car_s_hotspot_settings)
             SettingsReadiness.CONNECTED -> getString(R.string.settings_ready_connected)
             SettingsReadiness.CONNECTING -> getString(R.string.settings_connecting_description)
             SettingsReadiness.CHOOSE_IPHONE -> getString(R.string.settings_choose_iphone_description)
-            SettingsReadiness.READY_WIRELESS -> getString(R.string.settings_ready_wireless, DiPlayPreferences.phoneName(this))
+            SettingsReadiness.READY_WIRELESS -> getString(
+                R.string.settings_ready_wireless,
+                DiPlayPreferences.phoneName(this)
+            )
+
             SettingsReadiness.READY_USB -> getString(R.string.settings_ready_usb)
         }
         val tint = when {
@@ -1317,32 +1639,57 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         card.addView(label(title, 22, tint, true))
         card.addView(label(detail, 15, MUTED).apply { setPadding(0, dp(6), 0, 0) })
         when (state) {
-            SettingsReadiness.CHOOSE_IPHONE -> card.addView(button(getString(R.string.settings_choose_iphone_action), true) {
-                choosePhone()
-            }, matchButton(12, 56))
-            SettingsReadiness.SETUP_ERROR, SettingsReadiness.HOTSPOT_SETUP -> card.addView(button(getString(R.string.open_connection_setup), true) {
-                openConnectionSetupFromSettings()
-            }, matchButton(12, 56))
+            SettingsReadiness.CHOOSE_IPHONE -> card.addView(
+                button(
+                    getString(R.string.settings_choose_iphone_action),
+                    true
+                ) {
+                    choosePhone()
+                }, matchButton(12, 56)
+            )
+
+            SettingsReadiness.SETUP_ERROR, SettingsReadiness.HOTSPOT_SETUP -> card.addView(
+                button(
+                    getString(R.string.open_connection_setup),
+                    true
+                ) {
+                    openConnectionSetupFromSettings()
+                }, matchButton(12, 56)
+            )
+
             else -> Unit
         }
     }
 
-    private fun quickSettingsCard(): LinearLayout = card().also(::buildQuickSettings).also(::normalizeSpacing)
+    private fun quickSettingsCard(): LinearLayout =
+        card().also(::buildQuickSettings).also(::normalizeSpacing)
 
     private fun buildQuickSettings(card: LinearLayout): Unit = card.run {
-        toggle(this, getString(R.string.connect_when_diplay_opens),
+        toggle(
+            this, getString(R.string.connect_when_diplay_opens),
             getString(R.string.default_connection_description),
-            DiPlayPreferences.autoConnect(this@DiPlayActivity)) { DiPlayPreferences.saveAutoConnect(this@DiPlayActivity, it) }
+            DiPlayPreferences.autoConnect(this@DiPlayActivity)
+        ) { DiPlayPreferences.saveAutoConnect(this@DiPlayActivity, it) }
         appearanceControl(this)
-        toggle(this, getString(R.string.full_screen), getString(R.string.settings_full_screen_description),
-            AirPlayPersistence.loadHideTopBar(this@DiPlayActivity) && AirPlayPersistence.loadHideBottomBar(this@DiPlayActivity)) { enabled ->
+        toggle(
+            this,
+            getString(R.string.full_screen),
+            getString(R.string.settings_full_screen_description),
+            AirPlayPersistence.loadHideTopBar(this@DiPlayActivity) && AirPlayPersistence.loadHideBottomBar(
+                this@DiPlayActivity
+            )
+        ) { enabled ->
             AirPlayPersistence.saveHideTopBar(this@DiPlayActivity, enabled)
             AirPlayPersistence.saveHideBottomBar(this@DiPlayActivity, enabled)
             applyFullscreenMode()
         }
-        toggle(this, getString(R.string.report_location_to_iphone),
+        toggle(
+            this,
+            getString(R.string.report_location_to_iphone),
             "${getString(R.string.location_reporting_reconnects)} ${getString(R.string.sends_precise_android_location_as_carplay_gps_data_when_th)}",
-            AirPlayPersistence.loadLocationReportingEnabled(this@DiPlayActivity), save = ::onLocationReportingChanged)
+            AirPlayPersistence.loadLocationReportingEnabled(this@DiPlayActivity),
+            save = ::onLocationReportingChanged
+        )
         Unit
     }
 
@@ -1357,29 +1704,45 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         setPadding(0, 0, 0, dp(10))
     }
 
-    private fun settingsSummaryCard(category: SettingsCategory, summary: String): LinearLayout = card().apply {
-        val warning = category == SettingsCategory.ADVANCED
-        setPadding(dp(24), dp(10), dp(24), dp(10))
-        isClickable = true
-        isFocusable = true
-        foreground = android.graphics.drawable.LayerDrawable(arrayOf(
-            android.graphics.drawable.RippleDrawable(ColorStateList.valueOf(RIPPLE), null, null),
-            focusRing((layoutCornerRadius() * 1.35f / resources.displayMetrics.density).roundToInt())))
-        contentDescription = getString(R.string.settings_open_category, settingsCategoryTitle(category))
-        addView(row().apply {
-            gravity = Gravity.CENTER_VERTICAL
-            addView(ImageView(this@DiPlayActivity).apply {
-                setImageResource(settingsCategoryIcon(category))
-                imageTintList = ColorStateList.valueOf(if (warning) WARNING else ACCENT)
-                importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
-            }, LinearLayout.LayoutParams(dp(24), dp(24)).apply { marginEnd = dp(20) })
-            addView(column().apply {
-                addView(label(settingsCategoryTitle(category), 17, if (warning) WARNING else TEXT, true))
-                addView(label(summary, 13, MUTED).apply { setPadding(0, dp(3), 0, 0) })
-            }, LinearLayout.LayoutParams(0, -2, 1f))
-        })
-        setOnClickListener { openSettingsCategory(category) }
-    }
+    private fun settingsSummaryCard(category: SettingsCategory, summary: String): LinearLayout =
+        card().apply {
+            val warning = category == SettingsCategory.ADVANCED
+            setPadding(dp(24), dp(10), dp(24), dp(10))
+            isClickable = true
+            isFocusable = true
+            foreground = android.graphics.drawable.LayerDrawable(
+                arrayOf(
+                    android.graphics.drawable.RippleDrawable(
+                        ColorStateList.valueOf(RIPPLE),
+                        null,
+                        null
+                    ),
+                    focusRing((layoutCornerRadius() * 1.35f / resources.displayMetrics.density).roundToInt())
+                )
+            )
+            contentDescription =
+                getString(R.string.settings_open_category, settingsCategoryTitle(category))
+            addView(row().apply {
+                gravity = Gravity.CENTER_VERTICAL
+                addView(ImageView(this@DiPlayActivity).apply {
+                    setImageResource(settingsCategoryIcon(category))
+                    imageTintList = ColorStateList.valueOf(if (warning) WARNING else ACCENT)
+                    importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+                }, LinearLayout.LayoutParams(dp(24), dp(24)).apply { marginEnd = dp(20) })
+                addView(column().apply {
+                    addView(
+                        label(
+                            settingsCategoryTitle(category),
+                            17,
+                            if (warning) WARNING else TEXT,
+                            true
+                        )
+                    )
+                    addView(label(summary, 13, MUTED).apply { setPadding(0, dp(3), 0, 0) })
+                }, LinearLayout.LayoutParams(0, -2, 1f))
+            })
+            setOnClickListener { openSettingsCategory(category) }
+        }
 
     private fun settingsPageTitle(content: LinearLayout, title: String, subtitle: String) {
         content.addView(label(title, if (isExpandedSettingsLayout) 34 else 26, TEXT, true))
@@ -1387,52 +1750,96 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
     }
 
     private fun connectionSettings(content: LinearLayout) {
-        settingsPageTitle(content, getString(R.string.connection), getString(R.string.settings_connection_summary))
-        renderSections(content, SettingsInformationArchitecture.sectionsByCategory.getValue(SettingsCategory.CONNECTION))
+        settingsPageTitle(
+            content,
+            getString(R.string.connection),
+            getString(R.string.settings_connection_summary)
+        )
+        renderSections(
+            content,
+            SettingsInformationArchitecture.sectionsByCategory.getValue(SettingsCategory.CONNECTION)
+        )
     }
 
     private fun displaySettings(content: LinearLayout) {
-        settingsPageTitle(content, getString(R.string.settings_display), getString(R.string.settings_display_summary))
-        renderSections(content, SettingsInformationArchitecture.sectionsByCategory.getValue(SettingsCategory.DISPLAY))
+        settingsPageTitle(
+            content,
+            getString(R.string.settings_display),
+            getString(R.string.settings_display_summary)
+        )
+        renderSections(
+            content,
+            SettingsInformationArchitecture.sectionsByCategory.getValue(SettingsCategory.DISPLAY)
+        )
     }
 
     private fun nightModeLabels() = CarPlayNightMode.entries.map { mode ->
-        getString(when (mode) {
-            CarPlayNightMode.SYSTEM -> R.string.carplay_night_system
-            CarPlayNightMode.AMBIENT -> R.string.carplay_night_ambient
-            CarPlayNightMode.DAY -> R.string.carplay_night_day
-            CarPlayNightMode.NIGHT -> R.string.carplay_night_night
-            CarPlayNightMode.SCHEDULE -> R.string.carplay_night_schedule
-        })
+        getString(
+            when (mode) {
+                CarPlayNightMode.SYSTEM -> R.string.carplay_night_system
+                CarPlayNightMode.AMBIENT -> R.string.carplay_night_ambient
+                CarPlayNightMode.DAY -> R.string.carplay_night_day
+                CarPlayNightMode.NIGHT -> R.string.carplay_night_night
+                CarPlayNightMode.SCHEDULE -> R.string.carplay_night_schedule
+            }
+        )
     }
 
     private fun appearanceControl(parent: LinearLayout) {
         val modes = CarPlayNightMode.entries
-        choice(parent, getString(R.string.carplay_night_mode), nightModeLabels(),
-            modes.indexOf(AirPlayPersistence.loadCarPlayNightMode(this)), reconnects = false) { index ->
+        choice(
+            parent, getString(R.string.carplay_night_mode), nightModeLabels(),
+            modes.indexOf(AirPlayPersistence.loadCarPlayNightMode(this)), reconnects = false
+        ) { index ->
             AirPlayPersistence.saveCarPlayNightMode(this, modes[index])
         }
     }
 
     private fun audioSettings(content: LinearLayout) {
-        settingsPageTitle(content, getString(R.string.audio), getString(R.string.settings_audio_summary))
-        renderSections(content, SettingsInformationArchitecture.sectionsByCategory.getValue(SettingsCategory.AUDIO))
+        settingsPageTitle(
+            content,
+            getString(R.string.audio),
+            getString(R.string.settings_audio_summary)
+        )
+        renderSections(
+            content,
+            SettingsInformationArchitecture.sectionsByCategory.getValue(SettingsCategory.AUDIO)
+        )
     }
 
     private fun navigationSettings(content: LinearLayout) {
-        settingsPageTitle(content, getString(R.string.settings_navigation), getString(R.string.settings_navigation_summary))
-        renderSections(content, SettingsInformationArchitecture.sectionsByCategory.getValue(SettingsCategory.NAVIGATION))
+        settingsPageTitle(
+            content,
+            getString(R.string.settings_navigation),
+            getString(R.string.settings_navigation_summary)
+        )
+        renderSections(
+            content,
+            SettingsInformationArchitecture.sectionsByCategory.getValue(SettingsCategory.NAVIGATION)
+        )
         // The BYD card is hidden without its receiver; say so instead of leaving a gap.
         if (!BydOutputSettings.available(this)) {
-            content.addView(label(getString(R.string.settings_byd_navigation_unavailable), 15, MUTED).apply {
-                setPadding(dp(4), 0, dp(4), dp(SETTINGS_BLOCK_GAP_DP))
-            })
+            content.addView(
+                label(
+                    getString(R.string.settings_byd_navigation_unavailable),
+                    15,
+                    MUTED
+                ).apply {
+                    setPadding(dp(4), 0, dp(4), dp(SETTINGS_BLOCK_GAP_DP))
+                })
         }
     }
 
     private fun vehicleSettings(content: LinearLayout) {
-        settingsPageTitle(content, getString(R.string.settings_vehicle), getString(R.string.settings_vehicle_summary))
-        renderSections(content, SettingsInformationArchitecture.sectionsByCategory.getValue(SettingsCategory.VEHICLE))
+        settingsPageTitle(
+            content,
+            getString(R.string.settings_vehicle),
+            getString(R.string.settings_vehicle_summary)
+        )
+        renderSections(
+            content,
+            SettingsInformationArchitecture.sectionsByCategory.getValue(SettingsCategory.VEHICLE)
+        )
         section(content, getString(R.string.settings_advanced), R.drawable.ic_dp_advanced) { card ->
             card.addView(label(getString(R.string.settings_vehicle_description), 16, MUTED))
             card.addView(button(getString(R.string.settings_open_advanced), false) {
@@ -1443,8 +1850,15 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
     }
 
     private fun diagnosticsSettings(content: LinearLayout) {
-        settingsPageTitle(content, getString(R.string.diagnostics), getString(R.string.settings_diagnostics_summary))
-        renderSections(content, SettingsInformationArchitecture.sectionsByCategory.getValue(SettingsCategory.DIAGNOSTICS))
+        settingsPageTitle(
+            content,
+            getString(R.string.diagnostics),
+            getString(R.string.settings_diagnostics_summary)
+        )
+        renderSections(
+            content,
+            SettingsInformationArchitecture.sectionsByCategory.getValue(SettingsCategory.DIAGNOSTICS)
+        )
     }
 
     internal data class SettingsSearchResult(val title: String, val category: SettingsCategory)
@@ -1472,11 +1886,16 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         return index.map { SettingsSearchResult(it.key, it.value) }
     }
 
-    private fun searchSettings(index: List<SettingsSearchResult>, query: String): List<SettingsSearchResult> {
-        val words = query.trim().lowercase(Locale.getDefault()).split(Regex("\\s+")).filter(String::isNotEmpty)
+    private fun searchSettings(
+        index: List<SettingsSearchResult>,
+        query: String
+    ): List<SettingsSearchResult> {
+        val words = query.trim().lowercase(Locale.getDefault()).split(Regex("\\s+"))
+            .filter(String::isNotEmpty)
         if (words.isEmpty()) return emptyList()
         return index.filter { result ->
-            val haystack = "${result.title} ${settingsCategoryTitle(result.category)}".lowercase(Locale.getDefault())
+            val haystack =
+                "${result.title} ${settingsCategoryTitle(result.category)}".lowercase(Locale.getDefault())
             words.all(haystack::contains)
         }
     }
@@ -1489,11 +1908,15 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         val match = descendants(scroll).filterIsInstance<TextView>().firstOrNull {
             it.text.toString() == result.title || it.text.startsWith(result.title + VALUE_SEPARATOR)
         } ?: return
-        val target = generateSequence<View>(match) { it.parent as? View }.firstOrNull { it.isClickable } ?: match
+        val target =
+            generateSequence<View>(match) { it.parent as? View }.firstOrNull { it.isClickable }
+                ?: match
         scroll.doOnLayout {
             var top = 0
             var view: View? = target
-            while (view != null && view !== scroll) { top += view.top; view = view.parent as? View }
+            while (view != null && view !== scroll) {
+                top += view.top; view = view.parent as? View
+            }
             scroll.smoothScrollTo(0, (top - dp(24)).coerceAtLeast(0))
             target.requestFocus()
             target.isPressed = true
@@ -1503,7 +1926,13 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
 
     private fun descendants(view: View): Sequence<View> = sequence {
         yield(view)
-        if (view is ViewGroup) for (i in 0 until view.childCount) yieldAll(descendants(view.getChildAt(i)))
+        if (view is ViewGroup) for (i in 0 until view.childCount) yieldAll(
+            descendants(
+                view.getChildAt(
+                    i
+                )
+            )
+        )
     }
 
     /**
@@ -1511,78 +1940,83 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
      * The index is built before expanding the field, so typing keeps the same editor
      * and keyboard input connection.
      */
-    private fun settingsSearchField(compact: Boolean): EditText = SettingsSearchEditText(this).apply {
-        settingsSearchBox = this
-        setSingleLine()
-        hint = getString(R.string.settings_search_hint)
-        contentDescription = getString(R.string.settings_search)
-        textSize = if (compact) 16f else 18f
-        setTextColor(TEXT)
-        setHintTextColor(MUTED)
-        // The editor scrolls long text sideways and its drawing canvas scrolls with it, but Android
-        // draws the background unscrolled. The icon and focus ring live there, so they stay put
-        // without compensating for scroll or for the text's vertical centring.
-        val iconSize = headerIconSize(compact)
-        val icon = getDrawable(R.drawable.ic_dp_search)?.mutate()?.apply { setTint(MUTED) }
-        background = android.graphics.drawable.LayerDrawable(
-            listOfNotNull(buttonShape(BUTTON, BORDER), icon, buttonFocusRing()).toTypedArray(),
-        ).apply {
-            if (icon != null) {
-                setLayerGravity(1, Gravity.START or Gravity.CENTER_VERTICAL)
-                setLayerSize(1, iconSize, iconSize)
-                setLayerInsetRelative(1, dp(16), 0, 0, 0)
+    private fun settingsSearchField(compact: Boolean): EditText =
+        SettingsSearchEditText(this).apply {
+            settingsSearchBox = this
+            setSingleLine()
+            hint = getString(R.string.settings_search_hint)
+            contentDescription = getString(R.string.settings_search)
+            textSize = if (compact) 16f else 18f
+            setTextColor(TEXT)
+            setHintTextColor(MUTED)
+            // The editor scrolls long text sideways and its drawing canvas scrolls with it, but Android
+            // draws the background unscrolled. The icon and focus ring live there, so they stay put
+            // without compensating for scroll or for the text's vertical centring.
+            val iconSize = headerIconSize(compact)
+            val icon = getDrawable(R.drawable.ic_dp_search)?.mutate()?.apply { setTint(MUTED) }
+            background = android.graphics.drawable.LayerDrawable(
+                listOfNotNull(buttonShape(BUTTON, BORDER), icon, buttonFocusRing()).toTypedArray(),
+            ).apply {
+                if (icon != null) {
+                    setLayerGravity(1, Gravity.START or Gravity.CENTER_VERTICAL)
+                    setLayerSize(1, iconSize, iconSize)
+                    setLayerInsetRelative(1, dp(16), 0, 0, 0)
+                }
             }
-        }
-        gravity = Gravity.CENTER_VERTICAL or Gravity.START
-        includeFontPadding = false
-        setPaddingRelative(dp(16) + if (icon != null) iconSize + dp(10) else 0, 0, dp(16), 0)
-        inputType = android.text.InputType.TYPE_CLASS_TEXT
-        // Landscape head units would otherwise cover the results with a full-screen editor.
-        imeOptions = android.view.inputmethod.EditorInfo.IME_FLAG_NO_EXTRACT_UI or
-            android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH
-        // Touch focus waits for a tap, so opening settings never focuses the box or raises the keyboard.
-        isFocusableInTouchMode = settingsSearchRestoreFocus
-        setText(settingsSearchQuery)
-        setSelection(text.length)
-        setOnClickListener {
-            if (!isFocusableInTouchMode) {
-                isFocusableInTouchMode = true
-                requestFocus()
-                setSearchKeyboard(this, true)
-            }
-            showSettingsSearchResults()
-        }
-        setOnFocusChangeListener { _, focused -> if (focused) showSettingsSearchResults() }
-        setOnEditorActionListener { _, actionId, event ->
-            val search = actionId == android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH ||
-                event?.keyCode == KeyEvent.KEYCODE_ENTER
-            if (!search) return@setOnEditorActionListener false
-            if (event == null || event.action == KeyEvent.ACTION_DOWN) settingsSearchResults().firstOrNull()?.let(::openSearchResult)
-            true
-        }
-        doAfterTextChanged { onSettingsSearchChanged(this) }
-        // The keyboard resizes the window, not this field, so follow window layouts. A listener added
-        // here would join the window's observer and outlive every rebuilt field; register it only
-        // while this field is attached.
-        val followWindow = android.view.ViewTreeObserver.OnGlobalLayoutListener {
-            if (settingsSearchBox === this && settingsSearchPopup?.isShowing == true) {
-                positionSettingsSearchResults(this, settingsSearchPopup!!)
-            }
-        }
-        addOnAttachStateChangeListener(object : View.OnAttachStateChangeListener {
-            override fun onViewAttachedToWindow(view: View) = view.viewTreeObserver.addOnGlobalLayoutListener(followWindow)
-            override fun onViewDetachedFromWindow(view: View) = view.viewTreeObserver.removeOnGlobalLayoutListener(followWindow)
-        })
-        if (settingsSearchRestoreFocus) {
-            settingsSearchRestoreFocus = false
-            post {
-                if (settingsSearchBox !== this) return@post
-                requestFocus()
-                setSearchKeyboard(this, true)
+            gravity = Gravity.CENTER_VERTICAL or Gravity.START
+            includeFontPadding = false
+            setPaddingRelative(dp(16) + if (icon != null) iconSize + dp(10) else 0, 0, dp(16), 0)
+            inputType = android.text.InputType.TYPE_CLASS_TEXT
+            // Landscape head units would otherwise cover the results with a full-screen editor.
+            imeOptions = android.view.inputmethod.EditorInfo.IME_FLAG_NO_EXTRACT_UI or
+                    android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH
+            // Touch focus waits for a tap, so opening settings never focuses the box or raises the keyboard.
+            isFocusableInTouchMode = settingsSearchRestoreFocus
+            setText(settingsSearchQuery)
+            setSelection(text.length)
+            setOnClickListener {
+                if (!isFocusableInTouchMode) {
+                    isFocusableInTouchMode = true
+                    requestFocus()
+                    setSearchKeyboard(this, true)
+                }
                 showSettingsSearchResults()
             }
+            setOnFocusChangeListener { _, focused -> if (focused) showSettingsSearchResults() }
+            setOnEditorActionListener { _, actionId, event ->
+                val search = actionId == android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH ||
+                        event?.keyCode == KeyEvent.KEYCODE_ENTER
+                if (!search) return@setOnEditorActionListener false
+                if (event == null || event.action == KeyEvent.ACTION_DOWN) settingsSearchResults().firstOrNull()
+                    ?.let(::openSearchResult)
+                true
+            }
+            doAfterTextChanged { onSettingsSearchChanged(this) }
+            // The keyboard resizes the window, not this field, so follow window layouts. A listener added
+            // here would join the window's observer and outlive every rebuilt field; register it only
+            // while this field is attached.
+            val followWindow = android.view.ViewTreeObserver.OnGlobalLayoutListener {
+                if (settingsSearchBox === this && settingsSearchPopup?.isShowing == true) {
+                    positionSettingsSearchResults(this, settingsSearchPopup!!)
+                }
+            }
+            addOnAttachStateChangeListener(object : View.OnAttachStateChangeListener {
+                override fun onViewAttachedToWindow(view: View) =
+                    view.viewTreeObserver.addOnGlobalLayoutListener(followWindow)
+
+                override fun onViewDetachedFromWindow(view: View) =
+                    view.viewTreeObserver.removeOnGlobalLayoutListener(followWindow)
+            })
+            if (settingsSearchRestoreFocus) {
+                settingsSearchRestoreFocus = false
+                post {
+                    if (settingsSearchBox !== this) return@post
+                    requestFocus()
+                    setSearchKeyboard(this, true)
+                    showSettingsSearchResults()
+                }
+            }
         }
-    }
 
     private fun onSettingsSearchChanged(box: EditText) {
         if (box !== settingsSearchBox) return
@@ -1642,7 +2076,10 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
             // same switch is setLayoutInScreenEnabled, and calling the new name stops the app.
             if (Build.VERSION.SDK_INT >= 29) setIsLaidOutInScreen(true)
             else runCatching {
-                PopupWindow::class.java.getMethod("setLayoutInScreenEnabled", Boolean::class.javaPrimitiveType)
+                PopupWindow::class.java.getMethod(
+                    "setLayoutInScreenEnabled",
+                    Boolean::class.javaPrimitiveType
+                )
                     .invoke(this, true)
             }
             positionSettingsSearchResults(box, this)
@@ -1658,8 +2095,10 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         val width = minOf(box.width, visible.width())
         val maxHeight = minOf(
             visible.bottom - top,
-            dp(if (resources.configuration.screenHeightDp < 600)
-                SETTINGS_SEARCH_RESULTS_SHORT_HEIGHT_DP else SETTINGS_SEARCH_RESULTS_HEIGHT_DP),
+            dp(
+                if (resources.configuration.screenHeightDp < 600)
+                    SETTINGS_SEARCH_RESULTS_SHORT_HEIGHT_DP else SETTINGS_SEARCH_RESULTS_HEIGHT_DP
+            ),
         )
         // Never let Android flip the list above its anchor and cover the field.
         if (width <= 0 || maxHeight <= 0) {
@@ -1668,8 +2107,10 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         }
         val left = location[0].coerceIn(visible.left, visible.right - width)
         val content = popup.contentView
-        content.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
-            View.MeasureSpec.makeMeasureSpec(maxHeight, View.MeasureSpec.AT_MOST))
+        content.measure(
+            View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
+            View.MeasureSpec.makeMeasureSpec(maxHeight, View.MeasureSpec.AT_MOST)
+        )
         val height = content.measuredHeight.coerceIn(1, maxHeight)
         if (popup.isShowing) {
             popup.update(left, top, width, height)
@@ -1685,8 +2126,15 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         isClickable = true
         isFocusable = true
         contentDescription = "${result.title}, $category"
-        foreground = android.graphics.drawable.LayerDrawable(arrayOf(
-            android.graphics.drawable.RippleDrawable(ColorStateList.valueOf(RIPPLE), null, null), focusRing(12)))
+        foreground = android.graphics.drawable.LayerDrawable(
+            arrayOf(
+                android.graphics.drawable.RippleDrawable(
+                    ColorStateList.valueOf(RIPPLE),
+                    null,
+                    null
+                ), focusRing(12)
+            )
+        )
         minimumHeight = dp(56)
         gravity = Gravity.CENTER_VERTICAL
         setPadding(dp(12), dp(8), dp(12), dp(8))
@@ -1701,7 +2149,8 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         clearSettingsSearchState()
         box?.clearFocus()
         render()
-        descendants(window.decorView).firstOrNull { it.tag == SETTINGS_SEARCH_BUTTON_TAG }?.requestFocus()
+        descendants(window.decorView).firstOrNull { it.tag == SETTINGS_SEARCH_BUTTON_TAG }
+            ?.requestFocus()
     }
 
     private fun clearSettingsSearchState() {
@@ -1714,34 +2163,62 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
 
     private fun setSearchKeyboard(view: View?, show: Boolean) {
         view ?: return
-        val keyboard = getSystemService(INPUT_METHOD_SERVICE) as android.view.inputmethod.InputMethodManager
-        if (show) keyboard.showSoftInput(view, android.view.inputmethod.InputMethodManager.SHOW_IMPLICIT)
+        val keyboard =
+            getSystemService(INPUT_METHOD_SERVICE) as android.view.inputmethod.InputMethodManager
+        if (show) keyboard.showSoftInput(
+            view,
+            android.view.inputmethod.InputMethodManager.SHOW_IMPLICIT
+        )
         else keyboard.hideSoftInputFromWindow(view.windowToken, 0)
     }
 
     private fun advancedSettings(content: LinearLayout) {
-        settingsPageTitle(content, getString(R.string.settings_advanced), getString(R.string.settings_advanced_subtitle))
+        settingsPageTitle(
+            content,
+            getString(R.string.settings_advanced),
+            getString(R.string.settings_advanced_subtitle)
+        )
         val caution = card().apply {
             addView(label(getString(R.string.settings_advanced_caution_title), 18, WARNING, true))
-            addView(label(getString(R.string.settings_advanced_caution_description), 14, MUTED).apply {
-                setPadding(0, dp(6), 0, 0)
-            })
+            addView(
+                label(
+                    getString(R.string.settings_advanced_caution_description),
+                    14,
+                    MUTED
+                ).apply {
+                    setPadding(0, dp(6), 0, 0)
+                })
         }
-        content.addView(caution, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(SETTINGS_BLOCK_GAP_DP) })
-        renderSections(content, SettingsInformationArchitecture.sectionsByCategory.getValue(SettingsCategory.ADVANCED))
+        content.addView(
+            caution,
+            LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(SETTINGS_BLOCK_GAP_DP) })
+        renderSections(
+            content,
+            SettingsInformationArchitecture.sectionsByCategory.getValue(SettingsCategory.ADVANCED)
+        )
         advancedVehicleDataSettings(content)
     }
 
     private fun advancedVehicleDataSettings(content: LinearLayout) {
         section(content, getString(R.string.settings_vehicle), R.drawable.ic_dp_dashboard) { card ->
-            card.addView(button(getString(if (bydVehicleAdvancedExpanded)
-                R.string.hide_advanced_vehicle_data else R.string.advanced_vehicle_data), false) {
-                bydVehicleAdvancedExpanded = !bydVehicleAdvancedExpanded
-                render()
-            }, matchButton(0, 56))
+            card.addView(
+                button(
+                    getString(
+                        if (bydVehicleAdvancedExpanded)
+                            R.string.hide_advanced_vehicle_data else R.string.advanced_vehicle_data
+                    ), false
+                ) {
+                    bydVehicleAdvancedExpanded = !bydVehicleAdvancedExpanded
+                    render()
+                }, matchButton(0, 56)
+            )
             if (bydVehicleAdvancedExpanded) {
-                toggle(card, getString(R.string.bridge_motion_to_iphone), getString(R.string.bridge_motion_to_iphone_hint),
-                    BridgeVehicleSpeedSource.enabled(this)) {
+                toggle(
+                    card,
+                    getString(R.string.bridge_motion_to_iphone),
+                    getString(R.string.bridge_motion_to_iphone_hint),
+                    BridgeVehicleSpeedSource.enabled(this)
+                ) {
                     BridgeVehicleSpeedSource.setEnabled(this, it)
                     markReconnectNeeded()
                 }
@@ -1765,56 +2242,114 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
     }
 
     private fun allSettingsSections(content: LinearLayout) {
-        filteredSection(content, SettingsSection.CARPLAY_CONTROLS,
-            getString(R.string.carplay_controls), R.drawable.ic_dp_controls) { card ->
+        filteredSection(
+            content, SettingsSection.CARPLAY_CONTROLS,
+            getString(R.string.carplay_controls), R.drawable.ic_dp_controls
+        ) { card ->
             val gestureFingers = listOf(0, 2, 3, 4)
-            choice(card, getString(R.string.settings_gesture_fingers_label),
-                gestureFingers.map { if (it == 0) getString(R.string.settings_gesture_disabled) else getString(R.string.settings_gesture_fingers_option, it) },
-                gestureFingers.indexOf(AirPlayPersistence.loadSettingsGestureFingers(this)).coerceAtLeast(0),
-                reconnects = false) {
+            choice(
+                card, getString(R.string.settings_gesture_fingers_label),
+                gestureFingers.map {
+                    if (it == 0) getString(R.string.settings_gesture_disabled) else getString(
+                        R.string.settings_gesture_fingers_option,
+                        it
+                    )
+                },
+                gestureFingers.indexOf(AirPlayPersistence.loadSettingsGestureFingers(this))
+                    .coerceAtLeast(0),
+                reconnects = false
+            ) {
                 AirPlayPersistence.saveSettingsGestureFingers(this, gestureFingers[it])
             }
             card.addView(label(getString(R.string.settings_gesture_fingers_hint), 14, MUTED).apply {
                 setPadding(0, dp(10), 0, 0)
             })
-            toggle(card, getString(R.string.right_hand_drive), getString(R.string.place_carplay_s_controls_closer_to_the_driver), AirPlayPersistence.loadRightHandDrive(this)) { AirPlayPersistence.saveRightHandDrive(this, it); markReconnectNeeded() }
+            toggle(
+                card,
+                getString(R.string.right_hand_drive),
+                getString(R.string.place_carplay_s_controls_closer_to_the_driver),
+                AirPlayPersistence.loadRightHandDrive(this)
+            ) { AirPlayPersistence.saveRightHandDrive(this, it); markReconnectNeeded() }
         }
-        filteredSection(content, SettingsSection.WHEEL_KEYS,
-            getString(R.string.settings_wheel_keys), R.drawable.ic_dp_controls, ::wheelKeysSettings)
-        filteredSection(content, SettingsSection.CONNECTION_SETUP,
-            getString(R.string.connection_setup), R.drawable.ic_dp_connection) { card ->
-            card.addView(label(getString(R.string.choose_how_to_connect_follow_the_setup_steps_and_save_your), 16, MUTED))
-            card.addView(button(getString(R.string.open_connection_setup), false, ::openConnectionSetupFromSettings), matchButton(12, 60))
+        filteredSection(
+            content, SettingsSection.WHEEL_KEYS,
+            getString(R.string.settings_wheel_keys), R.drawable.ic_dp_controls, ::wheelKeysSettings
+        )
+        filteredSection(
+            content, SettingsSection.CONNECTION_SETUP,
+            getString(R.string.connection_setup), R.drawable.ic_dp_connection
+        ) { card ->
+            card.addView(
+                label(
+                    getString(R.string.choose_how_to_connect_follow_the_setup_steps_and_save_your),
+                    16,
+                    MUTED
+                )
+            )
+            card.addView(
+                button(
+                    getString(R.string.open_connection_setup),
+                    false,
+                    ::openConnectionSetupFromSettings
+                ), matchButton(12, 60)
+            )
             card.addView(space(12))
             // Also here, not only in the CarPlay menu: with the CH341 removed CarPlay cannot connect,
             // so that menu could not be reached to switch back (#696).
             val mfiTargets = listOf(MfiTarget.LOCAL, MfiTarget.USB_CH341)
             val storedMfiTarget = AirPlayPersistence.loadMfiTarget(this)
             if (storedMfiTarget in mfiTargets) {
-                choice(card, getString(R.string.mfi_certificate_signing_target), listOf(
-                    getString(R.string.local_offline),
-                    getString(R.string.usb_ch341),
-                ), mfiTargets.indexOf(storedMfiTarget)) { index ->
+                choice(
+                    card, getString(R.string.mfi_certificate_signing_target), listOf(
+                        getString(R.string.local_offline),
+                        getString(R.string.usb_ch341),
+                    ), mfiTargets.indexOf(storedMfiTarget)
+                ) { index ->
                     val target = mfiTargets[index]
                     AirPlayPersistence.saveMfiTarget(this, target)
-                    setupError = runCatching { DiPlayBootstrap.ensure(this, target) }.exceptionOrNull()?.let {
-                        android.util.Log.e("DiPlaySetup", "CarPlay authentication could not be loaded", it)
-                        getString(R.string.setup_error_auth)
-                    }
+                    setupError =
+                        runCatching { DiPlayBootstrap.ensure(this, target) }.exceptionOrNull()
+                            ?.let {
+                                android.util.Log.e(
+                                    "DiPlaySetup",
+                                    "CarPlay authentication could not be loaded",
+                                    it
+                                )
+                                getString(R.string.setup_error_auth)
+                            }
                 }
                 card.addView(label(getString(R.string.settings_mfi_target_description), 14, MUTED))
             }
         }
-        filteredSection(content, SettingsSection.DIAGNOSTICS,
-            getString(R.string.diagnostics), R.drawable.ic_dp_diagnostics) { card ->
-            exportButton = button(if (exportInProgress) getString(R.string.saving_report) else getString(R.string.save_diagnostic_report), false) {
+        filteredSection(
+            content, SettingsSection.DIAGNOSTICS,
+            getString(R.string.diagnostics), R.drawable.ic_dp_diagnostics
+        ) { card ->
+            exportButton = button(
+                if (exportInProgress) getString(R.string.saving_report) else getString(R.string.save_diagnostic_report),
+                false
+            ) {
                 saveReportToDownloads()
             }.apply { isEnabled = !exportInProgress }
             card.addView(exportButton, matchButton(10, 60))
-            card.addView(button(getString(R.string.choose_save_location), false) { chooseReportDestination() }, matchButton(10, 60))
-            card.addView(button(getString(R.string.settings_report_on_phone), false) { openBackup(SettingsCategory.DIAGNOSTICS) }, matchButton(10, 60))
+            card.addView(
+                button(
+                    getString(R.string.choose_save_location),
+                    false
+                ) { chooseReportDestination() }, matchButton(10, 60)
+            )
+            card.addView(button(getString(R.string.settings_report_on_phone), false) {
+                openBackup(
+                    SettingsCategory.DIAGNOSTICS
+                )
+            }, matchButton(10, 60))
             val destination = getString(R.string.reports_save_to_downloads_diplay)
-            card.addView(label(destination + getString(R.string.nothing_is_sent_automatically_protocol_payloads_and_creden), 14, MUTED).apply { setPadding(0, dp(12), 0, 0) })
+            card.addView(
+                label(
+                    destination + getString(R.string.nothing_is_sent_automatically_protocol_payloads_and_creden),
+                    14,
+                    MUTED
+                ).apply { setPadding(0, dp(12), 0, 0) })
             reportIssueInput = EditText(this).apply {
                 hint = getString(R.string.describe_the_problem)
                 setText(reportIssueDescription)
@@ -1825,7 +2360,12 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                 setPadding(dp(16), dp(12), dp(16), dp(12))
                 backgroundTintList = ColorStateList.valueOf(ACCENT)
             }
-            card.addView(reportIssueInput, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(SETTINGS_BLOCK_GAP_DP) })
+            card.addView(
+                reportIssueInput,
+                LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT
+                ).apply { topMargin = dp(SETTINGS_BLOCK_GAP_DP) })
             reportUploadButton = button(
                 if (reportUploadInProgress) getString(R.string.uploading_to_cloud) else getString(R.string.upload_report_to_cloud),
                 true,
@@ -1841,35 +2381,63 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                 }
             }.apply { isEnabled = !reportUploadInProgress }
             card.addView(reportUploadButton, matchButton(12, 60))
-            card.addView(label(getString(R.string.report_upload_privacy), 14, MUTED).apply { setPadding(0, dp(12), 0, 0) })
-            toggle(card, getString(R.string.settings_fps_counter), getString(R.string.settings_fps_counter_description),
-                AirPlayPersistence.loadFpsCounter(this)) { AirPlayPersistence.saveFpsCounter(this, it) }
+            card.addView(
+                label(
+                    getString(R.string.report_upload_privacy),
+                    14,
+                    MUTED
+                ).apply { setPadding(0, dp(12), 0, 0) })
+            toggle(
+                card,
+                getString(R.string.settings_fps_counter),
+                getString(R.string.settings_fps_counter_description),
+                AirPlayPersistence.loadFpsCounter(this)
+            ) { AirPlayPersistence.saveFpsCounter(this, it) }
         }
-        filteredSection(content, SettingsSection.AUTOMATIC_CONNECTION,
-            getString(R.string.automatic_connection), R.drawable.ic_dp_automation) { card ->
-            toggle(card, getString(R.string.connect_when_diplay_opens), getString(R.string.default_connection_description), DiPlayPreferences.autoConnect(this)) { DiPlayPreferences.saveAutoConnect(this, it) }
-            toggle(card, getString(R.string.connect_when_iphone_bluetooth_connects),
+        filteredSection(
+            content, SettingsSection.AUTOMATIC_CONNECTION,
+            getString(R.string.automatic_connection), R.drawable.ic_dp_automation
+        ) { card ->
+            toggle(
+                card,
+                getString(R.string.connect_when_diplay_opens),
+                getString(R.string.default_connection_description),
+                DiPlayPreferences.autoConnect(this)
+            ) { DiPlayPreferences.saveAutoConnect(this, it) }
+            toggle(
+                card, getString(R.string.connect_when_iphone_bluetooth_connects),
                 getString(R.string.connect_when_iphone_bluetooth_connects_description),
-                DiPlayPreferences.connectOnPhoneBluetooth(this)) { enabled ->
+                DiPlayPreferences.connectOnPhoneBluetooth(this)
+            ) { enabled ->
                 DiPlayPreferences.saveConnectOnPhoneBluetooth(this, enabled)
                 if (enabled && Build.VERSION.SDK_INT >= 31 &&
-                    checkSelfPermission(Manifest.permission.BLUETOOTH_CONNECT) != PackageManager.PERMISSION_GRANTED) {
+                    checkSelfPermission(Manifest.permission.BLUETOOTH_CONNECT) != PackageManager.PERMISSION_GRANTED
+                ) {
                     bluetoothAutoConnectPermission.launch(Manifest.permission.BLUETOOTH_CONNECT)
                 } else if (enabled && DiPlayPreferences.phoneAddress(this) == null) choosePhone()
             }
             val connectionModes = DefaultConnectionMode.entries
-            choice(card, getString(R.string.default_connection_mode), listOf(
-                getString(R.string.default_connection_last_used),
-                getString(R.string.default_connection_wireless),
-                getString(R.string.default_connection_usb)
-            ), connectionModes.indexOf(DiPlayPreferences.defaultConnectionMode(this)), reconnects = false) {
+            choice(
+                card,
+                getString(R.string.default_connection_mode),
+                listOf(
+                    getString(R.string.default_connection_last_used),
+                    getString(R.string.default_connection_wireless),
+                    getString(R.string.default_connection_usb)
+                ),
+                connectionModes.indexOf(DiPlayPreferences.defaultConnectionMode(this)),
+                reconnects = false
+            ) {
                 DiPlayPreferences.saveDefaultConnectionMode(this, connectionModes[it])
             }
-            adbToggle(card, R.string.open_after_the_car_starts,
+            adbToggle(
+                card, R.string.open_after_the_car_starts,
                 R.string.availability_depends_on_your_head_unit_s_startup_settings,
                 read = { AirPlayPersistence.loadAutoStartOnBoot(this) },
-                needsAdb = { CarHotspotSettings.enabled(this) &&
-                    AirPlayPersistence.loadWirelessHotspotMode(this) == WirelessHotspotMode.MANUAL },
+                needsAdb = {
+                    CarHotspotSettings.enabled(this) &&
+                            AirPlayPersistence.loadWirelessHotspotMode(this) == WirelessHotspotMode.MANUAL
+                },
                 permissions = { listOf(CarHotspotSetup.Permission.BOOT_LAUNCH) }) {
                 AirPlayPersistence.saveAutoStartOnBoot(this, it)
             }
@@ -1897,30 +2465,55 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                     matchButton(8, 54),
                 )
             } else {
-                card.addView(label(getString(R.string.usb_auto_confirm_active_hint), 14, READY).apply {
-                    setPadding(0, dp(4), 0, dp(8))
-                })
+                card.addView(
+                    label(
+                        getString(R.string.usb_auto_confirm_active_hint),
+                        14,
+                        READY
+                    ).apply {
+                        setPadding(0, dp(4), 0, dp(8))
+                    })
             }
-            card.addView(button(getString(R.string.boot_start_repair), false) { repairBootStart() }, matchButton(6, 56))
-            card.addView(label(getString(R.string.boot_start_repair_desc), 14, MUTED).apply { setPadding(0, dp(8), 0, dp(6)) })
+            card.addView(
+                button(getString(R.string.boot_start_repair), false) { repairBootStart() },
+                matchButton(6, 56)
+            )
+            card.addView(
+                label(
+                    getString(R.string.boot_start_repair_desc),
+                    14,
+                    MUTED
+                ).apply { setPadding(0, dp(8), 0, dp(6)) })
             card.addView(button(chooseIphoneTitle(), false) { choosePhone() }, matchButton(12, 60))
         }
-        filteredSection(content, SettingsSection.USB_CONNECTION,
-            getString(R.string.settings_usb_connection), R.drawable.ic_dp_connection) { card ->
+        filteredSection(
+            content, SettingsSection.USB_CONNECTION,
+            getString(R.string.settings_usb_connection), R.drawable.ic_dp_connection
+        ) { card ->
             val currents = UsbChargingCurrent.entries
-            choice(card, getString(R.string.settings_usb_charging), listOf(
-                getString(R.string.settings_usb_charging_normal),
-                getString(R.string.settings_usb_charging_reduced),
-                getString(R.string.settings_usb_charging_low),
-            ), currents.indexOf(AirPlayPersistence.loadUsbChargingCurrent(this)), reconnects = false) {
+            choice(
+                card,
+                getString(R.string.settings_usb_charging),
+                listOf(
+                    getString(R.string.settings_usb_charging_normal),
+                    getString(R.string.settings_usb_charging_reduced),
+                    getString(R.string.settings_usb_charging_low),
+                ),
+                currents.indexOf(AirPlayPersistence.loadUsbChargingCurrent(this)),
+                reconnects = false
+            ) {
                 AirPlayPersistence.saveUsbChargingCurrent(this, currents[it])
                 if (!AirPlayPersistence.loadWirelessEnabled(this)) markReconnectNeeded()
             }
             card.addView(label(getString(R.string.settings_usb_charging_description), 14, MUTED))
         }
-        if (settingsSectionFilter?.contains(SettingsSection.BYD_ADB) != false) bydAdbSettings(content)
-        filteredSection(content, SettingsSection.DISPLAY_AND_PERFORMANCE,
-            getString(R.string.display_and_performance), R.drawable.ic_dp_display) { card ->
+        if (settingsSectionFilter?.contains(SettingsSection.BYD_ADB) != false) bydAdbSettings(
+            content
+        )
+        filteredSection(
+            content, SettingsSection.DISPLAY_AND_PERFORMANCE,
+            getString(R.string.display_and_performance), R.drawable.ic_dp_display
+        ) { card ->
             val appearances = AppAppearance.entries
             choice(
                 card,
@@ -1954,32 +2547,57 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                 reconnects = false,
             ) { index ->
                 AirPlayPersistence.saveCarPlayNightMode(this, nightModes[index])
-                ambientControls.visibility = if (nightModes[index] == CarPlayNightMode.AMBIENT) View.VISIBLE else View.GONE
-                scheduleControls.visibility = if (nightModes[index] == CarPlayNightMode.SCHEDULE) View.VISIBLE else View.GONE
+                ambientControls.visibility =
+                    if (nightModes[index] == CarPlayNightMode.AMBIENT) View.VISIBLE else View.GONE
+                scheduleControls.visibility =
+                    if (nightModes[index] == CarPlayNightMode.SCHEDULE) View.VISIBLE else View.GONE
                 handler.post(::checkForAppearanceChange)
             }
-            val sentenceSeparator = if (resources.configuration.locales[0].language == "zh") "" else " "
-            card.addView(label(getString(R.string.carplay_night_hint) + sentenceSeparator +
-                getString(R.string.carplay_night_time_note), 14, MUTED).apply {
-                setPadding(0, 0, 0, dp(18))
-            })
-            ambientControls.addView(label(getString(R.string.carplay_night_ambient_hint), 14, MUTED).apply {
-                setPadding(0, 0, 0, dp(18))
-            })
+            val sentenceSeparator =
+                if (resources.configuration.locales[0].language == "zh") "" else " "
+            card.addView(
+                label(
+                    getString(R.string.carplay_night_hint) + sentenceSeparator +
+                            getString(R.string.carplay_night_time_note), 14, MUTED
+                ).apply {
+                    setPadding(0, 0, 0, dp(18))
+                })
+            ambientControls.addView(
+                label(
+                    getString(R.string.carplay_night_ambient_hint),
+                    14,
+                    MUTED
+                ).apply {
+                    setPadding(0, 0, 0, dp(18))
+                })
             ambientLightThresholdControl(ambientControls)
-            nightDelaySettingControl(ambientControls, R.string.ambient_delay_title, R.string.ambient_delay_hint,
-                0..60, 2, R.string.ambient_delay_summary, { AirPlayPersistence.loadAmbientDelaySeconds(this) },
+            nightDelaySettingControl(
+                ambientControls,
+                R.string.ambient_delay_title,
+                R.string.ambient_delay_hint,
+                0..60,
+                2,
+                R.string.ambient_delay_summary,
+                { AirPlayPersistence.loadAmbientDelaySeconds(this) },
                 save = { AirPlayPersistence.saveAmbientDelaySeconds(this, it) })
             card.addView(ambientControls)
-            scheduleControls.addView(label(getString(R.string.carplay_night_schedule_hint), 14, MUTED).apply {
-                setPadding(0, 0, 0, dp(18))
-            })
+            scheduleControls.addView(
+                label(
+                    getString(R.string.carplay_night_schedule_hint),
+                    14,
+                    MUTED
+                ).apply {
+                    setPadding(0, 0, 0, dp(18))
+                })
             scheduleTimeControl(scheduleControls, start = true)
             scheduleTimeControl(scheduleControls, start = false)
             card.addView(scheduleControls)
             card.addView(button(getString(R.string.picture_adjustments), false) {
-                OwnScreenStart.start(this, CarPlayScreen.intent(this)
-                    .putExtra("picture_controls", true).addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT))
+                OwnScreenStart.start(
+                    this, CarPlayScreen.intent(this)
+                        .putExtra("picture_controls", true)
+                        .addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
+                )
             }, matchButton(0, 56).apply { bottomMargin = dp(24) })
             carPlaySizeControl(card)
             resolutionSettingControl(
@@ -1994,172 +2612,293 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
             addSystemBarControls(
                 hideTopBar = AirPlayPersistence.loadHideTopBar(this),
                 hideBottomBar = AirPlayPersistence.loadHideBottomBar(this),
-                onHideTopBarChanged = { AirPlayPersistence.saveHideTopBar(this, it); applyFullscreenMode() },
-                onHideBottomBarChanged = { AirPlayPersistence.saveHideBottomBar(this, it); applyFullscreenMode() },
+                onHideTopBarChanged = {
+                    AirPlayPersistence.saveHideTopBar(
+                        this,
+                        it
+                    ); applyFullscreenMode()
+                },
+                onHideBottomBarChanged = {
+                    AirPlayPersistence.saveHideBottomBar(
+                        this,
+                        it
+                    ); applyFullscreenMode()
+                },
             ) { label, checked, onChanged ->
-                toggle(card, getString(label), getString(R.string.hide_the_car_s_system_bars_while_carplay_is_open), checked, save = onChanged)
+                toggle(
+                    card,
+                    getString(label),
+                    getString(R.string.hide_the_car_s_system_bars_while_carplay_is_open),
+                    checked,
+                    save = onChanged
+                )
             }
-            toggle(card, getString(R.string.adapt_pip_resolution), getString(R.string.adapt_pip_resolution_description), AirPlayPersistence.loadAdaptPipResolution(this)) {
+            toggle(
+                card,
+                getString(R.string.adapt_pip_resolution),
+                getString(R.string.adapt_pip_resolution_description),
+                AirPlayPersistence.loadAdaptPipResolution(this)
+            ) {
                 AirPlayPersistence.saveAdaptPipResolution(this, it)
             }
-            card.addView(button("${getString(R.string.settings_interface_size)} · ${InterfaceSize.displayName(this, InterfaceSize.preference(this))}", false) {
-                InterfaceSize.showPicker(this)
-            }, matchButton(12, 60))
+            card.addView(
+                button(
+                    "${getString(R.string.settings_interface_size)} · ${
+                        InterfaceSize.displayName(
+                            this,
+                            InterfaceSize.preference(this)
+                        )
+                    }", false
+                ) {
+                    InterfaceSize.showPicker(this)
+                }, matchButton(12, 60)
+            )
             card.addView(label(getString(R.string.settings_interface_size_hint), 14, MUTED))
-            if (!isNaturallyExpandedSettingsLayout) toggle(card, getString(R.string.settings_force_full_settings),
-                getString(R.string.settings_force_full_settings_hint), SettingsLayoutPreferences.forceFull(this)) {
+            if (!isNaturallyExpandedSettingsLayout) toggle(
+                card,
+                getString(R.string.settings_force_full_settings),
+                getString(R.string.settings_force_full_settings_hint),
+                SettingsLayoutPreferences.forceFull(this)
+            ) {
                 SettingsLayoutPreferences.saveForceFull(this, it)
                 render()
             }
         }
-        filteredSection(content, SettingsSection.EXPERIMENTAL_DISPLAY,
-            getString(R.string.settings_experimental_display), R.drawable.ic_dp_display) { card ->
-            toggle(card, getString(R.string.settings_harman_fullscreen_experimental),
+        filteredSection(
+            content, SettingsSection.EXPERIMENTAL_DISPLAY,
+            getString(R.string.settings_experimental_display), R.drawable.ic_dp_display
+        ) { card ->
+            toggle(
+                card, getString(R.string.settings_harman_fullscreen_experimental),
                 getString(R.string.settings_harman_fullscreen_experimental_description),
-                AirPlayPersistence.loadHarmanFullscreen(this)) { enabled ->
+                AirPlayPersistence.loadHarmanFullscreen(this)
+            ) { enabled ->
                 AirPlayPersistence.saveHarmanFullscreen(this, enabled)
             }
-            toggle(card, getString(R.string.settings_carplay_same_task),
+            toggle(
+                card, getString(R.string.settings_carplay_same_task),
                 getString(R.string.settings_carplay_same_task_description),
-                AirPlayPersistence.loadCarPlaySameTask(this)) { enabled ->
+                AirPlayPersistence.loadCarPlaySameTask(this)
+            ) { enabled ->
                 AirPlayPersistence.saveCarPlaySameTask(this, enabled)
                 CarPlayScreen.closeIfElsewhere(this)
             }
-            toggle(card, getString(R.string.split_screen_areas), getString(R.string.split_screen_areas_description),
-                SplitScreenSettings.enabled(this)) {
+            toggle(
+                card,
+                getString(R.string.split_screen_areas),
+                getString(R.string.split_screen_areas_description),
+                SplitScreenSettings.enabled(this)
+            ) {
                 SplitScreenSettings.setEnabled(this, it)
                 markReconnectNeeded()
             }
-            toggle(card, getString(R.string.carplay_rotation), getString(R.string.carplay_rotation_description),
-                CarPlayRotation.enabled(this)) {
+            toggle(
+                card,
+                getString(R.string.carplay_rotation),
+                getString(R.string.carplay_rotation_description),
+                CarPlayRotation.enabled(this)
+            ) {
                 CarPlayRotation.setEnabled(this, it)
                 render()
                 markReconnectNeeded()
             }
-            toggle(card, getString(R.string.side_panel), getString(R.string.side_panel_description), SidePanelSettings.enabled(this)) {
+            toggle(
+                card,
+                getString(R.string.side_panel),
+                getString(R.string.side_panel_description),
+                SidePanelSettings.enabled(this)
+            ) {
                 SidePanelSettings.setEnabled(this, it)
                 markReconnectNeeded()
             }
             if (CarPlayRotation.enabled(this)) {
                 val pictures = CarPlayRotation.Picture.entries
-                choice(card, getString(R.string.carplay_rotation_picture), listOf(
-                    getString(R.string.carplay_rotation_smoother),
-                    getString(R.string.carplay_rotation_sharper),
-                ), pictures.indexOf(CarPlayRotation.picture(this)), reconnects = false) {
+                choice(
+                    card, getString(R.string.carplay_rotation_picture), listOf(
+                        getString(R.string.carplay_rotation_smoother),
+                        getString(R.string.carplay_rotation_sharper),
+                    ), pictures.indexOf(CarPlayRotation.picture(this)), reconnects = false
+                ) {
                     CarPlayRotation.setPicture(this, pictures[it])
                     markReconnectNeeded()
                 }
             }
         }
         // Opt-in controls that can cost sound or video on some head units.
-        filteredSection(content, SettingsSection.ADVANCED_MEDIA,
-            getString(R.string.settings_advanced_media), R.drawable.ic_dp_advanced) { card ->
+        filteredSection(
+            content, SettingsSection.ADVANCED_MEDIA,
+            getString(R.string.settings_advanced_media), R.drawable.ic_dp_advanced
+        ) { card ->
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && CarHotspotSetup.isBydHeadUnit(this)) {
-                toggle(card, getString(R.string.settings_hide_byd_call_popup),
+                toggle(
+                    card, getString(R.string.settings_hide_byd_call_popup),
                     getString(R.string.settings_hide_byd_call_popup_description),
-                    AirPlayPersistence.loadHideBydCallPopup(this)) {
+                    AirPlayPersistence.loadHideBydCallPopup(this)
+                ) {
                     AirPlayPersistence.saveHideBydCallPopup(this, it)
                 }
             }
-            toggle(card, getString(R.string.efficient_video), getString(R.string.use_hevc_leave_off_for_the_widest_head_unit_compatibility), AirPlayPersistence.loadHevcEnabled(this)) {
+            toggle(
+                card,
+                getString(R.string.efficient_video),
+                getString(R.string.use_hevc_leave_off_for_the_widest_head_unit_compatibility),
+                AirPlayPersistence.loadHevcEnabled(this)
+            ) {
                 AirPlayPersistence.saveHevcEnabled(this, it)
                 markReconnectNeeded()
                 render()
             }
             val hevc = AirPlayPersistence.loadHevcEnabled(this)
-            val selectedMime = if (hevc) MediaFormat.MIMETYPE_VIDEO_HEVC else MediaFormat.MIMETYPE_VIDEO_AVC
-            val mtkDecoder = if (hevc && AirPlayPersistence.loadHevcSoftwareDecoderEnabled(this)) null
+            val selectedMime =
+                if (hevc) MediaFormat.MIMETYPE_VIDEO_HEVC else MediaFormat.MIMETYPE_VIDEO_AVC
+            val mtkDecoder =
+                if (hevc && AirPlayPersistence.loadHevcSoftwareDecoderEnabled(this)) null
                 else selectedMtkDecoderName(selectedMime)
             if (mtkDecoder != null) {
-                toggle(card, getString(R.string.settings_mtk_decoder_tuning),
+                toggle(
+                    card, getString(R.string.settings_mtk_decoder_tuning),
                     getString(R.string.settings_mtk_decoder_tuning_description, mtkDecoder),
-                    AirPlayPersistence.loadMtkDecoderTuning(this)) {
+                    AirPlayPersistence.loadMtkDecoderTuning(this)
+                ) {
                     AirPlayPersistence.saveMtkDecoderTuning(this, it)
                     markReconnectNeeded()
                 }
             }
-            toggle(card, getString(R.string.smooth_video), getString(R.string.smooth_video_description),
-                AirPlayPersistence.loadSmoothVideo(this)) {
+            toggle(
+                card,
+                getString(R.string.smooth_video),
+                getString(R.string.smooth_video_description),
+                AirPlayPersistence.loadSmoothVideo(this)
+            ) {
                 AirPlayPersistence.saveSmoothVideo(this, it)
                 reconnectIfRunning()
             }
-            toggle(card, getString(R.string.settings_direct_video_output),
+            toggle(
+                card, getString(R.string.settings_direct_video_output),
                 getString(R.string.settings_direct_video_output_description),
-                AirPlayPersistence.loadDirectVideoOutput(this)) {
+                AirPlayPersistence.loadDirectVideoOutput(this)
+            ) {
                 AirPlayPersistence.saveDirectVideoOutput(this, it)
                 reconnectIfRunning()
             }
-            toggle(card, getString(R.string.settings_low_latency_decoder),
+            toggle(
+                card, getString(R.string.settings_low_latency_decoder),
                 getString(R.string.settings_low_latency_decoder_description),
-                AirPlayPersistence.loadLowLatencyDecoder(this)) {
+                AirPlayPersistence.loadLowLatencyDecoder(this)
+            ) {
                 AirPlayPersistence.saveLowLatencyDecoder(this, it)
                 markReconnectNeeded()
             }
-            toggle(card, getString(R.string.call_echo_cancellation), getString(R.string.call_echo_cancellation_description),
-                AirPlayPersistence.loadCallEchoCancellation(this)) {
+            toggle(
+                card,
+                getString(R.string.call_echo_cancellation),
+                getString(R.string.call_echo_cancellation_description),
+                AirPlayPersistence.loadCallEchoCancellation(this)
+            ) {
                 AirPlayPersistence.saveCallEchoCancellation(this, it)
                 markReconnectNeeded()
             }
-            toggle(card, getString(R.string.call_voice_filter), getString(R.string.call_voice_filter_description),
-                AirPlayPersistence.loadCallVoiceFilter(this)) {
+            toggle(
+                card,
+                getString(R.string.call_voice_filter),
+                getString(R.string.call_voice_filter_description),
+                AirPlayPersistence.loadCallVoiceFilter(this)
+            ) {
                 AirPlayPersistence.saveCallVoiceFilter(this, it)
                 markReconnectNeeded()
             }
-            toggle(card, getString(R.string.phone_audio_route), getString(R.string.phone_audio_route_description),
-                BydOutputSettings.phoneAudioRoute(this)) {
+            toggle(
+                card,
+                getString(R.string.phone_audio_route),
+                getString(R.string.phone_audio_route_description),
+                BydOutputSettings.phoneAudioRoute(this)
+            ) {
                 BydOutputSettings.setPhoneAudioRoute(this, it)
                 PhoneAudioRoute.settingsChanged(this)
             }
-            toggle(card, getString(R.string.phone_audio_route_apps), getString(R.string.phone_audio_route_apps_description),
-                BydOutputSettings.phoneAudioRouteApps(this)) {
+            toggle(
+                card,
+                getString(R.string.phone_audio_route_apps),
+                getString(R.string.phone_audio_route_apps_description),
+                BydOutputSettings.phoneAudioRouteApps(this)
+            ) {
                 BydOutputSettings.setPhoneAudioRouteApps(this, it)
                 PhoneAudioRoute.settingsChanged(this)
                 // The watcher for other apps' calls needs DiPlay running outside a CarPlay session too, which
                 // the accessibility service provides.
                 if (it && !WheelKeyService.connected()) {
-                    Thread({ WheelKeyService.enableOverAdb(this) }, "diplay-phone-audio-enable").start()
+                    Thread(
+                        { WheelKeyService.enableOverAdb(this) },
+                        "diplay-phone-audio-enable"
+                    ).start()
                 }
             }
             audioFocusControls(card)
             if (resources.getBoolean(R.bool.config_advanced_audio_channel_mapping)) {
-                toggle(card, getString(R.string.advanced_audio_channel_mapping),
+                toggle(
+                    card, getString(R.string.advanced_audio_channel_mapping),
                     getString(R.string.use_usage_content_type_routing_instead_of_stream_type),
-                    AirPlayPersistence.loadAdvancedAudioChannelMapping(this)) {
+                    AirPlayPersistence.loadAdvancedAudioChannelMapping(this)
+                ) {
                     AirPlayPersistence.saveAdvancedAudioChannelMapping(this, it)
                     markReconnectNeeded()
                 }
             }
-            toggle(card, getString(R.string.main_buffered_audio), getString(R.string.main_buffered_audio_description),
-                AirPlayPersistence.loadMainBufferedAudio(this)) {
+            toggle(
+                card,
+                getString(R.string.main_buffered_audio),
+                getString(R.string.main_buffered_audio_description),
+                AirPlayPersistence.loadMainBufferedAudio(this)
+            ) {
                 AirPlayPersistence.saveMainBufferedAudio(this, it)
                 reconnectIfRunning()
             }
-            toggle(card, getString(R.string.settings_speech_without_low_rates), getString(R.string.settings_speech_without_low_rates_description),
-                AirPlayPersistence.loadSpeechWithout8And16Khz(this)) {
+            toggle(
+                card,
+                getString(R.string.settings_speech_without_low_rates),
+                getString(R.string.settings_speech_without_low_rates_description),
+                AirPlayPersistence.loadSpeechWithout8And16Khz(this)
+            ) {
                 AirPlayPersistence.saveSpeechWithout8And16Khz(this, it)
                 reconnectIfRunning()
             }
-            toggle(card, getString(R.string.settings_call_at_call_rate), getString(R.string.settings_call_at_call_rate_description),
-                AirPlayPersistence.loadCallAtCallRate(this)) {
+            toggle(
+                card,
+                getString(R.string.settings_call_at_call_rate),
+                getString(R.string.settings_call_at_call_rate_description),
+                AirPlayPersistence.loadCallAtCallRate(this)
+            ) {
                 AirPlayPersistence.saveCallAtCallRate(this, it)
                 markReconnectNeeded()
             }
-            toggle(card, getString(R.string.settings_car_bluetooth_audio), getString(R.string.settings_car_bluetooth_audio_description),
-                AirPlayPersistence.loadCarBluetoothAudio(this)) {
+            toggle(
+                card,
+                getString(R.string.settings_car_bluetooth_audio),
+                getString(R.string.settings_car_bluetooth_audio_description),
+                AirPlayPersistence.loadCarBluetoothAudio(this)
+            ) {
                 AirPlayPersistence.saveCarBluetoothAudio(this, it)
                 reconnectIfRunning()
             }
         }
-        filteredSection(content, SettingsSection.CAR_BUTTON,
-            getString(R.string.car_button_in_carplay), R.drawable.ic_dp_car) { card -> carButtonCard = card; carButtonControls(card) }
-        filteredSection(content, SettingsSection.AUDIO_ROUTING,
-            getString(R.string.audio_routing), R.drawable.ic_dp_audio) { card ->
+        filteredSection(
+            content, SettingsSection.CAR_BUTTON,
+            getString(R.string.car_button_in_carplay), R.drawable.ic_dp_car
+        ) { card -> carButtonCard = card; carButtonControls(card) }
+        filteredSection(
+            content, SettingsSection.AUDIO_ROUTING,
+            getString(R.string.audio_routing), R.drawable.ic_dp_audio
+        ) { card ->
             mediaChannelControl(card)
             navigationChannelControl(card)
-            choice(card, getString(R.string.vehicle_audio_output_mode), listOf(
-                getString(R.string.vehicle_audio_output_factory), getString(R.string.vehicle_audio_output_bluetooth)),
+            choice(
+                card, getString(R.string.vehicle_audio_output_mode), listOf(
+                    getString(R.string.vehicle_audio_output_factory),
+                    getString(R.string.vehicle_audio_output_bluetooth)
+                ),
                 if (com.shilapi.xcertplay.vehicle.VehicleAudioOutputMode.bluetooth(this)) 1 else 0,
-                reconnects = false) {
+                reconnects = false
+            ) {
                 com.shilapi.xcertplay.vehicle.VehicleAudioOutputMode.setBluetooth(this, it == 1)
                 markReconnectNeeded()
             }
@@ -2169,75 +2908,121 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
             val gainSlider = overlaySliderRow(
                 getString(R.string.settings_navigation_attenuation),
                 (com.shilapi.xcertplay.media.NavigationAudioGain.MIN_DB..
-                    com.shilapi.xcertplay.media.NavigationAudioGain.MAX_DB).toList(),
+                        com.shilapi.xcertplay.media.NavigationAudioGain.MAX_DB).toList(),
                 AirPlayPersistence.loadNavigationAudioAttenuationDb(this),
             ) { db -> getString(R.string.settings_navigation_attenuation_value, db) }
             val gainTitle = getString(R.string.settings_navigation_attenuation)
             gainSlider.slider.contentDescription = gainTitle + ": " +
-                getString(R.string.settings_navigation_attenuation_value,
-                    AirPlayPersistence.loadNavigationAudioAttenuationDb(this))
+                    getString(
+                        R.string.settings_navigation_attenuation_value,
+                        AirPlayPersistence.loadNavigationAudioAttenuationDb(this)
+                    )
             gainSlider.onSave = { db ->
                 AirPlayPersistence.saveNavigationAudioAttenuationDb(this, db)
                 CarPlayBackgroundSession.snapshot()?.sink?.setNavigationAttenuationDb(db)
                 gainSlider.slider.contentDescription = gainTitle + ": " +
-                    getString(R.string.settings_navigation_attenuation_value, db)
+                        getString(R.string.settings_navigation_attenuation_value, db)
             }
             card.addView(gainSlider)
-            card.addView(label(getString(R.string.settings_navigation_attenuation_description), 14, MUTED).apply {
-                setPadding(0, dp(SETTINGS_BLOCK_GAP_DP), 0, 0)
-            })
+            card.addView(
+                label(
+                    getString(R.string.settings_navigation_attenuation_description),
+                    14,
+                    MUTED
+                ).apply {
+                    setPadding(0, dp(SETTINGS_BLOCK_GAP_DP), 0, 0)
+                })
             musicBufferChoice(card, wireless = true)
             musicBufferChoice(card, wireless = false)
-            toggle(card, getString(R.string.settings_call_speakerphone), getString(R.string.settings_call_speakerphone_description),
-                AirPlayPersistence.loadCallSpeakerphone(this)) { AirPlayPersistence.saveCallSpeakerphone(this, it) }
+            toggle(
+                card,
+                getString(R.string.settings_call_speakerphone),
+                getString(R.string.settings_call_speakerphone_description),
+                AirPlayPersistence.loadCallSpeakerphone(this)
+            ) { AirPlayPersistence.saveCallSpeakerphone(this, it) }
         }
-        filteredSection(content, SettingsSection.NAVIGATION_WHEEL,
-            getString(R.string.settings_navigation_wheel_volume), R.drawable.ic_dp_audio) { card ->
+        filteredSection(
+            content, SettingsSection.NAVIGATION_WHEEL,
+            getString(R.string.settings_navigation_wheel_volume), R.drawable.ic_dp_audio
+        ) { card ->
             navigationWheelControls(card)
         }
-        filteredSection(content, SettingsSection.AMBIENT_LIGHTING, getString(R.string.settings_ambient_title)) { card ->
+        filteredSection(
+            content,
+            SettingsSection.AMBIENT_LIGHTING,
+            getString(R.string.settings_ambient_title)
+        ) { card ->
             card.addView(button(ambientConfigurationLabel(AmbientMusicSettings.load(this)), false) {
                 showAmbientConfiguration()
             }, matchButton(0, 60))
             carRhythmControl(card)
-            toggle(card, getString(R.string.settings_ambient_car_rhythm_feed),
-                getString(R.string.settings_ambient_car_rhythm_feed_description), AmbientMusicSettings.load(this).carRhythmFeed) { on ->
-                AmbientMusicSettings.save(this, AmbientMusicSettings.load(this).copy(carRhythmFeed = on))
+            toggle(
+                card,
+                getString(R.string.settings_ambient_car_rhythm_feed),
+                getString(R.string.settings_ambient_car_rhythm_feed_description),
+                AmbientMusicSettings.load(this).carRhythmFeed
+            ) { on ->
+                AmbientMusicSettings.save(
+                    this,
+                    AmbientMusicSettings.load(this).copy(carRhythmFeed = on)
+                )
             }
         }
-        filteredSection(content, SettingsSection.LOCATION,
-            getString(R.string.location), R.drawable.ic_dp_navigation) { card ->
-            toggle(card, getString(R.string.report_location_to_iphone),
+        filteredSection(
+            content, SettingsSection.LOCATION,
+            getString(R.string.location), R.drawable.ic_dp_navigation
+        ) { card ->
+            toggle(
+                card,
+                getString(R.string.report_location_to_iphone),
                 getString(R.string.sends_precise_android_location_as_carplay_gps_data_when_th),
-                AirPlayPersistence.loadLocationReportingEnabled(this), save = ::onLocationReportingChanged)
+                AirPlayPersistence.loadLocationReportingEnabled(this),
+                save = ::onLocationReportingChanged
+            )
             card.addView(label(getString(R.string.location_reporting_reconnects), 14, MUTED))
         }
         // A launcher shortcut. Some head units' launchers list only their own cards, so a normally
         // installed app never appears on the home screen; this app draws its own way back instead (#650).
-        filteredSection(content, SettingsSection.LAUNCHER_BUBBLE,
-            getString(R.string.settings_launcher_bubble), R.drawable.ic_dp_bubble) { card ->
-            toggle(card, getString(R.string.settings_launcher_bubble),
+        filteredSection(
+            content, SettingsSection.LAUNCHER_BUBBLE,
+            getString(R.string.settings_launcher_bubble), R.drawable.ic_dp_bubble
+        ) { card ->
+            toggle(
+                card, getString(R.string.settings_launcher_bubble),
                 getString(R.string.settings_launcher_bubble_description),
-                AirPlayPersistence.loadLauncherBubble(this)) { enabled ->
+                AirPlayPersistence.loadLauncherBubble(this)
+            ) { enabled ->
                 AirPlayPersistence.saveLauncherBubble(this, enabled)
                 if (enabled && !LauncherBubble.permitted(this)) openOverlayPermission()
                 if (!enabled) LauncherBubble.hide()
             }
             if (AirPlayPersistence.loadLauncherBubble(this)) {
                 val sizes = LauncherBubbleLayout.sizePercents
-                choice(card, getString(R.string.settings_launcher_bubble_size),
+                choice(
+                    card,
+                    getString(R.string.settings_launcher_bubble_size),
                     sizes.map { getString(R.string.percent_value, it) },
-                    sizes.indexOf(AirPlayPersistence.loadLauncherBubbleSize(this)), reconnects = false) {
+                    sizes.indexOf(AirPlayPersistence.loadLauncherBubbleSize(this)),
+                    reconnects = false
+                ) {
                     AirPlayPersistence.saveLauncherBubbleSize(this, sizes[it])
                 }
                 val overlay = LauncherBubble.permitted(this)
-                card.addView(label(if (overlay) getString(R.string.center_map_overlay_allowed)
-                    else getString(R.string.center_map_overlay_missing, packageName), 14, if (overlay) MUTED else WARNING))
+                card.addView(
+                    label(
+                        if (overlay) getString(R.string.center_map_overlay_allowed)
+                        else getString(R.string.center_map_overlay_missing, packageName),
+                        14,
+                        if (overlay) MUTED else WARNING
+                    )
+                )
             }
         }
 
-        filteredSection(content, SettingsSection.GEELY_NAVIGATION,
-            getString(R.string.geely_vehicle), R.drawable.ic_dp_navigation) { card ->
+        filteredSection(
+            content, SettingsSection.GEELY_NAVIGATION,
+            getString(R.string.geely_vehicle), R.drawable.ic_dp_navigation
+        ) { card ->
             toggle(
                 card,
                 getString(R.string.geely_hud_navigation),
@@ -2255,24 +3040,29 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                 val savedDisplayId = AirPlayPersistence.loadGeelyHudDisplayId(this)
                 val savedDisplayName = AirPlayPersistence.loadGeelyHudDisplayName(this)
                 val selectedDisplay = if (savedDisplayId < 0 && savedDisplayName == null) null
-                    else GeelyHudProjection.selectedDisplay(this)
+                else GeelyHudProjection.selectedDisplay(this)
                 val selectedDisplayIndex = hudDisplays.indexOfFirst { it == selectedDisplay }
                 val displayOptions = listOf(getString(R.string.geely_hud_projection_auto)) +
-                    hudDisplays.map {
-                        getString(
-                            R.string.geely_hud_projection_display,
-                            it.name,
-                            it.width,
-                            it.height,
-                        )
-                    }
+                        hudDisplays.map {
+                            getString(
+                                R.string.geely_hud_projection_display,
+                                it.name,
+                                it.width,
+                                it.height,
+                            )
+                        }
                 choice(
                     card,
                     getString(R.string.geely_hud_projection_screen),
                     displayOptions,
                     selectedDisplayIndex + 1,
                     reconnects = false,
-                ) { index -> GeelyHudProjection.selectDisplay(this, hudDisplays.getOrNull(index - 1)) }
+                ) { index ->
+                    GeelyHudProjection.selectDisplay(
+                        this,
+                        hudDisplays.getOrNull(index - 1)
+                    )
+                }
             }
             val hudScales = AirPlayPersistence.geelyHudScalePercents
             val hudScale = AirPlayPersistence.loadGeelyHudScalePercent(this)
@@ -2287,18 +3077,25 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
             card.addView(button(getString(R.string.projection_editor), false) {
                 startActivity(Intent(this, GeelyProjectionEditorActivity::class.java))
             }, matchButton(12, 56))
-            toggle(card, getString(R.string.projection_three_finger), getString(R.string.projection_three_finger_hint),
-                GeelyHudProjection.threeFingerEnabled(this)) { GeelyHudProjection.setThreeFingerEnabled(this, it) }
+            toggle(
+                card, getString(R.string.projection_three_finger),
+                getString(R.string.projection_three_finger_hint),
+                GeelyHudProjection.threeFingerEnabled(this)
+            ) { GeelyHudProjection.setThreeFingerEnabled(this, it) }
         }
         // carlito | Map output and volume-button/rotary zoom are available independently of model.
-        filteredSection(content, SettingsSection.VEHICLE_MAP,
-            getString(R.string.settings_vehicle_map_experimental), R.drawable.ic_dp_navigation) { card ->
+        filteredSection(
+            content, SettingsSection.VEHICLE_MAP,
+            getString(R.string.settings_vehicle_map_experimental), R.drawable.ic_dp_navigation
+        ) { card ->
             card.addView(button(getString(R.string.vehicle_map_configure), false) {
                 startActivity(Intent(this, VehicleMapProjectionActivity::class.java))
             }, matchButton(12, 56))
         }
-        filteredSection(content, SettingsSection.GEELY_STEERING,
-            getString(R.string.steering_identification), R.drawable.ic_dp_navigation) { card ->
+        filteredSection(
+            content, SettingsSection.GEELY_STEERING,
+            getString(R.string.steering_identification), R.drawable.ic_dp_navigation
+        ) { card ->
             toggle(
                 card,
                 getString(R.string.geely_steering_wheel),
@@ -2312,36 +3109,62 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
             }, matchButton(12, 60))
             // carlito | Physical wheel testing is a normal settings action.
             card.addView(button(getString(R.string.steering_test), false) {
-                startActivity(Intent(this, SteeringControlsActivity::class.java).putExtra("wheelTest", true))
+                startActivity(
+                    Intent(
+                        this,
+                        SteeringControlsActivity::class.java
+                    ).putExtra("wheelTest", true)
+                )
             }, matchButton(10, 60))
         }
         // carlito | Read-only vehicle scanning is available without developer unlock.
-        filteredSection(content, SettingsSection.VEHICLE_SCAN,
-            getString(R.string.vehicle_probe), R.drawable.ic_dp_car) { card ->
+        filteredSection(
+            content, SettingsSection.VEHICLE_SCAN,
+            getString(R.string.vehicle_probe), R.drawable.ic_dp_car
+        ) { card ->
             card.addView(button(getString(R.string.vehicle_probe), false) {
-                startActivity(Intent(this, com.shilapi.xcertplay.vehicleprobe.VehicleProbeActivity::class.java)
-                    .putExtra("developer", SteeringProfiles.developerUnlocked(this))
-                    .putExtra(EXTRA_HIDE_TOP_BAR, AirPlayPersistence.loadHideTopBar(this))
-                    .putExtra(EXTRA_HIDE_BOTTOM_BAR, AirPlayPersistence.loadHideBottomBar(this)))
+                startActivity(
+                    Intent(
+                        this,
+                        com.shilapi.xcertplay.vehicleprobe.VehicleProbeActivity::class.java
+                    )
+                        .putExtra("developer", SteeringProfiles.developerUnlocked(this))
+                        .putExtra(EXTRA_HIDE_TOP_BAR, AirPlayPersistence.loadHideTopBar(this))
+                        .putExtra(EXTRA_HIDE_BOTTOM_BAR, AirPlayPersistence.loadHideBottomBar(this))
+                )
             }, matchButton(0, 60))
         }
         // Cluster video does not require a BYD navigation broadcast receiver.
-        filteredSection(content, SettingsSection.CLUSTER_MAP,
-            getString(R.string.carplay_map_on_instrument_cluster_experimental), R.drawable.ic_dp_dashboard) { card ->
+        filteredSection(
+            content,
+            SettingsSection.CLUSTER_MAP,
+            getString(R.string.carplay_map_on_instrument_cluster_experimental),
+            R.drawable.ic_dp_dashboard
+        ) { card ->
             // DiLink 3 makes its own dashboard display; either DiLink 4 route stops that, so offer them only to
             // turn off, as the setup guide does (#722).
             val diLink3 = DiLinkGeneration.current(this) == DiLinkGeneration.DILINK_3
             if (diLink3) {
-                if (AirPlayPersistence.loadDiLink4ClusterRouteEnabled(this)) clusterRouteConflict(card)
+                if (AirPlayPersistence.loadDiLink4ClusterRouteEnabled(this)) clusterRouteConflict(
+                    card
+                )
             } else {
-                reconnectingToggle(card, getString(R.string.adb_cluster_activity_mode),
-                    getString(R.string.adb_cluster_activity_description), AirPlayPersistence.loadAdbClusterEnabled(this)) {
+                reconnectingToggle(
+                    card,
+                    getString(R.string.adb_cluster_activity_mode),
+                    getString(R.string.adb_cluster_activity_description),
+                    AirPlayPersistence.loadAdbClusterEnabled(this)
+                ) {
                     AirPlayPersistence.saveAdbClusterEnabled(this, it)
                     ClusterActivityOutput.stopForSettings()
                     render()
                 }
-                reconnectingToggle(card, getString(R.string.platform21_cluster_mode),
-                    getString(R.string.platform21_cluster_description), AirPlayPersistence.loadLegacyClusterEnabled(this)) {
+                reconnectingToggle(
+                    card,
+                    getString(R.string.platform21_cluster_mode),
+                    getString(R.string.platform21_cluster_description),
+                    AirPlayPersistence.loadLegacyClusterEnabled(this)
+                ) {
                     AirPlayPersistence.saveLegacyClusterEnabled(this, it)
                     ClusterActivityOutput.stopForSettings()
                     render()
@@ -2349,14 +3172,31 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
             }
             val adbCluster = AdbClusterRouter.enabled(this)
             if (adbCluster) {
-                card.addView(button(getString(R.string.adb_cluster_authorize), false) { authorizeClusterRouting() }, matchButton(10, 56))
-                card.addView(button(getString(R.string.adb_cluster_open), false) { ClusterActivityOutput.retry(force = true) }, matchButton(10, 56))
+                card.addView(
+                    button(
+                        getString(R.string.adb_cluster_authorize),
+                        false
+                    ) { authorizeClusterRouting() }, matchButton(10, 56)
+                )
+                card.addView(
+                    button(
+                        getString(R.string.adb_cluster_open),
+                        false
+                    ) { ClusterActivityOutput.retry(force = true) }, matchButton(10, 56)
+                )
             }
-            if (adbCluster && !AirPlayPersistence.loadLegacyClusterEnabled(this) && com.shilapi.xcertplay.hud.BydOemClusterNavi.applicable(this)) {
+            if (adbCluster && !AirPlayPersistence.loadLegacyClusterEnabled(this) && com.shilapi.xcertplay.hud.BydOemClusterNavi.applicable(
+                    this
+                )
+            ) {
                 val holds = com.shilapi.xcertplay.hud.BydOemClusterHold.entries
                 card.addView(label(getString(R.string.oem_cluster_map_description), 14, MUTED))
-                choice(card, getString(R.string.oem_cluster_map), holds.map { it.localizedLabel(this) },
-                    holds.indexOf(BydOutputSettings.oemClusterHold(this))) { index ->
+                choice(
+                    card,
+                    getString(R.string.oem_cluster_map),
+                    holds.map { it.localizedLabel(this) },
+                    holds.indexOf(BydOutputSettings.oemClusterHold(this))
+                ) { index ->
                     BydOutputSettings.setOemClusterHold(this, holds[index])
                     ClusterActivityOutput.stopForSettings()
                     markReconnectNeeded()
@@ -2365,78 +3205,150 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
             val clusterDisplay = ClusterMapPresentation.findDisplay(this)
             val clusterSize = clusterDisplay?.let { ClusterMapPresentation.sizeOf(it) }
             val diLink4 = adbCluster || (clusterDisplay != null && clusterSize != null &&
-                DiLink4ClusterDisplay.matches(clusterDisplay.name, clusterSize.x, clusterSize.y))
+                    DiLink4ClusterDisplay.matches(
+                        clusterDisplay.name,
+                        clusterSize.x,
+                        clusterSize.y
+                    ))
             // A cluster whose stream is the whole panel: the safe area describes what the cluster
             // keeps visible, so the scale presets and the BYD small/full-navi stream pause do not apply.
             val fullPanelCluster = diLink4 || (clusterDisplay != null && clusterSize != null &&
-                GeelyClusterDisplay.supported() && GeelyClusterDisplay.matches(clusterDisplay, clusterSize.x, clusterSize.y))
+                    GeelyClusterDisplay.supported() && GeelyClusterDisplay.matches(
+                clusterDisplay,
+                clusterSize.x,
+                clusterSize.y
+            ))
             val clusterMapEnabled = AirPlayPersistence.loadClusterMapEnabled(this)
-            reconnectingToggle(card, getString(R.string.carplay_map_on_instrument_cluster_experimental),
+            reconnectingToggle(
+                card, getString(R.string.carplay_map_on_instrument_cluster_experimental),
                 if (clusterDisplay != null || adbCluster) getString(R.string.shows_the_iphone_s_cluster_map_on_the_instrument_cluster_c)
                 else getString(R.string.shows_the_iphone_s_cluster_map_virtual_stream_description),
-                clusterMapEnabled) {
+                clusterMapEnabled
+            ) {
                 AirPlayPersistence.saveClusterMapEnabled(this, it)
                 render()
             }
             if (clusterMapEnabled) {
                 clusterSpeedometerControls(card)
                 clusterMusicControls(card)
-                toggle(card, getString(R.string.center_map_card),
+                toggle(
+                    card, getString(R.string.center_map_card),
                     if (clusterDisplay != null || adbCluster) getString(R.string.center_map_card_description)
                     else getString(R.string.center_map_card_virtual_description),
-                    AirPlayPersistence.loadCenterMapOverlay(this)) {
+                    AirPlayPersistence.loadCenterMapOverlay(this)
+                ) {
                     AirPlayPersistence.saveCenterMapOverlay(this, it)
                     if (it && !CenterMapOverlay.permitted(this)) openOverlayPermission()
                     render()
                 }
                 if (AirPlayPersistence.loadCenterMapOverlay(this)) {
-                    toggle(card, getString(R.string.center_map_follows_dashboard), getString(R.string.center_map_follows_dashboard_description),
-                        AirPlayPersistence.loadCenterMapFollowsDashboard(this)) {
+                    toggle(
+                        card,
+                        getString(R.string.center_map_follows_dashboard),
+                        getString(R.string.center_map_follows_dashboard_description),
+                        AirPlayPersistence.loadCenterMapFollowsDashboard(this)
+                    ) {
                         AirPlayPersistence.saveCenterMapFollowsDashboard(this, it)
                     }
-                    toggle(card, getString(R.string.center_map_auto_hide), getString(R.string.center_map_auto_hide_description),
-                        AirPlayPersistence.loadCenterMapAutoHide(this)) {
+                    toggle(
+                        card,
+                        getString(R.string.center_map_auto_hide),
+                        getString(R.string.center_map_auto_hide_description),
+                        AirPlayPersistence.loadCenterMapAutoHide(this)
+                    ) {
                         AirPlayPersistence.saveCenterMapAutoHide(this, it)
                     }
                 }
-                toggle(card, getString(R.string.launcher_map_sharing), getString(R.string.launcher_map_sharing_description),
-                    AirPlayPersistence.loadLauncherMapSharing(this)) {
+                toggle(
+                    card,
+                    getString(R.string.launcher_map_sharing),
+                    getString(R.string.launcher_map_sharing_description),
+                    AirPlayPersistence.loadLauncherMapSharing(this)
+                ) {
                     AirPlayPersistence.saveLauncherMapSharing(this, it)
                 }
                 if (AirPlayPersistence.loadCenterMapOverlay(this)) {
                     val overlay = CenterMapOverlay.permitted(this)
-                    card.addView(label(if (overlay) getString(R.string.center_map_overlay_allowed)
-                        else getString(R.string.center_map_overlay_missing, packageName), 14, if (overlay) MUTED else WARNING))
+                    card.addView(
+                        label(
+                            if (overlay) getString(R.string.center_map_overlay_allowed)
+                            else getString(R.string.center_map_overlay_missing, packageName),
+                            14,
+                            if (overlay) MUTED else WARNING
+                        )
+                    )
                     val usage = HomeScreenMonitor.hasAccess(this)
-                    card.addView(label(if (usage) getString(R.string.center_map_auto_hide_active)
-                        else getString(R.string.center_map_auto_hide_needed), 14, if (usage) MUTED else WARNING))
+                    card.addView(
+                        label(
+                            if (usage) getString(R.string.center_map_auto_hide_active)
+                            else getString(R.string.center_map_auto_hide_needed),
+                            14,
+                            if (usage) MUTED else WARNING
+                        )
+                    )
                     if (!usage) {
-                        card.addView(button(getString(R.string.btn_auto_apply_permissions), false) { autoApplyPermissions() }, matchButton(8, 54))
+                        card.addView(
+                            button(
+                                getString(R.string.btn_auto_apply_permissions),
+                                false
+                            ) { autoApplyPermissions() }, matchButton(8, 54)
+                        )
                     }
                 }
                 if (clusterDisplay != null || adbCluster) {
                     if (DiLink51ClusterLayout.supported() && !adbCluster) {
                         val automatic = DiLink51ClusterLayout.automatic(this)
-                        toggle(card, getString(R.string.follow_instrument_theme_and_map_card),
-                            getString(R.string.show_the_side_map_only_when_its_card_is_open_and_switch_to), automatic) {
+                        toggle(
+                            card,
+                            getString(R.string.follow_instrument_theme_and_map_card),
+                            getString(R.string.show_the_side_map_only_when_its_card_is_open_and_switch_to),
+                            automatic
+                        ) {
                             DiLink51ClusterLayout.saveAutomatic(this, it)
                             render()
                             markReconnectNeeded()
                         }
                         val allowed = DiLink51ClusterMonitor.hasAccess(this)
-                        card.addView(label(if (allowed) getString(R.string.usage_access_enabled)
-                            else getString(R.string.usage_access_setup_needed_for_automatic_mode), 14, if (allowed) MUTED else WARNING))
-                        card.addView(actionButton(getString(R.string.automatic_map_setup_adb), false) { showClusterAccessSetup() }, matchButton(10, 56))
+                        card.addView(
+                            label(
+                                if (allowed) getString(R.string.usage_access_enabled)
+                                else getString(R.string.usage_access_setup_needed_for_automatic_mode),
+                                14,
+                                if (allowed) MUTED else WARNING
+                            )
+                        )
+                        card.addView(
+                            actionButton(
+                                getString(R.string.automatic_map_setup_adb),
+                                false
+                            ) { showClusterAccessSetup() }, matchButton(10, 56)
+                        )
                         if (!automatic) {
                             val themes = DiLink51ClusterLayout.Theme.entries
-                            choice(card, getString(R.string.instrument_theme), themes.map { it.localizedLabel(this) }, themes.indexOf(DiLink51ClusterLayout.theme(this))) {
+                            choice(
+                                card,
+                                getString(R.string.instrument_theme),
+                                themes.map { it.localizedLabel(this) },
+                                themes.indexOf(DiLink51ClusterLayout.theme(this))
+                            ) {
                                 DiLink51ClusterLayout.saveTheme(this, themes[it])
                                 markReconnectNeeded()
                             }
-                            card.addView(label(getString(R.string.manual_mode_match_the_cluster_theme_here_the_map_cannot_fo), 14, MUTED))
+                            card.addView(
+                                label(
+                                    getString(R.string.manual_mode_match_the_cluster_theme_here_the_map_cannot_fo),
+                                    14,
+                                    MUTED
+                                )
+                            )
                         }
                         val contrasts = DiLink51ClusterLayout.Contrast.entries
-                        choice(card, getString(R.string.instrument_contrast), contrasts.map { it.localizedLabel(this) }, contrasts.indexOf(DiLink51ClusterLayout.contrast(this))) {
+                        choice(
+                            card,
+                            getString(R.string.instrument_contrast),
+                            contrasts.map { it.localizedLabel(this) },
+                            contrasts.indexOf(DiLink51ClusterLayout.contrast(this))
+                        ) {
                             DiLink51ClusterLayout.saveContrast(this, contrasts[it])
                             markReconnectNeeded()
                         }
@@ -2447,12 +3359,14 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                         val content = AirPlayPersistence.loadClusterContent(this)
                         val customCard = CarPlayClusterDisplay.usesCustomTurnCard(content)
                         val officialCardOnly = content == CarPlayClusterDisplay.Content.TURN_CARD
-                        choice(card, getString(R.string.dashboard_shows), listOf(
-                            getString(R.string.dashboard_content_map),
-                            getString(R.string.dashboard_content_turn_card),
-                            getString(R.string.dashboard_content_map_with_turn_card),
-                            getString(R.string.dashboard_content_map_with_custom_turn_card),
-                        ), contents.indexOf(content).coerceAtLeast(0), reconnects = false) {
+                        choice(
+                            card, getString(R.string.dashboard_shows), listOf(
+                                getString(R.string.dashboard_content_map),
+                                getString(R.string.dashboard_content_turn_card),
+                                getString(R.string.dashboard_content_map_with_turn_card),
+                                getString(R.string.dashboard_content_map_with_custom_turn_card),
+                            ), contents.indexOf(content).coerceAtLeast(0), reconnects = false
+                        ) {
                             val next = contents[it]
                             val request = ++clusterContentRequestVersion
                             AirPlayPersistence.saveClusterContent(this, next)
@@ -2462,14 +3376,16 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                                 // DiLink 5.1 layout (always the map), are set up at connection, so they reconnect.
                                 val controller = CarPlayBackgroundSession.snapshot()?.controller
                                 if (customCard || CarPlayClusterDisplay.usesCustomTurnCard(next) ||
-                                    DiLink51ClusterLayout.supported() || controller == null) {
+                                    DiLink51ClusterLayout.supported() || controller == null
+                                ) {
                                     markReconnectNeeded()
                                 } else controller.showDashboardContent(next.url) { applied ->
                                     runOnUiThread {
                                         if (!applied && request == clusterContentRequestVersion &&
                                             !isFinishing && !isDestroyed &&
                                             AirPlayPersistence.loadClusterContent(this) == next &&
-                                            CarPlayBackgroundSession.snapshot()?.controller === controller) {
+                                            CarPlayBackgroundSession.snapshot()?.controller === controller
+                                        ) {
                                             markReconnectNeeded()
                                         }
                                     }
@@ -2477,167 +3393,426 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                             }
                         }
                         if (customCard) {
-                            card.addView(overlaySliderRow(
-                                getString(R.string.turn_card_overlay_size),
-                                ClusterTurnCardOverlay.sizePercents,
-                                AirPlayPersistence.loadClusterTurnCardOverlaySizePercent(this),
-                            ) { it -> getString(R.string.turn_card_overlay_size_option, it) }
-                                .also { it.onSave = { v -> AirPlayPersistence.saveClusterTurnCardOverlaySizePercent(this, v) } })
-                            card.addView(overlaySliderRow(
-                                getString(R.string.turn_card_overlay_opacity),
-                                ClusterTurnCardOverlay.opacityPercents,
-                                AirPlayPersistence.loadClusterTurnCardOpacityPercent(this),
-                            ) { it -> getString(R.string.turn_card_overlay_opacity_option, it) }
-                                .also { it.onSave = { v -> AirPlayPersistence.saveClusterTurnCardOpacityPercent(this, v) } })
-                            card.addView(overlaySliderRow(
-                                getString(R.string.turn_card_overlay_horizontal),
-                                ClusterTurnCardOverlay.xPercents,
-                                AirPlayPersistence.loadClusterTurnCardOverlayXPercent(this),
-                            ) { it -> overlayOffsetLabel(it, getString(R.string.marker_left), getString(R.string.marker_right), 50) }
-                                .also { it.onSave = { v -> AirPlayPersistence.saveClusterTurnCardOverlayXPercent(this, v) } })
-                            card.addView(overlaySliderRow(
-                                getString(R.string.turn_card_overlay_vertical),
-                                ClusterTurnCardOverlay.yPercents,
-                                AirPlayPersistence.loadClusterTurnCardOverlayYPercent(this),
-                            ) { it -> overlayOffsetLabel(it, getString(R.string.marker_up), getString(R.string.marker_down), 40) }
-                                .also { it.onSave = { v -> AirPlayPersistence.saveClusterTurnCardOverlayYPercent(this, v) } })
-                            card.addView(button(getString(R.string.reset_turn_card_overlay), false) {
-                                AirPlayPersistence.saveClusterTurnCardOverlayXPercent(this, ClusterTurnCardOverlay.DEFAULT_X_PERCENT)
-                                AirPlayPersistence.saveClusterTurnCardOverlayYPercent(this, ClusterTurnCardOverlay.DEFAULT_Y_PERCENT)
-                                render()
-                            }, matchButton(10, 56))
-                            card.addView(label(getString(R.string.turn_card_overlay_note), 14, MUTED))
+                            card.addView(
+                                overlaySliderRow(
+                                    getString(R.string.turn_card_overlay_size),
+                                    ClusterTurnCardOverlay.sizePercents,
+                                    AirPlayPersistence.loadClusterTurnCardOverlaySizePercent(this),
+                                ) { it -> getString(R.string.turn_card_overlay_size_option, it) }
+                                    .also {
+                                        it.onSave = { v ->
+                                            AirPlayPersistence.saveClusterTurnCardOverlaySizePercent(
+                                                this,
+                                                v
+                                            )
+                                        }
+                                    })
+                            card.addView(
+                                overlaySliderRow(
+                                    getString(R.string.turn_card_overlay_opacity),
+                                    ClusterTurnCardOverlay.opacityPercents,
+                                    AirPlayPersistence.loadClusterTurnCardOpacityPercent(this),
+                                ) { it -> getString(R.string.turn_card_overlay_opacity_option, it) }
+                                    .also {
+                                        it.onSave = { v ->
+                                            AirPlayPersistence.saveClusterTurnCardOpacityPercent(
+                                                this,
+                                                v
+                                            )
+                                        }
+                                    })
+                            card.addView(
+                                overlaySliderRow(
+                                    getString(R.string.turn_card_overlay_horizontal),
+                                    ClusterTurnCardOverlay.xPercents,
+                                    AirPlayPersistence.loadClusterTurnCardOverlayXPercent(this),
+                                ) { it ->
+                                    overlayOffsetLabel(
+                                        it,
+                                        getString(R.string.marker_left),
+                                        getString(R.string.marker_right),
+                                        50
+                                    )
+                                }
+                                    .also {
+                                        it.onSave = { v ->
+                                            AirPlayPersistence.saveClusterTurnCardOverlayXPercent(
+                                                this,
+                                                v
+                                            )
+                                        }
+                                    })
+                            card.addView(
+                                overlaySliderRow(
+                                    getString(R.string.turn_card_overlay_vertical),
+                                    ClusterTurnCardOverlay.yPercents,
+                                    AirPlayPersistence.loadClusterTurnCardOverlayYPercent(this),
+                                ) { it ->
+                                    overlayOffsetLabel(
+                                        it,
+                                        getString(R.string.marker_up),
+                                        getString(R.string.marker_down),
+                                        40
+                                    )
+                                }
+                                    .also {
+                                        it.onSave = { v ->
+                                            AirPlayPersistence.saveClusterTurnCardOverlayYPercent(
+                                                this,
+                                                v
+                                            )
+                                        }
+                                    })
+                            card.addView(
+                                button(
+                                    getString(R.string.reset_turn_card_overlay),
+                                    false
+                                ) {
+                                    AirPlayPersistence.saveClusterTurnCardOverlayXPercent(
+                                        this,
+                                        ClusterTurnCardOverlay.DEFAULT_X_PERCENT
+                                    )
+                                    AirPlayPersistence.saveClusterTurnCardOverlayYPercent(
+                                        this,
+                                        ClusterTurnCardOverlay.DEFAULT_Y_PERCENT
+                                    )
+                                    render()
+                                }, matchButton(10, 56)
+                            )
+                            card.addView(
+                                label(
+                                    getString(R.string.turn_card_overlay_note),
+                                    14,
+                                    MUTED
+                                )
+                            )
                         }
                         val turnCard = officialCardOnly
                         if (!fullPanelCluster) {
-                            choice(card, getString(if (turnCard) R.string.turn_card_size else R.string.cluster_map_size),
-                                listOf(getString(R.string.cluster_size_standard), getString(R.string.cluster_size_larger), getString(R.string.cluster_size_largest), getString(R.string.cluster_size_smallest)),
-                                sizes.indexOf(AirPlayPersistence.loadClusterMapScalePercent(this)).coerceAtLeast(0)) {
+                            choice(
+                                card,
+                                getString(if (turnCard) R.string.turn_card_size else R.string.cluster_map_size),
+                                listOf(
+                                    getString(R.string.cluster_size_standard),
+                                    getString(R.string.cluster_size_larger),
+                                    getString(R.string.cluster_size_largest),
+                                    getString(R.string.cluster_size_smallest)
+                                ),
+                                sizes.indexOf(AirPlayPersistence.loadClusterMapScalePercent(this))
+                                    .coerceAtLeast(0)
+                            ) {
                                 AirPlayPersistence.saveClusterMapScalePercent(this, sizes[it])
                             }
                         }
                         if (!fullPanelCluster || AirPlayPersistence.loadClusterSafeAreaRect(this) == null) {
-                            card.addView(overlaySliderRow(
-                                getString(if (turnCard) R.string.turn_card_horizontal else R.string.car_marker_horizontal),
-                                CarPlayClusterDisplay.markerXPercents,
-                                AirPlayPersistence.loadClusterMarkerXPercent(this),
-                            ) { it -> overlayOffsetLabel(it, getString(R.string.marker_left), getString(R.string.marker_right), 50) }
-                                .also { it.onSave = { v -> AirPlayPersistence.saveClusterMarkerXPercent(this, v) } }
-                                .also { it.onCommit = { markReconnectNeeded() } })
-                            card.addView(overlaySliderRow(
-                                getString(if (turnCard) R.string.turn_card_vertical else R.string.car_marker_vertical),
-                                CarPlayClusterDisplay.markerYPercents,
-                                AirPlayPersistence.loadClusterMarkerYPercent(this),
-                            ) { it -> overlayOffsetLabel(it, getString(R.string.marker_up), getString(R.string.marker_down), 45) }
-                                .also { it.onSave = { v -> AirPlayPersistence.saveClusterMarkerYPercent(this, v) } }
-                                .also { it.onCommit = { markReconnectNeeded() } })
-                            card.addView(button(getString(if (turnCard) R.string.reset_turn_card_to_centre else R.string.reset_car_marker_to_centre), false) {
-                                AirPlayPersistence.saveClusterMarkerXPercent(this, 50)
-                                AirPlayPersistence.saveClusterMarkerYPercent(this, 45)
-                                render()
-                                markReconnectNeeded()
-                            }, matchButton(10, 56))
-                            choice(card, getString(R.string.cluster_small_window_marker), listOf(
-                                getString(R.string.cluster_small_window_off),
-                                getString(R.string.cluster_small_window_on),
-                                getString(R.string.cluster_small_window_auto),
-                            ), AirPlayPersistence.loadClusterSmallWindowMode(this)) {
+                            card.addView(
+                                overlaySliderRow(
+                                    getString(if (turnCard) R.string.turn_card_horizontal else R.string.car_marker_horizontal),
+                                    CarPlayClusterDisplay.markerXPercents,
+                                    AirPlayPersistence.loadClusterMarkerXPercent(this),
+                                ) { it ->
+                                    overlayOffsetLabel(
+                                        it,
+                                        getString(R.string.marker_left),
+                                        getString(R.string.marker_right),
+                                        50
+                                    )
+                                }
+                                    .also {
+                                        it.onSave = { v ->
+                                            AirPlayPersistence.saveClusterMarkerXPercent(
+                                                this,
+                                                v
+                                            )
+                                        }
+                                    }
+                                    .also { it.onCommit = { markReconnectNeeded() } })
+                            card.addView(
+                                overlaySliderRow(
+                                    getString(if (turnCard) R.string.turn_card_vertical else R.string.car_marker_vertical),
+                                    CarPlayClusterDisplay.markerYPercents,
+                                    AirPlayPersistence.loadClusterMarkerYPercent(this),
+                                ) { it ->
+                                    overlayOffsetLabel(
+                                        it,
+                                        getString(R.string.marker_up),
+                                        getString(R.string.marker_down),
+                                        45
+                                    )
+                                }
+                                    .also {
+                                        it.onSave = { v ->
+                                            AirPlayPersistence.saveClusterMarkerYPercent(
+                                                this,
+                                                v
+                                            )
+                                        }
+                                    }
+                                    .also { it.onCommit = { markReconnectNeeded() } })
+                            card.addView(
+                                button(
+                                    getString(if (turnCard) R.string.reset_turn_card_to_centre else R.string.reset_car_marker_to_centre),
+                                    false
+                                ) {
+                                    AirPlayPersistence.saveClusterMarkerXPercent(this, 50)
+                                    AirPlayPersistence.saveClusterMarkerYPercent(this, 45)
+                                    render()
+                                    markReconnectNeeded()
+                                }, matchButton(10, 56)
+                            )
+                            choice(
+                                card, getString(R.string.cluster_small_window_marker), listOf(
+                                    getString(R.string.cluster_small_window_off),
+                                    getString(R.string.cluster_small_window_on),
+                                    getString(R.string.cluster_small_window_auto),
+                                ), AirPlayPersistence.loadClusterSmallWindowMode(this)
+                            ) {
                                 AirPlayPersistence.saveClusterSmallWindowMode(this, it)
                                 render()
                                 markReconnectNeeded()
                             }
-                            card.addView(label(getString(R.string.cluster_small_window_marker_description), 14, MUTED).apply {
-                                setPadding(0, dp(8), 0, dp(6))
-                            })
+                            card.addView(
+                                label(
+                                    getString(R.string.cluster_small_window_marker_description),
+                                    14,
+                                    MUTED
+                                ).apply {
+                                    setPadding(0, dp(8), 0, dp(6))
+                                })
                             if (AirPlayPersistence.loadClusterSmallWindowMode(this) == 2) {
                                 val adbMode = BydNavigationOutputs.clusterNaviMode()
                                 if (adbMode != null) {
-                                    card.addView(label(getString(R.string.cluster_small_window_adb_ok, adbMode.label), 14, MUTED)
-                                        .apply { setPadding(0, dp(4), 0, dp(4)) })
+                                    card.addView(
+                                        label(
+                                            getString(
+                                                R.string.cluster_small_window_adb_ok,
+                                                adbMode.label
+                                            ), 14, MUTED
+                                        )
+                                            .apply { setPadding(0, dp(4), 0, dp(4)) })
                                 } else if (!DiLink51ClusterMonitor.hasAccess(this)) {
-                                    card.addView(label(getString(R.string.cluster_small_window_access_missing), 14, WARNING)
-                                        .apply { setPadding(0, dp(4), 0, dp(4)) })
-                                    card.addView(button(getString(R.string.cluster_small_window_grant_access), false) {
-                                        runCatching {
-                                            openSystem(Intent(android.provider.Settings.ACTION_USAGE_ACCESS_SETTINGS))
-                                        }
-                                    }, matchButton(6, 56))
+                                    card.addView(
+                                        label(
+                                            getString(R.string.cluster_small_window_access_missing),
+                                            14,
+                                            WARNING
+                                        )
+                                            .apply { setPadding(0, dp(4), 0, dp(4)) })
+                                    card.addView(
+                                        button(
+                                            getString(R.string.cluster_small_window_grant_access),
+                                            false
+                                        ) {
+                                            runCatching {
+                                                openSystem(Intent(android.provider.Settings.ACTION_USAGE_ACCESS_SETTINGS))
+                                            }
+                                        }, matchButton(6, 56)
+                                    )
                                 } else {
-                                    card.addView(label(getString(R.string.cluster_small_window_access_ok), 14, MUTED)
-                                        .apply { setPadding(0, dp(4), 0, dp(4)) })
+                                    card.addView(
+                                        label(
+                                            getString(R.string.cluster_small_window_access_ok),
+                                            14,
+                                            MUTED
+                                        )
+                                            .apply { setPadding(0, dp(4), 0, dp(4)) })
                                 }
                             }
                             if (AirPlayPersistence.loadClusterSmallWindowMode(this) != 0) {
-                                card.addView(overlaySliderRow(
-                                    getString(R.string.cluster_small_window_horizontal),
-                                    CarPlayClusterDisplay.markerXPercents,
-                                    AirPlayPersistence.loadClusterSmallWindowMarkerXPercent(this),
-                                ) { it -> overlayOffsetLabel(it, getString(R.string.marker_left), getString(R.string.marker_right), 50) }
-                                    .also { it.onSave = { v -> AirPlayPersistence.saveClusterSmallWindowMarkerXPercent(this, v) } }
-                                    .also { it.onCommit = { markReconnectNeeded() } })
-                                card.addView(overlaySliderRow(
-                                    getString(R.string.cluster_small_window_vertical),
-                                    CarPlayClusterDisplay.markerYPercents,
-                                    AirPlayPersistence.loadClusterSmallWindowMarkerYPercent(this),
-                                ) { it -> overlayOffsetLabel(it, getString(R.string.marker_up), getString(R.string.marker_down), 45) }
-                                    .also { it.onSave = { v -> AirPlayPersistence.saveClusterSmallWindowMarkerYPercent(this, v) } }
-                                    .also { it.onCommit = { markReconnectNeeded() } })
+                                card.addView(
+                                    overlaySliderRow(
+                                        getString(R.string.cluster_small_window_horizontal),
+                                        CarPlayClusterDisplay.markerXPercents,
+                                        AirPlayPersistence.loadClusterSmallWindowMarkerXPercent(this),
+                                    ) { it ->
+                                        overlayOffsetLabel(
+                                            it,
+                                            getString(R.string.marker_left),
+                                            getString(R.string.marker_right),
+                                            50
+                                        )
+                                    }
+                                        .also {
+                                            it.onSave = { v ->
+                                                AirPlayPersistence.saveClusterSmallWindowMarkerXPercent(
+                                                    this,
+                                                    v
+                                                )
+                                            }
+                                        }
+                                        .also { it.onCommit = { markReconnectNeeded() } })
+                                card.addView(
+                                    overlaySliderRow(
+                                        getString(R.string.cluster_small_window_vertical),
+                                        CarPlayClusterDisplay.markerYPercents,
+                                        AirPlayPersistence.loadClusterSmallWindowMarkerYPercent(this),
+                                    ) { it ->
+                                        overlayOffsetLabel(
+                                            it,
+                                            getString(R.string.marker_up),
+                                            getString(R.string.marker_down),
+                                            45
+                                        )
+                                    }
+                                        .also {
+                                            it.onSave = { v ->
+                                                AirPlayPersistence.saveClusterSmallWindowMarkerYPercent(
+                                                    this,
+                                                    v
+                                                )
+                                            }
+                                        }
+                                        .also { it.onCommit = { markReconnectNeeded() } })
                                 if (AirPlayPersistence.loadClusterContent(this) ==
-                                    com.shilapi.xcertplay.airplay.CarPlayClusterDisplay.Content.MAP_WITH_CUSTOM_CARD) {
-                                    choice(card, getString(R.string.cluster_small_window_card_theme), listOf(
-                                        getString(R.string.cluster_small_window_card_theme_follow),
-                                        getString(R.string.turn_card_theme_day),
-                                        getString(R.string.turn_card_theme_night),
-                                    ), AirPlayPersistence.loadClusterSmallWindowCardTheme(this), reconnects = false) {
+                                    com.shilapi.xcertplay.airplay.CarPlayClusterDisplay.Content.MAP_WITH_CUSTOM_CARD
+                                ) {
+                                    choice(
+                                        card,
+                                        getString(R.string.cluster_small_window_card_theme),
+                                        listOf(
+                                            getString(R.string.cluster_small_window_card_theme_follow),
+                                            getString(R.string.turn_card_theme_day),
+                                            getString(R.string.turn_card_theme_night),
+                                        ),
+                                        AirPlayPersistence.loadClusterSmallWindowCardTheme(this),
+                                        reconnects = false
+                                    ) {
                                         AirPlayPersistence.saveClusterSmallWindowCardTheme(this, it)
                                     }
-                                    val smallWindowPlacementPreview = ClusterCardPlacementPreview(this, ClusterCardPlacementPreview.Mode.SMALL).also {
+                                    val smallWindowPlacementPreview = ClusterCardPlacementPreview(
+                                        this,
+                                        ClusterCardPlacementPreview.Mode.SMALL
+                                    ).also {
                                         card.addView(it, LinearLayout.LayoutParams(-1, dp(240)))
                                     }
-                                    card.addView(overlaySliderRow(
-                                        getString(R.string.cluster_small_window_card_size),
-                                        ClusterTurnCardOverlay.sizePercents,
-                                        AirPlayPersistence.loadClusterSmallWindowCardSizePercent(this),
-                                    ) { it -> getString(R.string.turn_card_overlay_size_option, it) }
-                                        .also { it2 -> it2.onSave = { v -> AirPlayPersistence.saveClusterSmallWindowCardSizePercent(this, v); smallWindowPlacementPreview.invalidate() } })
-                                    card.addView(overlaySliderRow(
-                                        getString(R.string.cluster_small_window_card_horizontal),
-                                        ClusterTurnCardOverlay.smallWindowXPercents,
-                                        AirPlayPersistence.loadClusterSmallWindowCardXPercent(this),
-                                    ) { it -> overlayOffsetLabel(it, getString(R.string.marker_left), getString(R.string.marker_right), 80) }
-                                        .also { it2 -> it2.onSave = { v -> AirPlayPersistence.saveClusterSmallWindowCardXPercent(this, v); smallWindowPlacementPreview.invalidate() } })
-                                    card.addView(overlaySliderRow(
-                                        getString(R.string.cluster_small_window_card_vertical),
-                                        ClusterTurnCardOverlay.smallWindowYPercents,
-                                        AirPlayPersistence.loadClusterSmallWindowCardYPercent(this),
-                                    ) { it -> overlayOffsetLabel(it, getString(R.string.marker_up), getString(R.string.marker_down), 25) }
-                                        .also { it2 -> it2.onSave = { v -> AirPlayPersistence.saveClusterSmallWindowCardYPercent(this, v); smallWindowPlacementPreview.invalidate() } })
-                                    card.addView(overlaySliderRow(
-                                        getString(R.string.cluster_small_window_card_opacity),
-                                        ClusterTurnCardOverlay.opacityPercents,
-                                        AirPlayPersistence.loadClusterSmallWindowCardOpacityPercent(this),
-                                    ) { it -> getString(R.string.turn_card_overlay_opacity_option, it) }
-                                        .also { it2 -> it2.onSave = { v -> AirPlayPersistence.saveClusterSmallWindowCardOpacityPercent(this, v) } })
+                                    card.addView(
+                                        overlaySliderRow(
+                                            getString(R.string.cluster_small_window_card_size),
+                                            ClusterTurnCardOverlay.sizePercents,
+                                            AirPlayPersistence.loadClusterSmallWindowCardSizePercent(
+                                                this
+                                            ),
+                                        ) { it ->
+                                            getString(
+                                                R.string.turn_card_overlay_size_option,
+                                                it
+                                            )
+                                        }
+                                            .also { it2 ->
+                                                it2.onSave = { v ->
+                                                    AirPlayPersistence.saveClusterSmallWindowCardSizePercent(
+                                                        this,
+                                                        v
+                                                    ); smallWindowPlacementPreview.invalidate()
+                                                }
+                                            })
+                                    card.addView(
+                                        overlaySliderRow(
+                                            getString(R.string.cluster_small_window_card_horizontal),
+                                            ClusterTurnCardOverlay.smallWindowXPercents,
+                                            AirPlayPersistence.loadClusterSmallWindowCardXPercent(
+                                                this
+                                            ),
+                                        ) { it ->
+                                            overlayOffsetLabel(
+                                                it,
+                                                getString(R.string.marker_left),
+                                                getString(R.string.marker_right),
+                                                80
+                                            )
+                                        }
+                                            .also { it2 ->
+                                                it2.onSave = { v ->
+                                                    AirPlayPersistence.saveClusterSmallWindowCardXPercent(
+                                                        this,
+                                                        v
+                                                    ); smallWindowPlacementPreview.invalidate()
+                                                }
+                                            })
+                                    card.addView(
+                                        overlaySliderRow(
+                                            getString(R.string.cluster_small_window_card_vertical),
+                                            ClusterTurnCardOverlay.smallWindowYPercents,
+                                            AirPlayPersistence.loadClusterSmallWindowCardYPercent(
+                                                this
+                                            ),
+                                        ) { it ->
+                                            overlayOffsetLabel(
+                                                it,
+                                                getString(R.string.marker_up),
+                                                getString(R.string.marker_down),
+                                                25
+                                            )
+                                        }
+                                            .also { it2 ->
+                                                it2.onSave = { v ->
+                                                    AirPlayPersistence.saveClusterSmallWindowCardYPercent(
+                                                        this,
+                                                        v
+                                                    ); smallWindowPlacementPreview.invalidate()
+                                                }
+                                            })
+                                    card.addView(
+                                        overlaySliderRow(
+                                            getString(R.string.cluster_small_window_card_opacity),
+                                            ClusterTurnCardOverlay.opacityPercents,
+                                            AirPlayPersistence.loadClusterSmallWindowCardOpacityPercent(
+                                                this
+                                            ),
+                                        ) { it ->
+                                            getString(
+                                                R.string.turn_card_overlay_opacity_option,
+                                                it
+                                            )
+                                        }
+                                            .also { it2 ->
+                                                it2.onSave = { v ->
+                                                    AirPlayPersistence.saveClusterSmallWindowCardOpacityPercent(
+                                                        this,
+                                                        v
+                                                    )
+                                                }
+                                            })
                                 }
-                                card.addView(label(getString(R.string.cluster_small_window_hint), 14, MUTED).apply { setPadding(0, dp(10), 0, 0) })
+                                card.addView(
+                                    label(
+                                        getString(R.string.cluster_small_window_hint),
+                                        14,
+                                        MUTED
+                                    ).apply { setPadding(0, dp(10), 0, 0) })
                             }
                         }
                         if (!fullPanelCluster) {
                             if (BydOutputSettings.projectionShapeAvailable(this)) {
                                 // DiPlay switches the cluster to half screen whenever the map appears,
                                 // which overrides the shape picked on the car, so the choice lives here.
-                                val shapes = com.shilapi.xcertplay.hud.BydClusterProjectionShape.entries
-                                choice(card, getString(R.string.cluster_projection_shape), listOf(
-                                    getString(R.string.cluster_projection_shape_half),
-                                    getString(R.string.cluster_projection_shape_full),
-                                ), shapes.indexOf(BydOutputSettings.clusterProjectionShape(this)), reconnects = false) {
+                                val shapes =
+                                    com.shilapi.xcertplay.hud.BydClusterProjectionShape.entries
+                                choice(
+                                    card,
+                                    getString(R.string.cluster_projection_shape),
+                                    listOf(
+                                        getString(R.string.cluster_projection_shape_half),
+                                        getString(R.string.cluster_projection_shape_full),
+                                    ),
+                                    shapes.indexOf(BydOutputSettings.clusterProjectionShape(this)),
+                                    reconnects = false
+                                ) {
                                     BydOutputSettings.setClusterProjectionShape(this, shapes[it])
                                 }
-                                card.addView(label(getString(R.string.cluster_projection_shape_description), 14, MUTED))
+                                card.addView(
+                                    label(
+                                        getString(R.string.cluster_projection_shape_description),
+                                        14,
+                                        MUTED
+                                    )
+                                )
                             }
-                            toggle(card, getString(R.string.dashboard_map_only_in_small_and_full_navi),
+                            toggle(
+                                card, getString(R.string.dashboard_map_only_in_small_and_full_navi),
                                 getString(R.string.dashboard_map_only_in_small_and_full_navi_description),
-                                BydOutputSettings.clusterStreamPause(this)) {
+                                BydOutputSettings.clusterStreamPause(this)
+                            ) {
                                 BydOutputSettings.setClusterStreamPause(this, it)
                                 if (it) checkAdbState(mayAsk = true)
                             }
@@ -2648,54 +3823,127 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         }
         // FCE head units show this card for their cluster's navigation view, which has its own opt-in.
         val bydNavigation = BydOutputSettings.available(this)
-        if (bydNavigation || BydOutputSettings.fceClusterAvailable()) filteredSection(content, SettingsSection.BYD_NAVIGATION,
-            getString(R.string.byd_navigation), R.drawable.ic_dp_navigation) { card ->
-            toggle(card, getString(R.string.navigation_on_hud_and_instrument_cluster),
+        if (bydNavigation || BydOutputSettings.fceClusterAvailable()) filteredSection(
+            content, SettingsSection.BYD_NAVIGATION,
+            getString(R.string.byd_navigation), R.drawable.ic_dp_navigation
+        ) { card ->
+            toggle(
+                card, getString(R.string.navigation_on_hud_and_instrument_cluster),
                 getString(R.string.show_phone_navigation_arrows_distance_and_street_names_on),
-                com.shilapi.xcertplay.hud.BydOutputSettings.enabled(this)) { com.shilapi.xcertplay.hud.BydOutputSettings.setEnabled(this, it) }
+                com.shilapi.xcertplay.hud.BydOutputSettings.enabled(this)
+            ) { com.shilapi.xcertplay.hud.BydOutputSettings.setEnabled(this, it) }
             if (BydOutputSettings.fceClusterAvailable()) {
-                toggle(card, getString(R.string.settings_fce_cluster_guidance),
+                toggle(
+                    card, getString(R.string.settings_fce_cluster_guidance),
                     getString(R.string.settings_fce_cluster_guidance_description),
-                    BydOutputSettings.fceCluster(this)) { BydOutputSettings.setFceCluster(this, it) }
+                    BydOutputSettings.fceCluster(this)
+                ) { BydOutputSettings.setFceCluster(this, it) }
             }
             if (BydOutputSettings.standaloneHudAvailable(this)) {
-                toggle(card, getString(R.string.song_on_hud), getString(R.string.song_on_hud_description),
-                    BydOutputSettings.hudSong(this)) { BydOutputSettings.setHudSong(this, it) }
+                toggle(
+                    card,
+                    getString(R.string.song_on_hud),
+                    getString(R.string.song_on_hud_description),
+                    BydOutputSettings.hudSong(this)
+                ) { BydOutputSettings.setHudSong(this, it) }
             }
             if (bydNavigation) clusterSongSwitch(card)
         }
-        filteredSection(content, SettingsSection.PERMISSIONS_AND_HELP,
-            getString(R.string.permissions_and_connection_help), R.drawable.ic_dp_permissions) { card ->
-            card.addView(label(getString(R.string.nearby_devices_connects_your_iphone_microphone_enables_sir), 16, MUTED))
-            card.addView(button(getString(R.string.app_permissions), false) { openSystem(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName"))) }, matchButton(16, 60))
-            card.addView(button(getString(R.string.bluetooth_settings), false) { openBluetoothSettings() }, matchButton(10, 60))
-            card.addView(button(getString(R.string.wireless_connection_help), false) { wirelessHelp() }, matchButton(10, 60))
+        filteredSection(
+            content, SettingsSection.PERMISSIONS_AND_HELP,
+            getString(R.string.permissions_and_connection_help), R.drawable.ic_dp_permissions
+        ) { card ->
+            card.addView(
+                label(
+                    getString(R.string.nearby_devices_connects_your_iphone_microphone_enables_sir),
+                    16,
+                    MUTED
+                )
+            )
+            card.addView(button(getString(R.string.app_permissions), false) {
+                openSystem(
+                    Intent(
+                        Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                        Uri.parse("package:$packageName")
+                    )
+                )
+            }, matchButton(16, 60))
+            card.addView(
+                button(
+                    getString(R.string.bluetooth_settings),
+                    false
+                ) { openBluetoothSettings() }, matchButton(10, 60)
+            )
+            card.addView(
+                button(
+                    getString(R.string.wireless_connection_help),
+                    false
+                ) { wirelessHelp() }, matchButton(10, 60)
+            )
         }
         languageSettings(content)
     }
 
     private fun about(content: LinearLayout) {
-        settingsPageTitle(content, getString(R.string.about_diplay), getString(R.string.carplay_at_home_in_your_car))
+        settingsPageTitle(
+            content,
+            getString(R.string.about_diplay),
+            getString(R.string.carplay_at_home_in_your_car)
+        )
         section(content, getString(R.string.about_public_preview_prefix, version())) { card ->
-            card.addView(label(getString(R.string.an_independent_carplay_receiver_for_android_head_units_wir), 17, TEXT))
+            card.addView(
+                label(
+                    getString(R.string.an_independent_carplay_receiver_for_android_head_units_wir),
+                    17,
+                    TEXT
+                )
+            )
             card.addView(button(getString(R.string.steering_version, version()), false) {
                 developerVersionTaps++
-                if (developerVersionTaps >= 7) { SteeringProfiles.unlockDeveloper(this); render() }
+                if (developerVersionTaps >= 7) {
+                    SteeringProfiles.unlockDeveloper(this); render()
+                }
             }, matchButton(12, 56))
-            if (SteeringProfiles.developerUnlocked(this)) card.addView(button(getString(R.string.steering_diagnostics), false) {
-                startActivity(Intent(this, SteeringControlsActivity::class.java).putExtra("developer", true))
-            }, matchButton(10, 56))
+            if (SteeringProfiles.developerUnlocked(this)) card.addView(
+                button(
+                    getString(R.string.steering_diagnostics),
+                    false
+                ) {
+                    startActivity(
+                        Intent(
+                            this,
+                            SteeringControlsActivity::class.java
+                        ).putExtra("developer", true)
+                    )
+                }, matchButton(10, 56)
+            )
             card.addView(updateRow())
-            toggle(card, getString(R.string.settings_background_update_checks),
+            toggle(
+                card, getString(R.string.settings_background_update_checks),
                 getString(R.string.settings_background_update_checks_description),
-                UpdateAvailability.backgroundChecksEnabled(this)) { UpdateAvailability.saveBackgroundChecksEnabled(this, it) }
+                UpdateAvailability.backgroundChecksEnabled(this)
+            ) { UpdateAvailability.saveBackgroundChecksEnabled(this, it) }
         }
         section(content, getString(R.string.backup_title)) { card ->
-            card.addView(button(getString(R.string.backup_open), false) { openBackup() }, matchButton(0, 60))
-            card.addView(label(getString(R.string.backup_open_description), 14, MUTED).apply { setPadding(0, dp(10), 0, 0) })
+            card.addView(
+                button(getString(R.string.backup_open), false) { openBackup() },
+                matchButton(0, 60)
+            )
+            card.addView(
+                label(
+                    getString(R.string.backup_open_description),
+                    14,
+                    MUTED
+                ).apply { setPadding(0, dp(10), 0, 0) })
         }
         section(content, getString(R.string.made_possible_by_open_source)) { card ->
-            card.addView(label(getString(R.string.receiver_based_on_xcertplay_licensed_under_gpl_3_0_diplay), 16, MUTED))
+            card.addView(
+                label(
+                    getString(R.string.receiver_based_on_xcertplay_licensed_under_gpl_3_0_diplay),
+                    16,
+                    MUTED
+                )
+            )
         }
         section(content, getString(R.string.ui_project_source)) { card ->
             card.addView(label(getString(R.string.ui_carlito_modification_credit), 16, MUTED))
@@ -2725,7 +3973,14 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         val addresses = SettingsBackupServer.addressCandidates(preferredPrefix)
         // The same page serves both; opened from Diagnostics, it says what the driver came for.
         val forReport = backupOpenedFrom == SettingsCategory.DIAGNOSTICS
-        content.addView(label(getString(if (forReport) R.string.settings_report_on_phone else R.string.backup_title), 40, TEXT, true))
+        content.addView(
+            label(
+                getString(if (forReport) R.string.settings_report_on_phone else R.string.backup_title),
+                40,
+                TEXT,
+                true
+            )
+        )
         var endpoint = backupEndpoint
         if ((backupServer == null || endpoint == null) && addresses.isEmpty()) {
             content.addView(space(SETTINGS_BLOCK_GAP_DP))
@@ -2778,12 +4033,23 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         backupServer?.landing = if (forReport) "#report" else ""
         val qr = ImageView(this).apply {
             val side = dp(240)
-            setImageBitmap(SettingsQrCode.encode(active.url(addresses.first()) + if (forReport) "#report" else "", side))
+            setImageBitmap(
+                SettingsQrCode.encode(
+                    active.url(addresses.first()) + if (forReport) "#report" else "",
+                    side
+                )
+            )
             scaleType = ImageView.ScaleType.FIT_CENTER
         }
         content.addView(space(SETTINGS_BLOCK_GAP_DP))
         content.addView(card().apply {
-            addView(label(getString(if (forReport) R.string.settings_report_on_phone_hint else R.string.backup_page_hint), 16, MUTED))
+            addView(
+                label(
+                    getString(if (forReport) R.string.settings_report_on_phone_hint else R.string.backup_page_hint),
+                    16,
+                    MUTED
+                )
+            )
             addView(qr, LinearLayout.LayoutParams(dp(240) + dp(24), dp(240) + dp(24)).apply {
                 topMargin = dp(SETTINGS_BLOCK_GAP_DP); gravity = Gravity.CENTER_HORIZONTAL
             })
@@ -2791,20 +4057,25 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                 addView(label(it, 15, TEXT).apply { setPadding(0, dp(16), 0, 0) })
             }
             // For a computer, or a phone whose camera will not read the code.
-            addView(label(
-                if (backupServer?.codeEntryOpen == true) {
-                    getString(R.string.backup_type_address, active.typedAddress(addresses.first()),
-                        active.code.chunked(3).joinToString(" "))
-                } else getString(R.string.backup_code_entry_closed),
-                16,
-                TEXT,
-            ).apply { setPadding(0, dp(16), 0, 0) })
-            if (addresses.size > 1) {
-                addView(label(
-                    addresses.drop(1).joinToString("\n") { getString(R.string.backup_other_addresses, it) },
-                    14,
-                    MUTED,
+            addView(
+                label(
+                    if (backupServer?.codeEntryOpen == true) {
+                        getString(
+                            R.string.backup_type_address, active.typedAddress(addresses.first()),
+                            active.code.chunked(3).joinToString(" ")
+                        )
+                    } else getString(R.string.backup_code_entry_closed),
+                    16,
+                    TEXT,
                 ).apply { setPadding(0, dp(16), 0, 0) })
+            if (addresses.size > 1) {
+                addView(
+                    label(
+                        addresses.drop(1)
+                            .joinToString("\n") { getString(R.string.backup_other_addresses, it) },
+                        14,
+                        MUTED,
+                    ).apply { setPadding(0, dp(16), 0, 0) })
             }
         })
     }
@@ -2816,26 +4087,66 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         backupSummary = null
     }
 
-    private fun backupPageHtml(): ByteArray = assets.open("settings-backup.html").use { it.readBytes() }
+    private fun backupPageHtml(): ByteArray =
+        assets.open("settings-backup.html").use { it.readBytes() }
 
     private fun updateRow(): View {
         val container = column().apply { setPadding(0, dp(12), 0, 0) }
         updateMessage?.let { container.addView(label(it, 14, MUTED)) }
         when (updateStage) {
             UpdateStage.IDLE, UpdateStage.FAILED ->
-                container.addView(button(getString(R.string.update_check), false) { checkForUpdates() },
-                    matchButton(if (updateMessage == null) 0 else 10, 60))
-            UpdateStage.CHECKING -> container.addView(label(getString(R.string.update_checking), 14, MUTED))
+                container.addView(
+                    button(getString(R.string.update_check), false) { checkForUpdates() },
+                    matchButton(if (updateMessage == null) 0 else 10, 60)
+                )
+
+            UpdateStage.CHECKING -> container.addView(
+                label(
+                    getString(R.string.update_checking),
+                    14,
+                    MUTED
+                )
+            )
+
             UpdateStage.AVAILABLE -> container.addView(
                 button(getString(R.string.update_download), true) { downloadUpdate() },
-                matchButton(10, 60))
-            UpdateStage.DOWNLOADING -> container.addView(label(getString(R.string.update_downloading, updateProgress ?: 0), 14, MUTED))
-            UpdateStage.VERIFYING -> container.addView(label(getString(R.string.update_verifying), 14, MUTED))
+                matchButton(10, 60)
+            )
+
+            UpdateStage.DOWNLOADING -> container.addView(
+                label(
+                    getString(
+                        R.string.update_downloading,
+                        updateProgress ?: 0
+                    ), 14, MUTED
+                )
+            )
+
+            UpdateStage.VERIFYING -> container.addView(
+                label(
+                    getString(R.string.update_verifying),
+                    14,
+                    MUTED
+                )
+            )
+
             UpdateStage.READY -> {
                 container.addView(
-                    button(getString(R.string.update_install, updateRelease?.tagName.orEmpty()), true) { installUpdate() },
-                    matchButton(10, 60))
-                updateSavedPath?.let { container.addView(label(getString(R.string.update_saved_to, it), 13, MUTED).apply { setPadding(0, dp(10), 0, 0) }) }
+                    button(
+                        getString(R.string.update_install, updateRelease?.tagName.orEmpty()),
+                        true
+                    ) { installUpdate() },
+                    matchButton(10, 60)
+                )
+                updateSavedPath?.let {
+                    container.addView(
+                        label(
+                            getString(
+                                R.string.update_saved_to,
+                                it
+                            ), 13, MUTED
+                        ).apply { setPadding(0, dp(10), 0, 0) })
+                }
             }
         }
         return container
@@ -2909,12 +4220,14 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
             val directory = File(cacheDir, "update/${java.util.UUID.randomUUID()}")
             val outcome = runCatching {
                 // The cached release can be a day old. Download the newest one.
-                release = latestRelease() ?: throw IOException(getString(R.string.update_up_to_date))
+                release =
+                    latestRelease() ?: throw IOException(getString(R.string.update_up_to_date))
                 val checksumsFile = File(directory, UpdateCatalog.CHECKSUMS_FILE)
                 UpdateClient.download(release.checksumsUrl, checksumsFile) { _, _ -> }
                 val apkFile = File(directory, release.apkName)
                 UpdateClient.download(release.apkUrl, apkFile) { written, total ->
-                    val percent = total?.takeIf { it > 0 }?.let { (written * 100 / it).toInt() } ?: return@download
+                    val percent = total?.takeIf { it > 0 }?.let { (written * 100 / it).toInt() }
+                        ?: return@download
                     if (percent != updateProgress) {
                         updateProgress = percent
                         refreshUpdateUi(generation)
@@ -2971,7 +4284,10 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         updateInstallWorker(Runnable {
             val publicUri = savedUri?.takeIf { sameContent(it, file) }
             runOnUiThread {
-                if (generation == updateGeneration && !isFinishing && !isDestroyed) startInstaller(file, publicUri)
+                if (generation == updateGeneration && !isFinishing && !isDestroyed) startInstaller(
+                    file,
+                    publicUri
+                )
             }
         })
     }
@@ -2983,16 +4299,26 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
         // Ask only when several installers exist. A lone system installer opens directly, as before.
-        val installers = packageManager.queryIntentActivities(view, PackageManager.MATCH_DEFAULT_ONLY).size
+        val installers =
+            packageManager.queryIntentActivities(view, PackageManager.MATCH_DEFAULT_ONLY).size
         val launch = if (installers > 1) Intent.createChooser(view, null) else view
-        val outcome = "${if (installers > 1) "chooser" else "direct"} uri=${if (publicUri != null) "public" else "provider"} installers=$installers"
+        val outcome =
+            "${if (installers > 1) "chooser" else "direct"} uri=${if (publicUri != null) "public" else "provider"} installers=$installers"
         try {
             startActivity(launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
             Log.i("DiPlay-Update", "install started: $outcome")
-            UpdateAvailability.recordInstall(applicationContext, System.currentTimeMillis(), outcome)
+            UpdateAvailability.recordInstall(
+                applicationContext,
+                System.currentTimeMillis(),
+                outcome
+            )
         } catch (failure: RuntimeException) {
             Log.w("DiPlay-Update", "install failed to start: $outcome", failure)
-            UpdateAvailability.recordInstall(applicationContext, System.currentTimeMillis(), "$outcome failed=${failure.javaClass.simpleName}")
+            UpdateAvailability.recordInstall(
+                applicationContext,
+                System.currentTimeMillis(),
+                "$outcome failed=${failure.javaClass.simpleName}"
+            )
             updateMessage = getString(R.string.update_failed)
             render()
         }
@@ -3015,29 +4341,50 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
     // An opted-in connection prepares the hotspot in the controller instead of stopping at this reminder.
     private fun carHotspotOff(): Boolean =
         AirPlayPersistence.loadWirelessHotspotMode(this) == WirelessHotspotMode.MANUAL &&
-            CarHotspotSettings.reportedOff(this, com.shilapi.xcertplay.network.CarHotspotStatus.isEnabled(this)) &&
-            !(CarHotspotSettings.enabled(this) && CarHotspotTethering.permitted(this))
+                CarHotspotSettings.reportedOff(
+                    this,
+                    com.shilapi.xcertplay.network.CarHotspotStatus.isEnabled(this)
+                ) &&
+                !(CarHotspotSettings.enabled(this) && CarHotspotTethering.permitted(this))
 
     /**
      * Other head units: starting the hotspot needs only Android's "Modify system settings" access
      * (WRITE_SETTINGS), which the driver allows on the system screen. No ADB is involved.
      */
     private fun systemHotspotSettings(parent: LinearLayout) {
-        section(parent, getString(R.string.settings_car_hotspot_control), R.drawable.ic_dp_permissions) { card ->
-            toggle(card, getString(R.string.auto_car_hotspot_title),
-                getString(R.string.settings_auto_car_hotspot_system_description), CarHotspotSettings.enabled(this)) { enabled ->
+        section(
+            parent,
+            getString(R.string.settings_car_hotspot_control),
+            R.drawable.ic_dp_permissions
+        ) { card ->
+            toggle(
+                card,
+                getString(R.string.auto_car_hotspot_title),
+                getString(R.string.settings_auto_car_hotspot_system_description),
+                CarHotspotSettings.enabled(this)
+            ) { enabled ->
                 CarHotspotSettings.setEnabled(this, enabled)
                 if (!enabled) startupHotspotCancelled = true
                 else if (!CarHotspotTethering.permitted(this)) openWriteSettingsAccess()
             }
             val permitted = CarHotspotTethering.permitted(this)
-            card.addView(label(getString(if (permitted) R.string.settings_write_settings_granted
-                else R.string.settings_write_settings_missing), 14, if (permitted) READY else MUTED).apply {
-                setPadding(0, dp(6), 0, dp(4))
-            })
+            card.addView(
+                label(
+                    getString(
+                        if (permitted) R.string.settings_write_settings_granted
+                        else R.string.settings_write_settings_missing
+                    ), 14, if (permitted) READY else MUTED
+                ).apply {
+                    setPadding(0, dp(6), 0, dp(4))
+                })
             if (!permitted) {
-                card.addView(button(getString(R.string.settings_write_settings_allow), false) { openWriteSettingsAccess() },
-                    matchButton(8, 54))
+                card.addView(
+                    button(
+                        getString(R.string.settings_write_settings_allow),
+                        false
+                    ) { openWriteSettingsAccess() },
+                    matchButton(8, 54)
+                )
             }
         }
     }
@@ -3049,20 +4396,28 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         if (AirPlayPersistence.loadWirelessHotspotMode(this) != WirelessHotspotMode.MANUAL) return
         if (!CarHotspotSetup.isBydHeadUnit(this)) {
             if (CarHotspotTethering.appStartSupported()) {
-                Log.i("DiPlay-Hotspot", "BYD head unit not detected: hotspot control through system settings access")
+                Log.i(
+                    "DiPlay-Hotspot",
+                    "BYD head unit not detected: hotspot control through system settings access"
+                )
                 systemHotspotSettings(parent)
             } else {
-                Log.i("DiPlay-Hotspot", "settings hidden: BYD head unit not detected; Android ${Build.VERSION.SDK_INT} does not let an app start tethering")
+                Log.i(
+                    "DiPlay-Hotspot",
+                    "settings hidden: BYD head unit not detected; Android ${Build.VERSION.SDK_INT} does not let an app start tethering"
+                )
             }
             return
         }
         if (searchIndexSink != null) {
             // Index discoverable names without starting the asynchronous permission probe.
-            searchIndexSink?.addAll(listOf(
-                getString(R.string.byd_adb_features),
-                getString(R.string.auto_car_hotspot_title),
-                getString(R.string.btn_auto_apply_permissions),
-            ))
+            searchIndexSink?.addAll(
+                listOf(
+                    getString(R.string.byd_adb_features),
+                    getString(R.string.auto_car_hotspot_title),
+                    getString(R.string.btn_auto_apply_permissions),
+                )
+            )
             return
         }
         val controls = column().apply { visibility = View.GONE }
@@ -3072,7 +4427,15 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
             val access = runCatching { CarHotspotSetup.check(applicationContext) }
                 .onFailure { Log.w("DiPlay-Hotspot", "settings ADB check failed", it) }
                 .getOrDefault(LocalAdb.Access.UNREACHABLE)
-            Log.i("DiPlay-Hotspot", "settings eligibility: byd=true adb=$access visible=${CarHotspotSettings.visible(true, access)}")
+            Log.i(
+                "DiPlay-Hotspot",
+                "settings eligibility: byd=true adb=$access visible=${
+                    CarHotspotSettings.visible(
+                        true,
+                        access
+                    )
+                }"
+            )
             runOnUiThread {
                 if (bydAdbControls !== controls || isFinishing || isDestroyed) return@runOnUiThread
                 if (CarHotspotSettings.visible(true, access)) {
@@ -3087,15 +4450,21 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         controls.removeAllViews()
         adbSwitches.keys.retainAll(setOf(R.string.open_after_the_car_starts))
         adbStatus = null
-        controls.visibility = if (CarHotspotSettings.visible(true, access)) View.VISIBLE else View.GONE
+        controls.visibility =
+            if (CarHotspotSettings.visible(true, access)) View.VISIBLE else View.GONE
         if (controls.visibility == View.GONE) return
         if (AirPlayPersistence.loadWirelessHotspotMode(this) != WirelessHotspotMode.MANUAL) {
             controls.visibility = View.GONE
             return
         }
-        section(controls, getString(R.string.byd_adb_features), R.drawable.ic_dp_permissions) { card ->
+        section(
+            controls,
+            getString(R.string.byd_adb_features),
+            R.drawable.ic_dp_permissions
+        ) { card ->
             if (AirPlayPersistence.loadWirelessHotspotMode(this) == WirelessHotspotMode.MANUAL) {
-                adbToggle(card, R.string.auto_car_hotspot_title, R.string.auto_car_hotspot_description,
+                adbToggle(
+                    card, R.string.auto_car_hotspot_title, R.string.auto_car_hotspot_description,
                     read = { CarHotspotSettings.enabled(this) },
                     permissions = {
                         buildList {
@@ -3109,11 +4478,20 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                     if (!it) startupHotspotCancelled = true
                 }
             }
-            adbStatus = label(getString(if (access == LocalAdb.Access.READY)
-                R.string.adb_access_ready else R.string.adb_not_approved), 14, MUTED).also(card::addView)
+            adbStatus = label(
+                getString(
+                    if (access == LocalAdb.Access.READY)
+                        R.string.adb_access_ready else R.string.adb_not_approved
+                ), 14, MUTED
+            ).also(card::addView)
             val allReady = UsbPermissionSetup.snapshot(this).values.all { it }
             if (!allReady) {
-                card.addView(button(getString(R.string.btn_auto_apply_permissions), false) { autoApplyPermissions() }, matchButton(8, 54))
+                card.addView(
+                    button(
+                        getString(R.string.btn_auto_apply_permissions),
+                        false
+                    ) { autoApplyPermissions() }, matchButton(8, 54)
+                )
             } else {
                 card.addView(label(getString(R.string.btn_permissions_ready), 14, READY).apply {
                     setPadding(0, dp(6), 0, dp(4))
@@ -3122,11 +4500,19 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         }
     }
 
-    private fun adbToggle(parent: LinearLayout, title: Int, description: Int, read: () -> Boolean,
+    private fun adbToggle(
+        parent: LinearLayout,
+        title: Int,
+        description: Int,
+        read: () -> Boolean,
         needsAdb: () -> Boolean = { true },
-        permissions: () -> List<CarHotspotSetup.Permission> = { emptyList() }, save: (Boolean) -> Unit) {
-        val control = toggle(parent, getString(title), getString(description), read(),
-            enabled = !adbSwitchChangePending && !vehicleAdbWorkInProgress()) { enabled ->
+        permissions: () -> List<CarHotspotSetup.Permission> = { emptyList() },
+        save: (Boolean) -> Unit
+    ) {
+        val control = toggle(
+            parent, getString(title), getString(description), read(),
+            enabled = !adbSwitchChangePending && !vehicleAdbWorkInProgress()
+        ) { enabled ->
             if (updatingAdbSwitches || adbSwitchChangePending) return@toggle
             if (enabled && needsAdb()) requestAdbSwitchChange(permissions()) { save(true) }
             else save(enabled)
@@ -3134,7 +4520,10 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         adbSwitches[title] = control to read
     }
 
-    private fun requestAdbSwitchChange(permissions: List<CarHotspotSetup.Permission>, save: () -> Unit) {
+    private fun requestAdbSwitchChange(
+        permissions: List<CarHotspotSetup.Permission>,
+        save: () -> Unit
+    ) {
         if (adbSwitchChangePending || vehicleAdbWorkInProgress()) {
             updateAdbSwitches()
             return
@@ -3191,7 +4580,8 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         if (!startupHotspotEligible()) return
         val app = applicationContext
         Thread({
-            val result = CarHotspotTethering.enable(app,
+            val result = CarHotspotTethering.enable(
+                app,
                 isCancelled = { startupHotspotCancelled || !startupHotspotEligible() },
                 log = { Log.i("DiPlay-Hotspot", it) },
             )
@@ -3204,6 +4594,7 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
     }
 
     private var carHotspotConfigStatus: Int? = null
+
     // What the import last read from the car. Saving exactly these writes nothing new to the car, so
     // it gets no overwrite warning.
     private var importedCarHotspot: CarHotspotSavedCredentials? = null
@@ -3219,8 +4610,14 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
             render()
         }
         Thread({
-            val read = CarHotspotConfigRead.read(applicationContext, mayAsk = true, log = { Log.i("DiPlay-Hotspot", it) })
-            Log.i("DiPlay-Hotspot", "car hotspot config read: credentials=${read.credentials != null} reason=${read.reason}")
+            val read = CarHotspotConfigRead.read(
+                applicationContext,
+                mayAsk = true,
+                log = { Log.i("DiPlay-Hotspot", it) })
+            Log.i(
+                "DiPlay-Hotspot",
+                "car hotspot config read: credentials=${read.credentials != null} reason=${read.reason}"
+            )
             val saved = read.credentials
             if (saved != null) {
                 AirPlayPersistence.saveManualHotspotSsid(applicationContext, saved.ssid)
@@ -3244,17 +4641,20 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                         }
                         render()
                     }
+
                     else -> {
                         carHotspotConfigStatus = null
                         render()
                         AlertDialog.Builder(this)
                             .setTitle(getString(R.string.settings_car_hotspot_config_dialog_title))
-                            .setMessage(getString(
-                                // With nothing saved yet the write creates the details, so the warning
-                                // must say that instead of only announcing an overwrite.
-                                if (hasSavedHotspotDetails()) R.string.settings_car_hotspot_config_dialog_message
-                                else R.string.settings_car_hotspot_config_dialog_generate_message,
-                            ))
+                            .setMessage(
+                                getString(
+                                    // With nothing saved yet the write creates the details, so the warning
+                                    // must say that instead of only announcing an overwrite.
+                                    if (hasSavedHotspotDetails()) R.string.settings_car_hotspot_config_dialog_message
+                                    else R.string.settings_car_hotspot_config_dialog_generate_message,
+                                )
+                            )
                             .setPositiveButton(getString(R.string.settings_car_hotspot_config_dialog_confirm)) { _, _ -> writeCarHotspotConfigNow() }
                             .setNegativeButton(getString(R.string.cancel)) { _, _ ->
                                 CarHotspotSettings.setConfigWrite(this, false)
@@ -3282,7 +4682,8 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
     private fun writeCarHotspotConfigNow() {
         val credentials = launchHotspotCredentials()
         if (credentials == null) {
-            carHotspotConfigStatus = R.string.finish_setup_save_your_hotspot_details_to_use_this_mode
+            carHotspotConfigStatus =
+                R.string.finish_setup_save_your_hotspot_details_to_use_this_mode
             render()
             return
         }
@@ -3292,18 +4693,29 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                 access = runCatching { CarHotspotSetup.grant(applicationContext, emptyList()) }
                     .getOrDefault(LocalAdb.Access.UNREACHABLE)
             }
-            val outcome = if (access != LocalAdb.Access.READY) CarHotspotConfigWrite.WriteOutcome(CarHotspotConfigWrite.Result.ADB_UNAVAILABLE)
-            else CarHotspotConfigWrite.write(applicationContext, credentials, log = { Log.i("DiPlay-Hotspot", it) })
+            val outcome = if (access != LocalAdb.Access.READY) CarHotspotConfigWrite.WriteOutcome(
+                CarHotspotConfigWrite.Result.ADB_UNAVAILABLE
+            )
+            else CarHotspotConfigWrite.write(
+                applicationContext,
+                credentials,
+                log = { Log.i("DiPlay-Hotspot", it) })
             Log.i("DiPlay-Hotspot", "car hotspot config write: ${outcome.result}")
             runOnUiThread {
                 carHotspotConfigStatus = when (outcome.result) {
                     CarHotspotConfigWrite.Result.WRITTEN -> {
                         // The car may have kept its own SSID; DiPlay must offer the iPhone the name
                         // that is actually broadcast.
-                        outcome.ssid?.let { AirPlayPersistence.saveManualHotspotSsid(applicationContext, it) }
+                        outcome.ssid?.let {
+                            AirPlayPersistence.saveManualHotspotSsid(
+                                applicationContext,
+                                it
+                            )
+                        }
                         toast(getString(R.string.settings_car_hotspot_config_effect))
                         R.string.settings_car_hotspot_config_written
                     }
+
                     CarHotspotConfigWrite.Result.SKIPPED -> R.string.settings_car_hotspot_config_wpa3
                     CarHotspotConfigWrite.Result.OPEN_REJECTED -> R.string.settings_car_hotspot_config_open
                     CarHotspotConfigWrite.Result.ADB_UNAVAILABLE -> when (access) {
@@ -3311,6 +4723,7 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                         LocalAdb.Access.UNSUPPORTED -> R.string.adb_pairing_only
                         else -> adbOffText()
                     }
+
                     else -> R.string.settings_car_hotspot_config_failed
                 }
                 render()
@@ -3328,28 +4741,44 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
             AirPlayPersistence.saveManualHotspotPassphrase(this, generated.passphrase)
             AirPlayPersistence.saveManualHotspotSecurity(this, ManualHotspotSecurity.WPA2)
             Log.i("DiPlay-Hotspot", "provisioned a generated hotspot")
-            return HotspotCredentials(generated.ssid, generated.passphrase,
-                ManualHotspotSecurity.WPA2, AirPlayPersistence.loadManualHotspotBand(this))
+            return HotspotCredentials(
+                generated.ssid, generated.passphrase,
+                ManualHotspotSecurity.WPA2, AirPlayPersistence.loadManualHotspotBand(this)
+            )
         }
         if (ManualHotspotValidation.error(ssid, passphrase) != null) return null
-        return HotspotCredentials(ssid, passphrase,
-            AirPlayPersistence.loadManualHotspotSecurity(this), AirPlayPersistence.loadManualHotspotBand(this))
+        return HotspotCredentials(
+            ssid,
+            passphrase,
+            AirPlayPersistence.loadManualHotspotSecurity(this),
+            AirPlayPersistence.loadManualHotspotBand(this)
+        )
     }
 
     private fun startupHotspotEligible(): Boolean =
-        CarHotspotSetup.shouldStartOnLaunch(applicationContext, CarPlayBackgroundSession.hasSession())
+        CarHotspotSetup.shouldStartOnLaunch(
+            applicationContext,
+            CarPlayBackgroundSession.hasSession()
+        )
 
-    private fun hotspotResultText(result: CarHotspotTethering.Result): String = getString(when (result) {
-        CarHotspotTethering.Result.READY -> R.string.hotspot_control_on
-        CarHotspotTethering.Result.PERMISSION_REQUIRED -> R.string.hotspot_control_missing
-        CarHotspotTethering.Result.UNSUPPORTED -> R.string.hotspot_control_unsupported
-        CarHotspotTethering.Result.TIMED_OUT -> R.string.hotspot_control_timeout
-        else -> R.string.hotspot_control_failed
-    })
+    private fun hotspotResultText(result: CarHotspotTethering.Result): String = getString(
+        when (result) {
+            CarHotspotTethering.Result.READY -> R.string.hotspot_control_on
+            CarHotspotTethering.Result.PERMISSION_REQUIRED -> R.string.hotspot_control_missing
+            CarHotspotTethering.Result.UNSUPPORTED -> R.string.hotspot_control_unsupported
+            CarHotspotTethering.Result.TIMED_OUT -> R.string.hotspot_control_timeout
+            else -> R.string.hotspot_control_failed
+        }
+    )
 
     private fun carHotspotOffDialog() {
         appDialogBuilder().setTitle(getString(R.string.car_hotspot_is_off))
-            .setMessage(getString(R.string.msg_car_hotspot_connect, AirPlayPersistence.loadManualHotspotSsid(this)))
+            .setMessage(
+                getString(
+                    R.string.msg_car_hotspot_connect,
+                    AirPlayPersistence.loadManualHotspotSsid(this)
+                )
+            )
             .setPositiveButton(getString(R.string.open_car_settings)) { _, _ -> openCarWifiSettings() }
             .setNeutralButton(getString(R.string.connect)) { _, _ ->
                 // The driver sees the hotspot on: trust that over Android's report, or this dialog would
@@ -3376,7 +4805,8 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
             runOnUiThread {
                 if (isFinishing || isDestroyed) return@runOnUiThread
                 dialog.dismiss()
-                val text = result?.lines?.joinToString("\n")?.let { getString(R.string.boot_start_repair_result, it) }
+                val text = result?.lines?.joinToString("\n")
+                    ?.let { getString(R.string.boot_start_repair_result, it) }
                     ?: getString(R.string.adb_check_failed)
                 appDialogBuilder()
                     .setTitle(getString(R.string.boot_start_repair))
@@ -3411,7 +4841,10 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         val info = resolved?.activityInfo ?: return false
         // The decoy is the only occupant of the package's "unsupport" package; BYD's real screens live
         // beside it, so the package name alone would not identify one.
-        return info.packageName == BYD_SETTINGS_PACKAGE && info.name.contains("unsupport", ignoreCase = true)
+        return info.packageName == BYD_SETTINGS_PACKAGE && info.name.contains(
+            "unsupport",
+            ignoreCase = true
+        )
     }
 
     /** Opens a BYD screen by explicit component, which intent-filter matching cannot redirect. */
@@ -3460,7 +4893,11 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
 
     private fun openCarClientWifiSettings() {
         val wifi = Intent(Settings.ACTION_WIFI_SETTINGS)
-        if (packageManager.resolveActivity(wifi, 0)?.activityInfo?.packageName == "com.byd.carsettings") {
+        if (packageManager.resolveActivity(
+                wifi,
+                0
+            )?.activityInfo?.packageName == "com.byd.carsettings"
+        ) {
             runCatching { startActivity(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)) }
         }
         openSystem(wifi)
@@ -3482,17 +4919,25 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         if (connectNow) connect(AirPlayPersistence.loadWirelessEnabled(this))
     }
 
-    private fun dilinkLabel(generation: DiLinkGeneration) = getString(when (generation) {
-        DiLinkGeneration.DILINK_3 -> R.string.dilink_3
-        DiLinkGeneration.DILINK_4 -> R.string.dilink_4
-        DiLinkGeneration.DILINK_5 -> R.string.dilink_5
-        DiLinkGeneration.UNKNOWN -> R.string.dilink_not_sure
-    })
+    private fun dilinkLabel(generation: DiLinkGeneration) = getString(
+        when (generation) {
+            DiLinkGeneration.DILINK_3 -> R.string.dilink_3
+            DiLinkGeneration.DILINK_4 -> R.string.dilink_4
+            DiLinkGeneration.DILINK_5 -> R.string.dilink_5
+            DiLinkGeneration.UNKNOWN -> R.string.dilink_not_sure
+        }
+    )
 
     private fun setupGuide(content: LinearLayout) {
         val step = setupStep.coerceIn(SetupGuide.STEP_CAR, SetupGuide.STEP_DONE)
-        content.addView(label(getString(R.string.setup_step_of, step + 1, SetupGuide.STEP_COUNT), 13, ACCENT, true)
-            .apply { letterSpacing = .12f })
+        content.addView(
+            label(
+                getString(R.string.setup_step_of, step + 1, SetupGuide.STEP_COUNT),
+                13,
+                ACCENT,
+                true
+            )
+                .apply { letterSpacing = .12f })
         val progress = row().apply { setPadding(0, dp(10), 0, dp(20)) }
         repeat(SetupGuide.STEP_COUNT) { index ->
             progress.addView(View(this).apply {
@@ -3511,16 +4956,23 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         }
         if (step == SetupGuide.STEP_DONE) return
         val footer = row().apply { gravity = Gravity.CENTER_VERTICAL; setPadding(0, dp(6), 0, 0) }
-        footer.addView(button(getString(R.string.setup_skip), false) { closeSetupGuide() },
-            LinearLayout.LayoutParams(0, dp(60), 1f))
+        footer.addView(
+            button(getString(R.string.setup_skip), false) { closeSetupGuide() },
+            LinearLayout.LayoutParams(0, dp(60), 1f)
+        )
         footer.addView(space(16), LinearLayout.LayoutParams(dp(16), 1))
-        footer.addView(button(getString(R.string.setup_next), true) {
-            if (step == SetupGuide.STEP_CAR && SetupGuide.applyFirstSetupDefaults(this,
-                    DiLinkGeneration.confirmed(this) ?: DiLinkGeneration.detect().generation,
-                    phoneChosen = DiPlayPreferences.phoneAddress(this) != null)) markReconnectNeeded()
-            setupStep = step + 1; render()
-        },
-            LinearLayout.LayoutParams(0, dp(60), 1f))
+        footer.addView(
+            button(getString(R.string.setup_next), true) {
+                if (step == SetupGuide.STEP_CAR && SetupGuide.applyFirstSetupDefaults(
+                        this,
+                        DiLinkGeneration.confirmed(this) ?: DiLinkGeneration.detect().generation,
+                        phoneChosen = DiPlayPreferences.phoneAddress(this) != null
+                    )
+                ) markReconnectNeeded()
+                setupStep = step + 1; render()
+            },
+            LinearLayout.LayoutParams(0, dp(60), 1f)
+        )
         content.addView(footer)
     }
 
@@ -3532,36 +4984,63 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
     private fun setupCarStep(content: LinearLayout) {
         val detection = DiLinkGeneration.detect()
         val selected = DiLinkGeneration.confirmed(this) ?: detection.generation
-        setupTitle(content, R.string.setup_car_title, when (detection.source) {
-            DiLinkGeneration.Source.SYSTEM_VERSION -> getString(R.string.setup_car_detected, dilinkLabel(detection.generation))
-            DiLinkGeneration.Source.LIKELY -> getString(R.string.setup_car_likely, dilinkLabel(detection.generation))
-            DiLinkGeneration.Source.NONE -> getString(R.string.setup_car_unknown)
-        })
+        setupTitle(
+            content, R.string.setup_car_title, when (detection.source) {
+                DiLinkGeneration.Source.SYSTEM_VERSION -> getString(
+                    R.string.setup_car_detected,
+                    dilinkLabel(detection.generation)
+                )
+
+                DiLinkGeneration.Source.LIKELY -> getString(
+                    R.string.setup_car_likely,
+                    dilinkLabel(detection.generation)
+                )
+
+                DiLinkGeneration.Source.NONE -> getString(R.string.setup_car_unknown)
+            }
+        )
         val card = card()
         card.addView(label(getString(R.string.setup_car_choose), 22, TEXT, true))
         val wide = resources.configuration.screenWidthDp >= 850
         val choices = if (wide) row() else column()
         DiLinkGeneration.entries.forEachIndexed { index, generation ->
             val chosen = generation == selected
-            choices.addView(button("${if (chosen) "✓  " else ""}${dilinkLabel(generation)}", chosen) {
-                DiLinkGeneration.save(this, generation)
-                render()
-            }, if (wide) LinearLayout.LayoutParams(0, dp(60), 1f).apply {
-                topMargin = dp(12); if (index > 0) marginStart = dp(12)
-            } else matchButton(12, 60))
+            choices.addView(
+                button(
+                    "${if (chosen) "✓  " else ""}${dilinkLabel(generation)}",
+                    chosen
+                ) {
+                    DiLinkGeneration.save(this, generation)
+                    render()
+                }, if (wide) LinearLayout.LayoutParams(0, dp(60), 1f).apply {
+                    topMargin = dp(12); if (index > 0) marginStart = dp(12)
+                } else matchButton(12, 60))
         }
         card.addView(choices)
         detection.evidence?.let {
-            card.addView(label(getString(R.string.setup_car_evidence, it), 13, MUTED).apply { setPadding(0, dp(16), 0, 0) })
+            card.addView(
+                label(
+                    getString(R.string.setup_car_evidence, it),
+                    13,
+                    MUTED
+                ).apply { setPadding(0, dp(16), 0, 0) })
         }
-        content.addView(card, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(SETTINGS_BLOCK_GAP_DP) })
+        content.addView(
+            card,
+            LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(SETTINGS_BLOCK_GAP_DP) })
     }
 
     private fun setupConnectionStep(content: LinearLayout) {
-        setupTitle(content, R.string.setup_connection_title, getString(R.string.setup_connection_description))
+        setupTitle(
+            content,
+            R.string.setup_connection_title,
+            getString(R.string.setup_connection_description)
+        )
         val card = card()
         wirelessLinkControls(card)
-        content.addView(card, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(SETTINGS_BLOCK_GAP_DP) })
+        content.addView(
+            card,
+            LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(SETTINGS_BLOCK_GAP_DP) })
     }
 
     /** "Choose iPhone · <name>" once an iPhone is chosen. Before that there is no name to show, only "Choose iPhone". */
@@ -3570,18 +5049,35 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         else "${getString(R.string.choose_iphone_prefix)}${DiPlayPreferences.phoneName(this)}"
 
     private fun setupIphoneStep(content: LinearLayout) {
-        setupTitle(content, R.string.setup_iphone_title, getString(R.string.keep_bluetooth_and_wi_fi_on_your_iphone_pair_with_the_car))
+        setupTitle(
+            content,
+            R.string.setup_iphone_title,
+            getString(R.string.keep_bluetooth_and_wi_fi_on_your_iphone_pair_with_the_car)
+        )
         val card = card()
         val chosen = DiPlayPreferences.phoneAddress(this) != null
-        card.addView(label(if (chosen) DiPlayPreferences.phoneName(this) else getString(R.string.setup_iphone_none), 22,
-            if (chosen) READY else TEXT, true))
+        card.addView(
+            label(
+                if (chosen) DiPlayPreferences.phoneName(this) else getString(R.string.setup_iphone_none),
+                22,
+                if (chosen) READY else TEXT,
+                true
+            )
+        )
         card.addView(button(chooseIphoneTitle(), !chosen) {
             choosePhone()
         }, matchButton(16, 60))
         card.addView(button(getString(R.string.review_app_permissions), false) {
-            openSystem(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")))
+            openSystem(
+                Intent(
+                    Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                    Uri.parse("package:$packageName")
+                )
+            )
         }, matchButton(12, 60))
-        content.addView(card, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(SETTINGS_BLOCK_GAP_DP) })
+        content.addView(
+            card,
+            LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(SETTINGS_BLOCK_GAP_DP) })
     }
 
     /** The warning and the button that turn both DiLink 4 cluster routes off (saving the ADB route clears both). */
@@ -3598,75 +5094,125 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
     private fun setupFeaturesStep(content: LinearLayout) {
         val generation = DiLinkGeneration.current(this)
         // "Suggested for Not sure" names no car; most head units that are not BYD's land here.
-        setupTitle(content, R.string.setup_features_title,
+        setupTitle(
+            content, R.string.setup_features_title,
             if (generation == DiLinkGeneration.UNKNOWN) getString(R.string.setup_features_description_unknown)
-            else getString(R.string.setup_features_description, dilinkLabel(generation)))
-        if (SetupGuide.hasConflictingClusterRoute(generation, AirPlayPersistence.loadDiLink4ClusterRouteEnabled(this))) {
+            else getString(R.string.setup_features_description, dilinkLabel(generation))
+        )
+        if (SetupGuide.hasConflictingClusterRoute(
+                generation,
+                AirPlayPersistence.loadDiLink4ClusterRouteEnabled(this)
+            )
+        ) {
             val warning = card()
             clusterRouteConflict(warning)
-            content.addView(warning, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(SETTINGS_BLOCK_GAP_DP) })
+            content.addView(
+                warning,
+                LinearLayout.LayoutParams(-1, -2)
+                    .apply { bottomMargin = dp(SETTINGS_BLOCK_GAP_DP) })
         }
         val card = card()
         SetupGuide.features(generation).forEach { entry ->
             val before = card.childCount
             when (entry.feature) {
-                SetupGuide.Feature.AUTO_CONNECT -> toggle(card, getString(R.string.connect_when_diplay_opens),
-                    getString(R.string.default_connection_description), DiPlayPreferences.autoConnect(this)) {
+                SetupGuide.Feature.AUTO_CONNECT -> toggle(
+                    card,
+                    getString(R.string.connect_when_diplay_opens),
+                    getString(R.string.default_connection_description),
+                    DiPlayPreferences.autoConnect(this)
+                ) {
                     DiPlayPreferences.saveAutoConnect(this, it)
                 }
-                SetupGuide.Feature.LOCATION -> toggle(card, getString(R.string.report_location_to_iphone),
+
+                SetupGuide.Feature.LOCATION -> toggle(
+                    card,
+                    getString(R.string.report_location_to_iphone),
                     getString(R.string.sends_precise_android_location_as_carplay_gps_data_when_th),
-                    AirPlayPersistence.loadLocationReportingEnabled(this), save = ::onLocationReportingChanged)
-                SetupGuide.Feature.CLUSTER_MAP -> reconnectingToggle(card,
+                    AirPlayPersistence.loadLocationReportingEnabled(this),
+                    save = ::onLocationReportingChanged
+                )
+
+                SetupGuide.Feature.CLUSTER_MAP -> reconnectingToggle(
+                    card,
                     getString(R.string.carplay_map_on_instrument_cluster_experimental),
                     getString(R.string.shows_the_iphone_s_cluster_map_on_the_instrument_cluster_c),
-                    AirPlayPersistence.loadClusterMapEnabled(this)) {
+                    AirPlayPersistence.loadClusterMapEnabled(this)
+                ) {
                     AirPlayPersistence.saveClusterMapEnabled(this, it)
                     render()
                 }
-                SetupGuide.Feature.DILINK4_ADB_CLUSTER -> reconnectingToggle(card,
-                    getString(R.string.adb_cluster_activity_mode), getString(R.string.adb_cluster_activity_description),
-                    AirPlayPersistence.loadAdbClusterEnabled(this)) {
+
+                SetupGuide.Feature.DILINK4_ADB_CLUSTER -> reconnectingToggle(
+                    card,
+                    getString(R.string.adb_cluster_activity_mode),
+                    getString(R.string.adb_cluster_activity_description),
+                    AirPlayPersistence.loadAdbClusterEnabled(this)
+                ) {
                     AirPlayPersistence.saveAdbClusterEnabled(this, it)
                     ClusterActivityOutput.stopForSettings()
                     render()
                 }
+
                 SetupGuide.Feature.BYD_NAVIGATION -> if (BydOutputSettings.available(this)) {
-                    toggle(card, getString(R.string.navigation_on_hud_and_instrument_cluster),
+                    toggle(
+                        card, getString(R.string.navigation_on_hud_and_instrument_cluster),
                         getString(R.string.show_phone_navigation_arrows_distance_and_street_names_on),
-                        BydOutputSettings.enabled(this)) { BydOutputSettings.setEnabled(this, it) }
+                        BydOutputSettings.enabled(this)
+                    ) { BydOutputSettings.setEnabled(this, it) }
                 }
-                SetupGuide.Feature.CALLS_ON_DASHBOARD -> toggle(card, getString(R.string.carplay_calls_on_dashboard),
+
+                SetupGuide.Feature.CALLS_ON_DASHBOARD -> toggle(
+                    card, getString(R.string.carplay_calls_on_dashboard),
                     getString(R.string.carplay_calls_on_dashboard_description),
-                    BydOutputSettings.carPlayCalls(this), enabled = !adbSwitchChangePending) { applyCarPlayCalls(it) }
-                SetupGuide.Feature.CALL_KEYS -> toggle(card, getString(R.string.carplay_call_controls_experimental),
+                    BydOutputSettings.carPlayCalls(this), enabled = !adbSwitchChangePending
+                ) { applyCarPlayCalls(it) }
+
+                SetupGuide.Feature.CALL_KEYS -> toggle(
+                    card, getString(R.string.carplay_call_controls_experimental),
                     getString(R.string.carplay_call_controls_experimental_description),
-                    BydOutputSettings.carPlayCallControls(this)) { applyCallKeys(it) }
+                    BydOutputSettings.carPlayCallControls(this)
+                ) { applyCallKeys(it) }
             }
             if (card.childCount > before) card.addView(setupBadges(entry))
         }
-        content.addView(card, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(SETTINGS_BLOCK_GAP_DP) })
+        content.addView(
+            card,
+            LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(SETTINGS_BLOCK_GAP_DP) })
     }
 
     private fun setupBadges(entry: SetupGuide.Entry): LinearLayout = row().apply {
         setPadding(0, dp(2), 0, dp(14))
         fun badge(text: String, color: Int) = label(text, 12, color, true).apply {
             background = GradientDrawable().apply {
-                setColor(Color.TRANSPARENT); cornerRadius = dp(10).toFloat(); setStroke(dp(1), color)
+                setColor(Color.TRANSPARENT); cornerRadius = dp(10).toFloat(); setStroke(
+                dp(1),
+                color
+            )
             }
             setPadding(dp(10), dp(3), dp(10), dp(3))
         }
+
         val tested = entry.status == SetupGuide.Status.TESTED
-        addView(badge(getString(if (tested) R.string.setup_badge_tested else R.string.setup_badge_experimental),
-            if (tested) READY else WARNING), LinearLayout.LayoutParams(-2, -2))
-        if (entry.needsAdb) addView(badge(getString(R.string.setup_badge_adb), ACCENT),
+        addView(
+            badge(
+                getString(if (tested) R.string.setup_badge_tested else R.string.setup_badge_experimental),
+                if (tested) READY else WARNING
+            ), LinearLayout.LayoutParams(-2, -2)
+        )
+        if (entry.needsAdb) addView(
+            badge(getString(R.string.setup_badge_adb), ACCENT),
             LinearLayout.LayoutParams(-2, -2).apply { marginStart = dp(8) })
     }
 
     private fun setupDoneStep(content: LinearLayout) {
         setupTitle(content, R.string.setup_done_title, getString(R.string.setup_done_description))
         val card = card()
-        card.addView(button(getString(R.string.connect_phone), true) { closeSetupGuide(connectNow = true) }, matchButton(0, 60))
+        card.addView(
+            button(
+                getString(R.string.connect_phone),
+                true
+            ) { closeSetupGuide(connectNow = true) }, matchButton(0, 60)
+        )
         card.addView(button(getString(R.string.settings), false) {
             SetupGuide.markSeen(this)
             setupFromSettings = false
@@ -3674,35 +5220,88 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
             page = "settings"
             render()
         }, matchButton(12, 60))
-        card.addView(button(getString(R.string.done), false) { closeSetupGuide() }, matchButton(12, 60))
-        content.addView(card, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(SETTINGS_BLOCK_GAP_DP) })
+        card.addView(
+            button(getString(R.string.done), false) { closeSetupGuide() },
+            matchButton(12, 60)
+        )
+        content.addView(
+            card,
+            LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(SETTINGS_BLOCK_GAP_DP) })
     }
 
     private fun connectionSetup(content: LinearLayout) {
         content.addView(label(getString(R.string.connection_setup), 34, TEXT, true))
-        content.addView(label(getString(R.string.set_up_once_your_details_stay_saved_for_the_next_drive_cha), 17, MUTED).apply { setPadding(0, dp(8), 0, dp(24)) })
-        section(content, getString(R.string.s_1_choose_your_connection)) { card -> wirelessLinkControls(card) }
+        content.addView(
+            label(
+                getString(R.string.set_up_once_your_details_stay_saved_for_the_next_drive_cha),
+                17,
+                MUTED
+            ).apply { setPadding(0, dp(8), 0, dp(24)) })
+        section(
+            content,
+            getString(R.string.s_1_choose_your_connection)
+        ) { card -> wirelessLinkControls(card) }
         section(content, getString(R.string.s_2_pair_your_iphone)) { card ->
-            card.addView(label(getString(R.string.keep_bluetooth_and_wi_fi_on_your_iphone_pair_with_the_car), 16, MUTED))
+            card.addView(
+                label(
+                    getString(R.string.keep_bluetooth_and_wi_fi_on_your_iphone_pair_with_the_car),
+                    16,
+                    MUTED
+                )
+            )
             card.addView(button(chooseIphoneTitle(), false) { choosePhone() }, matchButton(12, 60))
             card.addView(button(getString(R.string.review_app_permissions), false) {
-                openSystem(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")))
+                openSystem(
+                    Intent(
+                        Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                        Uri.parse("package:$packageName")
+                    )
+                )
             }, matchButton(12, 60))
         }
         section(content, getString(R.string.s_3_connect)) { card ->
-            card.addView(label(getString(R.string.return_from_car_settings_to_diplay_then_connect_accept_the), 16, MUTED))
-            card.addView(button(getString(R.string.connect_phone), true) { connect(true) }, matchButton(12, 60))
+            card.addView(
+                label(
+                    getString(R.string.return_from_car_settings_to_diplay_then_connect_accept_the),
+                    16,
+                    MUTED
+                )
+            )
+            card.addView(
+                button(getString(R.string.connect_phone), true) { connect(true) },
+                matchButton(12, 60)
+            )
         }
         section(content, getString(R.string.prefer_a_cable)) { card ->
-            card.addView(label(getString(R.string.use_a_usb_data_cable_and_the_car_s_usb_data_port_unlock_yo), 16, MUTED))
-            card.addView(button(getString(R.string.connect_with_usb), false) { connect(false) }, matchButton(12, 60))
+            card.addView(
+                label(
+                    getString(R.string.use_a_usb_data_cable_and_the_car_s_usb_data_port_unlock_yo),
+                    16,
+                    MUTED
+                )
+            )
+            card.addView(
+                button(getString(R.string.connect_with_usb), false) { connect(false) },
+                matchButton(12, 60)
+            )
         }
     }
 
     private fun wirelessLinkControls(parent: LinearLayout) {
-        val mode = if (pendingCarHotspotSetup) WirelessHotspotMode.MANUAL else AirPlayPersistence.loadWirelessHotspotMode(this)
-        val modes = listOf(WirelessHotspotMode.MANUAL, WirelessHotspotMode.WIFI_P2P, WirelessHotspotMode.EXISTING_WIFI)
-        val titles = listOf(getString(R.string.settings_built_in_car_hotspot_recommended), getString(R.string.wifi_direct), getString(R.string.existing_wifi_title))
+        val mode =
+            if (pendingCarHotspotSetup) WirelessHotspotMode.MANUAL else AirPlayPersistence.loadWirelessHotspotMode(
+                this
+            )
+        val modes = listOf(
+            WirelessHotspotMode.MANUAL,
+            WirelessHotspotMode.WIFI_P2P,
+            WirelessHotspotMode.EXISTING_WIFI
+        )
+        val titles = listOf(
+            getString(R.string.settings_built_in_car_hotspot_recommended),
+            getString(R.string.wifi_direct),
+            getString(R.string.existing_wifi_title)
+        )
         val descriptions = listOf(
             getString(R.string.hotspot_mode_manual_desc),
             getString(R.string.hotspot_mode_p2p_desc),
@@ -3716,73 +5315,133 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
             choices.addView(option, if (wide) LinearLayout.LayoutParams(0, -2, 1f).apply {
                 if (index > 0) marginStart = dp(16)
             } else LinearLayout.LayoutParams(-1, -2))
-            option.addView(button("${if (mode == candidate) "✓  " else ""}${titles[index]}", mode == candidate) {
-                if (candidate == WirelessHotspotMode.MANUAL) {
-                    pendingCarHotspotSetup = true
-                    render()
-                } else if (candidate == WirelessHotspotMode.EXISTING_WIFI) {
-                    askHotspotCredentials(existingWifi = true) { ssid, password, _, interfaceName ->
-                        AirPlayPersistence.saveExistingWifiCredentials(this, ssid, password)
-                        AirPlayPersistence.saveExistingWifiInterface(this, interfaceName)
+            option.addView(
+                button(
+                    "${if (mode == candidate) "✓  " else ""}${titles[index]}",
+                    mode == candidate
+                ) {
+                    if (candidate == WirelessHotspotMode.MANUAL) {
+                        pendingCarHotspotSetup = true
+                        render()
+                    } else if (candidate == WirelessHotspotMode.EXISTING_WIFI) {
+                        askHotspotCredentials(existingWifi = true) { ssid, password, _, interfaceName ->
+                            AirPlayPersistence.saveExistingWifiCredentials(this, ssid, password)
+                            AirPlayPersistence.saveExistingWifiInterface(this, interfaceName)
+                            pendingCarHotspotSetup = false
+                            applyWirelessLink(candidate)
+                        }
+                    } else {
                         pendingCarHotspotSetup = false
                         applyWirelessLink(candidate)
                     }
-                } else {
-                    pendingCarHotspotSetup = false
-                    applyWirelessLink(candidate)
-                }
-            }, matchButton(12, 60))
-            option.addView(label(descriptions[index], 15, MUTED).apply { setPadding(0, dp(6), 0, dp(12)) })
+                }, matchButton(12, 60)
+            )
+            option.addView(label(descriptions[index], 15, MUTED).apply {
+                setPadding(
+                    0,
+                    dp(6),
+                    0,
+                    dp(12)
+                )
+            })
         }
         if (mode == WirelessHotspotMode.MANUAL) {
             parent.addView(label(getString(R.string.hotspot_setup), 22, TEXT, true))
-            parent.addView(label(getString(R.string.s_1_open_car_hotspot_settings_turn_the_hotspot_on_and_sele), 16, MUTED).apply { setPadding(0, dp(8), 0, dp(12)) })
-            parent.addView(button(getString(R.string.open_car_hotspot_settings), false) { openCarWifiSettings() }, matchButton(0, 60))
+            parent.addView(
+                label(
+                    getString(R.string.s_1_open_car_hotspot_settings_turn_the_hotspot_on_and_sele),
+                    16,
+                    MUTED
+                ).apply { setPadding(0, dp(8), 0, dp(12)) })
+            parent.addView(
+                button(
+                    getString(R.string.open_car_hotspot_settings),
+                    false
+                ) { openCarWifiSettings() }, matchButton(0, 60)
+            )
             // Before anything is saved there is no hotspot to edit and no name to show after the dot.
             val detailsMissing = carHotspotDetailsMissing()
-            parent.addView(button(if (detailsMissing) getString(R.string.save_hotspot_details_and_use_this_mode) else "${getString(R.string.edit_saved_hotspot_prefix)}${storedSsid()}", false) {
-                askHotspotCredentials { ssid, password, security, interfaceName ->
-                    saveHotspotCredentials(ssid, password, security, interfaceName)
-                    pendingCarHotspotSetup = false
-                    applyWirelessLink(WirelessHotspotMode.MANUAL)
-                }
-            }, matchButton(12, 60))
-            parent.addView(label(if (detailsMissing) getString(R.string.finish_setup_save_your_hotspot_details_to_use_this_mode) else if (carHotspotOff()) getString(R.string.hotspot_details_off) else getString(R.string.hotspot_details_saved), 15, if (carHotspotOff()) WARNING else MUTED).apply { setPadding(0, dp(12), 0, 0) })
+            parent.addView(
+                button(
+                    if (detailsMissing) getString(R.string.save_hotspot_details_and_use_this_mode) else "${
+                        getString(
+                            R.string.edit_saved_hotspot_prefix
+                        )
+                    }${storedSsid()}", false
+                ) {
+                    askHotspotCredentials { ssid, password, security, interfaceName ->
+                        saveHotspotCredentials(ssid, password, security, interfaceName)
+                        pendingCarHotspotSetup = false
+                        applyWirelessLink(WirelessHotspotMode.MANUAL)
+                    }
+                }, matchButton(12, 60)
+            )
+            parent.addView(
+                label(
+                    if (detailsMissing) getString(R.string.finish_setup_save_your_hotspot_details_to_use_this_mode) else if (carHotspotOff()) getString(
+                        R.string.hotspot_details_off
+                    ) else getString(R.string.hotspot_details_saved),
+                    15,
+                    if (carHotspotOff()) WARNING else MUTED
+                ).apply { setPadding(0, dp(12), 0, 0) })
             if (CarHotspotConfigWrite.supported()) {
                 searchIndexSink?.add(getString(R.string.settings_car_hotspot_config_title))
-                parent.addView(SettingsWidgets.createSwitchRow(
-                    context = this,
-                    label = getString(R.string.settings_car_hotspot_config_title),
-                    description = getString(R.string.settings_car_hotspot_config_description),
-                    labelSizeSp = 22f,
-                    checked = CarHotspotSettings.configWrite(this), theme = SettingsTheme.card(palette),
-                    contentDescription = getString(R.string.settings_car_hotspot_config_title),
-                    onChanged = { enabled ->
-                        if (!enabled) {
-                            CarHotspotSettings.setConfigWrite(this, false)
-                            carHotspotConfigStatus = null
-                            render()
-                            return@createSwitchRow
-                        }
-                        CarHotspotSettings.setConfigWrite(this@DiPlayActivity, true)
-                        importCarHotspotConfig()
-                    }).rowView)
+                parent.addView(
+                    SettingsWidgets.createSwitchRow(
+                        context = this,
+                        label = getString(R.string.settings_car_hotspot_config_title),
+                        description = getString(R.string.settings_car_hotspot_config_description),
+                        labelSizeSp = 22f,
+                        checked = CarHotspotSettings.configWrite(this),
+                        theme = SettingsTheme.card(palette),
+                        contentDescription = getString(R.string.settings_car_hotspot_config_title),
+                        onChanged = { enabled ->
+                            if (!enabled) {
+                                CarHotspotSettings.setConfigWrite(this, false)
+                                carHotspotConfigStatus = null
+                                render()
+                                return@createSwitchRow
+                            }
+                            CarHotspotSettings.setConfigWrite(this@DiPlayActivity, true)
+                            importCarHotspotConfig()
+                        }).rowView
+                )
                 carHotspotConfigStatus?.let { status ->
-                    parent.addView(label(getString(status), 15, MUTED).apply { setPadding(0, dp(10), 0, 0) })
+                    parent.addView(label(getString(status), 15, MUTED).apply {
+                        setPadding(
+                            0,
+                            dp(10),
+                            0,
+                            0
+                        )
+                    })
                 }
             } else {
-                parent.addView(label(getString(R.string.settings_car_hotspot_config_unsupported), 15, MUTED).apply {
-                    setPadding(0, dp(12), 0, 0)
-                })
+                parent.addView(
+                    label(
+                        getString(R.string.settings_car_hotspot_config_unsupported),
+                        15,
+                        MUTED
+                    ).apply {
+                        setPadding(0, dp(12), 0, 0)
+                    })
             }
-            val join = hotspotJoinControls ?: HotspotJoinControls(this,
-                { CarPlayBackgroundSession.hasSession() }, beforeAction = { startupHotspotCancelled = true },
-                labelFactory = { label(it, 15, MUTED) }, buttonFactory = { title, click -> button(title, false, click) })
+            val join = hotspotJoinControls ?: HotspotJoinControls(
+                this,
+                { CarPlayBackgroundSession.hasSession() },
+                beforeAction = { startupHotspotCancelled = true },
+                labelFactory = { label(it, 15, MUTED) },
+                buttonFactory = { title, click -> button(title, false, click) })
                 .also { hotspotJoinControls = it }
             parent.addView(join.build())
         } else if (mode == WirelessHotspotMode.EXISTING_WIFI) {
             parent.addView(label(getString(R.string.existing_wifi_instructions), 16, MUTED))
-            parent.addView(button(getString(R.string.open_car_wi_fi_settings), false) { openCarClientWifiSettings() }, matchButton(12, 60))
+            parent.addView(
+                button(
+                    getString(R.string.open_car_wi_fi_settings),
+                    false
+                ) { openCarClientWifiSettings() }, matchButton(12, 60)
+            )
             parent.addView(button(getString(R.string.existing_wifi_details), false) {
                 askHotspotCredentials(existingWifi = true) { ssid, password, _, interfaceName ->
                     AirPlayPersistence.saveExistingWifiCredentials(this, ssid, password)
@@ -3791,41 +5450,63 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                 }
             }, matchButton(12, 60))
         } else if (mode == WirelessHotspotMode.WIFI_P2P) {
-            parent.addView(label(getString(R.string.turn_the_car_s_wi_fi_switch_on_allow_location_nearby_devic), 16, MUTED))
+            parent.addView(
+                label(
+                    getString(R.string.turn_the_car_s_wi_fi_switch_on_allow_location_nearby_devic),
+                    16,
+                    MUTED
+                )
+            )
             wifiDirectChannelControl(parent)
             // #755: the pause also stops the car joining a known network, such as the phone's hotspot, by itself.
-            toggle(parent, getString(R.string.settings_wifi_direct_scan_pause),
+            toggle(
+                parent, getString(R.string.settings_wifi_direct_scan_pause),
                 getString(R.string.settings_wifi_direct_scan_pause_description),
-                AirPlayPersistence.loadWifiDirectScanPause(this)) {
+                AirPlayPersistence.loadWifiDirectScanPause(this)
+            ) {
                 AirPlayPersistence.saveWifiDirectScanPause(this, it)
                 markReconnectNeeded()
             }
-            parent.addView(button(getString(R.string.open_car_wi_fi_settings), false) { openCarClientWifiSettings() }, matchButton(12, 60))
+            parent.addView(
+                button(
+                    getString(R.string.open_car_wi_fi_settings),
+                    false
+                ) { openCarClientWifiSettings() }, matchButton(12, 60)
+            )
         }
     }
 
-    private fun wifiDirectChannelLabel(channel: Int): String = if (channel == WifiP2pChannels.AUTO) {
-        getString(R.string.auto)
-    } else if (channel == WifiP2pChannels.AUTO_5_GHZ || channel == WifiP2pChannels.AUTO_2_4_GHZ) {
-        getString(R.string.settings_wifi_direct_auto_band,
-            getString(if (channel == WifiP2pChannels.AUTO_5_GHZ) R.string.s_5_ghz else R.string.s_2_4_ghz))
-    } else {
-        getString(R.string.wifi_direct_channel_choice, channel,
-            getString(if (channel < 36) R.string.s_2_4_ghz else R.string.s_5_ghz))
-    }
+    private fun wifiDirectChannelLabel(channel: Int): String =
+        if (channel == WifiP2pChannels.AUTO) {
+            getString(R.string.auto)
+        } else if (channel == WifiP2pChannels.AUTO_5_GHZ || channel == WifiP2pChannels.AUTO_2_4_GHZ) {
+            getString(
+                R.string.settings_wifi_direct_auto_band,
+                getString(if (channel == WifiP2pChannels.AUTO_5_GHZ) R.string.s_5_ghz else R.string.s_2_4_ghz)
+            )
+        } else {
+            getString(
+                R.string.wifi_direct_channel_choice, channel,
+                getString(if (channel < 36) R.string.s_2_4_ghz else R.string.s_5_ghz)
+            )
+        }
 
     private fun wifiDirectChannelControl(parent: LinearLayout) {
         val summary: (Int) -> String = {
             getString(R.string.wifi_direct_channel_summary, wifiDirectChannelLabel(it))
         }
-        val control = button(summary(AirPlayPersistence.loadWifiP2pPreferredChannel(this)), false) {}
+        val control =
+            button(summary(AirPlayPersistence.loadWifiP2pPreferredChannel(this)), false) {}
         control.setOnClickListener {
-            val choices = listOf(WifiP2pChannels.AUTO) + WifiP2pChannels.bandChoices + WifiP2pChannels.channels
+            val choices =
+                listOf(WifiP2pChannels.AUTO) + WifiP2pChannels.bandChoices + WifiP2pChannels.channels
             val current = AirPlayPersistence.loadWifiP2pPreferredChannel(this)
             var selection = current
             appDialogBuilder().setTitle(R.string.wifi_direct_channel_title)
-                .setSingleChoiceItems(choices.map(::wifiDirectChannelLabel).toTypedArray(),
-                    choices.indexOf(current)) { _, which -> selection = choices[which] }
+                .setSingleChoiceItems(
+                    choices.map(::wifiDirectChannelLabel).toTypedArray(),
+                    choices.indexOf(current)
+                ) { _, which -> selection = choices[which] }
                 .setPositiveButton(R.string.save) { _, _ ->
                     if (selection != current) {
                         AirPlayPersistence.saveWifiP2pPreferredChannel(this, selection)
@@ -3847,7 +5528,11 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
 
     private fun mediaChannelControl(parent: LinearLayout) {
         val summary: (Int) -> String = {
-            getString(R.string.contrib_audio_home_choice_summary, getString(R.string.contrib_audio_home_media_channel_label), channelLabel(it))
+            getString(
+                R.string.contrib_audio_home_choice_summary,
+                getString(R.string.contrib_audio_home_media_channel_label),
+                channelLabel(it)
+            )
         }
         val control = button(summary(AirPlayPersistence.loadMediaAudioChannel(this)), false) {}
         control.setOnClickListener {
@@ -3864,7 +5549,11 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
 
     private fun navigationChannelControl(parent: LinearLayout) {
         val summary: (Int) -> String = {
-            getString(R.string.contrib_audio_home_choice_summary, getString(R.string.contrib_audio_home_nav_channel_label), channelLabel(it))
+            getString(
+                R.string.contrib_audio_home_choice_summary,
+                getString(R.string.contrib_audio_home_nav_channel_label),
+                channelLabel(it)
+            )
         }
         val control = button(summary(AirPlayPersistence.loadNavigationAudioChannel(this)), false) {}
         control.setOnClickListener {
@@ -3877,12 +5566,22 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
             )
         }
         parent.addView(control, matchButton(10, 60))
-        parent.addView(label(getString(R.string.contrib_audio_home_nav_channel_note), 14, MUTED).apply {
-            setPadding(0, dp(8), 0, dp(18))
-        })
+        parent.addView(
+            label(
+                getString(R.string.contrib_audio_home_nav_channel_note),
+                14,
+                MUTED
+            ).apply {
+                setPadding(0, dp(8), 0, dp(18))
+            })
     }
 
-    private fun showChannelDialog(title: String, current: Int, navigation: Boolean, onApply: (Int) -> Unit) {
+    private fun showChannelDialog(
+        title: String,
+        current: Int,
+        navigation: Boolean,
+        onApply: (Int) -> Unit
+    ) {
         val preview = AudioChannelPreview(this) { channel ->
             toast(getString(R.string.contrib_audio_home_channel_preview_unavailable, channel))
         }
@@ -3894,7 +5593,11 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                 selection = which
                 preview.play(which, navigation)
             }
-            .setPositiveButton(if (CarPlayBackgroundSession.hasSession()) getString(R.string.apply_and_reconnect) else getString(R.string.save)) { _, _ ->
+            .setPositiveButton(
+                if (CarPlayBackgroundSession.hasSession()) getString(R.string.apply_and_reconnect) else getString(
+                    R.string.save
+                )
+            ) { _, _ ->
                 onApply(selection)
             }
             .setNegativeButton(getString(R.string.cancel), null)
@@ -3902,24 +5605,49 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
             .show()
     }
 
-    private fun applyMediaChannel(value: Int, previous: Int, control: Button, summary: (Int) -> String) {
-        if (value == previous && VehicleAudioRoutes.get(this, VehicleAudioRole.MEDIA) == null) return
+    private fun applyMediaChannel(
+        value: Int,
+        previous: Int,
+        control: Button,
+        summary: (Int) -> String
+    ) {
+        if (value == previous && VehicleAudioRoutes.get(
+                this,
+                VehicleAudioRole.MEDIA
+            ) == null
+        ) return
         VehicleAudioRoutes.set(this, VehicleAudioRole.MEDIA, null)
         AirPlayPersistence.saveMediaAudioChannel(this, value)
         control.text = summary(value)
-        if (CarPlayBackgroundSession.hasSession()) connect(AirPlayPersistence.loadWirelessEnabled(this))
+        if (CarPlayBackgroundSession.hasSession()) connect(
+            AirPlayPersistence.loadWirelessEnabled(
+                this
+            )
+        )
     }
 
-    private fun applyNavigationChannel(value: Int, previous: Int, control: Button, summary: (Int) -> String) {
+    private fun applyNavigationChannel(
+        value: Int,
+        previous: Int,
+        control: Button,
+        summary: (Int) -> String
+    ) {
         if (value == previous && AirPlayPersistence.loadNavigationOutputDevice(this) == null) return
         AirPlayPersistence.saveNavigationAudioChannel(this, value)
         AirPlayPersistence.saveNavigationOutputDevice(this, null)
         control.text = summary(value)
         render()
-        if (CarPlayBackgroundSession.hasSession()) connect(AirPlayPersistence.loadWirelessEnabled(this))
+        if (CarPlayBackgroundSession.hasSession()) connect(
+            AirPlayPersistence.loadWirelessEnabled(
+                this
+            )
+        )
     }
 
-    private fun navigationOutputControl(parent: LinearLayout, role: VehicleAudioRole = VehicleAudioRole.NAVIGATION) {
+    private fun navigationOutputControl(
+        parent: LinearLayout,
+        role: VehicleAudioRole = VehicleAudioRole.NAVIGATION
+    ) {
         val manager = getSystemService(android.media.AudioManager::class.java)
         val saved = VehicleAudioRoutes.get(this, role)
         val current = if (role.input) saved?.resolveInput(manager) else saved?.resolve(manager)
@@ -3929,17 +5657,29 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                 ?: getString(R.string.navigation_output_speaker)
             return getString(R.string.navigation_output_device_label, name, device.id)
         }
+
         val value = when {
             current != null -> deviceLabel(current)
             saved != null -> getString(R.string.navigation_output_unavailable)
             else -> getString(R.string.navigation_output_auto)
         }
-        val control = button(getString(if (role.input) R.string.vehicle_audio_input_summary else R.string.vehicle_audio_output_summary, getString(role.label), value), false) {}
+        val control = button(
+            getString(
+                if (role.input) R.string.vehicle_audio_input_summary else R.string.vehicle_audio_output_summary,
+                getString(role.label),
+                value
+            ), false
+        ) {}
         control.setOnClickListener {
-            val devices = if (role.input) AudioOutputDevice.inputs(manager) else AudioOutputDevice.outputs(manager)
+            val devices =
+                if (role.input) AudioOutputDevice.inputs(manager) else AudioOutputDevice.outputs(
+                    manager
+                )
             val previous = VehicleAudioRoutes.get(this, role)
-            val resolved = if (role.input) previous?.resolveInput(manager) else previous?.resolve(manager)
-            val preview = AudioChannelPreview(this) { toast(getString(R.string.navigation_output_unavailable)) }
+            val resolved =
+                if (role.input) previous?.resolveInput(manager) else previous?.resolve(manager)
+            val preview =
+                AudioChannelPreview(this) { toast(getString(R.string.navigation_output_unavailable)) }
             val fields = column().apply { setPadding(dp(24), dp(12), dp(24), dp(12)) }
             val number = EditText(this).apply {
                 hint = getString(R.string.navigation_output_number)
@@ -3948,38 +5688,62 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                 setText((resolved?.id ?: previous?.id)?.toString().orEmpty())
             }
             fields.addView(number)
-            fields.addView(label(getString(if (role.input) R.string.vehicle_audio_input_hint else R.string.navigation_output_test_note), 14, MUTED))
+            fields.addView(
+                label(
+                    getString(if (role.input) R.string.vehicle_audio_input_hint else R.string.navigation_output_test_note),
+                    14,
+                    MUTED
+                )
+            )
             fun selection(): AudioOutputDevice? {
                 val text = number.text.toString().trim()
                 if (text.isEmpty()) return null
                 val id = text.toIntOrNull()
-                val device = (if (role.input) AudioOutputDevice.inputs(manager) else AudioOutputDevice.outputs(manager)).firstOrNull { it.id == id }
+                val device =
+                    (if (role.input) AudioOutputDevice.inputs(manager) else AudioOutputDevice.outputs(
+                        manager
+                    )).firstOrNull { it.id == id }
                 if (device == null) {
                     number.error = getString(R.string.navigation_output_unavailable)
                     throw IllegalArgumentException("Output device unavailable")
                 }
                 return AudioOutputDevice.from(device)
             }
-            if (!role.input) fields.addView(button(getString(R.string.navigation_output_preview), false) {
-                runCatching { selection() }.onSuccess { output ->
-                    val channel = if (output != null) 0 else when (role) {
-                        VehicleAudioRole.MEDIA -> AirPlayPersistence.loadMediaAudioChannel(this)
-                        VehicleAudioRole.NAVIGATION -> AirPlayPersistence.loadNavigationAudioChannel(this)
-                        else -> 0
+            if (!role.input) fields.addView(
+                button(
+                    getString(R.string.navigation_output_preview),
+                    false
+                ) {
+                    runCatching { selection() }.onSuccess { output ->
+                        val channel = if (output != null) 0 else when (role) {
+                            VehicleAudioRole.MEDIA -> AirPlayPersistence.loadMediaAudioChannel(this)
+                            VehicleAudioRole.NAVIGATION -> AirPlayPersistence.loadNavigationAudioChannel(
+                                this
+                            )
+
+                            else -> 0
+                        }
+                        preview.play(channel, role == VehicleAudioRole.NAVIGATION, output, role)
                     }
-                    preview.play(channel, role == VehicleAudioRole.NAVIGATION, output, role)
-                }
-            }, matchButton(8, 52))
-            val labels = arrayOf(getString(R.string.navigation_output_auto), *devices.map(::deviceLabel).toTypedArray())
-            val selected = if (previous == null) 0 else devices.indexOfFirst { it.id == resolved?.id }
-                .let { if (it < 0) -1 else it + 1 }
+                }, matchButton(8, 52)
+            )
+            val labels = arrayOf(
+                getString(R.string.navigation_output_auto),
+                *devices.map(::deviceLabel).toTypedArray()
+            )
+            val selected =
+                if (previous == null) 0 else devices.indexOfFirst { it.id == resolved?.id }
+                    .let { if (it < 0) -1 else it + 1 }
             val dialog = AlertDialog.Builder(this).setTitle(getString(role.label))
                 .setSingleChoiceItems(labels, selected) { _, which ->
                     number.error = null
                     number.setText(if (which == 0) "" else devices[which - 1].id.toString())
                 }
                 .setView(fields)
-                .setPositiveButton(if (CarPlayBackgroundSession.hasSession()) R.string.apply_and_reconnect else R.string.save, null)
+                .setPositiveButton(
+                    if (CarPlayBackgroundSession.hasSession()) R.string.apply_and_reconnect else R.string.save,
+                    null
+                )
                 .setNegativeButton(R.string.cancel, null)
                 .setOnDismissListener { preview.close() }.create()
             dialog.setOnShowListener {
@@ -3988,7 +5752,11 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                         VehicleAudioRoutes.set(this, role, output)
                         dialog.dismiss()
                         render()
-                        if (CarPlayBackgroundSession.hasSession()) connect(AirPlayPersistence.loadWirelessEnabled(this))
+                        if (CarPlayBackgroundSession.hasSession()) connect(
+                            AirPlayPersistence.loadWirelessEnabled(
+                                this
+                            )
+                        )
                     }
                 }
             }
@@ -3996,8 +5764,9 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
             number.doAfterTextChanged { text ->
                 number.error = null
                 val value = text.toString().trim()
-                val index = if (value.isEmpty()) 0 else devices.indexOfFirst { it.id == value.toIntOrNull() }
-                    .let { if (it < 0) -1 else it + 1 }
+                val index =
+                    if (value.isEmpty()) 0 else devices.indexOfFirst { it.id == value.toIntOrNull() }
+                        .let { if (it < 0) -1 else it + 1 }
                 dialog.listView.clearChoices()
                 if (index >= 0) dialog.listView.setItemChecked(index, true)
                 dialog.listView.invalidateViews()
@@ -4012,10 +5781,12 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
     private fun storedInterface() = AirPlayPersistence.loadManualHotspotInterface(this)
     private fun storedPassword() = AirPlayPersistence.loadManualHotspotPassphrase(this)
     private fun hotspotError(ssid: String, password: String) =
-        com.shilapi.xcertplay.orchestration.ManualHotspotValidation.error(ssid, password)?.let { getString(it.messageResource()) }
+        com.shilapi.xcertplay.orchestration.ManualHotspotValidation.error(ssid, password)
+            ?.let { getString(it.messageResource()) }
 
     /** True until a usable car hotspot name and password are saved, as on a first run. */
-    private fun carHotspotDetailsMissing() = pendingCarHotspotSetup || hotspotError(storedSsid(), storedPassword()) != null
+    private fun carHotspotDetailsMissing() =
+        pendingCarHotspotSetup || hotspotError(storedSsid(), storedPassword()) != null
 
     private fun saveHotspotCredentials(
         ssid: String,
@@ -4026,7 +5797,10 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         AirPlayPersistence.saveManualHotspotSsid(this, ssid)
         AirPlayPersistence.saveManualHotspotPassphrase(this, password)
         AirPlayPersistence.saveManualHotspotSecurity(this, security)
-        AirPlayPersistence.saveManualHotspotBand(this, com.shilapi.xcertplay.orchestration.ManualHotspotBand.AUTO)
+        AirPlayPersistence.saveManualHotspotBand(
+            this,
+            com.shilapi.xcertplay.orchestration.ManualHotspotBand.AUTO
+        )
         AirPlayPersistence.saveManualHotspotChannel(this, 0)
         AirPlayPersistence.saveManualHotspotInterface(this, interfaceName)
         markReconnectNeeded()
@@ -4048,20 +5822,31 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
     ) {
         val dialogContext = appDialogContext()
         val fields = column().apply { setPadding(dp(24), dp(12), dp(24), dp(12)) }
-        fields.addView(label(getString(if (existingWifi) R.string.existing_wifi_instructions else R.string.copy_these_from_the_car_s_hotspot_settings_use_5_ghz_if_av), 16, MUTED))
+        fields.addView(
+            label(
+                getString(if (existingWifi) R.string.existing_wifi_instructions else R.string.copy_these_from_the_car_s_hotspot_settings_use_5_ghz_if_av),
+                16,
+                MUTED
+            )
+        )
         val ssid = EditText(dialogContext).apply {
-            hint = getString(if (existingWifi) R.string.existing_wifi_ssid else R.string.hotspot_name)
+            hint =
+                getString(if (existingWifi) R.string.existing_wifi_ssid else R.string.hotspot_name)
             setText(if (existingWifi) AirPlayPersistence.loadExistingWifiSsid(this@DiPlayActivity) else storedSsid())
             setSingleLine()
         }
         val password = EditText(dialogContext).apply {
-            hint = getString(if (existingWifi) R.string.existing_wifi_password else R.string.hotspot_password)
+            hint =
+                getString(if (existingWifi) R.string.existing_wifi_password else R.string.hotspot_password)
             setText(if (existingWifi) AirPlayPersistence.loadExistingWifiPassphrase(this@DiPlayActivity) else storedPassword())
             setSingleLine()
-            inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD
+            inputType =
+                android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD
         }
-        ssid.imeOptions = android.view.inputmethod.EditorInfo.IME_ACTION_NEXT or android.view.inputmethod.EditorInfo.IME_FLAG_NO_EXTRACT_UI
-        password.imeOptions = android.view.inputmethod.EditorInfo.IME_ACTION_DONE or android.view.inputmethod.EditorInfo.IME_FLAG_NO_EXTRACT_UI
+        ssid.imeOptions =
+            android.view.inputmethod.EditorInfo.IME_ACTION_NEXT or android.view.inputmethod.EditorInfo.IME_FLAG_NO_EXTRACT_UI
+        password.imeOptions =
+            android.view.inputmethod.EditorInfo.IME_ACTION_DONE or android.view.inputmethod.EditorInfo.IME_FLAG_NO_EXTRACT_UI
         fun hideKeyboard() {
             val token = password.windowToken ?: ssid.windowToken
             (this.getSystemService(android.content.Context.INPUT_METHOD_SERVICE) as android.view.inputmethod.InputMethodManager)
@@ -4069,20 +5854,28 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
             ssid.clearFocus(); password.clearFocus()
         }
         ssid.setOnEditorActionListener { _, action, _ ->
-            if (action == android.view.inputmethod.EditorInfo.IME_ACTION_NEXT) { password.requestFocus(); true } else false
+            if (action == android.view.inputmethod.EditorInfo.IME_ACTION_NEXT) {
+                password.requestFocus(); true
+            } else false
         }
         password.setOnEditorActionListener { _, action, _ ->
-            if (action == android.view.inputmethod.EditorInfo.IME_ACTION_DONE) { hideKeyboard(); true } else false
+            if (action == android.view.inputmethod.EditorInfo.IME_ACTION_DONE) {
+                hideKeyboard(); true
+            } else false
         }
         val nameWarning = label(getString(R.string.settings_hotspot_name_non_english), 14, WARNING)
         fun updateNameWarning() {
             nameWarning.visibility = if (!existingWifi &&
-                com.shilapi.xcertplay.orchestration.ManualHotspotValidation.nameMayNotReachIphone(ssid.text.toString())
+                com.shilapi.xcertplay.orchestration.ManualHotspotValidation.nameMayNotReachIphone(
+                    ssid.text.toString()
+                )
             ) View.VISIBLE else View.GONE
         }
         updateNameWarning()
         ssid.addTextChangedListener(object : android.text.TextWatcher {
-            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) =
+                Unit
+
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) = Unit
             override fun afterTextChanged(s: android.text.Editable?) = updateNameWarning()
         })
@@ -4090,7 +5883,8 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         // Some head units keep the station LAN or their hotspot on an interface Android never
         // reports as Wi-Fi, for example the eth0.3 VLAN on a QUALCOMM CS11 unit or a USB NIC on
         // eth1 (#573 family). The override is optional: an empty value keeps the automatic choice.
-        val interfaceHint = if (existingWifi) R.string.settings_existing_wifi_interface else R.string.settings_hotspot_interface
+        val interfaceHint =
+            if (existingWifi) R.string.settings_existing_wifi_interface else R.string.settings_hotspot_interface
         val interfaceDescription = if (existingWifi) {
             R.string.settings_existing_wifi_interface_description
         } else {
@@ -4098,11 +5892,13 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         }
         val hotspotInterface = EditText(dialogContext).apply {
             hint = getString(interfaceHint)
-            setText(if (existingWifi) {
-                AirPlayPersistence.loadExistingWifiInterface(this@DiPlayActivity)
-            } else {
-                storedInterface()
-            })
+            setText(
+                if (existingWifi) {
+                    AirPlayPersistence.loadExistingWifiInterface(this@DiPlayActivity)
+                } else {
+                    storedInterface()
+                }
+            )
             setSingleLine()
             inputType = android.text.InputType.TYPE_CLASS_TEXT
         }
@@ -4111,26 +5907,41 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         fields.addView(CheckBox(dialogContext).apply {
             text = getString(R.string.show_password)
             setOnCheckedChangeListener { _, checked ->
-                password.transformationMethod = if (checked) null else android.text.method.PasswordTransformationMethod.getInstance()
+                password.transformationMethod =
+                    if (checked) null else android.text.method.PasswordTransformationMethod.getInstance()
                 password.setSelection(password.text.length)
             }
         })
-        val securityModes = listOf(ManualHotspotSecurity.WPA2, ManualHotspotSecurity.WPA3_TRANSITION, ManualHotspotSecurity.WPA3)
-        val securityTitles = listOf(getString(R.string.wpa2), getString(R.string.wpa3_transition), getString(R.string.wpa3))
+        val securityModes = listOf(
+            ManualHotspotSecurity.WPA2,
+            ManualHotspotSecurity.WPA3_TRANSITION,
+            ManualHotspotSecurity.WPA3
+        )
+        val securityTitles = listOf(
+            getString(R.string.wpa2),
+            getString(R.string.wpa3_transition),
+            getString(R.string.wpa3)
+        )
         var protectedSecurity = AirPlayPersistence.loadManualHotspotSecurity(this)
             .takeIf { it in securityModes } ?: ManualHotspotSecurity.WPA2
         if (!existingWifi) {
             lateinit var securityControl: Button
             fun updateSecurityControl() {
                 val hasPassword = password.text.isNotEmpty()
-                val title = if (hasPassword) securityTitles[securityModes.indexOf(protectedSecurity)] else getString(R.string.open)
+                val title =
+                    if (hasPassword) securityTitles[securityModes.indexOf(protectedSecurity)] else getString(
+                        R.string.open
+                    )
                 securityControl.text = "${getString(R.string.security)} · $title"
                 securityControl.isEnabled = hasPassword
             }
             securityControl = button("", false) {
                 var pendingSecurity = protectedSecurity
                 appDialogBuilder().setTitle(getString(R.string.security))
-                    .setSingleChoiceItems(securityTitles.toTypedArray(), securityModes.indexOf(protectedSecurity)) { _, index ->
+                    .setSingleChoiceItems(
+                        securityTitles.toTypedArray(),
+                        securityModes.indexOf(protectedSecurity)
+                    ) { _, index ->
                         pendingSecurity = securityModes[index]
                     }
                     .setPositiveButton(getString(R.string.save)) { _, _ ->
@@ -4140,8 +5951,16 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
             }
             updateSecurityControl()
             password.addTextChangedListener(object : android.text.TextWatcher {
-                override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
-                override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) = Unit
+                override fun beforeTextChanged(
+                    s: CharSequence?,
+                    start: Int,
+                    count: Int,
+                    after: Int
+                ) = Unit
+
+                override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) =
+                    Unit
+
                 override fun afterTextChanged(s: android.text.Editable?) = updateSecurityControl()
             })
             fields.addView(securityControl, matchButton(12, 60))
@@ -4150,20 +5969,24 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         val error = label("", 14, WARNING)
         error.accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
         fields.addView(error)
-        val dialog = appDialogBuilder().setTitle(getString(if (existingWifi) R.string.existing_wifi_details else R.string.car_hotspot_details))
-            .setView(ScrollView(dialogContext).apply { addView(fields) })
-            .setPositiveButton(getString(R.string.save_details), null).setNegativeButton(getString(R.string.cancel)) { _, _ -> hideKeyboard() }
-            .setNeutralButton(getString(R.string.hide_keyboard), null).create()
+        val dialog =
+            appDialogBuilder().setTitle(getString(if (existingWifi) R.string.existing_wifi_details else R.string.car_hotspot_details))
+                .setView(ScrollView(dialogContext).apply { addView(fields) })
+                .setPositiveButton(getString(R.string.save_details), null)
+                .setNegativeButton(getString(R.string.cancel)) { _, _ -> hideKeyboard() }
+                .setNeutralButton(getString(R.string.hide_keyboard), null).create()
         dialog.setOnShowListener {
             dialog.window?.setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE)
-            dialog.getButton(android.app.AlertDialog.BUTTON_NEUTRAL).setOnClickListener { hideKeyboard() }
+            dialog.getButton(android.app.AlertDialog.BUTTON_NEUTRAL)
+                .setOnClickListener { hideKeyboard() }
             dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
                 val name = if (existingWifi) ssid.text.toString() else ssid.text.toString().trim()
                 val secret = password.text.toString()
                 val problem = hotspotError(name, secret)
                 if (problem != null) error.text = problem
                 else {
-                    val security = if (secret.isEmpty()) ManualHotspotSecurity.OPEN else protectedSecurity
+                    val security =
+                        if (secret.isEmpty()) ManualHotspotSecurity.OPEN else protectedSecurity
                     val interfaceName = hotspotInterface?.text?.toString()?.trim().orEmpty()
                     hideKeyboard(); dialog.dismiss(); done(name, secret, security, interfaceName)
                 }
@@ -4180,15 +6003,23 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
     }
 
     private fun clusterMusicControls(card: LinearLayout) {
-        toggle(card, getString(R.string.settings_cluster_music), getString(R.string.settings_cluster_music_description),
-            ClusterMusicSettings.enabled(this)) {
+        toggle(
+            card,
+            getString(R.string.settings_cluster_music),
+            getString(R.string.settings_cluster_music_description),
+            ClusterMusicSettings.enabled(this)
+        ) {
             ClusterMusicSettings.saveEnabled(this, it)
             render()
         }
         if (!ClusterMusicSettings.enabled(this)) return
-        choice(card, getString(R.string.settings_cluster_music_mode), listOf(
-            getString(R.string.settings_cluster_music_temporary), getString(R.string.settings_cluster_music_permanent)),
-            if (ClusterMusicSettings.permanent(this)) 1 else 0, reconnects = false) {
+        choice(
+            card, getString(R.string.settings_cluster_music_mode), listOf(
+                getString(R.string.settings_cluster_music_temporary),
+                getString(R.string.settings_cluster_music_permanent)
+            ),
+            if (ClusterMusicSettings.permanent(this)) 1 else 0, reconnects = false
+        ) {
             ClusterMusicSettings.savePermanent(this, it == 1)
         }
         listOf(
@@ -4196,63 +6027,93 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
             Triple("y", R.string.settings_cluster_music_vertical, ClusterMusicSettings.y(this)),
             Triple("size", R.string.settings_cluster_music_size, ClusterMusicSettings.size(this)),
         ).forEach { (key, title, value) ->
-            card.addView(overlaySliderRow(getString(title),
-                (if (key == "size") 50..300 else 5..95).toList(), value) { "$it%" }.also {
-                it.onSave = { percent -> ClusterMusicSettings.save(this, key, percent) }
-                val head = it.getChildAt(0) as LinearLayout
-                val value = head.getChildAt(head.childCount - 1)
-                value.layoutParams = (value.layoutParams as LinearLayout.LayoutParams).apply {
-                    marginStart = dp(SETTINGS_BLOCK_GAP_DP)
-                }
-            })
+            card.addView(
+                overlaySliderRow(
+                    getString(title),
+                    (if (key == "size") 50..300 else 5..95).toList(), value
+                ) { "$it%" }.also {
+                    it.onSave = { percent -> ClusterMusicSettings.save(this, key, percent) }
+                    val head = it.getChildAt(0) as LinearLayout
+                    val value = head.getChildAt(head.childCount - 1)
+                    value.layoutParams = (value.layoutParams as LinearLayout.LayoutParams).apply {
+                        marginStart = dp(SETTINGS_BLOCK_GAP_DP)
+                    }
+                })
         }
     }
 
     private fun clusterSpeedometerControls(card: LinearLayout) {
-        toggle(card, getString(R.string.settings_cluster_speedometer),
-            getString(R.string.settings_cluster_speedometer_description), AirPlayPersistence.loadClusterSpeedometerEnabled(this)) {
+        toggle(
+            card,
+            getString(R.string.settings_cluster_speedometer),
+            getString(R.string.settings_cluster_speedometer_description),
+            AirPlayPersistence.loadClusterSpeedometerEnabled(this)
+        ) {
             AirPlayPersistence.saveClusterSpeedometerEnabled(this, it)
             render()
         }
         if (AirPlayPersistence.loadClusterSpeedometerEnabled(this)) {
-            toggle(card, getString(R.string.settings_cluster_speedometer_album_color),
+            toggle(
+                card, getString(R.string.settings_cluster_speedometer_album_color),
                 getString(R.string.settings_cluster_speedometer_album_color_description),
-                AirPlayPersistence.loadClusterSpeedometerAlbumColor(this)) {
+                AirPlayPersistence.loadClusterSpeedometerAlbumColor(this)
+            ) {
                 AirPlayPersistence.saveClusterSpeedometerAlbumColor(this, it)
             }
-            card.addView(overlaySliderRow(
-                getString(R.string.settings_cluster_speedometer_horizontal), ClusterSpeedometerOverlay.xPercents,
-                AirPlayPersistence.loadClusterSpeedometerX(this),
-            ) { value -> "$value %" }.also { row ->
-                row.getChildAt(0).layoutDirection = android.text.TextUtils.getLayoutDirectionFromLocale(resources.configuration.locales[0])
-                row.onSave = { value -> AirPlayPersistence.saveClusterSpeedometerX(this, value) }
-            })
-            card.addView(overlaySliderRow(
-                getString(R.string.settings_cluster_speedometer_vertical), ClusterSpeedometerOverlay.yPercents,
-                AirPlayPersistence.loadClusterSpeedometerY(this),
-            ) { value -> "$value %" }.also { row ->
-                row.getChildAt(0).layoutDirection = android.text.TextUtils.getLayoutDirectionFromLocale(resources.configuration.locales[0])
-                row.onSave = { value -> AirPlayPersistence.saveClusterSpeedometerY(this, value) }
-            })
-            card.addView(overlaySliderRow(
-                getString(R.string.settings_cluster_speedometer_size), ClusterSpeedometerOverlay.sizePercents,
-                AirPlayPersistence.loadClusterSpeedometerSize(this),
-            ) { value -> "$value %" }.also { row ->
-                row.getChildAt(0).layoutDirection = android.text.TextUtils.getLayoutDirectionFromLocale(resources.configuration.locales[0])
-                row.onSave = { value -> AirPlayPersistence.saveClusterSpeedometerSize(this, value) }
-            })
-            card.addView(overlaySliderRow(
-                getString(R.string.settings_cluster_speedometer_opacity), ClusterSpeedometerOverlay.opacityPercents,
-                AirPlayPersistence.loadClusterSpeedometerOpacity(this),
-            ) { value -> "$value %" }.also { row ->
-                row.getChildAt(0).layoutDirection = android.text.TextUtils.getLayoutDirectionFromLocale(resources.configuration.locales[0])
-                row.onSave = { value -> AirPlayPersistence.saveClusterSpeedometerOpacity(this, value) }
-            })
+            card.addView(
+                overlaySliderRow(
+                    getString(R.string.settings_cluster_speedometer_horizontal),
+                    ClusterSpeedometerOverlay.xPercents,
+                    AirPlayPersistence.loadClusterSpeedometerX(this),
+                ) { value -> "$value %" }.also { row ->
+                    row.getChildAt(0).layoutDirection =
+                        android.text.TextUtils.getLayoutDirectionFromLocale(resources.configuration.locales[0])
+                    row.onSave =
+                        { value -> AirPlayPersistence.saveClusterSpeedometerX(this, value) }
+                })
+            card.addView(
+                overlaySliderRow(
+                    getString(R.string.settings_cluster_speedometer_vertical),
+                    ClusterSpeedometerOverlay.yPercents,
+                    AirPlayPersistence.loadClusterSpeedometerY(this),
+                ) { value -> "$value %" }.also { row ->
+                    row.getChildAt(0).layoutDirection =
+                        android.text.TextUtils.getLayoutDirectionFromLocale(resources.configuration.locales[0])
+                    row.onSave =
+                        { value -> AirPlayPersistence.saveClusterSpeedometerY(this, value) }
+                })
+            card.addView(
+                overlaySliderRow(
+                    getString(R.string.settings_cluster_speedometer_size),
+                    ClusterSpeedometerOverlay.sizePercents,
+                    AirPlayPersistence.loadClusterSpeedometerSize(this),
+                ) { value -> "$value %" }.also { row ->
+                    row.getChildAt(0).layoutDirection =
+                        android.text.TextUtils.getLayoutDirectionFromLocale(resources.configuration.locales[0])
+                    row.onSave =
+                        { value -> AirPlayPersistence.saveClusterSpeedometerSize(this, value) }
+                })
+            card.addView(
+                overlaySliderRow(
+                    getString(R.string.settings_cluster_speedometer_opacity),
+                    ClusterSpeedometerOverlay.opacityPercents,
+                    AirPlayPersistence.loadClusterSpeedometerOpacity(this),
+                ) { value -> "$value %" }.also { row ->
+                    row.getChildAt(0).layoutDirection =
+                        android.text.TextUtils.getLayoutDirectionFromLocale(resources.configuration.locales[0])
+                    row.onSave =
+                        { value -> AirPlayPersistence.saveClusterSpeedometerOpacity(this, value) }
+                })
         }
     }
 
     /** A 1%-step slider row for overlay placement; every step saves, so the card moves live. */
-    private fun overlaySliderRow(title: String, values: List<Int>, current: Int, describe: (Int) -> String): OverlaySliderRow =
+    private fun overlaySliderRow(
+        title: String,
+        values: List<Int>,
+        current: Int,
+        describe: (Int) -> String
+    ): OverlaySliderRow =
         OverlaySliderRow(this, title, values, current, describe)
 
     private inner class OverlaySliderRow(
@@ -4263,6 +6124,7 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         private val describe: (Int) -> String,
     ) : LinearLayout(context) {
         var onSave: (Int) -> Unit = {}
+
         /** Fired once when the finger leaves the slider, for saves that need a reconnect. */
         var onCommit: () -> Unit = {}
         val slider: SeekBar
@@ -4271,7 +6133,8 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
             searchIndexSink?.add(title)
             orientation = VERTICAL
             val valueView = label(describe(current), 16, ACCENT, true)
-            val head = row().apply { gravity = Gravity.CENTER_VERTICAL; setPadding(0, dp(12), 0, 0) }
+            val head =
+                row().apply { gravity = Gravity.CENTER_VERTICAL; setPadding(0, dp(12), 0, 0) }
             head.addView(label(title, 16, TEXT, true), LinearLayout.LayoutParams(0, -2, 1f))
             head.addView(valueView)
             addView(head)
@@ -4279,22 +6142,35 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                 max = steps.lastIndex
                 progress = steps.indexOf(current).coerceIn(steps.indices)
                 // ProgressBar.setMinHeight needs API 29; the view minimum keeps the touch target before that.
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) minHeight = dp(44) else minimumHeight = dp(44)
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) minHeight =
+                    dp(44) else minimumHeight = dp(44)
                 setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
-                    override fun onProgressChanged(seekBar: SeekBar?, progress: Int, fromUser: Boolean) {
+                    override fun onProgressChanged(
+                        seekBar: SeekBar?,
+                        progress: Int,
+                        fromUser: Boolean
+                    ) {
                         val value = steps[progress.coerceIn(steps.indices)]
                         valueView.text = describe(value)
                         if (fromUser) onSave(value)
                     }
+
                     override fun onStartTrackingTouch(seekBar: SeekBar?) {}
-                    override fun onStopTrackingTouch(seekBar: SeekBar?) { onCommit() }
+                    override fun onStopTrackingTouch(seekBar: SeekBar?) {
+                        onCommit()
+                    }
                 })
             }
             addView(slider, LinearLayout.LayoutParams(-1, dp(44)))
         }
     }
 
-    private fun overlayOffsetLabel(percent: Int, negative: String, positive: String, centre: Int): String {
+    private fun overlayOffsetLabel(
+        percent: Int,
+        negative: String,
+        positive: String,
+        centre: Int
+    ): String {
         val delta = percent - centre
         return when {
             delta == 0 -> getString(R.string.marker_centre_default)
@@ -4307,8 +6183,20 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         val command = "adb shell appops set $packageName GET_USAGE_STATS allow"
         val body = column().apply { setPadding(dp(24), dp(12), dp(24), dp(12)) }
         body.addView(label(getString(R.string.one_time_setup_on_this_car), 20, TEXT, true))
-        body.addView(label(getString(R.string.usage_access_lets_diplay_follow_the_instrument_theme_and_m), 15, MUTED))
-        body.addView(label(getString(R.string.s_1_connect_a_computer_with_adb_installed_to_the_car_using), 16, TEXT))
+        body.addView(
+            label(
+                getString(R.string.usage_access_lets_diplay_follow_the_instrument_theme_and_m),
+                15,
+                MUTED
+            )
+        )
+        body.addView(
+            label(
+                getString(R.string.s_1_connect_a_computer_with_adb_installed_to_the_car_using),
+                16,
+                TEXT
+            )
+        )
         body.addView(label(command, 16, TEXT).apply {
             typeface = android.graphics.Typeface.MONOSPACE
             setTextIsSelectable(true)
@@ -4316,12 +6204,26 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         })
         body.addView(button(getString(R.string.copy_command), false) {
             getSystemService(android.content.ClipboardManager::class.java).setPrimaryClip(
-                android.content.ClipData.newPlainText(getString(R.string.clipboard_usage_access), command))
+                android.content.ClipData.newPlainText(
+                    getString(R.string.clipboard_usage_access),
+                    command
+                )
+            )
             toast(getString(R.string.copied_to_the_car_clipboard_run_the_command_on_your_comput))
         }, matchButton(0, 56))
         body.addView(label(getString(R.string.cluster_adb_multi_device, packageName), 14, MUTED))
-        body.addView(label(getString(R.string.s_3_tap_check_and_enable_below_this_enables_the_cluster_ma), 16, TEXT))
-        val status = label(if (DiLink51ClusterMonitor.hasAccess(this)) getString(R.string.permission_enabled_ready) else getString(R.string.permission_not_enabled), 16, TEXT)
+        body.addView(
+            label(
+                getString(R.string.s_3_tap_check_and_enable_below_this_enables_the_cluster_ma),
+                16,
+                TEXT
+            )
+        )
+        val status = label(
+            if (DiLink51ClusterMonitor.hasAccess(this)) getString(R.string.permission_enabled_ready) else getString(
+                R.string.permission_not_enabled
+            ), 16, TEXT
+        )
         body.addView(status)
         val dialog = appDialogBuilder().setTitle(getString(R.string.automatic_cluster_map_setup))
             .setView(ScrollView(appDialogContext()).apply { addView(body) })
@@ -4337,7 +6239,8 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                     toast(getString(R.string.automatic_map_enabled_open_the_cluster_map_card_or_select))
                     reconnectIfRunning()
                 } else {
-                    status.text = getString(R.string.still_waiting_for_usage_access_check_that_the_command_ran)
+                    status.text =
+                        getString(R.string.still_waiting_for_usage_access_check_that_the_command_ran)
                 }
             }
         }
@@ -4426,25 +6329,52 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         body.addView(label(reason, 15, MUTED).apply { setPadding(0, 0, 0, dp(12)) })
 
         val autoConfirmOn = UsbPermissionSetup.Permission.ACCESSIBILITY.granted(this)
-        body.addView(button(if (autoConfirmOn) getString(R.string.usb_auto_confirm_status_on) else getString(R.string.btn_open_accessibility_setting), false) {
-            if (!UsbAutoConfirmService.openSettings(this)) toast(getString(R.string.wheel_keys_no_settings))
-        }, matchButton(0, 56))
+        body.addView(
+            button(
+                if (autoConfirmOn) getString(R.string.usb_auto_confirm_status_on) else getString(
+                    R.string.btn_open_accessibility_setting
+                ), false
+            ) {
+                if (!UsbAutoConfirmService.openSettings(this)) toast(getString(R.string.wheel_keys_no_settings))
+            }, matchButton(0, 56)
+        )
 
         val overlayOn = CenterMapOverlay.permitted(this)
-        body.addView(button(if (overlayOn) getString(R.string.center_map_overlay_allowed) else getString(R.string.btn_open_overlay_setting), false) {
-            openOverlayPermission()
-        }, matchButton(10, 56))
+        body.addView(
+            button(
+                if (overlayOn) getString(R.string.center_map_overlay_allowed) else getString(
+                    R.string.btn_open_overlay_setting
+                ), false
+            ) {
+                openOverlayPermission()
+            }, matchButton(10, 56)
+        )
 
         UsbPermissionSetup.snapshot(this).forEach { (permission, granted) ->
-            val title = getString(when (permission) {
-                UsbPermissionSetup.Permission.ACCESSIBILITY -> R.string.usb_auto_confirm_title
-                UsbPermissionSetup.Permission.USAGE -> R.string.center_map_auto_hide
-                UsbPermissionSetup.Permission.OVERLAY -> R.string.btn_open_overlay_setting
-            })
-            body.addView(label("$title: ${getString(if (granted) R.string.permission_enabled_ready else R.string.permission_not_enabled)}", 14, if (granted) MUTED else WARNING))
+            val title = getString(
+                when (permission) {
+                    UsbPermissionSetup.Permission.ACCESSIBILITY -> R.string.usb_auto_confirm_title
+                    UsbPermissionSetup.Permission.USAGE -> R.string.center_map_auto_hide
+                    UsbPermissionSetup.Permission.OVERLAY -> R.string.btn_open_overlay_setting
+                }
+            )
+            body.addView(
+                label(
+                    "$title: ${getString(if (granted) R.string.permission_enabled_ready else R.string.permission_not_enabled)}",
+                    14,
+                    if (granted) MUTED else WARNING
+                )
+            )
         }
         val adbCmd = UsbPermissionSetup.manualCommand(packageName)
-        body.addView(label(getString(R.string.manual_grant_cmd_hint), 14, MUTED).apply { setPadding(0, dp(12), 0, dp(6)) })
+        body.addView(label(getString(R.string.manual_grant_cmd_hint), 14, MUTED).apply {
+            setPadding(
+                0,
+                dp(12),
+                0,
+                dp(6)
+            )
+        })
         body.addView(label(adbCmd, 13, TEXT).apply {
             typeface = Typeface.MONOSPACE
             setTextIsSelectable(true)
@@ -4467,13 +6397,23 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
 
     /** Optional guidance-volume routing through the existing wheel service. */
     private fun navigationWheelControls(card: LinearLayout) {
-        toggle(card, getString(R.string.settings_navigation_wheel_volume), getString(R.string.settings_navigation_wheel_volume_description),
-            NavigationWheelSettings.enabled(this)) {
+        toggle(
+            card,
+            getString(R.string.settings_navigation_wheel_volume),
+            getString(R.string.settings_navigation_wheel_volume_description),
+            NavigationWheelSettings.enabled(this)
+        ) {
             NavigationWheelSettings.setEnabled(this, it)
             render()
         }
         if (!NavigationWheelSettings.enabled(this) || WheelKeyService.connected()) return
-        card.addView(label(getString(R.string.settings_navigation_wheel_service_required), 14, WARNING))
+        card.addView(
+            label(
+                getString(R.string.settings_navigation_wheel_service_required),
+                14,
+                WARNING
+            )
+        )
         card.addView(button(getString(R.string.wheel_keys_open_settings), false) {
             if (!UsbAutoConfirmService.openSettings(this)) toast(getString(R.string.wheel_keys_no_settings))
         }, matchButton(10, 56))
@@ -4497,30 +6437,42 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         val byd = CarHotspotSetup.isBydHeadUnit(this)
         val zoomAvailable = wheelMapZoomAvailable()
         val vehicleKeysOn = WheelZoomSettings.joystick(this) ||
-            (zoomAvailable && WheelZoomSettings.enabled(this))
+                (zoomAvailable && WheelZoomSettings.enabled(this))
         if (WheelZoomSettings.siriKey(this) || WheelZoomSettings.mediaPlayPause(this) || vehicleKeysOn) {
             wheelKeyServiceControls(card)
         }
         siriKeyControls(card)
-        toggle(card, getString(R.string.wheel_media_play_pause),
+        toggle(
+            card, getString(R.string.wheel_media_play_pause),
             getString(R.string.wheel_media_play_pause_description),
-            WheelZoomSettings.mediaPlayPause(this)) {
+            WheelZoomSettings.mediaPlayPause(this)
+        ) {
             WheelZoomSettings.setMediaPlayPause(this, it)
             render()
         }
         if (WheelZoomSettings.mediaPlayPause(this)) {
-            wheelKeyAssignButton(card, WheelZoomSettings.Role.MEDIA_PLAY_PAUSE,
-                getString(R.string.wheel_key_role_media_play_pause))
+            wheelKeyAssignButton(
+                card, WheelZoomSettings.Role.MEDIA_PLAY_PAUSE,
+                getString(R.string.wheel_key_role_media_play_pause)
+            )
         }
         // It acts on BYD's short voice keys (327, 304) only, which other head units never send. Once on it
         // stays reachable, like the controls below, in case the package check misses the car.
         if (byd || WheelZoomSettings.siriLongPressOnly(this)) {
-            toggle(card, getString(R.string.wheel_siri_long_press_only), getString(R.string.wheel_siri_long_press_only_description),
-                WheelZoomSettings.siriLongPressOnly(this)) { WheelZoomSettings.setSiriLongPressOnly(this, it) }
+            toggle(
+                card,
+                getString(R.string.wheel_siri_long_press_only),
+                getString(R.string.wheel_siri_long_press_only_description),
+                WheelZoomSettings.siriLongPressOnly(this)
+            ) { WheelZoomSettings.setSiriLongPressOnly(this, it) }
         }
         // Any head unit: a paired keyboard, remote or rotary controller works alongside touch.
-        toggle(card, getString(R.string.settings_external_controller), getString(R.string.settings_external_controller_description),
-            AirPlayPersistence.loadExternalController(this)) { AirPlayPersistence.saveExternalController(this, it) }
+        toggle(
+            card,
+            getString(R.string.settings_external_controller),
+            getString(R.string.settings_external_controller_description),
+            AirPlayPersistence.loadExternalController(this)
+        ) { AirPlayPersistence.saveExternalController(this, it) }
         // Keep previously configured controls reachable even if package detection misses the car.
         if (byd || zoomAvailable || WheelZoomSettings.joystick(this)) wheelKeyControls(card)
     }
@@ -4539,14 +6491,22 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
     private fun wheelKeyControls(card: LinearLayout) {
         val zoomAvailable = wheelMapZoomAvailable()
         if (zoomAvailable) {
-            toggle(card, getString(R.string.wheel_map_zoom), getString(R.string.wheel_map_zoom_description),
-                WheelZoomSettings.enabled(this)) {
+            toggle(
+                card,
+                getString(R.string.wheel_map_zoom),
+                getString(R.string.wheel_map_zoom_description),
+                WheelZoomSettings.enabled(this)
+            ) {
                 WheelZoomSettings.setEnabled(this, it)
                 render()
             }
         }
-        toggle(card, getString(R.string.wheel_joystick), getString(R.string.wheel_joystick_description),
-            WheelZoomSettings.joystick(this)) {
+        toggle(
+            card,
+            getString(R.string.wheel_joystick),
+            getString(R.string.wheel_joystick_description),
+            WheelZoomSettings.joystick(this)
+        ) {
             WheelZoomSettings.setJoystick(this, it)
             render()
         }
@@ -4555,15 +6515,24 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         if (!zoom && !joystick) return
         if (zoom) {
             val behaviours = WheelZoomSettings.Behaviour.entries
-            choice(card, getString(R.string.wheel_zoom_behaviour),
-                listOf(getString(R.string.wheel_zoom_behaviour_toggle), getString(R.string.wheel_zoom_behaviour_timed)),
-                behaviours.indexOf(WheelZoomSettings.behaviour(this)), reconnects = false) {
+            choice(
+                card, getString(R.string.wheel_zoom_behaviour),
+                listOf(
+                    getString(R.string.wheel_zoom_behaviour_toggle),
+                    getString(R.string.wheel_zoom_behaviour_timed)
+                ),
+                behaviours.indexOf(WheelZoomSettings.behaviour(this)), reconnects = false
+            ) {
                 WheelZoomSettings.setBehaviour(this, behaviours[it])
             }
         }
         if (joystick) {
-            toggle(card, getString(R.string.wheel_joystick_auto_off), getString(R.string.wheel_joystick_auto_off_description),
-                WheelZoomSettings.joystickAutoOff(this)) { WheelZoomSettings.setJoystickAutoOff(this, it) }
+            toggle(
+                card,
+                getString(R.string.wheel_joystick_auto_off),
+                getString(R.string.wheel_joystick_auto_off_description),
+                WheelZoomSettings.joystickAutoOff(this)
+            ) { WheelZoomSettings.setJoystickAutoOff(this, it) }
         }
         for (role in WheelZoomSettings.Role.entries) {
             // A key can serve both: the mode key goes back in the joystick, the zoom keys move it.
@@ -4590,42 +6559,64 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
 
     /** A wheel key that opens Siri on any car whose key reaches the key service. */
     private fun siriKeyControls(card: LinearLayout) {
-        toggle(card, getString(R.string.wheel_siri_key), getString(R.string.wheel_siri_key_description),
-            WheelZoomSettings.siriKey(this)) {
+        toggle(
+            card,
+            getString(R.string.wheel_siri_key),
+            getString(R.string.wheel_siri_key_description),
+            WheelZoomSettings.siriKey(this)
+        ) {
             WheelZoomSettings.setSiriKey(this, it)
             render()
         }
         if (!WheelZoomSettings.siriKey(this)) return
-        toggle(card, getString(R.string.wheel_siri_double_press),
+        toggle(
+            card, getString(R.string.wheel_siri_double_press),
             getString(R.string.wheel_siri_double_press_description),
-            WheelZoomSettings.siriDoublePress(this)) {
+            WheelZoomSettings.siriDoublePress(this)
+        ) {
             WheelZoomSettings.setSiriDoublePress(this, it)
             render()
         }
         if (WheelZoomSettings.siriDoublePress(this)) {
             val intervals = WheelZoomSettings.SIRI_DOUBLE_PRESS_INTERVALS
-            choice(card, getString(R.string.wheel_siri_double_press_interval),
+            choice(
+                card,
+                getString(R.string.wheel_siri_double_press_interval),
                 intervals.map { getString(R.string.fps_counter_millis, it) },
-                intervals.indexOf(WheelZoomSettings.siriDoublePressIntervalMillis(this)), reconnects = false) {
+                intervals.indexOf(WheelZoomSettings.siriDoublePressIntervalMillis(this)),
+                reconnects = false
+            ) {
                 WheelZoomSettings.setSiriDoublePressIntervalMillis(this, intervals[it])
             }
             val delays = WheelZoomSettings.SIRI_TRIGGER_DELAYS
-            choice(card, getString(R.string.wheel_siri_trigger_delay),
+            choice(
+                card, getString(R.string.wheel_siri_trigger_delay),
                 delays.map { getString(R.string.fps_counter_millis, it) },
-                delays.indexOf(WheelZoomSettings.siriTriggerDelayMillis(this)), reconnects = false) {
+                delays.indexOf(WheelZoomSettings.siriTriggerDelayMillis(this)), reconnects = false
+            ) {
                 WheelZoomSettings.setSiriTriggerDelayMillis(this, delays[it])
             }
         }
-        wheelKeyAssignButton(card, WheelZoomSettings.Role.SIRI, getString(R.string.wheel_key_role_siri))
+        wheelKeyAssignButton(
+            card,
+            WheelZoomSettings.Role.SIRI,
+            getString(R.string.wheel_key_role_siri)
+        )
     }
 
     private fun wheelKeyServiceControls(card: LinearLayout) {
         val connected = WheelKeyService.connected()
-        card.addView(label(getString(when {
-            connected -> R.string.wheel_keys_service_on
-            WheelKeyService.enabledInSettings(this) -> R.string.wheel_keys_service_starting
-            else -> R.string.wheel_keys_service_off
-        }), 14, if (connected) MUTED else WARNING))
+        card.addView(
+            label(
+                getString(
+                    when {
+                        connected -> R.string.wheel_keys_service_on
+                        WheelKeyService.enabledInSettings(this) -> R.string.wheel_keys_service_starting
+                        else -> R.string.wheel_keys_service_off
+                    }
+                ), 14, if (connected) MUTED else WARNING
+            )
+        )
         if (!connected) {
             card.addView(actionButton(getString(R.string.wheel_keys_enable_adb), false) {
                 Thread({
@@ -4644,13 +6635,22 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         }
     }
 
-    private fun wheelKeyAssignButton(card: LinearLayout, role: WheelZoomSettings.Role, name: String) {
+    private fun wheelKeyAssignButton(
+        card: LinearLayout,
+        role: WheelZoomSettings.Role,
+        name: String
+    ) {
         fun current(key: WheelKey? = WheelZoomSettings.key(this, role)) =
-            getString(R.string.wheel_key_assign, name, getString(when {
-                WheelZoomSettings.assigned(this, role) -> R.string.vehicle_map_key_saved
-                key == null -> R.string.wheel_key_none
-                else -> R.string.vehicle_map_key_default
-            }))
+            getString(
+                R.string.wheel_key_assign, name, getString(
+                    when {
+                        WheelZoomSettings.assigned(this, role) -> R.string.vehicle_map_key_saved
+                        key == null -> R.string.wheel_key_none
+                        else -> R.string.vehicle_map_key_default
+                    }
+                )
+            )
+
         lateinit var assign: android.widget.Button
         fun learnAndroidKey() {
             // The first answer ends both listeners, so a later key cannot assign again or toast twice.
@@ -4662,6 +6662,7 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                 show()
                 applyPendingAppearanceRender()
             }
+
             val cancelled = { answer { assign.text = current() } }
             val refused = { taken: WheelZoomSettings.Role ->
                 answer {
@@ -4673,29 +6674,53 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
             // Some cars send a key to this window but never to the service, so both listen. The window
             // goes first because arming it ends any earlier learning, the service's included.
             val inWindow = (role == WheelZoomSettings.Role.SIRI ||
-                role == WheelZoomSettings.Role.MEDIA_PLAY_PAUSE) && learnInWindow(role, cancelled, refused, done)
-            val started = WheelKeyService.learn(role, cancelled, refused) { _, key -> done(key) } || inWindow
+                    role == WheelZoomSettings.Role.MEDIA_PLAY_PAUSE) && learnInWindow(
+                role,
+                cancelled,
+                refused,
+                done
+            )
+            val started =
+                WheelKeyService.learn(role, cancelled, refused) { _, key -> done(key) } || inWindow
             if (started) assign.text = getString(R.string.wheel_key_press, name)
             else toast(getString(R.string.wheel_keys_service_off))
         }
         assign = button(current(), false) {
-            if (role in listOf(WheelZoomSettings.Role.MODE, WheelZoomSettings.Role.ZOOM_IN, WheelZoomSettings.Role.ZOOM_OUT) &&
-                com.shilapi.xcertplay.vehicleprobe.VehicleSteeringClient.installed(this)) {
+            if (role in listOf(
+                    WheelZoomSettings.Role.MODE,
+                    WheelZoomSettings.Role.ZOOM_IN,
+                    WheelZoomSettings.Role.ZOOM_OUT
+                ) &&
+                com.shilapi.xcertplay.vehicleprobe.VehicleSteeringClient.installed(this)
+            ) {
                 appDialogBuilder().setTitle(R.string.vehicle_map_key_input)
-                    .setItems(arrayOf(getString(R.string.vehicle_map_key_input_bridge), getString(R.string.vehicle_map_key_input_android))) { _, index ->
+                    .setItems(
+                        arrayOf(
+                            getString(R.string.vehicle_map_key_input_bridge),
+                            getString(R.string.vehicle_map_key_input_android)
+                        )
+                    ) { _, index ->
                         cancelKeyLearning()
                         if (index == 0) {
-                            bridgeKeyLearningCancelled = { runOnUiThread { assign.text = current(); applyPendingAppearanceRender() } }
+                            bridgeKeyLearningCancelled = {
+                                runOnUiThread {
+                                    assign.text = current(); applyPendingAppearanceRender()
+                                }
+                            }
                             assign.text = getString(R.string.wheel_key_press, name)
-                            CarPlayMediaKeys.learnBridgeZoom(this, this, role) { key -> runOnUiThread {
-                                bridgeKeyLearningCancelled = null
-                                assign.text = current(key)
-                                if (key == null) toast(getString(R.string.steering_no_key))
-                                applyPendingAppearanceRender()
-                            } }
+                            CarPlayMediaKeys.learnBridgeZoom(this, this, role) { key ->
+                                runOnUiThread {
+                                    bridgeKeyLearningCancelled = null
+                                    assign.text = current(key)
+                                    if (key == null) toast(getString(R.string.steering_no_key))
+                                    applyPendingAppearanceRender()
+                                }
+                            }
                         } else learnAndroidKey()
                     }.setNegativeButton(R.string.cancel, null).show()
-            } else { cancelKeyLearning(); learnAndroidKey() }
+            } else {
+                cancelKeyLearning(); learnAndroidKey()
+            }
         }
         card.addView(assign, matchButton(10, 56))
     }
@@ -4719,8 +6744,10 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         val done: (WheelKey) -> Unit,
     )
 
-    private fun learnInWindow(role: WheelZoomSettings.Role, cancelled: () -> Unit,
-        refused: (WheelZoomSettings.Role) -> Unit, done: (WheelKey) -> Unit): Boolean {
+    private fun learnInWindow(
+        role: WheelZoomSettings.Role, cancelled: () -> Unit,
+        refused: (WheelZoomSettings.Role) -> Unit, done: (WheelKey) -> Unit
+    ): Boolean {
         cancelKeyLearning()
         windowLearning = WindowKeyLearning(role, cancelled, refused, done)
         handler.postDelayed(endWindowLearning, WheelKeyService.LEARNING_TIMEOUT_MILLIS)
@@ -4741,7 +6768,9 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
     }
 
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
-        if (event.action != KeyEvent.ACTION_DOWN && event.action != KeyEvent.ACTION_UP) return super.dispatchKeyEvent(event)
+        if (event.action != KeyEvent.ACTION_DOWN && event.action != KeyEvent.ACTION_UP) return super.dispatchKeyEvent(
+            event
+        )
         val action = windowLearningPresses.filter(
             Triple(event.deviceId, event.keyCode, event.scanCode),
             event.action == KeyEvent.ACTION_DOWN, event.repeatCount == 0,
@@ -4749,7 +6778,8 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
             val learning = windowLearning
             if (learning == null || event.keyCode == KeyEvent.KEYCODE_BACK) return@filter WheelZoomKeys.Action.PASS
             if (learning.role == WheelZoomSettings.Role.MEDIA_PLAY_PAUSE &&
-                CarPlayRemoteKeys.isProtectedNavigationKey(event.keyCode)) {
+                CarPlayRemoteKeys.isProtectedNavigationKey(event.keyCode)
+            ) {
                 toast(getString(R.string.wheel_media_navigation_reserved))
                 return@filter WheelZoomKeys.Action.CONSUME
             }
@@ -4767,11 +6797,17 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
             val key = WheelKey.of(event)
             val taken = WheelZoomSettings.conflict(this, learning.role, key)
             if (taken != null) {
-                Log.i(WheelKeyService.TAG, "${learning.role} key $key refused: it is the $taken key (learnt in the settings window)")
+                Log.i(
+                    WheelKeyService.TAG,
+                    "${learning.role} key $key refused: it is the $taken key (learnt in the settings window)"
+                )
                 learning.refused(taken)
             } else {
                 WheelZoomSettings.assign(this, learning.role, key)
-                Log.i(WheelKeyService.TAG, "${learning.role} key is now $key (learnt in the settings window)")
+                Log.i(
+                    WheelKeyService.TAG,
+                    "${learning.role} key is now $key (learnt in the settings window)"
+                )
                 learning.done(key)
             }
             WheelZoomKeys.Action.CONSUME
@@ -4781,9 +6817,11 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
 
     /** The 0.2.9 Dashboard song setting, shown once: in the BYD navigation card, or under Advanced vehicle data. */
     private fun clusterSongSwitch(card: LinearLayout) {
-        toggle(card, getString(R.string.cluster_song),
+        toggle(
+            card, getString(R.string.cluster_song),
             getString(R.string.cluster_song_description),
-            BydOutputSettings.clusterSong(this), enabled = !adbSwitchChangePending) {
+            BydOutputSettings.clusterSong(this), enabled = !adbSwitchChangePending
+        ) {
             BydOutputSettings.setClusterSong(this, it)
             if (it) checkAdbState(mayAsk = true)
             BydNavigationOutputs.clusterSongChanged(it)
@@ -4792,22 +6830,36 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         }
         // Shown only while Dashboard song is on: the gate that makes BYD's music card appear.
         if (BydOutputSettings.clusterSong(this)) {
-            toggle(card, getString(R.string.cluster_song_gate), getString(R.string.cluster_song_gate_description),
-                BydOutputSettings.clusterSongGate(this), enabled = !adbSwitchChangePending) {
+            toggle(
+                card,
+                getString(R.string.cluster_song_gate),
+                getString(R.string.cluster_song_gate_description),
+                BydOutputSettings.clusterSongGate(this),
+                enabled = !adbSwitchChangePending
+            ) {
                 BydOutputSettings.setClusterSongGate(this, it)
             }
         }
-        toggle(card, getString(R.string.cluster_song_on_change), getString(R.string.cluster_song_on_change_description),
-            BydOutputSettings.clusterSongOnChange(this), enabled = !adbSwitchChangePending) {
+        toggle(
+            card,
+            getString(R.string.cluster_song_on_change),
+            getString(R.string.cluster_song_on_change_description),
+            BydOutputSettings.clusterSongOnChange(this),
+            enabled = !adbSwitchChangePending
+        ) {
             BydOutputSettings.setClusterSongOnChange(this, it)
             BydNavigationOutputs.clusterSongOnChangeChanged()
         }
-        toggle(card, getString(R.string.carplay_call_controls_experimental),
+        toggle(
+            card, getString(R.string.carplay_call_controls_experimental),
             getString(R.string.carplay_call_controls_experimental_description),
-            BydOutputSettings.carPlayCallControls(this)) { applyCallKeys(it) }
-        toggle(card, getString(R.string.carplay_calls_on_dashboard),
+            BydOutputSettings.carPlayCallControls(this)
+        ) { applyCallKeys(it) }
+        toggle(
+            card, getString(R.string.carplay_calls_on_dashboard),
             getString(R.string.carplay_calls_on_dashboard_description),
-            BydOutputSettings.carPlayCalls(this), enabled = !adbSwitchChangePending) { applyCarPlayCalls(it) }
+            BydOutputSettings.carPlayCalls(this), enabled = !adbSwitchChangePending
+        ) { applyCarPlayCalls(it) }
     }
 
     private fun applyCallKeys(enabled: Boolean) {
@@ -4830,8 +6882,9 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
 
     private fun advancedVehicleData(card: LinearLayout) {
         val legacyMode = BydOutputSettings.legacyVehicleProbe(this)
-        card.addView(label(getString(R.string.advanced_vehicle_data_description), 14, MUTED)
-            .apply { setPadding(0, dp(12), 0, 0) })
+        card.addView(
+            label(getString(R.string.advanced_vehicle_data_description), 14, MUTED)
+                .apply { setPadding(0, dp(12), 0, 0) })
         choice(
             card,
             getString(R.string.vehicle_data_mode),
@@ -4852,46 +6905,60 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         val capabilities = displayedVehicleCapabilities()
         val adbText = when {
             vehicleProbeAuthorizationInProgress -> getString(R.string.adb_checking_may_ask)
-            adbCheckInProgress -> getString(if (adbCheckMayAsk)
-                R.string.adb_checking_may_ask else R.string.adb_checking)
+            adbCheckInProgress -> getString(
+                if (adbCheckMayAsk)
+                    R.string.adb_checking_may_ask else R.string.adb_checking
+            )
+
             vehicleProbeInProgress || automaticVehicleValidationInProgress ->
                 getString(R.string.probing_vehicle_data)
+
             adbCheckFailed -> getString(R.string.adb_check_failed)
             adbAccessState == null && capabilities != null -> getString(R.string.vehicle_probe_saved_automatic)
             adbAccessState == null -> getString(R.string.adb_not_checked)
             else -> adbLinkStatusText(requireNotNull(adbAccessState))
         }
-        val healthy = capabilities != null && !adbCheckFailed && vehicleProbeOutcome?.error == null &&
-            pendingVehicleLostFields.isEmpty() &&
-            (adbAccessState == null || adbAccessState == BydAdbAccess.State.READY)
-        card.addView(label(adbText, 14, if (healthy) MUTED else WARNING)
-            .apply { setPadding(0, dp(12), 0, 0) })
+        val healthy =
+            capabilities != null && !adbCheckFailed && vehicleProbeOutcome?.error == null &&
+                    pendingVehicleLostFields.isEmpty() &&
+                    (adbAccessState == null || adbAccessState == BydAdbAccess.State.READY)
+        card.addView(
+            label(adbText, 14, if (healthy) MUTED else WARNING)
+                .apply { setPadding(0, dp(12), 0, 0) })
         if (capabilities != null) {
             showVehicleProbeResults(card, capabilities)
             showVehicleDataSettings(card, capabilities)
         }
         if (vehicleProbeAuthorizationInProgress || adbCheckInProgress ||
-            vehicleProbeInProgress || automaticVehicleValidationInProgress) return
+            vehicleProbeInProgress || automaticVehicleValidationInProgress
+        ) return
         vehicleProbeOutcome?.error?.let {
-            card.addView(label(getString(R.string.vehicle_probe_failed, it), 14, WARNING)
-                .apply { setPadding(0, dp(10), 0, 0) })
+            card.addView(
+                label(getString(R.string.vehicle_probe_failed, it), 14, WARNING)
+                    .apply { setPadding(0, dp(10), 0, 0) })
         }
         if (pendingVehicleLostFields.isNotEmpty()) {
-            card.addView(label(
-                getString(
-                    R.string.vehicle_probe_lost_saved_fields,
-                    localizedVehicleFields(pendingVehicleLostFields),
-                ),
-                14,
-                WARNING,
-            ).apply { setPadding(0, dp(10), 0, 0) })
+            card.addView(
+                label(
+                    getString(
+                        R.string.vehicle_probe_lost_saved_fields,
+                        localizedVehicleFields(pendingVehicleLostFields),
+                    ),
+                    14,
+                    WARNING,
+                ).apply { setPadding(0, dp(10), 0, 0) })
             card.addView(button(getString(R.string.replace_saved_vehicle_data_anyway), false) {
                 replaceSavedVehicleDataAnyway()
             }, matchButton(10, 56))
         }
-        val needsUserAction = capabilities == null || adbCheckFailed || vehicleProbeOutcome?.error != null ||
-            pendingVehicleLostFields.isNotEmpty() ||
-            adbAccessState in setOf(BydAdbAccess.State.NOT_APPROVED, BydAdbAccess.State.ADB_OFF, BydAdbAccess.State.PAIRING_ONLY)
+        val needsUserAction =
+            capabilities == null || adbCheckFailed || vehicleProbeOutcome?.error != null ||
+                    pendingVehicleLostFields.isNotEmpty() ||
+                    adbAccessState in setOf(
+                BydAdbAccess.State.NOT_APPROVED,
+                BydAdbAccess.State.ADB_OFF,
+                BydAdbAccess.State.PAIRING_ONLY
+            )
         if (needsUserAction) {
             val title = if (adbAccessState == BydAdbAccess.State.NOT_APPROVED) {
                 R.string.request_adb_authorization
@@ -4900,33 +6967,42 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
             } else {
                 R.string.probe_vehicle_data_again
             }
-            card.addView(button(getString(title), false) {
-                probeVehicleData(mayAsk = true)
-            }.apply { isEnabled = !adbSwitchChangePending && !adbCheckInProgress }, matchButton(10, 56))
+            card.addView(
+                button(getString(title), false) {
+                    probeVehicleData(mayAsk = true)
+                }.apply { isEnabled = !adbSwitchChangePending && !adbCheckInProgress },
+                matchButton(10, 56)
+            )
         }
     }
 
     private fun defaultVehicleData(card: LinearLayout) {
         val adbText = when {
             vehicleProbeAuthorizationInProgress -> getString(R.string.adb_checking_may_ask)
-            adbCheckInProgress -> getString(if (adbCheckMayAsk)
-                R.string.adb_checking_may_ask else R.string.adb_checking)
+            adbCheckInProgress -> getString(
+                if (adbCheckMayAsk)
+                    R.string.adb_checking_may_ask else R.string.adb_checking
+            )
+
             vehicleProbeInProgress -> getString(R.string.probing_vehicle_data)
             adbCheckFailed -> getString(R.string.adb_check_failed)
             adbAccessState == null -> getString(R.string.adb_not_checked)
             else -> adbLinkStatusText(requireNotNull(adbAccessState))
         }
         val healthy = !adbCheckFailed && vehicleProbeOutcome?.error == null &&
-            (adbAccessState == null || adbAccessState == BydAdbAccess.State.READY)
-        card.addView(label(adbText, 14, if (healthy) MUTED else WARNING)
-            .apply { setPadding(0, dp(12), 0, 0) })
-        val busy = vehicleProbeAuthorizationInProgress || adbCheckInProgress || vehicleProbeInProgress
+                (adbAccessState == null || adbAccessState == BydAdbAccess.State.READY)
+        card.addView(
+            label(adbText, 14, if (healthy) MUTED else WARNING)
+                .apply { setPadding(0, dp(12), 0, 0) })
+        val busy =
+            vehicleProbeAuthorizationInProgress || adbCheckInProgress || vehicleProbeInProgress
         if (!busy && adbAccessState == BydAdbAccess.State.READY) {
             defaultVehicleStatus?.let { showDefaultVehicleReadings(card, it) }
         }
         vehicleProbeOutcome?.error?.let {
-            card.addView(label(getString(R.string.vehicle_probe_failed, it), 14, WARNING)
-                .apply { setPadding(0, dp(10), 0, 0) })
+            card.addView(
+                label(getString(R.string.vehicle_probe_failed, it), 14, WARNING)
+                    .apply { setPadding(0, dp(10), 0, 0) })
         }
         showVehicleDataSettings(card, capabilities = null)
         if (!busy) {
@@ -4942,15 +7018,26 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
             val text = value ?: getString(unreadable).takeIf { needed } ?: return
             card.addView(label(text, 14, if (value != null) MUTED else WARNING))
         }
+
         val battery = status.batteryPercent?.let { percent ->
-            status.rangeKm?.let { getString(R.string.adb_battery_reading, percent.roundToInt(), it) }
+            status.rangeKm?.let {
+                getString(
+                    R.string.adb_battery_reading,
+                    percent.roundToInt(),
+                    it
+                )
+            }
         }
         reading(battery, R.string.adb_battery_unreadable, BydOutputSettings.batteryToIphone(this))
-        reading(status.speedKmh?.let { getString(R.string.adb_vehicle_speed_reading, it.roundToInt()) },
-            R.string.adb_vehicle_speed_unreadable, BydOutputSettings.wheelSpeedToIphone(this))
-        reading(status.gear?.let { getString(R.string.adb_vehicle_gear_reading, it.letter.toString()) },
+        reading(
+            status.speedKmh?.let { getString(R.string.adb_vehicle_speed_reading, it.roundToInt()) },
+            R.string.adb_vehicle_speed_unreadable, BydOutputSettings.wheelSpeedToIphone(this)
+        )
+        reading(
+            status.gear?.let { getString(R.string.adb_vehicle_gear_reading, it.letter.toString()) },
             R.string.adb_vehicle_gear_unreadable,
-            BydOutputSettings.wheelSpeedToIphone(this) || BydOutputSettings.videoWhileParked(this))
+            BydOutputSettings.wheelSpeedToIphone(this) || BydOutputSettings.videoWhileParked(this)
+        )
     }
 
     private fun selectVehicleDataMode(legacyMode: Boolean) {
@@ -4996,20 +7083,27 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         BydVehicleFieldStore.load(this) ?: vehicleProbeOutcome?.capabilities
 
     private fun localizedVehicleFields(fields: Set<BydVehicleField>): String = fields.map { field ->
-        getString(when (field) {
-            BydVehicleField.SPEED -> R.string.vehicle_field_speed
-            BydVehicleField.GEAR -> R.string.vehicle_field_gear
-            BydVehicleField.SOC, BydVehicleField.RANGE, BydVehicleField.REMAINING_KWH ->
-                R.string.vehicle_field_battery
-            BydVehicleField.BMS_STATE -> R.string.vehicle_field_charging
-        })
+        getString(
+            when (field) {
+                BydVehicleField.SPEED -> R.string.vehicle_field_speed
+                BydVehicleField.GEAR -> R.string.vehicle_field_gear
+                BydVehicleField.SOC, BydVehicleField.RANGE, BydVehicleField.REMAINING_KWH ->
+                    R.string.vehicle_field_battery
+
+                BydVehicleField.BMS_STATE -> R.string.vehicle_field_charging
+            }
+        )
     }.distinct().joinToString()
 
     private fun replaceSavedVehicleDataAnyway() {
         val candidate = pendingVehicleReplacement ?: return
         // Never over a snapshot saved since the comparison; a failed write is shown, not thrown.
         val error = runCatching {
-            BydVehicleFieldStore.replaceAnyway(applicationContext, pendingVehicleReplacementExpected, candidate)
+            BydVehicleFieldStore.replaceAnyway(
+                applicationContext,
+                pendingVehicleReplacementExpected,
+                candidate
+            )
         }.fold(
             onSuccess = { replaced -> if (replaced) null else getString(R.string.vehicle_probe_snapshot_changed) },
             onFailure = { it.message ?: it.javaClass.simpleName },
@@ -5017,29 +7111,53 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         Log.i(BYD_VEHICLE_TAG, "user replaced saved vehicle data error=${error ?: "none"}")
         pendingVehicleReplacement = null
         pendingVehicleLostFields = emptySet()
-        vehicleProbeOutcome = error?.let { BydVehicleProbeOutcome(BydAdbAccess.State.READY, error = it) }
+        vehicleProbeOutcome =
+            error?.let { BydVehicleProbeOutcome(BydAdbAccess.State.READY, error = it) }
         render()
     }
 
     private fun showVehicleProbeResults(card: LinearLayout, capabilities: BydVehicleCapabilities) {
-        val catalogFields = capabilities.fields.values.count { it.address?.source == BydFieldSource.FIRMWARE }
-        card.addView(label(getString(if (capabilities.catalogAvailable)
-            R.string.vehicle_probe_catalog_ready else R.string.vehicle_probe_catalog_fallback, catalogFields),
-            14, if (capabilities.catalogAvailable) MUTED else WARNING).apply { setPadding(0, dp(14), 0, 0) })
+        val catalogFields =
+            capabilities.fields.values.count { it.address?.source == BydFieldSource.FIRMWARE }
+        card.addView(
+            label(
+                getString(
+                    if (capabilities.catalogAvailable)
+                        R.string.vehicle_probe_catalog_ready else R.string.vehicle_probe_catalog_fallback,
+                    catalogFields
+                ),
+                14, if (capabilities.catalogAvailable) MUTED else WARNING
+            ).apply { setPadding(0, dp(14), 0, 0) })
 
         val speed = capabilities.result(BydVehicleField.SPEED)
         val speedValue = speed.value
         val speedText = when {
-            speedValue != null -> getString(R.string.adb_vehicle_speed_reading, speedValue.roundToInt())
-            speed.supported -> getString(R.string.vehicle_probe_cached_supported, getString(R.string.vehicle_field_speed))
+            speedValue != null -> getString(
+                R.string.adb_vehicle_speed_reading,
+                speedValue.roundToInt()
+            )
+
+            speed.supported -> getString(
+                R.string.vehicle_probe_cached_supported,
+                getString(R.string.vehicle_field_speed)
+            )
+
             else -> getString(R.string.adb_vehicle_speed_unreadable)
         }
         card.addView(label(speedText, 14, if (speed.supported) MUTED else WARNING))
         val gear = capabilities.result(BydVehicleField.GEAR)
         val gearValue = gear.value
         val gearText = when {
-            gearValue != null -> getString(R.string.adb_vehicle_gear_reading, gearLetter(gearValue.toInt()))
-            gear.supported -> getString(R.string.vehicle_probe_cached_supported, getString(R.string.vehicle_field_gear))
+            gearValue != null -> getString(
+                R.string.adb_vehicle_gear_reading,
+                gearLetter(gearValue.toInt())
+            )
+
+            gear.supported -> getString(
+                R.string.vehicle_probe_cached_supported,
+                getString(R.string.vehicle_field_gear)
+            )
+
             else -> getString(R.string.adb_vehicle_gear_unreadable)
         }
         card.addView(label(gearText, 14, if (gear.supported) MUTED else WARNING))
@@ -5048,75 +7166,122 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
             val percentValue = capabilities.result(BydVehicleField.SOC).value
             val rangeValue = capabilities.result(BydVehicleField.RANGE).value
             val energy = capabilities.result(BydVehicleField.REMAINING_KWH).value
-            card.addView(label(if (percentValue == null || rangeValue == null) {
-                getString(R.string.vehicle_probe_cached_supported, getString(R.string.vehicle_field_battery))
-            } else if (energy != null) {
-                getString(R.string.vehicle_probe_battery_reading,
-                    percentValue.roundToInt(), rangeValue.roundToInt(), energy)
-            } else {
-                getString(R.string.vehicle_probe_battery_without_energy,
-                    percentValue.roundToInt(), rangeValue.roundToInt())
-            }, 14, if (energy != null || percentValue == null) MUTED else WARNING))
+            card.addView(
+                label(
+                    if (percentValue == null || rangeValue == null) {
+                        getString(
+                            R.string.vehicle_probe_cached_supported,
+                            getString(R.string.vehicle_field_battery)
+                        )
+                    } else if (energy != null) {
+                        getString(
+                            R.string.vehicle_probe_battery_reading,
+                            percentValue.roundToInt(), rangeValue.roundToInt(), energy
+                        )
+                    } else {
+                        getString(
+                            R.string.vehicle_probe_battery_without_energy,
+                            percentValue.roundToInt(), rangeValue.roundToInt()
+                        )
+                    }, 14, if (energy != null || percentValue == null) MUTED else WARNING
+                )
+            )
         } else {
             card.addView(label(getString(R.string.adb_battery_unreadable), 14, WARNING))
         }
         val charging = capabilities.result(BydVehicleField.BMS_STATE)
         val chargingValue = charging.value
         val chargingText = when {
-            chargingValue != null -> getString(R.string.vehicle_probe_charging_state, chargingValue.toInt())
-            charging.supported -> getString(R.string.vehicle_probe_cached_supported, getString(R.string.vehicle_field_charging))
+            chargingValue != null -> getString(
+                R.string.vehicle_probe_charging_state,
+                chargingValue.toInt()
+            )
+
+            charging.supported -> getString(
+                R.string.vehicle_probe_cached_supported,
+                getString(R.string.vehicle_field_charging)
+            )
+
             else -> getString(R.string.vehicle_probe_charging_unreadable)
         }
         card.addView(label(chargingText, 14, if (charging.supported) MUTED else WARNING))
     }
 
     private fun showVehicleDataSettings(card: LinearLayout, capabilities: BydVehicleCapabilities?) {
-        toggle(card, getString(R.string.bt_suspend_during_carplay), getString(R.string.bt_suspend_during_carplay_description),
-            AirPlayPersistence.loadBtSuspendDuringCarplay(this), enabled = !adbSwitchChangePending) {
+        toggle(
+            card,
+            getString(R.string.bt_suspend_during_carplay),
+            getString(R.string.bt_suspend_during_carplay_description),
+            AirPlayPersistence.loadBtSuspendDuringCarplay(this),
+            enabled = !adbSwitchChangePending
+        ) {
             AirPlayPersistence.saveBtSuspendDuringCarplay(this, it)
             markReconnectNeeded()
             if (it) checkAdbState(mayAsk = true)
         }
         if (AirPlayPersistence.loadBtSuspendDuringCarplay(this)) {
             val delays = listOf(5, 10, 15, 30)
-            choice(card, getString(R.string.bt_suspend_delay), delays.map { getString(R.string.bt_suspend_delay_option, it) },
-                delays.indexOf(AirPlayPersistence.loadBtSuspendDelaySeconds(this)).coerceAtLeast(0), reconnects = false) {
+            choice(
+                card,
+                getString(R.string.bt_suspend_delay),
+                delays.map { getString(R.string.bt_suspend_delay_option, it) },
+                delays.indexOf(AirPlayPersistence.loadBtSuspendDelaySeconds(this)).coerceAtLeast(0),
+                reconnects = false
+            ) {
                 AirPlayPersistence.saveBtSuspendDelaySeconds(this, delays[it])
                 markReconnectNeeded()
             }
         }
         if (capabilities == null || capabilities.batterySupported) {
-            toggle(card, getString(R.string.car_battery_for_the_iphone),
+            toggle(
+                card, getString(R.string.car_battery_for_the_iphone),
                 getString(R.string.car_battery_for_the_iphone_description),
-                BydOutputSettings.batteryToIphone(this), enabled = !adbSwitchChangePending) {
+                BydOutputSettings.batteryToIphone(this), enabled = !adbSwitchChangePending
+            ) {
                 BydOutputSettings.setBatteryToIphone(this, it)
                 onVehicleDataSettingChanged(it)
             }
             val connectors = EvChargingConnectors.entries
-            choice(card, getString(R.string.charging_connectors), connectors.map { it.localizedLabel(this) },
-                connectors.indexOf(BydOutputSettings.chargingConnectors(this))) {
+            choice(
+                card,
+                getString(R.string.charging_connectors),
+                connectors.map { it.localizedLabel(this) },
+                connectors.indexOf(BydOutputSettings.chargingConnectors(this))
+            ) {
                 BydOutputSettings.setChargingConnectors(this, connectors[it])
             }
             val lowCharge = BydOutputSettings.lowChargePresets
-            choice(card, getString(R.string.low_charge_warning), lowCharge.map {
-                    getString(if (it == BydOutputSettings.DEFAULT_LOW_CHARGE_PERCENT)
-                        R.string.percent_default else R.string.percent_value, it)
-                }, lowCharge.indexOf(BydOutputSettings.lowChargePercent(this)).coerceAtLeast(0), reconnects = false) {
+            choice(
+                card,
+                getString(R.string.low_charge_warning),
+                lowCharge.map {
+                    getString(
+                        if (it == BydOutputSettings.DEFAULT_LOW_CHARGE_PERCENT)
+                            R.string.percent_default else R.string.percent_value, it
+                    )
+                },
+                lowCharge.indexOf(BydOutputSettings.lowChargePercent(this)).coerceAtLeast(0),
+                reconnects = false
+            ) {
                 BydOutputSettings.setLowChargePercent(this, lowCharge[it])
             }
         }
         if (capabilities == null || capabilities.motionSupported) {
-            toggle(card, getString(R.string.wheel_speed_for_tunnels),
+            toggle(
+                card, getString(R.string.wheel_speed_for_tunnels),
                 getString(R.string.wheel_speed_for_tunnels_description),
-                BydOutputSettings.wheelSpeedToIphone(this), enabled = !adbSwitchChangePending) {
+                BydOutputSettings.wheelSpeedToIphone(this), enabled = !adbSwitchChangePending
+            ) {
                 BydOutputSettings.setWheelSpeedToIphone(this, it)
                 onVehicleDataSettingChanged(it)
             }
         }
         if (capabilities == null || capabilities.gearSupported) {
-            toggle(card, getString(R.string.video_while_parked),
+            toggle(
+                card, getString(R.string.video_while_parked),
                 getString(R.string.video_while_parked_description),
-                BydOutputSettings.videoWhileParked(this), enabled = !adbSwitchChangePending) {
+                BydOutputSettings.videoWhileParked(this), enabled = !adbSwitchChangePending
+            ) {
                 BydOutputSettings.setVideoWhileParked(this, it)
                 onVehicleDataSettingChanged(it)
             }
@@ -5176,10 +7341,13 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                 render()
                 // A check the driver asked for also says its result where they look: the status line
                 // above the button changed so quietly that the button seemed to do nothing (#724).
-                if (mayAsk) toast(status?.state?.let(::adbLinkStatusText) ?: getString(R.string.adb_check_failed))
+                if (mayAsk) toast(
+                    status?.state?.let(::adbLinkStatusText) ?: getString(R.string.adb_check_failed)
+                )
                 // Unreadable data keeps the current connection; the page shows what is missing.
                 if (!legacy && vehicleDataReconnectPending && status?.state == BydAdbAccess.State.READY &&
-                    enabledVehicleDataReadable(null, status)) {
+                    enabledVehicleDataReadable(null, status)
+                ) {
                     vehicleDataReconnectPending = false
                     reconnectForVehicleSetting()
                 }
@@ -5232,12 +7400,14 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                             outcome = candidate,
                             allowedOnlyOnce = true,
                         )
+
                         candidateCapabilities == null -> VehicleProbeAttempt(candidate)
                         else -> {
                             // Invalidation must guard persistence/publication, not only the UI callback.
                             val replacement = synchronized(vehicleOperationLock) {
                                 if (generation != vehicleProbeGeneration ||
-                                    BydOutputSettings.legacyVehicleProbe(app) != expectedLegacyMode) null
+                                    BydOutputSettings.legacyVehicleProbe(app) != expectedLegacyMode
+                                ) null
                                 else BydVehicleFieldStore.replaceAutomatically(
                                     app,
                                     expectedSnapshot,
@@ -5253,6 +7423,7 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                                     outcome = candidate,
                                     snapshotChanged = true,
                                 )
+
                                 else -> VehicleProbeAttempt(
                                     outcome = BydVehicleProbeOutcome(candidate.access),
                                     heldCandidate = candidateCapabilities,
@@ -5284,25 +7455,28 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                     attempt.allowedOnlyOnce -> attempt.outcome.copy(
                         error = getString(R.string.vehicle_probe_allowed_once),
                     )
+
                     attempt.snapshotChanged -> attempt.outcome.copy(
                         capabilities = null,
                         error = getString(R.string.vehicle_probe_snapshot_changed),
                     )
+
                     else -> attempt.outcome
                 }
                 adbAccessState = attempt.outcome.access
                 val activatedLegacyMode = activateLegacyModeOnSuccess &&
-                    vehicleProbeOutcome?.capabilities != null
+                        vehicleProbeOutcome?.capabilities != null
                 if (activatedLegacyMode) {
                     BydOutputSettings.setLegacyVehicleProbe(this, true)
                 }
-                if (vehicleProbeOutcome?.capabilities != null) automaticVehicleValidationStarted = true
+                if (vehicleProbeOutcome?.capabilities != null) automaticVehicleValidationStarted =
+                    true
                 Log.i(
                     BYD_VEHICLE_TAG,
                     "user vehicle probe access=${attempt.outcome.access} " +
-                        "saved=${vehicleProbeOutcome?.capabilities != null} " +
-                        "lost=${attempt.lostFields.joinToString()} " +
-                        "error=${vehicleProbeOutcome?.error ?: "none"}",
+                            "saved=${vehicleProbeOutcome?.capabilities != null} " +
+                            "lost=${attempt.lostFields.joinToString()} " +
+                            "error=${vehicleProbeOutcome?.error ?: "none"}",
                 )
                 render()
                 if (activatedLegacyMode && vehicleDataSwitchesOn()) reconnectForVehicleSetting()
@@ -5332,7 +7506,10 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         automaticVehicleValidationStarted = true
         automaticVehicleValidationInProgress = true
         val generation = ++vehicleValidationGeneration
-        Log.i(BYD_VEHICLE_TAG, "automatic vehicle validation starting savedFirmware=${saved.firmwareKey}")
+        Log.i(
+            BYD_VEHICLE_TAG,
+            "automatic vehicle validation starting savedFirmware=${saved.firmwareKey}"
+        )
         if (page == "settings" && bydVehicleAdvancedExpanded) render()
         val backend = BydVehicleSettingsBackendProvider.current
         backend.execute("diplay-byd13-auto-validate") {
@@ -5343,8 +7520,16 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                 var heldCandidate: BydVehicleCapabilities? = null
                 var lostFields: Set<BydVehicleField> = emptySet()
                 var snapshotChanged = false
-                var readable = status.state == BydAdbAccess.State.READY && enabledVehicleDataReadable(saved, status)
-                if (status.state == BydAdbAccess.State.READY && !enabledVehicleDataReadable(saved, status)) {
+                var readable =
+                    status.state == BydAdbAccess.State.READY && enabledVehicleDataReadable(
+                        saved,
+                        status
+                    )
+                if (status.state == BydAdbAccess.State.READY && !enabledVehicleDataReadable(
+                        saved,
+                        status
+                    )
+                ) {
                     Log.w(BYD_VEHICLE_TAG, "saved vehicle fields unreadable; validating once more")
                     try {
                         Thread.sleep(VEHICLE_VALIDATION_RETRY_MILLIS)
@@ -5359,7 +7544,11 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                         )
                     }
                     status = backend.check(app, mayAsk = false)
-                    readable = status.state == BydAdbAccess.State.READY && enabledVehicleDataReadable(saved, status)
+                    readable =
+                        status.state == BydAdbAccess.State.READY && enabledVehicleDataReadable(
+                            saved,
+                            status
+                        )
                     if (status.state == BydAdbAccess.State.READY && !readable) {
                         if (generation != vehicleValidationGeneration) {
                             return@runCatching VehicleValidationAttempt(
@@ -5367,7 +7556,10 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                                 snapshotChanged = true,
                             )
                         }
-                        Log.w(BYD_VEHICLE_TAG, "saved vehicle fields still unreadable; automatic re-probe starting")
+                        Log.w(
+                            BYD_VEHICLE_TAG,
+                            "saved vehicle fields still unreadable; automatic re-probe starting"
+                        )
                         val candidate = backend.probe(app, persist = false)
                         if (generation != vehicleValidationGeneration) {
                             return@runCatching VehicleValidationAttempt(
@@ -5390,6 +7582,7 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                                     snapshotChanged = true
                                     outcome = null
                                 }
+
                                 else -> {
                                     heldCandidate = next
                                     lostFields = replacement.lostFields
@@ -5413,7 +7606,8 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                 if (current) automaticVehicleValidationInProgress = false
                 if (!current || isFinishing || isDestroyed) return@runOnUiThread
                 adbCheckFailed = validation.isFailure
-                validation.exceptionOrNull()?.let { Log.w(BYD_VEHICLE_TAG, "automatic vehicle validation failed", it) }
+                validation.exceptionOrNull()
+                    ?.let { Log.w(BYD_VEHICLE_TAG, "automatic vehicle validation failed", it) }
                 validation.getOrNull()?.let { result ->
                     adbAccessState = result.outcome?.access ?: result.status.state
                     when {
@@ -5422,12 +7616,14 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                             // An open offer to replace stays: this check may not have read its lost fields.
                             vehicleProbeOutcome = null
                         }
+
                         result.lostFields.isNotEmpty() -> {
                             vehicleProbeOutcome = result.outcome
                             pendingVehicleReplacement = result.heldCandidate
                             pendingVehicleReplacementExpected = saved
                             pendingVehicleLostFields = result.lostFields
                         }
+
                         result.outcome != null -> {
                             vehicleProbeOutcome = result.outcome
                             pendingVehicleReplacement = null
@@ -5437,11 +7633,11 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                     Log.i(
                         BYD_VEHICLE_TAG,
                         "automatic vehicle validation access=${adbAccessState} " +
-                            "reprobed=${result.outcome != null} " +
-                            "saved=${result.outcome?.capabilities != null && result.lostFields.isEmpty()} " +
-                            "lost=${result.lostFields.joinToString()} " +
-                            "snapshotChanged=${result.snapshotChanged} " +
-                            "error=${result.outcome?.error ?: "none"}",
+                                "reprobed=${result.outcome != null} " +
+                                "saved=${result.outcome?.capabilities != null && result.lostFields.isEmpty()} " +
+                                "lost=${result.lostFields.joinToString()} " +
+                                "snapshotChanged=${result.snapshotChanged} " +
+                                "error=${result.outcome?.error ?: "none"}",
                     )
                 }
                 if (page == "settings" && bydVehicleAdvancedExpanded) {
@@ -5477,7 +7673,8 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
 
     private fun runPendingAutomaticVehicleValidation() {
         if (!automaticVehicleValidationPending || adbSwitchChangePending ||
-            vehicleAdbWorkInProgress() || automaticVehicleValidationInProgress) return
+            vehicleAdbWorkInProgress() || automaticVehicleValidationInProgress
+        ) return
         handler.removeCallbacks(automaticVehicleValidation)
         handler.post(automaticVehicleValidation)
     }
@@ -5488,16 +7685,19 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         status: BydAdbAccess.Status,
     ): Boolean {
         if (BydOutputSettings.batteryToIphone(this) && capabilities?.batterySupported != false &&
-            (status.batteryPercent == null || status.rangeKm == null)) return false
+            (status.batteryPercent == null || status.rangeKm == null)
+        ) return false
         if (BydOutputSettings.wheelSpeedToIphone(this) && capabilities?.motionSupported != false &&
-            (status.speedKmh == null || status.gear == null)) return false
+            (status.speedKmh == null || status.gear == null)
+        ) return false
         if (BydOutputSettings.videoWhileParked(this) && capabilities?.gearSupported != false && status.gear == null) return false
         return true
     }
 
     private fun adbOffText(): Int {
         // #1002: on DiLink UI7.0 the developer-options switch can stay on while nothing listens on 5555.
-        val adbEnabled = Settings.Global.getInt(contentResolver, Settings.Global.ADB_ENABLED, 0) == 1
+        val adbEnabled =
+            Settings.Global.getInt(contentResolver, Settings.Global.ADB_ENABLED, 0) == 1
         return if (adbEnabled) R.string.adb_network_not_answering else R.string.adb_off
     }
 
@@ -5516,11 +7716,15 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
     }
 
     private fun reconnectForVehicleSetting() {
-        if (CarPlayBackgroundSession.hasSession()) connect(AirPlayPersistence.loadWirelessEnabled(this))
+        if (CarPlayBackgroundSession.hasSession()) connect(
+            AirPlayPersistence.loadWirelessEnabled(
+                this
+            )
+        )
     }
 
     private fun vehicleDataSwitchesOn() = BydOutputSettings.batteryToIphone(this) ||
-        BydOutputSettings.wheelSpeedToIphone(this) || BydOutputSettings.videoWhileParked(this)
+            BydOutputSettings.wheelSpeedToIphone(this) || BydOutputSettings.videoWhileParked(this)
 
     private fun hasPreciseLocation() =
         checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
@@ -5531,9 +7735,16 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         val rect = AirPlayPersistence.loadClusterSafeAreaRect(this)
             ?: DiLink4ClusterDisplay.defaultSafeAreaRect(
                 markerXPercent = AirPlayPersistence.loadClusterMarkerXPercent(this),
-                markerYPercent = AirPlayPersistence.loadClusterMarkerYPercent(this))
-        card.addView(label(getString(R.string.safe_area_mapping_summary,
-            rect.width, rect.height, rect.left, rect.top, 1920, 720), 14, MUTED))
+                markerYPercent = AirPlayPersistence.loadClusterMarkerYPercent(this)
+            )
+        card.addView(
+            label(
+                getString(
+                    R.string.safe_area_mapping_summary,
+                    rect.width, rect.height, rect.left, rect.top, 1920, 720
+                ), 14, MUTED
+            )
+        )
         card.addView(actionButton(getString(R.string.cluster_safe_area_edit), false) {
             openClusterSafeAreaEditor()
         }, matchButton(10, 56))
@@ -5551,7 +7762,8 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         val initial = AirPlayPersistence.loadClusterSafeAreaRect(this)
             ?: DiLink4ClusterDisplay.defaultSafeAreaRect(
                 markerXPercent = AirPlayPersistence.loadClusterMarkerXPercent(this),
-                markerYPercent = AirPlayPersistence.loadClusterMarkerYPercent(this))
+                markerYPercent = AirPlayPersistence.loadClusterMarkerYPercent(this)
+            )
         val editor = SafeAreaEditorView(this).apply {
             setBackgroundColor(SURFACE)
             setRect(initial, 1920, 720)
@@ -5565,17 +7777,29 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         }
         panel.addView(label(getString(R.string.cluster_safe_area_edit), 18, TEXT, true))
         panel.addView(label(getString(R.string.cluster_safe_area_live_hint), 14, MUTED))
-        panel.addView(ClusterSafeAreaPreviewFrame(this, editor), LinearLayout.LayoutParams(-1, 0, 1f))
+        panel.addView(
+            ClusterSafeAreaPreviewFrame(this, editor),
+            LinearLayout.LayoutParams(-1, 0, 1f)
+        )
         val actions = row()
-        actions.addView(button(getString(R.string.cancel), false) { dialog.dismiss() },
-            LinearLayout.LayoutParams(0, dp(56), 1f))
-        actions.addView(button(getString(if (CarPlayBackgroundSession.hasSession())
-            R.string.apply_and_reconnect else R.string.save), true) {
-            editor.currentRectForSource()?.let { AirPlayPersistence.saveClusterSafeAreaRect(this, it) }
-            dialog.dismiss()
-            render()
-            reconnectIfRunning()
-        }, LinearLayout.LayoutParams(0, dp(56), 1f))
+        actions.addView(
+            button(getString(R.string.cancel), false) { dialog.dismiss() },
+            LinearLayout.LayoutParams(0, dp(56), 1f)
+        )
+        actions.addView(
+            button(
+                getString(
+                    if (CarPlayBackgroundSession.hasSession())
+                        R.string.apply_and_reconnect else R.string.save
+                ), true
+            ) {
+                editor.currentRectForSource()
+                    ?.let { AirPlayPersistence.saveClusterSafeAreaRect(this, it) }
+                dialog.dismiss()
+                render()
+                reconnectIfRunning()
+            }, LinearLayout.LayoutParams(0, dp(56), 1f)
+        )
         panel.addView(actions)
         dialog.setContentView(panel, ViewGroup.LayoutParams(-1, -1))
         editor.onRectChanged = { ClusterActivityOutput.updateSafeAreaPreview(previewOwner, it) }
@@ -5586,13 +7810,19 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
             if (clusterSafeAreaDialog === dialog) clusterSafeAreaDialog = null
         }
         dialog.show()
-        dialog.window?.setLayout((resources.displayMetrics.widthPixels * 0.9f).toInt(),
-            (resources.displayMetrics.heightPixels * 0.85f).toInt())
+        dialog.window?.setLayout(
+            (resources.displayMetrics.widthPixels * 0.9f).toInt(),
+            (resources.displayMetrics.heightPixels * 0.85f).toInt()
+        )
         ClusterActivityOutput.beginSafeAreaPreview(previewOwner, initial, this)
     }
 
     private fun reconnectIfRunning() {
-        if (CarPlayBackgroundSession.hasSession()) connect(AirPlayPersistence.loadWirelessEnabled(this))
+        if (CarPlayBackgroundSession.hasSession()) connect(
+            AirPlayPersistence.loadWirelessEnabled(
+                this
+            )
+        )
     }
 
     // Saved without dropping CarPlay; the reconnect bar lets the driver choose when.
@@ -5610,7 +7840,10 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         gravity = Gravity.CENTER_VERTICAL
         background = rounded(RAIL_SELECTED, RAIL_SELECTED_BORDER)
         setPadding(dp(20), dp(10), dp(12), dp(10))
-        addView(label(getString(R.string.settings_reconnect_pending), 16, TEXT), LinearLayout.LayoutParams(0, -2, 1f))
+        addView(
+            label(getString(R.string.settings_reconnect_pending), 16, TEXT),
+            LinearLayout.LayoutParams(0, -2, 1f)
+        )
         addView(button(getString(R.string.settings_reconnect_now), true) {
             // No clear(): if connect() stops early (hotspot off, a permission prompt), the change is still pending.
             reconnectIfRunning()
@@ -5623,10 +7856,12 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         if (enabled && !hasPreciseLocation()) {
             // Keep the switch off until precise location is actually granted.
             render()
-            locationPermission.launch(arrayOf(
-                Manifest.permission.ACCESS_FINE_LOCATION,
-                Manifest.permission.ACCESS_COARSE_LOCATION,
-            ))
+            locationPermission.launch(
+                arrayOf(
+                    Manifest.permission.ACCESS_FINE_LOCATION,
+                    Manifest.permission.ACCESS_COARSE_LOCATION,
+                )
+            )
             return
         }
         applyLocationReporting(enabled)
@@ -5638,7 +7873,11 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         render()
         // Location support is advertised during iAP2 identification, so both enabling and
         // disabling it require a new session. The host also refreshes its location service type.
-        if (CarPlayBackgroundSession.hasSession()) connect(AirPlayPersistence.loadWirelessEnabled(this))
+        if (CarPlayBackgroundSession.hasSession()) connect(
+            AirPlayPersistence.loadWirelessEnabled(
+                this
+            )
+        )
         else toast(getString(R.string.saved_for_your_next_connection))
     }
 
@@ -5660,7 +7899,10 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
             }
         }
         appDialogBuilder().setTitle(title).setView(input)
-            .setPositiveButton(getString(R.string.save)) { _, _ -> save(input.text.toString().let { if (secret) it else it.trim() }) }
+            .setPositiveButton(getString(R.string.save)) { _, _ ->
+                save(
+                    input.text.toString().let { if (secret) it else it.trim() })
+            }
             .setNegativeButton(getString(R.string.cancel), null).show()
     }
 
@@ -5676,7 +7918,12 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         save: (Int) -> Unit,
     ) {
         val title = getString(titleId)
-        fun summary() = getString(R.string.contrib_audio_home_choice_summary, title, getString(summaryId, load()))
+        fun summary() = getString(
+            R.string.contrib_audio_home_choice_summary,
+            title,
+            getString(summaryId, load())
+        )
+
         val control = button(summary(), false) {}
         control.setOnClickListener {
             val fields = column().apply { setPadding(dp(24), dp(8), dp(24), dp(8)) }
@@ -5688,14 +7935,18 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
             fields.addView(input)
             fields.addView(label(getString(hintId), 14, MUTED))
             val dialog = appDialogBuilder().setTitle(title).setView(fields)
-                .setPositiveButton(getString(if (reconnects && CarPlayBackgroundSession.hasSession()) R.string.apply_and_reconnect else R.string.save), null)
+                .setPositiveButton(
+                    getString(if (reconnects && CarPlayBackgroundSession.hasSession()) R.string.apply_and_reconnect else R.string.save),
+                    null
+                )
                 .setNegativeButton(getString(R.string.cancel), null)
                 .setNeutralButton(getString(R.string.resolution_reset_defaults), null).create()
             dialog.setOnShowListener {
                 dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
                     val value = input.text.toString().trim().toIntOrNull()
                     if (value == null || value !in range) {
-                        input.error = getString(R.string.resolution_number_error, range.first, range.last)
+                        input.error =
+                            getString(R.string.resolution_number_error, range.first, range.last)
                     } else {
                         val changed = value != load()
                         save(value)
@@ -5721,7 +7972,8 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         dialog.show()
         // AlertDialog replaces the custom view's parameters with MATCH_PARENT. Keep numeric
         // content at its natural height, including on vendor dialog layouts with weighted panels.
-        fields.layoutParams = fields.layoutParams.apply { height = ViewGroup.LayoutParams.WRAP_CONTENT }
+        fields.layoutParams =
+            fields.layoutParams.apply { height = ViewGroup.LayoutParams.WRAP_CONTENT }
         val decor = dialog.window?.decorView ?: return
         var panel = fields.parent as? ViewGroup
         while (panel != null && panel !== decor) {
@@ -5754,7 +8006,12 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         save: (Int) -> Unit,
     ) {
         val title = getString(titleId)
-        fun summary() = getString(R.string.contrib_audio_home_choice_summary, title, getString(summaryId, load()))
+        fun summary() = getString(
+            R.string.contrib_audio_home_choice_summary,
+            title,
+            getString(summaryId, load())
+        )
+
         val control = button(summary(), false) {}
         control.setOnClickListener {
             val fields = column().apply { setPadding(dp(24), dp(8), dp(24), dp(8)) }
@@ -5766,14 +8023,18 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
             fields.addView(input)
             fields.addView(label(getString(hintId), 14, MUTED))
             val dialog = appDialogBuilder().setTitle(title).setView(fields)
-                .setPositiveButton(getString(if (reconnects && CarPlayBackgroundSession.hasSession()) R.string.apply_and_reconnect else R.string.save), null)
+                .setPositiveButton(
+                    getString(if (reconnects && CarPlayBackgroundSession.hasSession()) R.string.apply_and_reconnect else R.string.save),
+                    null
+                )
                 .setNegativeButton(getString(R.string.cancel), null)
                 .setNeutralButton(getString(R.string.ambient_light_reset_defaults), null).create()
             dialog.setOnShowListener {
                 dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
                     val value = input.text.toString().trim().toIntOrNull()
                     if (value == null || value !in range) {
-                        input.error = getString(R.string.custom_number_error, range.first, range.last)
+                        input.error =
+                            getString(R.string.custom_number_error, range.first, range.last)
                     } else {
                         val changed = value != load()
                         save(value)
@@ -5800,7 +8061,10 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         fun summary(): String = getString(
             R.string.contrib_audio_home_choice_summary,
             title,
-            getString(R.string.ambient_light_threshold_summary, AirPlayPersistence.loadAmbientLightThreshold(this).lux),
+            getString(
+                R.string.ambient_light_threshold_summary,
+                AirPlayPersistence.loadAmbientLightThreshold(this).lux
+            ),
         )
 
         val control = button(summary(), false) {}
@@ -5847,7 +8111,8 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         dialog.show()
         // AlertDialog replaces the custom view's parameters with MATCH_PARENT. Keep numeric
         // content at its natural height, including on vendor dialog layouts with weighted panels.
-        fields.layoutParams = fields.layoutParams.apply { height = ViewGroup.LayoutParams.WRAP_CONTENT }
+        fields.layoutParams =
+            fields.layoutParams.apply { height = ViewGroup.LayoutParams.WRAP_CONTENT }
         val decor = dialog.window?.decorView ?: return
         var panel = fields.parent as? ViewGroup
         while (panel != null && panel !== decor) {
@@ -5871,11 +8136,13 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
     /** Where CarPlay puts its dock; between the two fixed edges it moves at once, otherwise on reconnect. */
     private fun carPlayDockControl(card: LinearLayout) {
         val docks = CarPlayDock.entries
-        choice(card, getString(R.string.carplay_dock), listOf(
-            getString(R.string.carplay_dock_automatic),
-            getString(R.string.carplay_dock_driver_side),
-            getString(R.string.carplay_dock_bottom),
-        ), docks.indexOf(CarPlayDock.load(this)), reconnects = false) {
+        choice(
+            card, getString(R.string.carplay_dock), listOf(
+                getString(R.string.carplay_dock_automatic),
+                getString(R.string.carplay_dock_driver_side),
+                getString(R.string.carplay_dock_bottom),
+            ), docks.indexOf(CarPlayDock.load(this)), reconnects = false
+        ) {
             val from = CarPlayDock.load(this)
             val to = docks[it]
             CarPlayDock.save(this, to)
@@ -5888,11 +8155,19 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                 markReconnectNeeded()
             }
         }
-        card.addView(label(getString(R.string.carplay_dock_hint), 14, MUTED).apply { setPadding(0, 0, 0, dp(18)) })
+        card.addView(label(getString(R.string.carplay_dock_hint), 14, MUTED).apply {
+            setPadding(
+                0,
+                0,
+                0,
+                dp(18)
+            )
+        })
     }
 
     private fun carButtonControls(parent: LinearLayout) {
-        val custom = AirPlayPersistence.loadCustomAirPlayIconFile(this)?.let { BitmapFactory.decodeFile(it.absolutePath) }
+        val custom = AirPlayPersistence.loadCustomAirPlayIconFile(this)
+            ?.let { BitmapFactory.decodeFile(it.absolutePath) }
         val preview = row().apply { gravity = Gravity.CENTER_VERTICAL }
         preview.addView(ImageView(this).apply {
             setImageBitmap(custom ?: BitmapFactory.decodeResource(resources, R.raw.ic_car_home))
@@ -5903,7 +8178,12 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         }, LinearLayout.LayoutParams(dp(72), dp(72)).apply { marginEnd = dp(16) })
         val text = column()
         text.addView(label(getString(R.string.car_button_icon), 18, TEXT, true))
-        text.addView(label(getString(if (custom != null) R.string.car_button_icon_custom else R.string.default_icon), 14, MUTED).apply { setPadding(0, dp(6), 0, 0) })
+        text.addView(
+            label(
+                getString(if (custom != null) R.string.car_button_icon_custom else R.string.default_icon),
+                14,
+                MUTED
+            ).apply { setPadding(0, dp(6), 0, 0) })
         preview.addView(text, LinearLayout.LayoutParams(0, -2, 1f))
         parent.addView(preview)
         parent.addView(button(getString(R.string.choose_image), false) {
@@ -5926,7 +8206,12 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                 carButtonSaved()
             }
         }, matchButton(10, 60))
-        parent.addView(label(getString(R.string.car_button_description), 14, MUTED).apply { setPadding(0, dp(12), 0, 0) })
+        parent.addView(
+            label(
+                getString(R.string.car_button_description),
+                14,
+                MUTED
+            ).apply { setPadding(0, dp(12), 0, 0) })
     }
 
     private fun carButtonSaved() {
@@ -5946,22 +8231,37 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         val title = getString(R.string.carplay_size)
         fun summary(): String {
             val saved = AirPlayPersistence.loadWidthPhysicalMm(this)
-            return "$title · ${carPlaySizeChoices(this, saved).first { it.widthMillimeters == saved }.label}"
+            return "$title · ${
+                carPlaySizeChoices(
+                    this,
+                    saved
+                ).first { it.widthMillimeters == saved }.label
+            }"
         }
         // Built with its title so Settings search indexes the row.
         val button = button(summary(), false) {}
-        fun refresh() { button.text = summary() }
+        fun refresh() {
+            button.text = summary()
+        }
+
         fun apply(millimeters: Int) {
             AirPlayPersistence.saveWidthPhysicalMm(this, millimeters)
             refresh()
-            if (CarPlayBackgroundSession.hasSession()) connect(AirPlayPersistence.loadWirelessEnabled(this))
+            if (CarPlayBackgroundSession.hasSession()) connect(
+                AirPlayPersistence.loadWirelessEnabled(
+                    this
+                )
+            )
         }
         button.setOnClickListener {
             val saved = AirPlayPersistence.loadWidthPhysicalMm(this)
             val choices = carPlaySizeChoices(this, saved)
             var pending = choices.indexOfFirst { it.widthMillimeters == saved }
             appDialogBuilder().setTitle(title)
-                .setSingleChoiceItems(choices.map { it.label }.toTypedArray(), pending) { _, index -> pending = index }
+                .setSingleChoiceItems(
+                    choices.map { it.label }.toTypedArray(),
+                    pending
+                ) { _, index -> pending = index }
                 .setPositiveButton(getString(if (CarPlayBackgroundSession.hasSession()) R.string.apply_and_reconnect else R.string.save)) { _, _ ->
                     val pick = choices[pending]
                     if (pick.custom) askCarPlayLength(pick.widthMillimeters, ::apply)
@@ -5969,9 +8269,14 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                 }.setNegativeButton(getString(R.string.cancel), null).show()
         }
         parent.addView(button, matchButton(0, 60)); parent.addView(space(12))
-        parent.addView(label(getString(R.string.changes_the_size_of_carplay_icons_and_text_applying_a_size), 14, MUTED).apply {
-            setPadding(0, 0, 0, dp(18))
-        })
+        parent.addView(
+            label(
+                getString(R.string.changes_the_size_of_carplay_icons_and_text_applying_a_size),
+                14,
+                MUTED
+            ).apply {
+                setPadding(0, 0, 0, dp(18))
+            })
     }
 
     // The CarPlay menu's slider also saves the steps between 30 and 60 fps. Such a rate is listed as it is, so the
@@ -5986,12 +8291,18 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                 else -> "$it fps"
             }
         }
-        choice(parent, getString(R.string.frame_rate), labels, rates.indexOf(current)) { AirPlayPersistence.saveFps(this, rates[it]) }
+        choice(
+            parent,
+            getString(R.string.frame_rate),
+            labels,
+            rates.indexOf(current)
+        ) { AirPlayPersistence.saveFps(this, rates[it]) }
     }
 
     private fun askCarPlayLength(start: Int, onApply: (Int) -> Unit) {
-        val steps = (AirPlayDisplaySettings.MIN_WIDTH_PHYSICAL_MM..AirPlayDisplaySettings.MAX_WIDTH_PHYSICAL_MM
-            step AirPlayDisplaySettings.WIDTH_PHYSICAL_MM_STEP).toList()
+        val steps =
+            (AirPlayDisplaySettings.MIN_WIDTH_PHYSICAL_MM..AirPlayDisplaySettings.MAX_WIDTH_PHYSICAL_MM
+                    step AirPlayDisplaySettings.WIDTH_PHYSICAL_MM_STEP).toList()
         var length = start
         val title = getString(R.string.physical_length)
         val row = overlaySliderRow(title, steps, start) { "$it mm" }
@@ -6006,10 +8317,15 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
     }
 
     private fun scheduleTimeControl(parent: LinearLayout, start: Boolean) {
-        val title = getString(if (start) R.string.carplay_night_start else R.string.carplay_night_end)
-        fun labelFor(minute: Int) = "$title · ${String.format(Locale.getDefault(), "%02d:%02d", minute / 60, minute % 60)}"
+        val title =
+            getString(if (start) R.string.carplay_night_start else R.string.carplay_night_end)
+
+        fun labelFor(minute: Int) =
+            "$title · ${String.format(Locale.getDefault(), "%02d:%02d", minute / 60, minute % 60)}"
+
         val initial = AirPlayPersistence.loadCarPlayNightSchedule(this)
-        val control = button(labelFor(if (start) initial.startMinute else initial.endMinute), false) {}
+        val control =
+            button(labelFor(if (start) initial.startMinute else initial.endMinute), false) {}
         control.setOnClickListener {
             val current = AirPlayPersistence.loadCarPlayNightSchedule(this)
             val selected = if (start) current.startMinute else current.endMinute
@@ -6020,7 +8336,7 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                     toast(getString(R.string.carplay_night_schedule_same_time))
                 } else {
                     val updated = if (start) current.copy(startMinute = updatedMinute)
-                        else current.copy(endMinute = updatedMinute)
+                    else current.copy(endMinute = updatedMinute)
                     AirPlayPersistence.saveCarPlayNightSchedule(this, updated)
                     control.text = labelFor(updatedMinute)
                     handler.post(::checkForAppearanceChange)
@@ -6033,22 +8349,34 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
 
     private fun connect(wireless: Boolean) {
         startupHotspotCancelled = true
-        if (wireless && pendingCarHotspotSetup) { toast(getString(R.string.save_your_hotspot_details_in_connection_setup_first)); page = "connection"; render(); return }
-        if (setupError != null) { toast(setupError!!); return }
+        if (wireless && pendingCarHotspotSetup) {
+            toast(getString(R.string.save_your_hotspot_details_in_connection_setup_first)); page =
+                "connection"; render(); return
+        }
+        if (setupError != null) {
+            toast(setupError!!); return
+        }
         if (wireless && AirPlayPersistence.loadWirelessHotspotMode(this) == WirelessHotspotMode.MANUAL &&
-            hotspotError(storedSsid(), storedPassword()) != null) {
+            hotspotError(storedSsid(), storedPassword()) != null
+        ) {
             pendingCarHotspotSetup = true
             page = "connection"
             render()
             toast(getString(R.string.save_the_name_and_password_from_the_car_s_hotspot_settings))
             return
         }
-        if (wireless && carHotspotOff()) { carHotspotOffDialog(); return }
+        if (wireless && carHotspotOff()) {
+            carHotspotOffDialog(); return
+        }
         if (wireless && DiPlayPreferences.phoneAddress(this) == null) {
             pendingWireless = true; choosePhone(); return
         }
         val preferences = getSharedPreferences("diplay", MODE_PRIVATE)
-        if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED && !preferences.getBoolean("notification_asked", false)) {
+        if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED && !preferences.getBoolean(
+                "notification_asked",
+                false
+            )
+        ) {
             preferences.edit().putBoolean("notification_asked", true).apply()
             notificationTransport = wireless
             notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
@@ -6061,14 +8389,20 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         if (CarPlayBackgroundSession.hasSession()) CarPlayBackgroundSession.stop { runOnUiThread { open() } }
         else open()
     }
+
     private fun openProjection() {
-        OwnScreenStart.start(this, CarPlayScreen.intent(this).addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT))
+        OwnScreenStart.start(
+            this,
+            CarPlayScreen.intent(this).addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
+        )
     }
+
     private fun choosePhone() {
         if (Build.VERSION.SDK_INT >= 31 && checkSelfPermission(Manifest.permission.BLUETOOTH_CONNECT) != PackageManager.PERMISSION_GRANTED) {
             bluetoothPermission.launch(Manifest.permission.BLUETOOTH_CONNECT); return
         }
-        val adapter = getSystemService(BluetoothManager::class.java)?.adapter ?: BluetoothAdapter.getDefaultAdapter()
+        val adapter = getSystemService(BluetoothManager::class.java)?.adapter
+            ?: BluetoothAdapter.getDefaultAdapter()
         if (adapter == null) {
             // Android here has no Bluetooth for apps at all, so there is no switch to send the driver to.
             pendingWireless = false
@@ -6078,8 +8412,9 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         }
         if (!adapter.isEnabled) {
             // Back from Bluetooth settings and still off: on some head units the switch will not stay on.
-            val message = getString(R.string.enable_the_car_s_bluetooth_and_pair_your_iphone_first) +
-                if (bluetoothSettingsVisited) "\n\n" + getString(R.string.bluetooth_will_not_stay_on_hint) else ""
+            val message =
+                getString(R.string.enable_the_car_s_bluetooth_and_pair_your_iphone_first) +
+                        if (bluetoothSettingsVisited) "\n\n" + getString(R.string.bluetooth_will_not_stay_on_hint) else ""
             appDialogBuilder().setTitle(getString(R.string.turn_on_bluetooth))
                 .setMessage(message)
                 .setPositiveButton(getString(R.string.open_bluetooth)) { _, _ ->
@@ -6088,7 +8423,11 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                 }
                 .setNegativeButton(getString(R.string.later), null).show(); return
         }
-        val devices = runCatching { adapter.bondedDevices.sortedBy { it.name ?: "" } }.getOrDefault(emptyList())
+        val devices = runCatching {
+            adapter.bondedDevices.sortedBy {
+                it.name ?: ""
+            }
+        }.getOrDefault(emptyList())
         if (devices.isEmpty()) {
             appDialogBuilder().setTitle(getString(R.string.pair_your_iphone))
                 .setMessage(getString(R.string.on_your_iphone_open_settings_bluetooth_and_pair_with_the_c))
@@ -6098,7 +8437,11 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         appDialogBuilder().setTitle(getString(R.string.choose_your_iphone))
             .setItems(devices.map { device ->
                 val name = device.name ?: getString(R.string.paired_device)
-                if (devices.count { it.name == device.name } > 1) "$name · ${device.address.takeLast(5)}" else name
+                if (devices.count { it.name == device.name } > 1) "$name · ${
+                    device.address.takeLast(
+                        5
+                    )
+                }" else name
             }.toTypedArray()) { _, index ->
                 val device = devices[index]
                 DiPlayPreferences.savePhone(this, device.address, device.name ?: "iPhone")
@@ -6106,7 +8449,8 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                 render()
                 if (start) connect(true)
             }.setNeutralButton(getString(R.string.pair_another)) { _, _ -> openBluetoothSettings() }
-            .setNegativeButton(getString(R.string.cancel)) { _, _ -> pendingWireless = false }.show()
+            .setNegativeButton(getString(R.string.cancel)) { _, _ -> pendingWireless = false }
+            .show()
     }
 
     private fun wirelessHelp() {
@@ -6134,32 +8478,50 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
 
     private fun resetWirelessGroup() {
         val manager = getSystemService(android.net.wifi.p2p.WifiP2pManager::class.java)
-        if (manager == null) { toast(getString(R.string.this_head_unit_does_not_support_wi_fi_direct)); return }
+        if (manager == null) {
+            toast(getString(R.string.this_head_unit_does_not_support_wi_fi_direct)); return
+        }
         val channel = manager.initialize(this, mainLooper, null)
         try {
             manager.requestGroupInfo(channel) { group ->
-                if (group == null) { channel.closeCompat(); connect(true); return@requestGroupInfo }
-                manager.removeGroup(channel, object : android.net.wifi.p2p.WifiP2pManager.ActionListener {
-                    override fun onSuccess() {
-                        val deadline = android.os.SystemClock.elapsedRealtime() + 4000
-                        fun waitUntilRemoved() {
-                            manager.requestGroupInfo(channel) { remaining ->
-                                when {
-                                    remaining == null -> { channel.closeCompat(); if (!isFinishing && !isDestroyed) connect(true) }
-                                    android.os.SystemClock.elapsedRealtime() >= deadline -> {
-                                        channel.closeCompat(); toast(getString(R.string.wi_fi_direct_is_still_busy_close_the_other_projection_app))
+                if (group == null) {
+                    channel.closeCompat(); connect(true); return@requestGroupInfo
+                }
+                manager.removeGroup(
+                    channel,
+                    object : android.net.wifi.p2p.WifiP2pManager.ActionListener {
+                        override fun onSuccess() {
+                            val deadline = android.os.SystemClock.elapsedRealtime() + 4000
+                            fun waitUntilRemoved() {
+                                manager.requestGroupInfo(channel) { remaining ->
+                                    when {
+                                        remaining == null -> {
+                                            channel.closeCompat(); if (!isFinishing && !isDestroyed) connect(
+                                                true
+                                            )
+                                        }
+
+                                        android.os.SystemClock.elapsedRealtime() >= deadline -> {
+                                            channel.closeCompat(); toast(getString(R.string.wi_fi_direct_is_still_busy_close_the_other_projection_app))
+                                        }
+
+                                        else -> handler.postDelayed({ waitUntilRemoved() }, 200)
                                     }
-                                    else -> handler.postDelayed({ waitUntilRemoved() }, 200)
                                 }
                             }
+                            waitUntilRemoved()
                         }
-                        waitUntilRemoved()
-                    }
-                    override fun onFailure(reason: Int) { channel.closeCompat(); toast(getString(R.string.could_not_reset_wi_fi_direct_close_the_other_projection_ap)) }
-                })
+
+                        override fun onFailure(reason: Int) {
+                            channel.closeCompat(); toast(getString(R.string.could_not_reset_wi_fi_direct_close_the_other_projection_ap))
+                        }
+                    })
             }
         } catch (_: SecurityException) {
-            channel.closeCompat(); permissionHelp(getString(R.string.wireless_permissions), getString(R.string.allow_nearby_devices_and_on_older_android_versions_locatio))
+            channel.closeCompat(); permissionHelp(
+                getString(R.string.wireless_permissions),
+                getString(R.string.allow_nearby_devices_and_on_older_android_versions_locatio)
+            )
         }
     }
 
@@ -6167,22 +8529,30 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         val running = CarPlayBackgroundSession.hasSession()
         // A USB session shares this card's status and Disconnect, but not its wireless title or Wi-Fi hint (#742).
         val wired = HomeCardTransport.wired(running, AirPlayPersistence.loadWirelessEnabled(this))
-        homeCardTitle?.text = getString(if (wired) R.string.home_usb_carplay else R.string.wireless_carplay)
+        homeCardTitle?.text =
+            getString(if (wired) R.string.home_usb_carplay else R.string.wireless_carplay)
         homeConnectionHint?.visibility = if (wired) View.GONE else View.VISIBLE
         status?.text = when {
             setupError != null -> getString(R.string.setup_needs_attention)
             CarPlayBackgroundSession.active -> getString(R.string.carplay_connected)
             running -> getString(R.string.connecting_to_your_iphone)
-            DiPlayPreferences.phoneAddress(this) != null -> "${getString(R.string.status_ready_for_prefix)}${DiPlayPreferences.phoneName(this)}"
+            DiPlayPreferences.phoneAddress(this) != null -> "${getString(R.string.status_ready_for_prefix)}${
+                DiPlayPreferences.phoneName(
+                    this
+                )
+            }"
+
             else -> getString(R.string.ready_when_you_are)
         }
         homeLastProblem?.apply {
-            val line = if (CarPlayBackgroundSession.active) null else LastConnectionProblem.homeLine(this@DiPlayActivity)
+            val line =
+                if (CarPlayBackgroundSession.active) null else LastConnectionProblem.homeLine(this@DiPlayActivity)
             visibility = if (line == null) View.GONE else View.VISIBLE
             if (line != null) text = line
         }
         if (lastRunning != running) {
-            connectButton?.text = if (running) getString(R.string.open_carplay) else getString(R.string.connect_phone)
+            connectButton?.text =
+                if (running) getString(R.string.open_carplay) else getString(R.string.connect_phone)
             disconnectButton?.visibility = if (running) View.VISIBLE else View.GONE
             disconnectButton?.isEnabled = true
             lastRunning = running
@@ -6191,25 +8561,30 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         refreshReconnectBar()
         refreshReadiness()
     }
+
     private fun authorizeClusterRouting() {
         val app = applicationContext
         Thread({
             val result = runCatching {
-                com.shilapi.xcertplay.adb.LocalAdb(com.shilapi.xcertplay.adb.AdbKeys.load(app)).use {
-                    it.connect(mayAsk = true)
-                }
+                com.shilapi.xcertplay.adb.LocalAdb(com.shilapi.xcertplay.adb.AdbKeys.load(app))
+                    .use {
+                        it.connect(mayAsk = true)
+                    }
             }.getOrNull()
             runOnUiThread {
                 if (!isFinishing && !isDestroyed) {
-                    toast(if (result == com.shilapi.xcertplay.adb.LocalAdb.Access.READY)
-                        getString(R.string.adb_access_ready) else getString(R.string.adb_not_approved))
+                    toast(
+                        if (result == com.shilapi.xcertplay.adb.LocalAdb.Access.READY)
+                            getString(R.string.adb_access_ready) else getString(R.string.adb_not_approved)
+                    )
                     if (result == com.shilapi.xcertplay.adb.LocalAdb.Access.READY) ClusterActivityOutput.retry()
                 }
             }
         }, "adb-cluster-authorize").start()
     }
 
-    private fun reportFileName() = "DiPlay-${SimpleDateFormat("yyyyMMdd-HHmmss-SSS", Locale.US).format(Date())}.txt"
+    private fun reportFileName() =
+        "DiPlay-${SimpleDateFormat("yyyyMMdd-HHmmss-SSS", Locale.US).format(Date())}.txt"
 
     private fun saveReportToDownloads() {
         if (exportInProgress) return
@@ -6229,17 +8604,25 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
     private fun uploadDiagnostics(issueDescription: String) {
         if (reportUploadInProgress) return
         reportUploadInProgress = true
-        reportUploadButton?.apply { isEnabled = false; text = getString(R.string.uploading_to_cloud) }
+        reportUploadButton?.apply {
+            isEnabled = false; text = getString(R.string.uploading_to_cloud)
+        }
         val appContext = applicationContext
         val fileName = reportFileName()
         Thread({
             val result = runCatching {
-                DiagnosticReportUpload.upload(fileName, issueDescription, diagnosticReportText(appContext))
+                DiagnosticReportUpload.upload(
+                    fileName,
+                    issueDescription,
+                    diagnosticReportText(appContext)
+                )
             }
             runOnUiThread {
                 reportUploadInProgress = false
                 if (isFinishing || isDestroyed) return@runOnUiThread
-                reportUploadButton?.apply { isEnabled = true; text = getString(R.string.upload_report_to_cloud) }
+                reportUploadButton?.apply {
+                    isEnabled = true; text = getString(R.string.upload_report_to_cloud)
+                }
                 if (result.isSuccess) {
                     reportIssueDescription = ""
                     reportIssueInput?.text?.clear()
@@ -6256,8 +8639,12 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                     if (tooLarge) {
                         dialog.setPositiveButton(getString(R.string.close), null)
                     } else {
-                        dialog.setPositiveButton(getString(R.string.retry_report_upload)) { _, _ -> uploadDiagnostics(issueDescription) }
-                        .setNegativeButton(getString(R.string.close), null)
+                        dialog.setPositiveButton(getString(R.string.retry_report_upload)) { _, _ ->
+                            uploadDiagnostics(
+                                issueDescription
+                            )
+                        }
+                            .setNegativeButton(getString(R.string.close), null)
                     }
                     dialog.show()
                 }
@@ -6283,27 +8670,45 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
             runOnUiThread {
                 exportInProgress = false
                 if (isFinishing || isDestroyed) return@runOnUiThread
-                exportButton?.apply { isEnabled = true; text = getString(R.string.save_diagnostic_report) }
+                exportButton?.apply {
+                    isEnabled = true; text = getString(R.string.save_diagnostic_report)
+                }
                 if (result.isSuccess) {
                     val (savedReport, report) = result.getOrThrow()
                     appDialogBuilder().setTitle(getString(R.string.diagnostic_report_saved))
-                        .setMessage(when {
-                            savedReport.savedInApp -> getString(R.string.diagnostic_report_saved_in_app)
-                            savedReport.savedPath != null -> getString(R.string.diagnostic_report_saved_to_path, savedReport.savedPath)
-                            uri == null -> "Downloads/DiPlay/$fileName"
-                            else -> getString(R.string.your_report_was_saved_to_the_selected_location)
-                        })
+                        .setMessage(
+                            when {
+                                savedReport.savedInApp -> getString(R.string.diagnostic_report_saved_in_app)
+                                savedReport.savedPath != null -> getString(
+                                    R.string.diagnostic_report_saved_to_path,
+                                    savedReport.savedPath
+                                )
+
+                                uri == null -> "Downloads/DiPlay/$fileName"
+                                else -> getString(R.string.your_report_was_saved_to_the_selected_location)
+                            }
+                        )
                         .apply {
                             if (SteeringProfiles.developerUnlocked(this@DiPlayActivity)) {
-                                setPositiveButton(getString(R.string.view_diagnostic_report)) { _, _ -> showDiagnosticReport(report) }
+                                setPositiveButton(getString(R.string.view_diagnostic_report)) { _, _ ->
+                                    showDiagnosticReport(
+                                        report
+                                    )
+                                }
                             }
                         }
                         .setNegativeButton(getString(R.string.done), null)
                         .setNeutralButton(getString(R.string.share)) { _, _ ->
                             runCatching {
                                 startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).apply {
-                                    type = "text/plain"; putExtra(Intent.EXTRA_STREAM, savedReport.uri)
-                                    clipData = android.content.ClipData.newRawUri(getString(R.string.report_clip_label), savedReport.uri)
+                                    type = "text/plain"; putExtra(
+                                    Intent.EXTRA_STREAM,
+                                    savedReport.uri
+                                )
+                                    clipData = android.content.ClipData.newRawUri(
+                                        getString(R.string.report_clip_label),
+                                        savedReport.uri
+                                    )
                                     addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                                 }, getString(R.string.share_diagnostic_report)))
                             }.onFailure { toast(getString(R.string.report_share_failed)) }
@@ -6330,11 +8735,43 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         }
         appendLine("Authentication: local experimental beta identity; no remote fallback")
         appendLine("CarPlay setup: ${if (setupError == null) "ready" else "authentication unavailable"}")
-        appendLine("Saved video preference (may differ from active session): ${if (AirPlayPersistence.loadHevcEnabled(appContext)) "HEVC" else "H.264"}; ${AirPlayPersistence.loadFps(appContext)} fps")
-        appendLine("Media-key audio focus: ${if (AirPlayPersistence.loadDisableMediaKeyAudioFocus(appContext)) "disabled" else "enabled"}")
-        appendLine("MTK decoder tuning preference: ${if (AirPlayPersistence.loadMtkDecoderTuning(appContext)) "enabled" else "disabled"}")
-        appendLine("CarPlay size: ${AirPlayPersistence.loadWidthPhysicalMm(appContext).let { mm -> "${com.shilapi.xcertplay.airplay.CarPlaySize.exact(mm)?.label ?: "Custom"}, $mm mm" }}")
-        appendLine("Saved resolution preference (may differ from active session): ${AirPlayPersistence.loadDisplayScalePercent(appContext)}%")
+        appendLine(
+            "Saved video preference (may differ from active session): ${
+                if (AirPlayPersistence.loadHevcEnabled(
+                        appContext
+                    )
+                ) "HEVC" else "H.264"
+            }; ${AirPlayPersistence.loadFps(appContext)} fps"
+        )
+        appendLine(
+            "Media-key audio focus: ${
+                if (AirPlayPersistence.loadDisableMediaKeyAudioFocus(
+                        appContext
+                    )
+                ) "disabled" else "enabled"
+            }"
+        )
+        appendLine(
+            "MTK decoder tuning preference: ${
+                if (AirPlayPersistence.loadMtkDecoderTuning(
+                        appContext
+                    )
+                ) "enabled" else "disabled"
+            }"
+        )
+        appendLine(
+            "CarPlay size: ${
+                AirPlayPersistence.loadWidthPhysicalMm(appContext)
+                    .let { mm -> "${com.shilapi.xcertplay.airplay.CarPlaySize.exact(mm)?.label ?: "Custom"}, $mm mm" }
+            }"
+        )
+        appendLine(
+            "Saved resolution preference (may differ from active session): ${
+                AirPlayPersistence.loadDisplayScalePercent(
+                    appContext
+                )
+            }%"
+        )
         appendLine("Session: ${if (CarPlayBackgroundSession.active) "active" else if (CarPlayBackgroundSession.hasSession()) "connecting" else "stopped"}")
         appendLine("CarPlay screen: ${CarPlayScreen.report(appContext)}")
         appendLine(PhoneWakeDiagnostics.report(appContext))
@@ -6358,10 +8795,10 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         appendLine("--- BYD vehicle-data probe ---")
         appendLine(
             "mode=${if (BydOutputSettings.legacyVehicleProbe(appContext)) "legacy-probe" else "default"} " +
-                "switches location=${AirPlayPersistence.loadLocationReportingEnabled(appContext)} " +
-                "battery=${BydOutputSettings.batteryToIphone(appContext)} " +
-                "wheelSpeed=${BydOutputSettings.wheelSpeedToIphone(appContext)} " +
-                "parkedVideo=${BydOutputSettings.videoWhileParked(appContext)}",
+                    "switches location=${AirPlayPersistence.loadLocationReportingEnabled(appContext)} " +
+                    "battery=${BydOutputSettings.batteryToIphone(appContext)} " +
+                    "wheelSpeed=${BydOutputSettings.wheelSpeedToIphone(appContext)} " +
+                    "parkedVideo=${BydOutputSettings.videoWhileParked(appContext)}",
         )
         val bydCapabilities = BydVehicleFieldStore.load(appContext)
         if (bydCapabilities == null) {
@@ -6369,14 +8806,15 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         } else {
             appendLine(
                 "catalog=${bydCapabilities.catalogAvailable} detectedAt=${bydCapabilities.detectedAtMillis} " +
-                    "savedFirmware=${bydCapabilities.firmwareKey} " +
-                    "currentFirmware=${BydVehicleFieldStore.firmwareKey()}",
+                        "savedFirmware=${bydCapabilities.firmwareKey} " +
+                        "currentFirmware=${BydVehicleFieldStore.firmwareKey()}",
             )
             for (field in BydVehicleField.entries) {
                 val probe = bydCapabilities.result(field)
-                appendLine("${field.name}: supported=${probe.supported} " +
-                    (probe.address?.let { "tx=${it.transaction} dev=${it.device} fid=${it.fid} source=${it.source}" }
-                        ?: "address=none"))
+                appendLine(
+                    "${field.name}: supported=${probe.supported} " +
+                            (probe.address?.let { "tx=${it.transaction} dev=${it.device} fid=${it.fid} source=${it.source}" }
+                                ?: "address=none"))
             }
         }
         appendLine()
@@ -6385,12 +8823,22 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         appendLine()
         appendLine("--- Last received boot and app-launch result ---")
         appendLine(StartupDiagnosticSnapshot.report(appContext))
-        appendLine("Startup settings: openAfterBoot=${AirPlayPersistence.loadAutoStartOnBoot(appContext)} " +
-            "connectWhenOpened=${DiPlayPreferences.autoConnect(appContext)}")
-        appendLine("Car hotspot control: autoEnable=${CarHotspotSettings.enabled(appContext)} " +
-            "writeSettings=${CarHotspotTethering.permitted(appContext)} " +
-            "bydHeadUnit=${runCatching { CarHotspotSetup.isBydHeadUnit(appContext) }.getOrNull()} " +
-            "hotspotOn=${runCatching { com.shilapi.xcertplay.network.CarHotspotStatus.isEnabled(appContext) }.getOrNull()}")
+        appendLine(
+            "Startup settings: openAfterBoot=${AirPlayPersistence.loadAutoStartOnBoot(appContext)} " +
+                    "connectWhenOpened=${DiPlayPreferences.autoConnect(appContext)}"
+        )
+        appendLine(
+            "Car hotspot control: autoEnable=${CarHotspotSettings.enabled(appContext)} " +
+                    "writeSettings=${CarHotspotTethering.permitted(appContext)} " +
+                    "bydHeadUnit=${runCatching { CarHotspotSetup.isBydHeadUnit(appContext) }.getOrNull()} " +
+                    "hotspotOn=${
+                        runCatching {
+                            com.shilapi.xcertplay.network.CarHotspotStatus.isEnabled(
+                                appContext
+                            )
+                        }.getOrNull()
+                    }"
+        )
         appendLine(WheelKeyService.report(appContext))
         WheelKeyLog.report(WheelKeyService.connected()).forEach { appendLine(it) }
         appendLine()
@@ -6413,7 +8861,11 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
             val file = File(appContext.filesDir, "logs/$name")
             if (file.isFile) {
                 appendLine("--- $name ---")
-                file.useLines { lines -> lines.forEach { line -> DiagnosticRedactor.redact(line)?.let { appendLine(it) } } }
+                file.useLines { lines ->
+                    lines.forEach { line ->
+                        DiagnosticRedactor.redact(line)?.let { appendLine(it) }
+                    }
+                }
             }
         }
     }
@@ -6428,8 +8880,9 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         val cut = report.length - REPORT_VIEW_MAX_CHARS
         val lineStart = report.indexOf('\n', cut - 1) + 1
         // A line start that leaves little text (a long final line) is worse than a mid-line cut.
-        val start = if (lineStart > 0 && report.length - lineStart >= REPORT_VIEW_MAX_CHARS / 2) lineStart
-        else if (Character.isLowSurrogate(report[cut])) cut + 1 else cut
+        val start =
+            if (lineStart > 0 && report.length - lineStart >= REPORT_VIEW_MAX_CHARS / 2) lineStart
+            else if (Character.isLowSurrogate(report[cut])) cut + 1 else cut
         val head = reportHead(report)
         if (head.length >= start) return report
         return head + "…\n" + report.substring(start)
@@ -6439,7 +8892,8 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         val firstLog = SessionLogFile.REPORT_NAMES
             .map { name -> "--- $name ---" }
             .mapNotNull { marker ->
-                if (report.startsWith(marker)) 0 else report.indexOf("\n$marker").takeIf { it >= 0 }?.plus(1)
+                if (report.startsWith(marker)) 0 else report.indexOf("\n$marker").takeIf { it >= 0 }
+                    ?.plus(1)
             }
             .minOrNull() ?: return ""
         if (firstLog <= REPORT_HEAD_MAX_CHARS) return report.substring(0, firstLog)
@@ -6464,17 +8918,31 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
             .setView(ScrollView(appDialogContext()).apply { addView(body) })
             .setPositiveButton(getString(R.string.close), null).show()
     }
+
     private fun permissionHelp(title: String, body: String) {
-        appDialogBuilder().setTitle(title).setMessage(body).setPositiveButton(getString(R.string.app_settings)) { _, _ ->
-            openSystem(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")))
-        }.setNegativeButton(getString(R.string.later), null).show()
+        appDialogBuilder().setTitle(title).setMessage(body)
+            .setPositiveButton(getString(R.string.app_settings)) { _, _ ->
+                openSystem(
+                    Intent(
+                        Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                        Uri.parse("package:$packageName")
+                    )
+                )
+            }.setNegativeButton(getString(R.string.later), null).show()
     }
+
     private fun openProjectLink(url: String) {
         runCatching { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
             .onFailure { toast(getString(R.string.ui_project_link_failed)) }
     }
-    private fun openSystem(intent: Intent) { runCatching { startActivity(intent) }.onFailure { toast(getString(R.string.open_this_setting_from_your_car_s_settings_app)) } }
-    private fun toast(message: String) { Toast.makeText(this, message, Toast.LENGTH_LONG).show() }
+
+    private fun openSystem(intent: Intent) {
+        runCatching { startActivity(intent) }.onFailure { toast(getString(R.string.open_this_setting_from_your_car_s_settings_app)) }
+    }
+
+    private fun toast(message: String) {
+        Toast.makeText(this, message, Toast.LENGTH_LONG).show()
+    }
 
     private fun playTestTone(streamType: Int) {
         toneStop?.let { handler.removeCallbacks(it) }
@@ -6484,8 +8952,10 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         var candidate: AudioTrack? = null
         val track = try {
             val pcm = assets.open("navigation_test.pcm").use { it.readBytes() }
-            AudioTrack(streamType, 44100, AudioFormat.CHANNEL_OUT_MONO,
-                AudioFormat.ENCODING_PCM_16BIT, pcm.size, AudioTrack.MODE_STREAM).also {
+            AudioTrack(
+                streamType, 44100, AudioFormat.CHANNEL_OUT_MONO,
+                AudioFormat.ENCODING_PCM_16BIT, pcm.size, AudioTrack.MODE_STREAM
+            ).also {
                 candidate = it
                 check(it.state == AudioTrack.STATE_INITIALIZED)
                 check(it.write(pcm, 0, pcm.size) == pcm.size)
@@ -6498,7 +8968,10 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
             toast(getString(R.string.audio_stream_unavailable, streamType, state))
             return
         }
-        Log.i("DiPlay", "playTestTone streamType=$streamType state=${track.state} playState=${track.playState}")
+        Log.i(
+            "DiPlay",
+            "playTestTone streamType=$streamType state=${track.state} playState=${track.playState}"
+        )
         testToneTrack = track
         val stop = Runnable {
             track.stop()
@@ -6518,7 +8991,11 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         target.setTextColor(if (selected) ON_ACCENT else TEXT)
         target.background = android.graphics.drawable.RippleDrawable(
             ColorStateList.valueOf(RIPPLE),
-            buttonShape(if (selected) ACCENT else SURFACE, if (selected) ACCENT else BORDER, target.height),
+            buttonShape(
+                if (selected) ACCENT else SURFACE,
+                if (selected) ACCENT else BORDER,
+                target.height
+            ),
             null
         )
     }
@@ -6559,19 +9036,36 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         }
         return grid
     }
-    private fun version() = packageManager.getPackageInfo(packageName, 0).versionName ?: "0.1.0-beta.1"
+
+    private fun version() =
+        packageManager.getPackageInfo(packageName, 0).versionName ?: "0.1.0-beta.1"
+
     private fun languageSettings(content: LinearLayout) {
-        filteredSection(content, SettingsSection.LANGUAGE,
-            getString(R.string.language_section_title), R.drawable.ic_dp_language) { card ->
+        filteredSection(
+            content, SettingsSection.LANGUAGE,
+            getString(R.string.language_section_title), R.drawable.ic_dp_language
+        ) { card ->
             card.addView(label(getString(R.string.language_hint), 14, MUTED))
             val current = AppLocale.preference(this)
-            val languageButton = button("${getString(R.string.language_app_language)} · ${AppLocale.displayName(this, current)}", false) { }
+            val languageButton = button(
+                "${getString(R.string.language_app_language)} · ${
+                    AppLocale.displayName(
+                        this,
+                        current
+                    )
+                }", false
+            ) { }
             languageButton.setOnClickListener { AppLocale.showPicker(this) }
             card.addView(languageButton, matchButton(12, 60))
         }
     }
 
-    private fun section(parent: LinearLayout, title: String, icon: Int? = null, build: (LinearLayout) -> Unit) {
+    private fun section(
+        parent: LinearLayout,
+        title: String,
+        icon: Int? = null,
+        build: (LinearLayout) -> Unit
+    ) {
         searchIndexSink?.add(title)
         val card = card()
         val heading = row().apply { gravity = Gravity.CENTER_VERTICAL; setPadding(0, 0, 0, dp(16)) }
@@ -6579,37 +9073,57 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
             setImageResource(icon); imageTintList = ColorStateList.valueOf(ACCENT)
             importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
         }, LinearLayout.LayoutParams(dp(28), dp(28)).apply { marginEnd = dp(12) })
-        heading.addView(label(title, 22, TEXT, true,
-            centreGlyphs = icon != null && usesChineseGlyphAlignment(resources.configuration.locales[0].language, title)),
-            LinearLayout.LayoutParams(0, -2, 1f))
+        heading.addView(
+            label(
+                title, 22, TEXT, true,
+                centreGlyphs = icon != null && usesChineseGlyphAlignment(
+                    resources.configuration.locales[0].language,
+                    title
+                )
+            ),
+            LinearLayout.LayoutParams(0, -2, 1f)
+        )
         card.addView(heading)
         build(card)
         if (page == "settings") normalizeSpacing(card)
-        parent.addView(card, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(SETTINGS_BLOCK_GAP_DP) })
+        parent.addView(
+            card,
+            LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(SETTINGS_BLOCK_GAP_DP) })
     }
+
     private fun audioFocusControls(parent: LinearLayout) {
-        toggle(parent, getString(R.string.settings_disable_media_key_audio_focus),
+        toggle(
+            parent, getString(R.string.settings_disable_media_key_audio_focus),
             getString(R.string.settings_disable_media_key_audio_focus_description),
-            AirPlayPersistence.loadDisableMediaKeyAudioFocus(this)) {
+            AirPlayPersistence.loadDisableMediaKeyAudioFocus(this)
+        ) {
             AirPlayPersistence.saveDisableMediaKeyAudioFocus(this, it)
             markReconnectNeeded()
         }
         val enabled = AirPlayPersistence.loadAudioFocusEnabled(this)
         val dependent = column().apply { visibility = if (enabled) View.VISIBLE else View.GONE }
-        toggle(parent, getString(R.string.contrib_audio_home_toggle_audio_focus),
-            getString(R.string.contrib_audio_home_toggle_audio_focus_desc), enabled) {
+        toggle(
+            parent, getString(R.string.contrib_audio_home_toggle_audio_focus),
+            getString(R.string.contrib_audio_home_toggle_audio_focus_desc), enabled
+        ) {
             AirPlayPersistence.saveAudioFocusEnabled(this, it)
             markReconnectNeeded()
             dependent.visibility = if (it) View.VISIBLE else View.GONE
         }
-        toggle(dependent, getString(R.string.audio_focus_auto_yield), getString(R.string.audio_focus_auto_yield_desc),
-            AirPlayPersistence.loadAudioFocusAutoYield(this)) {
+        toggle(
+            dependent,
+            getString(R.string.audio_focus_auto_yield),
+            getString(R.string.audio_focus_auto_yield_desc),
+            AirPlayPersistence.loadAudioFocusAutoYield(this)
+        ) {
             AirPlayPersistence.saveAudioFocusAutoYield(this, it)
             markReconnectNeeded()
         }
-        toggle(dependent, getString(R.string.settings_navigation_prompt_audio_focus),
+        toggle(
+            dependent, getString(R.string.settings_navigation_prompt_audio_focus),
             getString(R.string.settings_navigation_prompt_audio_focus_description),
-            AirPlayPersistence.loadNavigationPromptAudioFocus(this)) {
+            AirPlayPersistence.loadNavigationPromptAudioFocus(this)
+        ) {
             AirPlayPersistence.saveNavigationPromptAudioFocus(this, it)
             markReconnectNeeded()
         }
@@ -6627,10 +9141,13 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         if (settingsSectionFilter?.contains(key) == false) return
         section(parent, title, icon, build)
     }
+
     // Routing changes affect the live cluster surface as soon as the host resumes.
     // Ask before saving them instead of promising to defer only part of the change.
-    private fun reconnectingToggle(parent: LinearLayout, title: String, description: String,
-        value: Boolean, save: (Boolean) -> Unit) {
+    private fun reconnectingToggle(
+        parent: LinearLayout, title: String, description: String,
+        value: Boolean, save: (Boolean) -> Unit
+    ) {
         toggle(parent, title, description, value) { selected ->
             if (!CarPlayBackgroundSession.hasSession()) {
                 save(selected)
@@ -6647,7 +9164,14 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         }
     }
 
-    private fun toggle(parent: LinearLayout, title: String, description: String, value: Boolean, enabled: Boolean = true, save: (Boolean) -> Unit): Switch {
+    private fun toggle(
+        parent: LinearLayout,
+        title: String,
+        description: String,
+        value: Boolean,
+        enabled: Boolean = true,
+        save: (Boolean) -> Unit
+    ): Switch {
         searchIndexSink?.add(title)
         val result = SettingsWidgets.createSwitchRow(
             context = this,
@@ -6662,14 +9186,22 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         parent.addView(result.rowView)
         return result.switch
     }
+
     // The car's own music rhythm: saved on only once the head unit's audio call is reachable, from DiPlay itself or
     // over its ADB access.
     private fun carRhythmControl(card: LinearLayout) {
         var row: Switch? = null
-        row = toggle(card, getString(R.string.settings_ambient_car_rhythm),
-            getString(R.string.settings_ambient_car_rhythm_description), AmbientMusicSettings.load(this).carRhythm) { on ->
+        row = toggle(
+            card,
+            getString(R.string.settings_ambient_car_rhythm),
+            getString(R.string.settings_ambient_car_rhythm_description),
+            AmbientMusicSettings.load(this).carRhythm
+        ) { on ->
             if (!on) {
-                AmbientMusicSettings.save(this, AmbientMusicSettings.load(this).copy(carRhythm = false))
+                AmbientMusicSettings.save(
+                    this,
+                    AmbientMusicSettings.load(this).copy(carRhythm = false)
+                )
                 return@toggle
             }
             carRhythmSupportCheck(applicationContext).whenComplete { supported, _ ->
@@ -6678,7 +9210,10 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                     // Switched off again while the check ran (over ADB it takes seconds): that was saved last.
                     if (row?.isChecked != true) return@runOnUiThread
                     if (supported == true) {
-                        AmbientMusicSettings.save(this, AmbientMusicSettings.load(this).copy(carRhythm = true))
+                        AmbientMusicSettings.save(
+                            this,
+                            AmbientMusicSettings.load(this).copy(carRhythm = true)
+                        )
                     } else {
                         toast(getString(R.string.settings_ambient_car_rhythm_unavailable))
                         row?.isChecked = false
@@ -6689,34 +9224,58 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
     }
 
     private fun ambientConfigurationLabel(value: AmbientMusicSettings.Values): String {
-        val mode = if (!value.music) getString(R.string.settings_ambient_static) else when (value.colorMode) {
-            AmbientColorMode.ENERGY -> getString(R.string.settings_ambient_energy)
-            AmbientColorMode.BEAT -> getString(R.string.settings_ambient_beat)
-            AmbientColorMode.TEMPO -> getString(R.string.settings_ambient_tempo)
-            AmbientColorMode.BASS -> getString(R.string.settings_ambient_bass)
-            AmbientColorMode.SMART -> getString(R.string.settings_ambient_smart)
+        val mode =
+            if (!value.music) getString(R.string.settings_ambient_static) else when (value.colorMode) {
+                AmbientColorMode.ENERGY -> getString(R.string.settings_ambient_energy)
+                AmbientColorMode.BEAT -> getString(R.string.settings_ambient_beat)
+                AmbientColorMode.TEMPO -> getString(R.string.settings_ambient_tempo)
+                AmbientColorMode.BASS -> getString(R.string.settings_ambient_bass)
+                AmbientColorMode.SMART -> getString(R.string.settings_ambient_smart)
+            }
+        val speed = when (value.speed) {
+            AmbientColorSpeed.SLOW -> getString(R.string.settings_ambient_slow); AmbientColorSpeed.STANDARD -> getString(
+                R.string.settings_ambient_standard
+            ); AmbientColorSpeed.FAST -> getString(R.string.settings_ambient_fast)
         }
-        val speed = when (value.speed) { AmbientColorSpeed.SLOW -> getString(R.string.settings_ambient_slow); AmbientColorSpeed.STANDARD -> getString(R.string.settings_ambient_standard); AmbientColorSpeed.FAST -> getString(R.string.settings_ambient_fast) }
-        return getString(R.string.settings_ambient_configuration) + " · " + getString(R.string.settings_ambient_summary, getString(if (value.enabled) R.string.settings_ambient_enabled else R.string.settings_ambient_disabled), mode, speed, value.selectedColors.size, value.brightness)
+        return getString(R.string.settings_ambient_configuration) + " · " + getString(
+            R.string.settings_ambient_summary,
+            getString(if (value.enabled) R.string.settings_ambient_enabled else R.string.settings_ambient_disabled),
+            mode,
+            speed,
+            value.selectedColors.size,
+            value.brightness
+        )
     }
 
-    private fun ambientModeDescription(mode: AmbientColorMode): String = getString(when (mode) {
-        AmbientColorMode.ENERGY -> R.string.settings_ambient_mode_energy_desc
-        AmbientColorMode.BEAT -> R.string.settings_ambient_mode_beat_desc
-        AmbientColorMode.TEMPO -> R.string.settings_ambient_mode_tempo_desc
-        AmbientColorMode.BASS -> R.string.settings_ambient_mode_bass_desc
-        AmbientColorMode.SMART -> R.string.settings_ambient_mode_smart_desc
-    })
+    private fun ambientModeDescription(mode: AmbientColorMode): String = getString(
+        when (mode) {
+            AmbientColorMode.ENERGY -> R.string.settings_ambient_mode_energy_desc
+            AmbientColorMode.BEAT -> R.string.settings_ambient_mode_beat_desc
+            AmbientColorMode.TEMPO -> R.string.settings_ambient_mode_tempo_desc
+            AmbientColorMode.BASS -> R.string.settings_ambient_mode_bass_desc
+            AmbientColorMode.SMART -> R.string.settings_ambient_mode_smart_desc
+        }
+    )
 
     private fun ambientBrightnessText(level: Int): String =
-        if (level <= 0) getString(R.string.settings_ambient_minimum) else getString(R.string.settings_ambient_brightness_value, level)
+        if (level <= 0) getString(R.string.settings_ambient_minimum) else getString(
+            R.string.settings_ambient_brightness_value,
+            level
+        )
 
     private fun showAmbientConfiguration() {
         var draft = AmbientMusicSettings.load(this)
         val body = column().apply { setPadding(dp(24), dp(12), dp(24), dp(12)) }
         body.addView(label(getString(R.string.settings_ambient_parked_notice), 14, MUTED))
         body.addView(space(12))
-        body.addView(label(getString(R.string.settings_ambient_behavior_title), 16, ACCENT, bold = true))
+        body.addView(
+            label(
+                getString(R.string.settings_ambient_behavior_title),
+                16,
+                ACCENT,
+                bold = true
+            )
+        )
         val behavior = label("", 14, MUTED)
         body.addView(behavior)
         body.addView(space(12))
@@ -6729,17 +9288,29 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
             val album = draft.colorSource == AmbientColorSource.ALBUM
             colorGrid.single = !draft.music
             colorGrid.setInteractive(!album)
-            colorHint.text = getString(when {
-                album -> R.string.settings_ambient_colors_hint_album
-                draft.music -> R.string.settings_ambient_colors_hint_follow
-                else -> R.string.settings_ambient_colors_hint_fixed
-            })
+            colorHint.text = getString(
+                when {
+                    album -> R.string.settings_ambient_colors_hint_album
+                    draft.music -> R.string.settings_ambient_colors_hint_follow
+                    else -> R.string.settings_ambient_colors_hint_fixed
+                }
+            )
         }
-        toggle(body, getString(R.string.settings_ambient_enable), getString(R.string.settings_ambient_enable_description), draft.enabled) {
+        toggle(
+            body,
+            getString(R.string.settings_ambient_enable),
+            getString(R.string.settings_ambient_enable_description),
+            draft.enabled
+        ) {
             draft = draft.copy(enabled = it)
             refreshAmbient()
         }
-        toggle(body, getString(R.string.settings_ambient_music), getString(R.string.settings_ambient_music_description), draft.music) {
+        toggle(
+            body,
+            getString(R.string.settings_ambient_music),
+            getString(R.string.settings_ambient_music_description),
+            draft.music
+        ) {
             draft = draft.copy(music = it)
             if (!it) {
                 // Fixed mode shows a single color, the first of the selection, as the lamps do.
@@ -6751,25 +9322,70 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         }
         musicOptions = column()
         val modeNote = choiceNote(ambientModeDescription(draft.colorMode))
-        choice(musicOptions, getString(R.string.settings_ambient_color_mode), listOf(getString(R.string.settings_ambient_energy), getString(R.string.settings_ambient_beat), getString(R.string.settings_ambient_tempo), getString(R.string.settings_ambient_bass), getString(R.string.settings_ambient_smart)), draft.colorMode.ordinal, reconnects = false) {
+        choice(
+            musicOptions,
+            getString(R.string.settings_ambient_color_mode),
+            listOf(
+                getString(R.string.settings_ambient_energy),
+                getString(R.string.settings_ambient_beat),
+                getString(R.string.settings_ambient_tempo),
+                getString(R.string.settings_ambient_bass),
+                getString(R.string.settings_ambient_smart)
+            ),
+            draft.colorMode.ordinal,
+            reconnects = false
+        ) {
             draft = draft.copy(colorMode = AmbientColorMode.entries[it])
             modeNote.text = ambientModeDescription(draft.colorMode)
         }
         musicOptions.addView(modeNote)
-        choice(musicOptions, getString(R.string.settings_ambient_speed), listOf(getString(R.string.settings_ambient_slow), getString(R.string.settings_ambient_standard), getString(R.string.settings_ambient_fast)), draft.speed.ordinal, reconnects = false) {
+        choice(
+            musicOptions,
+            getString(R.string.settings_ambient_speed),
+            listOf(
+                getString(R.string.settings_ambient_slow),
+                getString(R.string.settings_ambient_standard),
+                getString(R.string.settings_ambient_fast)
+            ),
+            draft.speed.ordinal,
+            reconnects = false
+        ) {
             draft = draft.copy(speed = AmbientColorSpeed.entries[it])
         }
         body.addView(musicOptions)
-        choice(body, getString(R.string.settings_ambient_idle), listOf(getString(R.string.settings_ambient_idle_steady), getString(R.string.settings_ambient_idle_car), getString(R.string.settings_ambient_idle_off)), draft.idle.ordinal, reconnects = false) {
+        choice(
+            body,
+            getString(R.string.settings_ambient_idle),
+            listOf(
+                getString(R.string.settings_ambient_idle_steady),
+                getString(R.string.settings_ambient_idle_car),
+                getString(R.string.settings_ambient_idle_off)
+            ),
+            draft.idle.ordinal,
+            reconnects = false
+        ) {
             draft = draft.copy(idle = AmbientIdleBehavior.entries[it])
             refreshAmbient()
         }
-        toggle(body, getString(R.string.settings_ambient_album), getString(R.string.settings_ambient_album_description), draft.colorSource == AmbientColorSource.ALBUM) {
-            draft = draft.copy(colorSource = if (it) AmbientColorSource.ALBUM else AmbientColorSource.SELECTED)
+        toggle(
+            body,
+            getString(R.string.settings_ambient_album),
+            getString(R.string.settings_ambient_album_description),
+            draft.colorSource == AmbientColorSource.ALBUM
+        ) {
+            draft =
+                draft.copy(colorSource = if (it) AmbientColorSource.ALBUM else AmbientColorSource.SELECTED)
             refreshAmbient()
         }
         body.addView(space(12))
-        body.addView(label(getString(R.string.settings_ambient_colors_title), 16, ACCENT, bold = true))
+        body.addView(
+            label(
+                getString(R.string.settings_ambient_colors_title),
+                16,
+                ACCENT,
+                bold = true
+            )
+        )
         colorHint = label("", 13, MUTED)
         body.addView(colorHint)
         body.addView(space(8))
@@ -6785,7 +9401,14 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         )
         body.addView(colorGrid)
         body.addView(space(12))
-        body.addView(label(getString(R.string.settings_ambient_brightness), 16, ACCENT, bold = true))
+        body.addView(
+            label(
+                getString(R.string.settings_ambient_brightness),
+                16,
+                ACCENT,
+                bold = true
+            )
+        )
         val brightnessValue = label(ambientBrightnessText(draft.brightness), 14, MUTED)
         body.addView(brightnessValue)
         body.addView(SeekBar(this).apply {
@@ -6800,20 +9423,32 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                     brightnessValue.text = ambientBrightnessText(level)
                     refreshAmbient()
                 }
+
                 override fun onStartTrackingTouch(bar: SeekBar) = Unit
                 override fun onStopTrackingTouch(bar: SeekBar) = Unit
             })
         }, LinearLayout.LayoutParams(-1, dp(48)))
         body.addView(space(12))
-        choice(body, getString(R.string.settings_ambient_area), listOf(getString(R.string.settings_ambient_front), getString(R.string.settings_ambient_rear), getString(R.string.settings_ambient_all)), draft.area - 1, reconnects = false) {
+        choice(
+            body,
+            getString(R.string.settings_ambient_area),
+            listOf(
+                getString(R.string.settings_ambient_front),
+                getString(R.string.settings_ambient_rear),
+                getString(R.string.settings_ambient_all)
+            ),
+            draft.area - 1,
+            reconnects = false
+        ) {
             draft = draft.copy(area = it + 1)
             refreshAmbient()
         }
         refreshAmbient()
-        val dialog = AlertDialog.Builder(this).setTitle(getString(R.string.settings_ambient_configuration))
-            .setView(ScrollView(this).apply { addView(body) })
-            .setPositiveButton(getString(R.string.save), null)
-            .setNegativeButton(getString(R.string.cancel), null).create()
+        val dialog =
+            AlertDialog.Builder(this).setTitle(getString(R.string.settings_ambient_configuration))
+                .setView(ScrollView(this).apply { addView(body) })
+                .setPositiveButton(getString(R.string.save), null)
+                .setNegativeButton(getString(R.string.cancel), null).create()
         dialog.setOnShowListener {
             val save = dialog.getButton(AlertDialog.BUTTON_POSITIVE)
             save.setOnClickListener {
@@ -6853,24 +9488,40 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                 else -> getString(R.string.settings_music_buffer_ms, millis)
             }
         }
-        val title = getString(if (wireless) R.string.settings_music_buffer_wireless else R.string.settings_music_buffer_wired)
+        val title =
+            getString(if (wireless) R.string.settings_music_buffer_wireless else R.string.settings_music_buffer_wired)
         val sessionTransport = AirPlayPersistence.loadWirelessEnabled(this) == wireless
-        choice(card, title, labels,
-            presets.indexOf(AirPlayPersistence.loadMediaBufferMillis(this, wireless)).coerceAtLeast(0),
-            reconnects = sessionTransport) {
+        choice(
+            card, title, labels,
+            presets.indexOf(AirPlayPersistence.loadMediaBufferMillis(this, wireless))
+                .coerceAtLeast(0),
+            reconnects = sessionTransport
+        ) {
             AirPlayPersistence.saveMediaBufferMillis(this, wireless, presets[it])
         }
     }
 
     // [announcesReconnect] labels a choice whose [save] reconnects by itself.
-    private fun choice(parent: LinearLayout, title: String, options: List<String>, current: Int, reconnects: Boolean = true,
-        announcesReconnect: Boolean = reconnects, enabled: Boolean = true, save: (Int) -> Unit) {
+    private fun choice(
+        parent: LinearLayout,
+        title: String,
+        options: List<String>,
+        current: Int,
+        reconnects: Boolean = true,
+        announcesReconnect: Boolean = reconnects,
+        enabled: Boolean = true,
+        save: (Int) -> Unit
+    ) {
         var selection = current
-        val button = button("$title · ${options[selection]}", false) {}.apply { isEnabled = enabled }
+        val button =
+            button("$title · ${options[selection]}", false) {}.apply { isEnabled = enabled }
         button.setOnClickListener {
             var pendingSelection = selection
             appDialogBuilder().setTitle(title)
-                .setSingleChoiceItems(options.toTypedArray(), selection) { _, index -> pendingSelection = index }
+                .setSingleChoiceItems(
+                    options.toTypedArray(),
+                    selection
+                ) { _, index -> pendingSelection = index }
                 .setPositiveButton(getString(if (announcesReconnect && CarPlayBackgroundSession.hasSession()) R.string.apply_and_reconnect else R.string.save)) { _, _ ->
                     if (pendingSelection != selection) {
                         selection = pendingSelection
@@ -6884,9 +9535,24 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         }
         parent.addView(button, matchButton(0, 60)); parent.addView(space(12))
     }
-    private fun card() = column().apply { background = rounded(SURFACE, BORDER); setPadding(dp(24), dp(24), dp(24), dp(24)) }
-    private fun column() = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; layoutParams = LinearLayout.LayoutParams(-1, -2) }
-    private fun row() = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; layoutParams = LinearLayout.LayoutParams(-1, -2) }
+
+    private fun card() = column().apply {
+        background = rounded(SURFACE, BORDER); setPadding(
+        dp(24),
+        dp(24),
+        dp(24),
+        dp(24)
+    )
+    }
+
+    private fun column() = LinearLayout(this).apply {
+        orientation = LinearLayout.VERTICAL; layoutParams = LinearLayout.LayoutParams(-1, -2)
+    }
+
+    private fun row() = LinearLayout(this).apply {
+        orientation = LinearLayout.HORIZONTAL; layoutParams = LinearLayout.LayoutParams(-1, -2)
+    }
+
     private class SettingsSearchEditText(context: android.content.Context) : EditText(context) {
         private val glyphBounds = android.graphics.Rect()
         private var measuredHint: String? = null
@@ -6896,7 +9562,8 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
 
         override fun onDraw(canvas: android.graphics.Canvas) {
             val value: CharSequence = if (text.isNullOrEmpty()) hint ?: "" else text
-            val drawingBaseline = if (text.isNullOrEmpty() && value.isNotEmpty()) hintBaseline(value) else baseline
+            val drawingBaseline =
+                if (text.isNullOrEmpty() && value.isNotEmpty()) hintBaseline(value) else baseline
             val offset = if (baseline >= 0) {
                 val contentCentre = paddingTop + (height - paddingTop - paddingBottom) / 2f
                 contentCentre - alignedTextCentreY(this, value, glyphBounds, drawingBaseline)
@@ -6918,15 +9585,26 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                 // The editor scrolls horizontally rather than wrapping: lay the hint out on one line.
                 val hintWidth = maxOf(
                     (width - compoundPaddingLeft - compoundPaddingRight).coerceAtLeast(1),
-                    kotlin.math.ceil(android.text.Layout.getDesiredWidth(value, paint).toDouble()).toInt(),
+                    kotlin.math.ceil(android.text.Layout.getDesiredWidth(value, paint).toDouble())
+                        .toInt(),
                 )
-                val hintLayout = android.text.StaticLayout.Builder.obtain(value, 0, value.length, paint, hintWidth)
+                val hintLayout = android.text.StaticLayout.Builder.obtain(
+                    value,
+                    0,
+                    value.length,
+                    paint,
+                    hintWidth
+                )
                     .setMaxLines(1).setIncludePad(includeFontPadding).apply {
-                        if (Build.VERSION.SDK_INT >= 28) setUseLineSpacingFromFallbacks(isFallbackLineSpacing)
+                        if (Build.VERSION.SDK_INT >= 28) setUseLineSpacingFromFallbacks(
+                            isFallbackLineSpacing
+                        )
                     }.build()
                 measuredHintBaseline = extendedPaddingTop +
-                    ((height - extendedPaddingTop - extendedPaddingBottom - hintLayout.height).coerceAtLeast(0) / 2) +
-                    hintLayout.getLineBaseline(0)
+                        ((height - extendedPaddingTop - extendedPaddingBottom - hintLayout.height).coerceAtLeast(
+                            0
+                        ) / 2) +
+                        hintLayout.getLineBaseline(0)
                 measuredHint = value.toString()
                 measuredHintHeight = height
                 measuredHintTextSize = paint.textSize
@@ -6952,89 +9630,121 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         }
     }
 
-    private fun label(value: String, size: Int, color: Int, bold: Boolean = false, centreGlyphs: Boolean = false) =
+    private fun label(
+        value: String,
+        size: Int,
+        color: Int,
+        bold: Boolean = false,
+        centreGlyphs: Boolean = false
+    ) =
         (if (centreGlyphs) HeaderTitleView(this) else TextView(this)).apply {
-        text = value; textSize = size.toFloat(); setTextColor(color); gravity = Gravity.CENTER_VERTICAL
-        typeface = if (bold) Typeface.create("sans-serif-medium", Typeface.NORMAL) else Typeface.create("sans-serif", Typeface.NORMAL)
-        setLineSpacing(dp(3).toFloat(), 1f)
-    }
+            text = value; textSize = size.toFloat(); setTextColor(color); gravity =
+            Gravity.CENTER_VERTICAL
+            typeface = if (bold) Typeface.create(
+                "sans-serif-medium",
+                Typeface.NORMAL
+            ) else Typeface.create("sans-serif", Typeface.NORMAL)
+            setLineSpacing(dp(3).toFloat(), 1f)
+        }
+
     private fun headerIconSize(compact: Boolean) = dp(if (compact) 20 else 24)
 
-    private fun headerButton(title: String, icon: Int, compact: Boolean, click: () -> Unit) = button(title, false, click).apply {
-        alignVisibleGlyphs = false
-        if (compact) textSize = 16f
-        includeFontPadding = false
-        setTextColor(TEXT)
-        setSingleLine(true)
-        gravity = Gravity.CENTER
-        val iconSize = headerIconSize(compact)
-        val drawable = getDrawable(icon)?.mutate()?.apply {
-            setTint(TEXT)
-            setBounds(0, 0, iconSize, iconSize)
-        }
-        setCompoundDrawablesRelative(drawable, null, null, null)
-        compoundDrawablePadding = dp(8)
-        doOnLayout {
-            // Use the same text alignment reference as other buttons in this locale.
-            if (baseline >= 0 && text.isNotEmpty()) {
-                val glyphCentre = textAlignmentCentreY()
-                val drawableCentre = paddingTop + (height - paddingTop - paddingBottom) / 2f
-                val offset = (glyphCentre - drawableCentre).roundToInt()
-                drawable?.setBounds(0, offset, iconSize, iconSize + offset)
-                // Move the aligned icon/text group to the button's visual centre.
-                contentOffsetY = drawableCentre - glyphCentre
-                invalidate()
+    private fun headerButton(title: String, icon: Int, compact: Boolean, click: () -> Unit) =
+        button(title, false, click).apply {
+            alignVisibleGlyphs = false
+            if (compact) textSize = 16f
+            includeFontPadding = false
+            setTextColor(TEXT)
+            setSingleLine(true)
+            gravity = Gravity.CENTER
+            val iconSize = headerIconSize(compact)
+            val drawable = getDrawable(icon)?.mutate()?.apply {
+                setTint(TEXT)
+                setBounds(0, 0, iconSize, iconSize)
+            }
+            setCompoundDrawablesRelative(drawable, null, null, null)
+            compoundDrawablePadding = dp(8)
+            doOnLayout {
+                // Use the same text alignment reference as other buttons in this locale.
+                if (baseline >= 0 && text.isNotEmpty()) {
+                    val glyphCentre = textAlignmentCentreY()
+                    val drawableCentre = paddingTop + (height - paddingTop - paddingBottom) / 2f
+                    val offset = (glyphCentre - drawableCentre).roundToInt()
+                    drawable?.setBounds(0, offset, iconSize, iconSize + offset)
+                    // Move the aligned icon/text group to the button's visual centre.
+                    contentOffsetY = drawableCentre - glyphCentre
+                    invalidate()
+                }
             }
         }
-    }
 
     private fun layoutCornerRadius(): Float {
-        val compact = isCompactLayout && (page != "settings" || !SettingsLayoutPreferences.isActive(this))
+        val compact =
+            isCompactLayout && (page != "settings" || !SettingsLayoutPreferences.isActive(this))
         return dp(if (compact) 44 else 52) * 20f / 56
     }
 
-    private fun buttonShape(color: Int, stroke: Int, heightPx: Int = 0) = rounded(color, stroke).apply {
-        cornerRadius = if (heightPx > 0) minOf(dp(24).toFloat(), heightPx * 20f / 56) else layoutCornerRadius()
-    }
+    private fun buttonShape(color: Int, stroke: Int, heightPx: Int = 0) =
+        rounded(color, stroke).apply {
+            cornerRadius = if (heightPx > 0) minOf(
+                dp(24).toFloat(),
+                heightPx * 20f / 56
+            ) else layoutCornerRadius()
+        }
 
     private fun buttonFocusRing() = focusRing(
         (layoutCornerRadius() / resources.displayMetrics.density).roundToInt(),
     )
 
-    private fun button(title: String, primary: Boolean, click: () -> Unit) = SettingButton(this, MUTED, ACCENT).apply {
-        isAllCaps = false; textSize = 18f; setTextColor(if (primary) ON_ACCENT else TEXT)
-        typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
-        background = android.graphics.drawable.RippleDrawable(ColorStateList.valueOf(RIPPLE), buttonShape(if (primary) ACCENT else BUTTON, if (primary) ACCENT else BORDER), null)
-        setPadding(dp(16), 0, dp(16), 0); minHeight = dp(56); stateListAnimator = null
-        compoundDrawablePadding = dp(12)
-        foreground = buttonFocusRing()
-        text = title
-        searchIndexSink?.add(title.substringBefore(VALUE_SEPARATOR))
-        setOnClickListener { click() }
-        doOnLayout {
-            val shape = buttonShape(if (primary) ACCENT else BUTTON, if (primary) ACCENT else BORDER, height)
-            background = android.graphics.drawable.RippleDrawable(ColorStateList.valueOf(RIPPLE), shape, null)
-            foreground = focusRing((shape.cornerRadius / resources.displayMetrics.density).roundToInt())
+    private fun button(title: String, primary: Boolean, click: () -> Unit) =
+        SettingButton(this, MUTED, ACCENT).apply {
+            isAllCaps = false; textSize = 18f; setTextColor(if (primary) ON_ACCENT else TEXT)
+            typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
+            background = android.graphics.drawable.RippleDrawable(
+                ColorStateList.valueOf(RIPPLE),
+                buttonShape(if (primary) ACCENT else BUTTON, if (primary) ACCENT else BORDER),
+                null
+            )
+            setPadding(dp(16), 0, dp(16), 0); minHeight = dp(56); stateListAnimator = null
+            compoundDrawablePadding = dp(12)
+            foreground = buttonFocusRing()
+            text = title
+            searchIndexSink?.add(title.substringBefore(VALUE_SEPARATOR))
+            setOnClickListener { click() }
+            doOnLayout {
+                val shape = buttonShape(
+                    if (primary) ACCENT else BUTTON,
+                    if (primary) ACCENT else BORDER,
+                    height
+                )
+                background = android.graphics.drawable.RippleDrawable(
+                    ColorStateList.valueOf(RIPPLE),
+                    shape,
+                    null
+                )
+                foreground =
+                    focusRing((shape.cornerRadius / resources.displayMetrics.density).roundToInt())
+            }
         }
-    }
 
-    private fun iconButton(icon: Int, description: String, click: () -> Unit) = ImageButton(this).apply {
-        setImageResource(icon)
-        imageTintList = ColorStateList.valueOf(ACCENT)
-        contentDescription = description
-        scaleType = ImageView.ScaleType.CENTER
-        setPadding(dp(12), dp(12), dp(12), dp(12))
-        minimumWidth = dp(48)
-        minimumHeight = dp(48)
-        stateListAnimator = null
-        background = android.graphics.drawable.RippleDrawable(
-            ColorStateList.valueOf(RIPPLE),
-            buttonShape(BUTTON, BORDER),
-            null,
-        )
-        foreground = buttonFocusRing()
-        setOnClickListener { click() }
-    }
+    private fun iconButton(icon: Int, description: String, click: () -> Unit) =
+        ImageButton(this).apply {
+            setImageResource(icon)
+            imageTintList = ColorStateList.valueOf(ACCENT)
+            contentDescription = description
+            scaleType = ImageView.ScaleType.CENTER
+            setPadding(dp(12), dp(12), dp(12), dp(12))
+            minimumWidth = dp(48)
+            minimumHeight = dp(48)
+            stateListAnimator = null
+            background = android.graphics.drawable.RippleDrawable(
+                ColorStateList.valueOf(RIPPLE),
+                buttonShape(BUTTON, BORDER),
+                null,
+            )
+            foreground = buttonFocusRing()
+            setOnClickListener { click() }
+        }
 
     // For an action whose label happens to contain the separator, such as "Turn on … · ADB".
     private fun actionButton(title: String, primary: Boolean, click: () -> Unit) =
@@ -7092,25 +9802,42 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                 return
             }
             val styled = android.text.SpannableString(text).apply {
-                setSpan(android.text.style.ForegroundColorSpan(muted), split, text.length,
-                    android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                setSpan(
+                    android.text.style.ForegroundColorSpan(muted), split, text.length,
+                    android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+                )
             }
             super.setText(styled, BufferType.SPANNABLE)
             gravity = Gravity.CENTER_VERTICAL or Gravity.START
-            setCompoundDrawablesRelativeWithIntrinsicBounds(null, null,
-                context.getDrawable(R.drawable.ic_dp_chevron)?.mutate()?.apply { setTint(accent) }, null)
+            setCompoundDrawablesRelativeWithIntrinsicBounds(
+                null,
+                null,
+                context.getDrawable(R.drawable.ic_dp_chevron)?.mutate()?.apply { setTint(accent) },
+                null
+            )
         }
     }
+
     // Remote and D-pad users need to see where they are; touch mode never shows it.
-    private fun focusRing(radiusDp: Int = 20) = android.graphics.drawable.StateListDrawable().apply {
-        addState(intArrayOf(android.R.attr.state_focused), GradientDrawable().apply {
-            setColor(Color.TRANSPARENT); cornerRadius = dp(radiusDp).toFloat(); setStroke(dp(3), FOCUS_RING)
-        })
+    private fun focusRing(radiusDp: Int = 20) =
+        android.graphics.drawable.StateListDrawable().apply {
+            addState(intArrayOf(android.R.attr.state_focused), GradientDrawable().apply {
+                setColor(Color.TRANSPARENT); cornerRadius = dp(radiusDp).toFloat(); setStroke(
+                dp(3),
+                FOCUS_RING
+            )
+            })
+        }
+
+    private fun rounded(color: Int, stroke: Int) = GradientDrawable().apply {
+        setColor(color); cornerRadius = layoutCornerRadius() * 1.35f; setStroke(dp(1), stroke)
     }
 
-    private fun rounded(color: Int, stroke: Int) = GradientDrawable().apply { setColor(color); cornerRadius = layoutCornerRadius() * 1.35f; setStroke(dp(1), stroke) }
-    private fun matchButton(top: Int = 0, height: Int = 68) = LinearLayout.LayoutParams(-1, dp(height)).apply { topMargin = dp(top) }
-    private fun space(height: Int) = View(this).apply { layoutParams = LinearLayout.LayoutParams(1, dp(height)); tag = SPACER }
+    private fun matchButton(top: Int = 0, height: Int = 68) =
+        LinearLayout.LayoutParams(-1, dp(height)).apply { topMargin = dp(top) }
+
+    private fun space(height: Int) =
+        View(this).apply { layoutParams = LinearLayout.LayoutParams(1, dp(height)); tag = SPACER }
 
     /**
      * The one-line explanation under a choice row: same 16 dp inset as the control's text so the two
@@ -7134,8 +9861,10 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
             if (container.getChildAt(i).tag == SPACER) container.removeViewAt(i)
         }
         fun isNote(view: View?) = view is TextView && view !is Button
-        fun isToggleRow(view: View?) = view is LinearLayout && view.orientation == LinearLayout.HORIZONTAL &&
-            (0 until view.childCount).any { view.getChildAt(it) is Switch }
+        fun isToggleRow(view: View?) =
+            view is LinearLayout && view.orientation == LinearLayout.HORIZONTAL &&
+                    (0 until view.childCount).any { view.getChildAt(it) is Switch }
+
         fun isControl(view: View?) = view is Button || isToggleRow(view)
         var previous: View? = null
         var last: View? = null
@@ -7155,23 +9884,29 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                     lp.topMargin = 0
                     lp.bottomMargin = dp(if (isNote(next)) NOTE_ATTACH_GAP_DP else CONTROL_GAP_DP)
                 }
+
                 child is TextView -> {
                     if (!isNote(previous)) noteFollowsButton = isControl(previous)
                     child.setPadding(child.paddingLeft, 0, child.paddingRight, 0)
                     lp.topMargin = 0
                     // Lines of one note stay together; the gap after the last line closes the group.
-                    lp.bottomMargin = dp(when {
-                        isNote(next) -> NOTE_LINE_GAP_DP
-                        noteFollowsButton -> GROUP_GAP_DP
-                        else -> CONTROL_GAP_DP
-                    })
+                    lp.bottomMargin = dp(
+                        when {
+                            isNote(next) -> NOTE_LINE_GAP_DP
+                            noteFollowsButton -> GROUP_GAP_DP
+                            else -> CONTROL_GAP_DP
+                        }
+                    )
                 }
+
                 child is LinearLayout && child.orientation == LinearLayout.VERTICAL -> {
                     normalizeSpacing(child, isCard = false)
                     lp.topMargin = 0; lp.bottomMargin = 0
                 }
                 // Any other row (an icon preview, a status line) gets the same gap; the card heading keeps its padding.
-                i > 0 || !isCard -> { lp.topMargin = 0; lp.bottomMargin = dp(CONTROL_GAP_DP) }
+                i > 0 || !isCard -> {
+                    lp.topMargin = 0; lp.bottomMargin = dp(CONTROL_GAP_DP)
+                }
             }
             child.layoutParams = lp
             if (child.visibility != View.GONE) last = child
@@ -7179,9 +9914,12 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         }
         // A nested group keeps its trailing gap so it does not touch the control after it.
         if (isCard && !(last is LinearLayout && last.orientation == LinearLayout.VERTICAL)) {
-            (last?.layoutParams as? LinearLayout.LayoutParams)?.let { it.bottomMargin = 0; last.layoutParams = it }
+            (last?.layoutParams as? LinearLayout.LayoutParams)?.let {
+                it.bottomMargin = 0; last.layoutParams = it
+            }
         }
     }
+
     // Rounded, not truncated: below 160 dpi dp(1) became 0 and every border vanished.
     private fun dp(value: Int) = (value * resources.displayMetrics.density).roundToInt()
 
@@ -7299,18 +10037,20 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
 
         private fun usesChineseGlyphAlignment(language: String, text: CharSequence): Boolean {
             return language == "zh" && text.isNotBlank() &&
-                text.none { it in 'A'..'Z' || it in 'a'..'z' }
+                    text.none { it in 'A'..'Z' || it in 'a'..'z' }
         }
 
         // Any app can start this exported activity, so an intent may only open pages that do nothing on their own.
         // "backup" is absent: it starts a network server and only a driver tap may open it.
-        private val INTENT_PAGES = setOf("home", "settings", "connection", "setup", "wireless-recovery")
+        private val INTENT_PAGES =
+            setOf("home", "settings", "connection", "setup", "wireless-recovery")
 
-        private fun requestedPage(intent: Intent): String? = intent.getStringExtra("page")?.takeIf { it in INTENT_PAGES }
+        private fun requestedPage(intent: Intent): String? =
+            intent.getStringExtra("page")?.takeIf { it in INTENT_PAGES }
 
         internal fun isLauncherIntent(intent: Intent): Boolean =
             intent.action == Intent.ACTION_MAIN && intent.hasCategory(Intent.CATEGORY_LAUNCHER) &&
-                !intent.hasExtra("page")
+                    !intent.hasExtra("page")
 
         private const val BYD_VEHICLE_TAG = "DiPlay-BYD13"
         private const val VEHICLE_VALIDATION_RETRY_MILLIS = 500L
@@ -7327,7 +10067,10 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         private val BYD_BLUETOOTH_MANAGER =
             ComponentName("com.byd.btsetting", "com.byd.btsetting.BluetoothManagerDialog")
         private val BYD_HOTSPOT =
-            ComponentName(BYD_SETTINGS_PACKAGE, "$BYD_SETTINGS_PACKAGE.system.mvp.view.link.hotspot.PerHospotActivity")
+            ComponentName(
+                BYD_SETTINGS_PACKAGE,
+                "$BYD_SETTINGS_PACKAGE.system.mvp.view.link.hotspot.PerHospotActivity"
+            )
 
         private const val ADB_KEY_SAVE_WAIT_MILLIS = 500L
         private const val REPORT_VIEW_MAX_CHARS = 200_000
@@ -7349,8 +10092,10 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         private const val NOTE_LINE_GAP_DP = 4
         private const val NOTE_ATTACH_GAP_DP = 6
         private const val SETTINGS_BLOCK_GAP_DP = 16
+
         /** The inset a control uses for its text, so a note below it lines up instead of starting at 0. */
         private const val SETTINGS_CONTROL_INSET_DP = 16
+
         /** Gap under an explanatory note, so it never touches the next control. */
         private const val SETTINGS_NOTE_GAP_DP = 12
     }
