@@ -30,6 +30,7 @@ object GeelyHeadUnit {
     private const val MODEL = "cs11_a4"
 
     val detected: Boolean = identifiers.any { id ->
-        id == PRODUCT || id == MODEL || id.contains("geely") || id.contains("lynk")
+        id == PRODUCT || id == MODEL || id.contains("geely") || id.contains("lynk") ||
+            id.contains("fx11") || id.contains("ecarx")
     }
 }
