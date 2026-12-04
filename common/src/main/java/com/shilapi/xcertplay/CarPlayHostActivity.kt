@@ -1211,6 +1211,7 @@ open class CarPlayHostActivity : ComponentActivity() {
         CenterMapOverlay.onDiPlayScreenShown()
         LauncherBubble.attach(this)
         LauncherBubble.onAppScreenShown()
+        if (GeelyClusterDisplay.supported()) com.shilapi.xcertplay.hud.DimNaviClient.attach(this)
         homeMonitor?.stop()
         homeScreenVisible = null
         // Read here so a change made in Settings applies when the projection comes back.
@@ -1538,6 +1539,21 @@ open class CarPlayHostActivity : ComponentActivity() {
             presentation.setTurnCardNightMode(effectiveNight)
             presentation.setTurnCardGuidance(if (overlay) clusterTurnGuidance else null)
         }
+        pushDimClusterGuidance()
+    }
+
+    /**
+     * Mirrors the turn instruction into the factory cluster's DIM navigation channel.
+     *
+     * On a Geely/ECARX head unit the cluster is not an Android display, so the Presentation above
+     * never reaches it. The cluster nav card is filled by `com.autolink.diminteraction`, which the
+     * stock navigation binds; pushing the same data is what puts CarPlay's turn on the cluster.
+     */
+    private fun pushDimClusterGuidance() {
+        if (!GeelyClusterDisplay.supported()) return
+        val guidance = clusterTurnGuidance.takeIf { AirPlayPersistence.loadClusterMapEnabled(this) }
+        val arrow = guidance?.let { ClusterTurnCardView.arrowBitmap(this, it.icon, DIM_ARROW_SIZE_PX) }
+        com.shilapi.xcertplay.hud.DimNaviClient.show(guidance, arrow)
     }
     private fun dismissClusterPresentation() {
         ClusterActivityOutput.stop(this)
@@ -2019,6 +2035,7 @@ open class CarPlayHostActivity : ComponentActivity() {
         }
         CarPlayScreen.destroyed(this)
         runCatching { unregisterReceiver(bluetoothOnReceiver) }
+        if (GeelyClusterDisplay.supported()) com.shilapi.xcertplay.hud.DimNaviClient.detach()
         mainHandler.removeCallbacks(hideTemporarySystemBars)
         dropHeldTouch()
         discardLastPicture()
@@ -7077,6 +7094,8 @@ open class CarPlayHostActivity : ComponentActivity() {
     private companion object {
         const val CLUSTER_SMALL_WINDOW_ON = 1
         const val CLUSTER_SMALL_WINDOW_AUTO = 2
+        /** Square edge of the maneuver glyph published to the DIM cluster channel. */
+        const val DIM_ARROW_SIZE_PX = 96
         const val SIDE_PANEL_REFRESH_MILLIS = 5_000L
         /** CarPlay's share past which letting go of the panel edge closes the panel: halfway from two thirds to all. */
         const val SIDE_PANEL_CLOSE_SHARE = 5f / 6f

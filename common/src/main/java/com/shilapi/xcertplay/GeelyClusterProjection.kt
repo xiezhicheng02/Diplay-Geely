@@ -14,6 +14,15 @@ import android.util.Log
  * `DimNaviService` binder, `notifyDimProjectScreenSwitch` (transaction 9, an int). Without it a
  * `Presentation` on the cluster display stays invisible behind the factory dials.
  *
+ * <p>Measured on the 博越L 23款 unit (`ecarx` / `ecarx` / `FX11_LOW`, firmware
+ * `SDB22R2_FX11-OTA4_2025.44.4`), this binder does **not exist**: `service list` has no
+ * `DimNaviService`, so [service] returns null and this object stays inert (it logs
+ * "DimNaviService is not registered"). That head unit's cluster is not an Android display at all;
+ * its navigation card is filled through
+ * `com.autolink.diminteraction/.DIMNaviInteractioncService` - see
+ * `com.shilapi.xcertplay.hud.DimNaviClient`. Keep this route for the Geely units that do expose
+ * the projection binder.
+ *
  * <p>Only the Geely device takes this route; everywhere else the cluster projection is driven by
  * the car's own cluster support. The switch is head-unit-wide and shared with the stock map, so the
  * state is read back as well ([status]) and re-asserted when the map hands it back.

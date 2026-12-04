@@ -241,19 +241,7 @@ internal class ClusterTurnCardView(context: Context) : View(context) {
         }
     }
 
-    private fun glyphRes(icon: Int): Int = when (icon) {
-        2 -> R.drawable.ic_turn_card_turn_left
-        3 -> R.drawable.ic_turn_card_turn_right
-        4 -> R.drawable.ic_turn_card_turn_slight_left
-        5 -> R.drawable.ic_turn_card_turn_slight_right
-        6 -> R.drawable.ic_turn_card_turn_sharp_left
-        7 -> R.drawable.ic_turn_card_turn_sharp_right
-        8 -> R.drawable.ic_turn_card_u_turn_left
-        19 -> R.drawable.ic_turn_card_u_turn_right
-        11, 12, 17, 18 -> R.drawable.ic_turn_card_roundabout_right
-        15 -> R.drawable.ic_turn_card_sports_score
-        else -> R.drawable.ic_turn_card_straight
-    }
+    private fun glyphRes(icon: Int): Int = glyphResOf(icon)
 
     private fun distanceLabel(meters: Int): String = when {
         meters <= 20 -> context.getString(R.string.turn_card_now)
@@ -276,5 +264,41 @@ internal class ClusterTurnCardView(context: Context) : View(context) {
         var end = text.length
         while (end > 0 && paint.measureText(text.take(end) + ellipsis) > maxWidth) end--
         return if (end == 0) ellipsis else text.take(end) + ellipsis
+    }
+
+    companion object {
+        /** Maneuver glyph for an AMap NEW_ICON id, shared with the DIM cluster channel. */
+        fun glyphResOf(icon: Int): Int = when (icon) {
+            2 -> R.drawable.ic_turn_card_turn_left
+            3 -> R.drawable.ic_turn_card_turn_right
+            4 -> R.drawable.ic_turn_card_turn_slight_left
+            5 -> R.drawable.ic_turn_card_turn_slight_right
+            6 -> R.drawable.ic_turn_card_turn_sharp_left
+            7 -> R.drawable.ic_turn_card_turn_sharp_right
+            8 -> R.drawable.ic_turn_card_u_turn_left
+            19 -> R.drawable.ic_turn_card_u_turn_right
+            11, 12, 17, 18 -> R.drawable.ic_turn_card_roundabout_right
+            15 -> R.drawable.ic_turn_card_sports_score
+            else -> R.drawable.ic_turn_card_straight
+        }
+
+        /**
+         * Renders the maneuver glyph as a white-on-transparent bitmap for
+         * `IDimNaviInteractioncService.updateTurnByTurnArrowBitmap`, so the cluster draws DiPlay's
+         * arrow instead of trying to map an AMap icon id onto the factory turn vocabulary.
+         */
+        fun arrowBitmap(context: Context, icon: Int, sizePx: Int): android.graphics.Bitmap? {
+            if (icon == 0 || sizePx <= 0) return null
+            val drawable = ContextCompat.getDrawable(context, glyphResOf(icon))?.mutate()
+                ?: return null
+            val bitmap = android.graphics.Bitmap.createBitmap(
+                sizePx, sizePx, android.graphics.Bitmap.Config.ARGB_8888,
+            )
+            val canvas = Canvas(bitmap)
+            drawable.setTint(Color.WHITE)
+            drawable.setBounds(0, 0, sizePx, sizePx)
+            drawable.draw(canvas)
+            return bitmap
+        }
     }
 }

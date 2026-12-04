@@ -1221,7 +1221,16 @@ object AirPlayPersistence {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
             .getString(KEY_CLUSTER_CONTENT, null)
             ?.let { name -> CarPlayClusterDisplay.Content.entries.firstOrNull { it.name == name } }
-            ?: if (AdbClusterRouter.enabled(context) && !loadLegacyClusterEnabled(context)) CarPlayClusterDisplay.Content.INSTRUMENTS else CarPlayClusterDisplay.Content.MAP
+            ?: when {
+                // The legacy cluster path only ever showed the phone's own map card.
+                loadLegacyClusterEnabled(context) -> CarPlayClusterDisplay.Content.MAP
+                // Geely/ecarx: the cluster is DiPlay's own presentation, and the phone's instrument
+                // view carries no turn card for third-party navigation (Amap), so draw ours over the
+                // map with the iAP2 route guidance instead.
+                GeelyClusterDisplay.supported() -> CarPlayClusterDisplay.Content.MAP_WITH_CUSTOM_CARD
+                AdbClusterRouter.enabled(context) -> CarPlayClusterDisplay.Content.INSTRUMENTS
+                else -> CarPlayClusterDisplay.Content.MAP
+            }
 
     fun saveClusterContent(context: Context, content: CarPlayClusterDisplay.Content) {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
