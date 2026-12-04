@@ -12,10 +12,10 @@ import java.security.KeyPair
 import java.util.concurrent.atomic.AtomicBoolean
 
 /**
- * A shell on the head unit's own adbd ("ADB over network", 127.0.0.1:5555), for the few commands an
- * ordinary app may not run, such as switching the BYD cluster's navigation mode. Speaks the plain
- * ADB protocol (AOSP adb/protocol.txt); the TLS variant used by Android 11+ wireless debugging is
- * not supported.
+ * A shell on the head unit's own adbd ("ADB over network", 127.0.0.1:5555, or 5037 on some
+ * firmware), for the few commands an ordinary app may not run, such as switching the BYD
+ * cluster's navigation mode. Speaks the plain ADB protocol (AOSP adb/protocol.txt); the TLS
+ * variant used by Android 11+ wireless debugging is not supported.
  *
  * adbd trusts a key once the driver approves it in the car's "Allow debugging?" dialog. Only
  * [connect] with `mayAsk = true` offers the key for approval. Background use never does, so the
@@ -24,11 +24,13 @@ import java.util.concurrent.atomic.AtomicBoolean
 class LocalAdb(
     private val key: KeyPair,
     private val host: String = "127.0.0.1",
-    private val port: Int = 5555,
+    private val port: Int = DEFAULT_PORT,
 ) : Closeable {
     enum class Access { READY, NOT_APPROVED, UNREACHABLE, UNSUPPORTED }
 
     @Volatile private var socket: Socket? = null
+    /** The port the last successful connect used; adbd may listen on 5555 or 5037. */
+    @Volatile private var activePort: Int = port
     private val cancelled = AtomicBoolean(false)
     private var input: InputStream? = null
     private var output: OutputStream? = null
@@ -38,8 +40,21 @@ class LocalAdb(
     fun connect(mayAsk: Boolean): Access {
         if (cancelled.get()) return Access.UNREACHABLE
         if (socket?.isClosed == false) return Access.READY
+        // adbd may listen on the standard network port (5555) or, on some head units, 5037.
+        val candidates = if (port == DEFAULT_PORT) CANDIDATE_PORTS else intArrayOf(port)
+        for (candidate in candidates) {
+            val result = attemptConnect(candidate, mayAsk)
+            if (result != Access.UNREACHABLE) {
+                activePort = candidate
+                return result
+            }
+        }
+        return Access.UNREACHABLE
+    }
+
+    private fun attemptConnect(targetPort: Int, mayAsk: Boolean): Access {
         return try {
-            val address = InetSocketAddress(host, port)
+            val address = InetSocketAddress(host, targetPort)
             val opened = Socket().also { socket = it }.apply {
                 if (cancelled.get()) throw IOException("ADB operation cancelled")
                 connect(address, CONNECT_TIMEOUT_MS)
@@ -230,7 +245,7 @@ class LocalAdb(
                 } catch (_: SocketTimeoutException) {
                     pendingInput.reset()
                     // 部分车机保存了授权密钥，却不唤醒原连接；只用已保存的密钥检查，不再弹窗。
-                    val approved = LocalAdb(key, host, port).use { it.connect(mayAsk = false) == Access.READY }
+                    val approved = LocalAdb(key, host, activePort).use { it.connect(mayAsk = false) == Access.READY }
                     if (approved) {
                         closeQuietly()
                         return connect(mayAsk = false)
@@ -260,6 +275,9 @@ class LocalAdb(
     }
 
     internal companion object {
+        const val DEFAULT_PORT = 5555
+        /** Ports a head unit's adbd may listen on: standard network adb (5555) and this car's 5037. */
+        val CANDIDATE_PORTS = intArrayOf(5555, 5037)
         const val CONNECT_TIMEOUT_MS = 2_000
         const val READ_TIMEOUT_MS = 5_000
         /** How long an asking connect waits for the driver to approve DiPlay on the car's screen. */

@@ -21,16 +21,24 @@ android {
         versionName = bridgeVersionName
     }
 
-    // The release key comes from the environment, like the Geely app, so no credential lives here.
+    // The release key comes from env or ~/.gradle/gradle.properties, so no credential lives here.
     signingConfigs {
         create("release") {
+            // Env var wins (CI); fall back to ~/.gradle/gradle.properties diplay.release.* (IDEA local).
             storeFile = file(
                 providers.environmentVariable("ANDROID_KEYSTORE_PATH")
+                    .orElse(providers.gradleProperty("diplay.release.storeFile"))
                     .getOrElse("missing-release-keystore.jks"),
             )
-            storePassword = providers.environmentVariable("ANDROID_KEYSTORE_PASSWORD").getOrElse("")
-            keyAlias = providers.environmentVariable("ANDROID_KEY_ALIAS").getOrElse("")
-            keyPassword = providers.environmentVariable("ANDROID_KEY_PASSWORD").getOrElse("")
+            storePassword = providers.environmentVariable("ANDROID_KEYSTORE_PASSWORD")
+                .orElse(providers.gradleProperty("diplay.release.storePassword"))
+                .getOrElse("")
+            keyAlias = providers.environmentVariable("ANDROID_KEY_ALIAS")
+                .orElse(providers.gradleProperty("diplay.release.keyAlias"))
+                .getOrElse("")
+            keyPassword = providers.environmentVariable("ANDROID_KEY_PASSWORD")
+                .orElse(providers.gradleProperty("diplay.release.keyPassword"))
+                .getOrElse("")
         }
     }
 

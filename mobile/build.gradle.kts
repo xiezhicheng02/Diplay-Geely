@@ -32,13 +32,21 @@ android {
 
     signingConfigs {
         create("release") {
+            // Env var wins (CI); fall back to ~/.gradle/gradle.properties diplay.release.* (IDEA local).
             storeFile = file(
                 providers.environmentVariable("ANDROID_KEYSTORE_PATH")
+                    .orElse(providers.gradleProperty("diplay.release.storeFile"))
                     .getOrElse("missing-release-keystore.jks"),
             )
-            storePassword = providers.environmentVariable("ANDROID_KEYSTORE_PASSWORD").getOrElse("")
-            keyAlias = providers.environmentVariable("ANDROID_KEY_ALIAS").getOrElse("")
-            keyPassword = providers.environmentVariable("ANDROID_KEY_PASSWORD").getOrElse("")
+            storePassword = providers.environmentVariable("ANDROID_KEYSTORE_PASSWORD")
+                .orElse(providers.gradleProperty("diplay.release.storePassword"))
+                .getOrElse("")
+            keyAlias = providers.environmentVariable("ANDROID_KEY_ALIAS")
+                .orElse(providers.gradleProperty("diplay.release.keyAlias"))
+                .getOrElse("")
+            keyPassword = providers.environmentVariable("ANDROID_KEY_PASSWORD")
+                .orElse(providers.gradleProperty("diplay.release.keyPassword"))
+                .getOrElse("")
         }
     }
 
@@ -58,6 +66,7 @@ android {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
+
     buildFeatures {
         compose = true
     }
@@ -92,8 +101,10 @@ dependencies {
 val credentialAssets = files(android.sourceSets.flatMap { source ->
     source.assets.directories.map { directory ->
         fileTree(directory) {
-            include("**/offline-mfi/**", "**/*.pk8", "**/*.p7b", "**/*.key",
-                "**/*.pem", "**/*.p12", "**/*.pfx", "**/*.jks", "**/*.keystore")
+            include(
+                "**/offline-mfi/**", "**/*.pk8", "**/*.p7b", "**/*.key",
+                "**/*.pem", "**/*.p12", "**/*.pfx", "**/*.jks", "**/*.keystore"
+            )
         }
     }
 })
@@ -102,7 +113,10 @@ val rejectBundledCredentials by tasks.registering {
     description = "Reject unexpected credential files in APK assets."
     val filesToCheck = credentialAssets
     val allowed = localAuthenticationAssets?.let { dir ->
-        listOf("identity.pk8", "certificate.p7b").map { dir.resolve("offline-mfi/$it").canonicalFile }.toSet()
+        listOf(
+            "identity.pk8",
+            "certificate.p7b"
+        ).map { dir.resolve("offline-mfi/$it").canonicalFile }.toSet()
     } ?: emptySet()
     inputs.files(filesToCheck)
     doLast {
