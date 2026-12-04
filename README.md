@@ -45,6 +45,20 @@
 - 本项目面向**吉利星越L 2025 款 揽星**（车机 KX11_A2 · ECARX / OneOS · Android 11），已在实车完成安装与验证。
 - 其他吉利 / ECARX 车机可以尝试安装，但未做完整验证；**非吉利车型请使用[上游原版 DiPlay](https://github.com/shihabal3amri/DiPlay)**。
 
+## 04 架构改造（进行中：车桥隔离）
+
+当前分支 `feat/geely-bridge` 在做一件事：**把「车型差异」从主应用里彻底搬进车桥**。
+
+- **现状问题**：主应用里有 300+ 处 `if (车机是 X)` 判断、15 处 `Build.MODEL`，改个车型要动主应用；`logcat`、`/system/bin/ip`、`pidof`、写 secure settings 这类敏感操作也都在主应用里。
+- **改造目标**：主应用只依赖「能力契约」——方向盘、仪表/抬头显示通道、热点、桌面图标、系统设置统统问车桥要；换新车机 = 新增一个车桥 APK + 一份 profile，**主应用零改动**。
+- **车桥按品牌分发**：`com.geely.desktop.vehicle.bridge`（吉利系，覆盖博越L FX11 / 银河 L6 / 星越L KX11 / G636）、`com.byd.desktop.vehicle.bridge`（比亚迪 DiLink），同品牌多车型共用一个车桥，内部按车型选 profile。
+- **分阶段**：P0 契约与门面（不改行为）→ P1 方向盘 → P2 仪表通道 → P3 网络/图标/系统 → P4 清理；比亚迪代码迁移放到独立分支。
+- **回退**：`bridge_impl=auto|local|bridge`，车桥未装或异常时自动回落到主应用内置实现，功能不退化。
+
+完整计划（迁移清单、契约设计、验收与风险）：**[docs/VEHICLE-BRIDGE-ISOLATION.md](docs/VEHICLE-BRIDGE-ISOLATION.md)**。
+
+> 改造期间两个 APK 仍需配套安装（先车桥后主应用）；本分支上的构建产物可正常使用，行为与改造前一致，直到 P1 起才逐步切换。
+
 ## 免责声明
 
 本项目为非官方第三方项目，与吉利汽车、亿咖通（ECARX）、苹果（Apple）无关联、未获其官方认可或授权。CarPlay 是 Apple Inc. 的商标。向车机侧载第三方应用可能影响车机稳定性、OTA 与整车质保，请自行评估。**请停车操作，行车安全第一**；应用显示的信息仅供参考，以车辆仪表与交通信号为准。软件按「现状」提供，不附带任何担保。
@@ -54,6 +68,7 @@
 吉利适配文档（简体中文）：
 
 - [吉利安装说明（简体中文）](docs/GEELY-INSTALL.zh-CN.md) — 详细图文教程，含 KX11 可读字段与排障表
+- [车桥隔离改造计划](docs/VEHICLE-BRIDGE-ISOLATION.md) — 后续架构方向与迁移清单
 - [参与贡献](CONTRIBUTING.md)
 
 通用文档（继承自上游，英文，面向上游通用场景、含比亚迪车型内容）：
