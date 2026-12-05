@@ -34,8 +34,8 @@ Thanks for your interest in improving DiPlay (Geely adaptation). This repository
 
   ```sh
   ./gradlew :protocol:testDebugUnitTest :host:testDebugUnitTest :home:testDebugUnitTest \
-    :mobile:lintDebug :home:lintDebug :maphost:lintDebug \
-    :mobile:assembleDebug :home:assembleDebug :maphost:assembleDebug
+    :app-headunit:lintDebug :home:lintDebug :maphost:lintDebug \
+    :app-headunit:assembleDebug :home:assembleDebug :maphost:assembleDebug
   ```
 
 - Coding-agent conventions live in [AGENTS.md](AGENTS.md); testing notes in [docs/TESTING.md](docs/TESTING.md).

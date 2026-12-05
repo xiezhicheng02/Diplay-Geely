@@ -8,8 +8,8 @@ Run the CI command from `.github/workflows/android.yml` before you report a chan
 
 ```sh
 ./gradlew :protocol:testDebugUnitTest :host:testDebugUnitTest :home:testDebugUnitTest \
-  :mobile:lintDebug :home:lintDebug :maphost:lintDebug \
-  :mobile:assembleDebug :home:assembleDebug :maphost:assembleDebug
+  :app-headunit:lintDebug :home:lintDebug :maphost:lintDebug \
+  :app-headunit:assembleDebug :home:assembleDebug :maphost:assembleDebug
 ```
 
 Set `ANDROID_HOME` or `local.properties` if Gradle cannot find the SDK.

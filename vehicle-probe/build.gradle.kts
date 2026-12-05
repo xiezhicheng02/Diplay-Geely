@@ -12,7 +12,7 @@ android {
     buildFeatures { aidl = false }
     defaultConfig {
         // The client follows DiPlay; the separately installed GD bridge still needs Android 9.
-        minSdk = 24
+        minSdk = 28
         consumerProguardFiles("consumer-rules.pro")
     }
     compileOptions {
