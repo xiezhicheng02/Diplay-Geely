@@ -1,4 +1,4 @@
-﻿package com.shilapi.xcertplay.orchestration
+package com.shilapi.xcertplay.orchestration
 
 import android.Manifest
 import android.bluetooth.BluetoothAdapter
@@ -149,7 +149,7 @@ sealed class CarPlayStatus {
         val startupFailure: WirelessStartupFailure? = null, val knownCause: ConnectionFailureCause? = null) : CarPlayStatus()
 }
 
-internal fun isWirelessHandoffInProgress(
+fun isWirelessHandoffInProgress(
     handoffRequested: Boolean,
     tunnelActive: Boolean,
     sessionActive: Boolean,

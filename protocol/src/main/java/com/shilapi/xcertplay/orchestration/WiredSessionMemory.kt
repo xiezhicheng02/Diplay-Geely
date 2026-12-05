@@ -8,7 +8,7 @@ package com.shilapi.xcertplay.orchestration
  * until it resets USB 30–150 s later; a fresh CarPlay mode request instead connected within seconds (#335).
  * The node changes whenever the iPhone re-enumerates, so a match means it is still in that session's mode.
  */
-internal object WiredSessionMemory {
+object WiredSessionMemory {
     @Volatile private var startedOn: String? = null
 
     fun started(deviceName: String) {
@@ -17,7 +17,7 @@ internal object WiredSessionMemory {
 
     fun startedOn(deviceName: String): Boolean = startedOn == deviceName
 
-    internal fun clear() {
+    fun clear() {
         startedOn = null
     }
 }

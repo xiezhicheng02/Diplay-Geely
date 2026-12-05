@@ -392,13 +392,13 @@ class CarPlayVpnService : VpnService() {
         private const val TUN_LOOKUP_ATTEMPTS = 10
         private const val TUN_LOOKUP_DELAY_MILLIS = 50L
 
-        internal data class TunnelCandidate(val name: String, val index: Int, val addresses: List<InetAddress>)
+        data class TunnelCandidate(val name: String, val index: Int, val addresses: List<InetAddress>)
 
         /**
          * Picks the interface that owns [address]. A tun interface wins when another interface
          * happens to carry the same link-local address.
          */
-        internal fun selectTunnelInterface(address: Inet6Address, interfaces: List<TunnelCandidate>): TunnelCandidate? {
+        fun selectTunnelInterface(address: Inet6Address, interfaces: List<TunnelCandidate>): TunnelCandidate? {
             val owners = interfaces.filter { candidate ->
                 candidate.index > 0 && candidate.addresses.any { owned ->
                     owned is Inet6Address && owned.address.contentEquals(address.address)
@@ -414,7 +414,7 @@ class CarPlayVpnService : VpnService() {
          * Android 7.1 reported only "Invalid argument" when establish failed (#557); name the
          * exception chain and the frame that threw, so the rejected VPN setting can be identified.
          */
-        internal fun attachFailure(error: Throwable): String {
+        fun attachFailure(error: Throwable): String {
             val chain = generateSequence(error) { it.cause }.take(4).joinToString(" <- ") { failure ->
                 "${failure.javaClass.simpleName}: ${failure.message ?: "no message"}"
             }

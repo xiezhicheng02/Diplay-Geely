@@ -61,7 +61,7 @@ class LinuxI2cTransport private constructor(
         @Throws(I2cTransportException::class)
         fun open(devicePath: String): LinuxI2cTransport = open(devicePath, NativeLinuxI2cBridge)
 
-        internal fun open(devicePath: String, bridge: LinuxI2cBridge): LinuxI2cTransport {
+        fun open(devicePath: String, bridge: LinuxI2cBridge): LinuxI2cTransport {
             if (!I2C_DEVICE_PATH.matches(devicePath)) {
                 throw I2cTransportException.InvalidRequest(
                     "I2C device path must be /dev/i2c-N: $devicePath",
@@ -105,13 +105,13 @@ class LinuxI2cTransport private constructor(
     }
 }
 
-internal interface LinuxI2cBridge {
+interface LinuxI2cBridge {
     fun open(devicePath: String): Int
     fun transaction(handle: Int, address7Bit: Int, writeData: ByteArray, readLength: Int): ByteArray
     fun close(handle: Int)
 }
 
-internal class LinuxI2cNativeException(
+class LinuxI2cNativeException(
     val errnoCode: Int,
     message: String,
 ) : IOException(message)

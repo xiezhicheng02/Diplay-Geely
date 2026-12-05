@@ -32,9 +32,9 @@ object BydCarMusicRhythm {
     private const val MAX_RETRIES = 3
     private val executor = Executors.newSingleThreadScheduledExecutor { Thread(it, "diplay-car-rhythm").apply { isDaemon = true } }
     /** Tried first; tests replace it. */
-    internal var direct: BydCarMusicRhythmCall = BydCarMusicRhythmDirect
+    var direct: BydCarMusicRhythmCall = BydCarMusicRhythmDirect
     /** Used only when [direct] cannot; tests replace it. */
-    internal var helper: BydCarMusicRhythmCall = BydCarMusicRhythmHelper
+    var helper: BydCarMusicRhythmCall = BydCarMusicRhythmHelper
     @Volatile private var wanted = false
     // The way that started the running rhythm, and so the one that stops it; null while it is off.
     private var startedBy: BydCarMusicRhythmCall? = null
@@ -111,7 +111,7 @@ object BydCarMusicRhythm {
 }
 
 /** One way to make BYD's start/stop call; [BydCarMusicRhythm] calls it only on its own thread. */
-internal interface BydCarMusicRhythmCall {
+interface BydCarMusicRhythmCall {
     /** Whether this way can reach the call; nothing is started. */
     fun supported(context: Context): Boolean
     /** Starts the car's rhythm; false when this way could not. */
@@ -127,7 +127,7 @@ internal interface BydCarMusicRhythmCall {
  * Android 12L) ART logs the access as `blocked, reflection, denied` and still lets it through. A head unit that
  * enforces the block hides the method, so [supported] and [start] return false there.
  */
-internal object BydCarMusicRhythmDirect : BydCarMusicRhythmCall {
+object BydCarMusicRhythmDirect : BydCarMusicRhythmCall {
     private const val TAG = "DiPlay-CarRhythm"
     // One token for the whole process, so a stop ends the session its start opened; the head unit also drops the
     // session when DiPlay's process dies.
@@ -149,7 +149,7 @@ internal object BydCarMusicRhythmDirect : BydCarMusicRhythmCall {
 }
 
 /** [BydCarMusicRhythmTool] kept open over DiPlay's network ADB access, one helper at a time. */
-internal object BydCarMusicRhythmHelper : BydCarMusicRhythmCall {
+object BydCarMusicRhythmHelper : BydCarMusicRhythmCall {
     private const val TAG = "DiPlay-CarRhythm"
     private var adb: LocalAdb? = null
     private var shell: LocalAdb.InteractiveShell? = null
@@ -229,7 +229,7 @@ object BydCarMusicRhythmTool {
     /** BYD's media centre: the head unit starts its music rhythm only for its own music apps. */
     const val MEDIA_CENTRE = "com.byd.mediacenter"
 
-    internal class Audio(val service: Any, val start: Method, val stop: Method) {
+    class Audio(val service: Any, val start: Method, val stop: Method) {
         /** Names the media centre, as BYD's own music apps do. */
         fun startRhythm(token: IBinder) { start.invoke(service, MEDIA_CENTRE, token) }
 
@@ -260,7 +260,7 @@ object BydCarMusicRhythmTool {
     }
 
     /** BYD's start/stop calls on the audio service; throws where the service lacks them or they are hidden. */
-    internal fun audio(): Audio {
+    fun audio(): Audio {
         val binder = Class.forName("android.os.ServiceManager").getMethod("getService", String::class.java)
             .invoke(null, "audio") as IBinder
         val service = checkNotNull(Class.forName("android.media.IAudioService\$Stub")
@@ -269,7 +269,7 @@ object BydCarMusicRhythmTool {
     }
 
     /** BYD's calls on [service]: `startAudioOutput(String, IBinder)` and either form of `stopAudioOutput`. */
-    internal fun find(service: Any): Audio = Audio(service,
+    fun find(service: Any): Audio = Audio(service,
         service.javaClass.getMethod("startAudioOutput", String::class.java, IBinder::class.java),
         runCatching { service.javaClass.getMethod("stopAudioOutput", String::class.java, IBinder::class.java) }
             .getOrElse { service.javaClass.getMethod("stopAudioOutput", String::class.java) })
@@ -318,7 +318,7 @@ object BydCarMusicRhythmTool {
  * `BYDAutoAudioDevice.setAmbientLightFreq` for its own music apps: values 1 to 15, one per feature id from
  * [FIRST_FEATURE_ID], 4 apart.
  */
-internal object BydCarMusicRhythmBands {
+object BydCarMusicRhythmBands {
     const val COUNT = 16
     private const val FIRST_FEATURE_ID = 774897672
     private const val FEATURE_STEP = 4

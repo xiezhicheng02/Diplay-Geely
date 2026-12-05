@@ -11,7 +11,7 @@ import android.content.res.Configuration
  * No manufacturer/model checks are used. Android TV feature flags and UI mode are preferred,
  * with a no-touchscreen fallback for other non-touch head-unit style devices.
  */
-internal object AndroidTvInputMode {
+object AndroidTvInputMode {
     fun isTelevision(context: Context): Boolean {
         val packageManager = context.packageManager
         if (packageManager.hasSystemFeature(PackageManager.FEATURE_LEANBACK)) return true

@@ -6,7 +6,7 @@ import android.os.Parcel
 import android.os.Parcelable
 
 /** Reflection is contained in a shell-UID app_process helper; ordinary app permission is insufficient. */
-internal class HotspotJoinPlatform(private val wifi: Any, private val api: Int,
+class HotspotJoinPlatform(private val wifi: Any, private val api: Int,
     private val firmwareKey: String,
     private val capability: () -> HotspotJoinCapability.Snapshot? = { HotspotJoinCapability.read(wifi) }) : HotspotJoinTransaction.Port<Any> {
     private val configType = Class.forName("android.net.wifi.SoftApConfiguration")

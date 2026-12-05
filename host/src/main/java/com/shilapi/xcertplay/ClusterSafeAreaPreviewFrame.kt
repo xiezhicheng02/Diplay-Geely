@@ -5,7 +5,7 @@ import android.view.View
 import android.view.ViewGroup
 
 /** Fits the whole 1920×720 editor inside the dialog's available preview space. */
-internal class ClusterSafeAreaPreviewFrame(context: Context, val editor: SafeAreaEditorView) : ViewGroup(context) {
+class ClusterSafeAreaPreviewFrame(context: Context, val editor: SafeAreaEditorView) : ViewGroup(context) {
     init { addView(editor) }
 
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {

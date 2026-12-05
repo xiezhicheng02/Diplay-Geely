@@ -5,7 +5,7 @@ import java.io.*
 import java.security.MessageDigest
 
 /** Shell-private, bounded, versioned journal; never use app external storage or diagnostic export. */
-internal class HotspotJoinJournal<C>(directory: File, private val firmware: String,
+class HotspotJoinJournal<C>(directory: File, private val firmware: String,
     private val codec: Codec<C>, private val syncFile: (FileOutputStream) -> Unit = { it.fd.sync() },
     private val syncDirectory: () -> Unit = {}) : HotspotJoinTransaction.Store<C> {
     interface Codec<C> { fun encode(config: C): ByteArray; fun decode(bytes: ByteArray): C }

@@ -8,7 +8,7 @@ import com.shilapi.xcertplay.transport.VehicleSpeedReading
 import com.shilapi.xcertplay.transport.VehicleSpeedSample
 import com.shilapi.xcertplay.transport.VehicleSpeedSource
 
-internal class BridgeVehicleSpeedSource(private val context: Context) : VehicleSpeedSource {
+class BridgeVehicleSpeedSource(private val context: Context) : VehicleSpeedSource {
     private var reader: ProjectionVehicleReader? = null
     private var generation = 0L
     private var gear: VehicleGear? = null

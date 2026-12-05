@@ -1,4 +1,4 @@
-﻿package com.shilapi.xcertplay.media
+package com.shilapi.xcertplay.media
 
 import android.media.AudioFormat as AndroidAudioFormat
 import android.media.AudioManager
@@ -27,7 +27,7 @@ import com.shilapi.xcertplay.telecom.PhoneAudioRoute
  * The recorder runs only while the matching audio stream is active, so callers start this after
  * the first downlink audio packet and close it on stream teardown.
  */
-internal class MicrophoneUplink(
+class MicrophoneUplink(
     private val config: MicrophoneConfig,
     private val onDiagnostic: (String) -> Unit = {},
     private val speakerphoneCall: Boolean = false,
@@ -596,7 +596,7 @@ internal class MicrophoneUplink(
  * service ends up with, gives a normal level with no clipping, and the car still suppresses the far end's
  * echo on it. Geely/Lynk head units record silence on VOICE_RECOGNITION, so they keep the old choice.
  */
-internal fun telephonyMicrophoneSource(speakerphoneCall: Boolean, carPhoneState: Boolean, geelyHeadUnit: Boolean): Int = when {
+fun telephonyMicrophoneSource(speakerphoneCall: Boolean, carPhoneState: Boolean, geelyHeadUnit: Boolean): Int = when {
     carPhoneState && !geelyHeadUnit -> MediaRecorder.AudioSource.VOICE_RECOGNITION
     speakerphoneCall -> MediaRecorder.AudioSource.MIC
     else -> MediaRecorder.AudioSource.VOICE_COMMUNICATION
@@ -606,7 +606,7 @@ internal fun telephonyMicrophoneSource(speakerphoneCall: Boolean, carPhoneState:
  * When each captured microphone sample was heard, on System.nanoTime's clock. Uses the recorder's
  * timestamp when the platform has one, otherwise assumes the newest sample arrived [FALLBACK_LATENCY_NS] ago.
  */
-internal class CaptureClock(private val sampleRate: Int) {
+class CaptureClock(private val sampleRate: Int) {
     private val timestamp = android.media.AudioTimestamp()
     private var samplesRead = 0L
     private var lastReadSamples = 0

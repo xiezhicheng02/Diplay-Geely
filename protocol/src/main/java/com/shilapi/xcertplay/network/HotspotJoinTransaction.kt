@@ -3,7 +3,7 @@ package com.shilapi.xcertplay.network
 import java.util.UUID
 
 /** Full-configuration transaction. Caller owns an inter-process lock for each entry point. */
-internal class HotspotJoinTransaction<C>(private val port: Port<C>, private val store: Store<C>,
+class HotspotJoinTransaction<C>(private val port: Port<C>, private val store: Store<C>,
     private val cancelled: () -> Boolean = { false }) {
     interface Port<C> {
         fun firmware(): String

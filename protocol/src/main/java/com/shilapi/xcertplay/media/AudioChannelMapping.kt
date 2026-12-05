@@ -1,20 +1,20 @@
-﻿package com.shilapi.xcertplay.media
+package com.shilapi.xcertplay.media
 
 import android.media.AudioManager
 
 // carlito | FaceTime uses the same communication resources as a telephone call.
-internal fun isPhoneAudio(type: String) = type.equals("telephony", true) || type.equals("facetime", true)
+fun isPhoneAudio(type: String) = type.equals("telephony", true) || type.equals("facetime", true)
 
 // carlito | CarPlay default carries guidance; alert/compatibility remain on the shared media output.
-internal fun isVehicleNavigationAudio(type: String): Boolean =
+fun isVehicleNavigationAudio(type: String): Boolean =
     type.equals("default", true) || type.equals("guidance", true) || type.equals("navigation", true)
 
-internal enum class AudioChannelMappingMode {
+enum class AudioChannelMappingMode {
     MOBILE_COMPATIBLE,
     AUTOMOTIVE_BUS,
 }
 
-internal enum class AudioChannel {
+enum class AudioChannel {
     MEDIA,
     PHONE,
     ASSISTANT,
@@ -22,12 +22,12 @@ internal enum class AudioChannel {
     RINGTONE,
 }
 
-internal enum class AudioContentType {
+enum class AudioContentType {
     MUSIC,
     SPEECH,
 }
 
-internal data class AudioChannelSelection(
+data class AudioChannelSelection(
     val channel: AudioChannel,
     val contentType: AudioContentType,
     val streamType: Int = AudioManager.STREAM_MUSIC,
@@ -41,7 +41,7 @@ internal data class AudioChannelSelection(
  * Guidance resolves to [AudioChannel.NAVIGATION]. Automotive routing keeps compatibility
  * audio on the media bus, so it receives the configured media buffer and output route.
  */
-internal object AudioChannelMapper {
+object AudioChannelMapper {
     const val STREAM_TYPE_MAIN_HIGH_AUDIO = 102
     const val DEFAULT_NAVIGATION_STREAM_TYPE = 14
 

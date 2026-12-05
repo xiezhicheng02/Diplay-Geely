@@ -3,7 +3,7 @@ package com.shilapi.xcertplay.media
 import kotlin.math.sqrt
 
 /** Stores levels, never PCM. Frame intervals follow successful AudioTrack writes. */
-internal class AmbientMusicEnvelope {
+class AmbientMusicEnvelope {
     private data class Segment(val start: Long, val end: Long, val rms: Double, val bassRms: Double, val bands: IntArray? = null)
     data class Energy(val rms: Double, val bassRms: Double)
     private val segments = ArrayDeque<Segment>()
@@ -90,7 +90,7 @@ internal class AmbientMusicEnvelope {
     }
 }
 
-internal fun ambientApplyCancelled(error: Throwable): Boolean {
+fun ambientApplyCancelled(error: Throwable): Boolean {
     var current = error
     repeat(8) {
         if (current is java.util.concurrent.CancellationException) return true

@@ -3,7 +3,7 @@ package com.shilapi.xcertplay.media
 import org.concentus.OpusDecoder
 
 /** Platform-independent Opus decoder for head units whose Android codec list omits Opus. */
-internal class SoftwareOpusDecoder(sampleRate: Int, private val channels: Int) {
+class SoftwareOpusDecoder(sampleRate: Int, private val channels: Int) {
     private val decoder = OpusDecoder(sampleRate, channels)
     private val samples = ShortArray(MAX_FRAME_SAMPLES * channels)
     val pcm = ByteArray(samples.size * 2)

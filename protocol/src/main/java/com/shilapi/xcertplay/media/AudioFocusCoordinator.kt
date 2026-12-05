@@ -12,7 +12,7 @@ import android.os.SystemClock
 import com.shilapi.xcertplay.compat.AudioFocusRequestCompat
 import java.io.Closeable
 
-internal class AudioFocusCoordinator(
+class AudioFocusCoordinator(
     context: Context?,
     private val enabled: Boolean,
     private val muteMediaOnTransientLoss: Boolean = true,
@@ -47,7 +47,7 @@ internal class AudioFocusCoordinator(
     private var speechListener: ((Boolean) -> Unit)? = null
     private val vehicleRouting = factoryRouting || unifiedMediaOutput
     private var currentListener = listenerFor(requestGeneration)
-    internal val listener: AudioManager.OnAudioFocusChangeListener get() = currentListener
+    val listener: AudioManager.OnAudioFocusChangeListener get() = currentListener
 
     private fun listenerFor(generation: Int) = AudioManager.OnAudioFocusChangeListener { change ->
         onFocusChanged(generation, change)

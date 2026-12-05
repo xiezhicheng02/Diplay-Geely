@@ -8,7 +8,7 @@ import android.os.Build
  * HEVC is worth asking for only when a hardware decoder plays it. Without one, Android picks its own
  * software decoder, which a low-end head unit cannot keep up with while music plays (#727).
  */
-internal object HevcSupport {
+object HevcSupport {
     data class Decoder(val name: String, val hardware: Boolean)
 
     /** The driver's software-HEVC choice keeps HEVC whenever any decoder exists. */

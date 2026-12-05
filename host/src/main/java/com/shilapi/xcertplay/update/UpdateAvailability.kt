@@ -3,7 +3,7 @@ package com.shilapi.xcertplay.update
 import android.content.Context
 
 /** Durable metadata only. APK downloads always remain an explicit foreground action. */
-internal object UpdateAvailability {
+object UpdateAvailability {
     private const val PREFERENCES = "diplay_update_availability"
     private const val TAG = "tag"
     private const val APK_NAME = "apk_name"
@@ -16,7 +16,7 @@ internal object UpdateAvailability {
     private const val LAST_INSTALL = "last_install"
     private const val LAST_INSTALL_MILLIS = "last_install_millis"
 
-    internal const val CHECK_INTERVAL_MILLIS = 24L * 60 * 60 * 1000
+    const val CHECK_INTERVAL_MILLIS = 24L * 60 * 60 * 1000
 
     private fun preferences(context: Context) =
         context.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE)
@@ -87,7 +87,7 @@ internal object UpdateAvailability {
             "lastInstall=${values.getString(LAST_INSTALL, null) ?: "none"} (${age(LAST_INSTALL_MILLIS)})"
     }
 
-    internal fun clearAllForTest(context: Context) {
+    fun clearAllForTest(context: Context) {
         preferences(context).edit().clear().commit()
     }
 }

@@ -1,7 +1,7 @@
 package com.shilapi.xcertplay.network
 
 /** What one attempt to switch the framework's automatic network search reported. */
-internal enum class WifiScanSwitchResult(val reason: String, val changedNothing: Boolean) {
+enum class WifiScanSwitchResult(val reason: String, val changedNothing: Boolean) {
     DONE("done", false),
 
     /** Pause only: automatic joining was already off, so it is someone else's to restore. */
@@ -19,7 +19,7 @@ internal enum class WifiScanSwitchResult(val reason: String, val changedNothing:
 }
 
 /** SharedPreferences updates its memory cache even when commit fails; retain only durable state. */
-internal class WifiScanPauseJournal(initialPending: Boolean, private val commit: (Boolean) -> Boolean) {
+class WifiScanPauseJournal(initialPending: Boolean, private val commit: (Boolean) -> Boolean) {
     var pending = initialPending
         private set
 
@@ -29,7 +29,7 @@ internal class WifiScanPauseJournal(initialPending: Boolean, private val commit:
 }
 
 /** Process-wide state used only by one serial worker; no restore can race a newer pause. */
-internal class WifiScanPauseSession(
+class WifiScanPauseSession(
     private val setEnabled: (Boolean) -> WifiScanSwitchResult,
     private val loadJournal: () -> Boolean,
     private val saveJournal: (Boolean) -> Boolean,

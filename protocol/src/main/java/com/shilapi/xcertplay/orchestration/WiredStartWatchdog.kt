@@ -12,7 +12,7 @@ package com.shilapi.xcertplay.orchestration
  * at 28.9 to 30.2 s (#335), too late for DiPlay's second request ([WiredStartAgain]) to go out within the limit, so
  * the limit is held once while that request still can.
  */
-internal class WiredStartWatchdog(
+class WiredStartWatchdog(
     private val schedule: (Long, () -> Unit) -> (() -> Unit),
     private val onTimeout: () -> Unit,
     private val secondRequestCanStillGoOut: () -> Boolean = { false },

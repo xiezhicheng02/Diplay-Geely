@@ -10,13 +10,13 @@ import java.util.concurrent.TimeUnit
 import kotlin.math.roundToInt
 import kotlin.math.roundToLong
 
-internal enum class BydBatteryProtocol(val percentId: Int, val rangeId: Int, val chargingStateId: Int) {
+enum class BydBatteryProtocol(val percentId: Int, val rangeId: Int, val chargingStateId: Int) {
     CAN(1033543720, 1033203771, 876611608),
     CANFD(1246777400, 1246765118, 876609560),
 }
 
 /** The traction battery as BYD's statistic, power and charging devices report it. */
-internal data class BydBatteryReading(
+data class BydBatteryReading(
     val percent: Double,
     val rangeKm: Int,
     val remainingKwh: Double?,
@@ -29,7 +29,7 @@ internal data class BydBatteryReading(
  * signature. The head unit's ro.car.protocol (or sys.car.protocol) selects the SDK addresses, not its
  * Android version.
  */
-internal object BydBattery {
+object BydBattery {
     private const val REMAINING = "service call autoservice 7 i32 1005 i32 882901008" // float kWh
     private const val BMS_CHARGING = 1
 
@@ -117,7 +117,7 @@ internal object BydBattery {
  * warn about a low charge and suggest chargers. Reads the battery every 30 s while the iPhone asks
  * for vehicle status; the iAP2 loop only takes the last reading, so it never waits for adb.
  */
-internal object BydBatteryStatus : VehicleStatusProvider {
+object BydBatteryStatus : VehicleStatusProvider {
     private const val TAG = "DiPlay-BYD-Battery"
     private const val READ_MILLIS = 30_000L
     private const val IDLE_MILLIS = 2 * 60_000L
@@ -130,7 +130,7 @@ internal object BydBatteryStatus : VehicleStatusProvider {
     // Never hold this short cache-publication lock while reading fields or waiting on ADB.
     private val publicationLock = Any()
     private var probePublicationGeneration = 0L
-    @Volatile internal var readBattery: (Context) -> BydBatteryReading? = { app ->
+    @Volatile var readBattery: (Context) -> BydBatteryReading? = { app ->
         BydBattery.read(app) { shell.run(app, it) }
     }
     private val executor = Executors.newSingleThreadScheduledExecutor { runnable ->
@@ -194,7 +194,7 @@ internal object BydBatteryStatus : VehicleStatusProvider {
 }
 
 /** Atomically publishes the reading, timestamp and capacity estimate across both ADB readers. */
-internal class BydBatteryCache(private val now: () -> Long) {
+class BydBatteryCache(private val now: () -> Long) {
     private var latest: BydBatteryReading? = null
     private var latestMillis = 0L
     private var fullKwh: Double? = null

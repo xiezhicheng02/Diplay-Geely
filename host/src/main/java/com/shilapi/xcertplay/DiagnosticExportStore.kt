@@ -17,7 +17,7 @@ import java.io.File
 import java.io.IOException
 
 /** Saves an app-owned report without depending on an OEM's document-picker activity. */
-internal object DiagnosticExportStore {
+object DiagnosticExportStore {
     private const val TAG = "DiagnosticExport"
 
     data class SavedReport(
@@ -104,7 +104,7 @@ internal object DiagnosticExportStore {
     fun publicDownloadsDirectory(): File =
         File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "DiPlay")
 
-    internal fun saveToPublicDownloads(context: Context, fileName: String, report: String): SavedReport {
+    fun saveToPublicDownloads(context: Context, fileName: String, report: String): SavedReport {
         val directory = publicDownloadsDirectory()
         if (!directory.isDirectory && !directory.mkdirs()) throw IOException("Downloads/DiPlay is unavailable")
         val base = fileName.removeSuffix(".txt")

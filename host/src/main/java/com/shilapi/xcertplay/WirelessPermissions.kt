@@ -12,7 +12,7 @@ import com.shilapi.xcertplay.orchestration.WirelessHotspotMode
  * listener. A ROM where link-local IPv6 happened to work without it does not establish a general
  * permission exemption for IPv6.
  */
-internal object WirelessPermissions {
+object WirelessPermissions {
     fun required(hotspotMode: WirelessHotspotMode, sdkInt: Int): List<String> = when {
         hotspotMode == WirelessHotspotMode.EXISTING_WIFI ->
             if (sdkInt >= Build.VERSION_CODES.S) listOf(Manifest.permission.BLUETOOTH_CONNECT) else emptyList()

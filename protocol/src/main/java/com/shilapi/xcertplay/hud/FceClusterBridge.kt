@@ -11,7 +11,7 @@ import java.util.concurrent.TimeUnit
  * [FceCarPropertyWriter], independently of the BYD outputs. Needs both the navigation output switch
  * ([BydOutputSettings.enabled]) and its own opt-in ([BydOutputSettings.fceCluster]).
  */
-internal object FceClusterBridge {
+object FceClusterBridge {
     private const val TAG = "DiPlay-FCE-Cluster"
 
     private val lock = Any()
@@ -81,7 +81,7 @@ internal object FceClusterBridge {
     }
 
     /** Tests replace the Binder writer and reset state. */
-    internal fun resetForTest(writer: FcePropertyWriter, appContext: Context?) = synchronized(lock) {
+    fun resetForTest(writer: FcePropertyWriter, appContext: Context?) = synchronized(lock) {
         route.clear()
         output = FceClusterOutput(writer)
         navigation.clear()

@@ -108,7 +108,7 @@ class UsbAutoConfirmService : AccessibilityService() {
         private val CONFIRM_LABELS = setOf("确定", "允许", "OK", "Allow", "Confirm")
         private val USB_DEVICE_WORDS = Regex("USB|iPhone|iPad", RegexOption.IGNORE_CASE)
 
-        internal fun isSystemUsbWindow(pkg: String?, className: String?): Boolean =
+        fun isSystemUsbWindow(pkg: String?, className: String?): Boolean =
             pkg in SYSTEM_PACKAGES && (className in USB_ACTIVITIES || className == ALERT_ACTIVITY_CLASS)
 
         /**
@@ -117,7 +117,7 @@ class UsbAutoConfirmService : AccessibilityService() {
          * and Chinese puts the name between letters ("要允许DiPlay访问iPhone吗？"), so only ASCII
          * word characters count as part of a longer name such as "FakeDiPlay".
          */
-        internal fun isTargetPrompt(text: String, appLabel: String): Boolean =
+        fun isTargetPrompt(text: String, appLabel: String): Boolean =
             appLabel.isNotBlank() &&
                 Regex("(?<![A-Za-z0-9_])${Regex.escape(appLabel)}(?![A-Za-z0-9_])", RegexOption.IGNORE_CASE)
                     .containsMatchIn(text) &&

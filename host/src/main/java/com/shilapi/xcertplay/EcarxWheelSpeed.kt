@@ -22,7 +22,7 @@ import java.util.concurrent.TimeUnit
  * the Monjaro tweak app MConfig+ shows raw x 3.72 as the cluster's km/h, and clusters read about 3 %
  * over the true speed.
  */
-internal object EcarxWheelSpeed : VehicleSpeedSource {
+object EcarxWheelSpeed : VehicleSpeedSource {
     private const val TAG = "DiPlay-EcarxSpeed"
     private const val CAR = "com.ecarx.xui.adaptapi.car.Car"
     private const val ICAR = "com.ecarx.xui.adaptapi.car.ICar"
@@ -91,7 +91,7 @@ internal object EcarxWheelSpeed : VehicleSpeedSource {
         return VehicleSpeedReading(current, samples.toList()).also { samples.clear() }
     }
 
-    internal fun gear(event: Int): VehicleGear? = when (event) {
+    fun gear(event: Int): VehicleGear? = when (event) {
         GEAR_PARK -> VehicleGear.PARK
         GEAR_REVERSE -> VehicleGear.REVERSE
         GEAR_NEUTRAL -> VehicleGear.NEUTRAL
@@ -99,7 +99,7 @@ internal object EcarxWheelSpeed : VehicleSpeedSource {
         else -> null
     }
 
-    internal fun metersPerSecond(raw: Float): Double? =
+    fun metersPerSecond(raw: Float): Double? =
         raw.toDouble().takeIf { it.isFinite() && it in 0.0..MAX_METERS_PER_SECOND }
 
     private fun poll() {

@@ -289,7 +289,7 @@ class RemoteMfiAuthenticationClient(
          * A dotted quad with a leading zero is not a literal: libc may read 010 as octal.
          * A single label needs a letter and must not look like hex, so 134744072 and 0x08080808 are refused.
          */
-        internal fun isPrivateNetworkHost(host: String?): Boolean {
+        fun isPrivateNetworkHost(host: String?): Boolean {
             if (host == null) return false
             val literal = host.startsWith("[") || IPV4_LITERAL.matches(host)
             if (!literal) {
@@ -330,7 +330,7 @@ class RemoteMfiHttpException(
 ) : MfiException("Remote MFI request failed with HTTP $statusCode: $detail")
 
 /** Minimal flat-object JSON reader for the remote MFI wire format. */
-internal object RemoteMfiJson {
+object RemoteMfiJson {
     fun string(json: String, name: String): String = optionalString(json, name)
         ?: throw MfiInvalidDataException("Remote MFI response is missing '$name'")
 

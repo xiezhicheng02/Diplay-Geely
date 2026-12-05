@@ -14,7 +14,7 @@ import android.util.Log
  * Wire format copied from the stock proxy: `setProperty` is transaction 5 and takes a
  * `CarPropertyValue` written as propertyId, areaId, status, timestamp, value class name, value.
  */
-internal class FceCarPropertyWriter : FcePropertyWriter {
+class FceCarPropertyWriter : FcePropertyWriter {
     private var binder: IBinder? = null
 
     override fun setInt(propertyId: Int, value: Int): Boolean {

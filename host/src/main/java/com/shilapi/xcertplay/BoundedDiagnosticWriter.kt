@@ -4,7 +4,7 @@ import java.io.Closeable
 import java.util.ArrayDeque
 
 /** One daemon writer, with at most [maxPending] queued entries plus its active write. */
-internal class BoundedDiagnosticWriter<T : Any>(
+class BoundedDiagnosticWriter<T : Any>(
     private val maxPending: Int = 64,
     private val write: (T) -> Unit,
 ) : Closeable {
@@ -34,8 +34,8 @@ internal class BoundedDiagnosticWriter<T : Any>(
         true
     }
 
-    internal val pendingCount: Int get() = synchronized(monitor) { pending.size }
-    internal val droppedCount: Long get() = synchronized(monitor) { dropped }
+    val pendingCount: Int get() = synchronized(monitor) { pending.size }
+    val droppedCount: Long get() = synchronized(monitor) { dropped }
 
     private fun drain() {
         while (true) {

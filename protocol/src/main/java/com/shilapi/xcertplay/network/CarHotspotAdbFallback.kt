@@ -8,7 +8,7 @@ import java.util.concurrent.TimeoutException
  * Starts the saved hotspot with a firmware-advertised command or, when [start] gets a [helper], with the platform's own
  * tethering call run by the shell ([CarHotspotStartMain]); never configures a replacement AP.
  */
-internal object CarHotspotAdbFallback {
+object CarHotspotAdbFallback {
     private const val EXIT = "DIPLAY_HOTSPOT_EXIT:"
 
     fun start(deadline: Long, cancelled: () -> Boolean, state: () -> Boolean?,
@@ -65,7 +65,7 @@ internal object CarHotspotAdbFallback {
     }
 
     /** The PR's command forms are vendor extensions, not generic Android commands. */
-    internal fun advertisedCommand(service: String, help: String?): String? {
+    fun advertisedCommand(service: String, help: String?): String? {
         if (service !in listOf("connectivity", "tethering") || help == null || rejected(help)) return null
         for (line in help.lineSequence()) {
             val form = Regex("^\\s*(start-tethering|start)\\s+(wifi|[<\\[(][^>\\])]*\\bwifi\\b[^>\\])]*[>\\])])(?:\\s*\\[[^\\n]*])?\\s*$")
@@ -77,7 +77,7 @@ internal object CarHotspotAdbFallback {
         return null
     }
 
-    internal fun accepted(output: String?): Boolean = output != null && !rejected(output) &&
+    fun accepted(output: String?): Boolean = output != null && !rejected(output) &&
         Regex("(?m)^$EXIT(\\d+)\\s*$").findAll(output).lastOrNull()?.groupValues?.get(1) == "0"
 
     private fun rejected(output: String): Boolean = Regex(
@@ -85,7 +85,7 @@ internal object CarHotspotAdbFallback {
         RegexOption.IGNORE_CASE).containsMatchIn(output)
 
     /** Read current AP fields only, never a past log, station Wi-Fi state or an interface address. */
-    internal fun apState(dump: String?): Boolean? {
+    fun apState(dump: String?): Boolean? {
         if (dump == null) return null
         val managers = dump.split(Regex("(?m)^\\s*(?:--)?Dump of SoftApManager(?:--| id=\\S+)?\\s*$")).drop(1)
         if (managers.isEmpty()) {
@@ -110,7 +110,7 @@ internal object CarHotspotAdbFallback {
     }
 
     /** Deadline includes connection, capability reads, writes and AP-state polling. Cancellation aborts I/O. */
-    internal fun bounded(deadline: Long, cancelled: () -> Boolean, abort: () -> Unit, action: () -> Boolean): Boolean {
+    fun bounded(deadline: Long, cancelled: () -> Boolean, abort: () -> Unit, action: () -> Boolean): Boolean {
         if (cancelled() || Thread.currentThread().isInterrupted || System.nanoTime() >= deadline) return false
         val task = FutureTask(action)
         Thread(task, "diplay-hotspot-adb").apply { isDaemon = true; start() }

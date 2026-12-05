@@ -18,7 +18,7 @@ enum class PhoneAudioReason {
 }
 
 /** Starts and ends the Telecom call that puts the car's audio into its phone state. */
-internal interface PhoneAudioBackend {
+interface PhoneAudioBackend {
     /** Blocks until the call is active; false when Telecom refused it. */
     fun start(): Boolean
 
@@ -28,7 +28,7 @@ internal interface PhoneAudioBackend {
     fun isActive(): Boolean
 }
 
-internal interface RouteScheduler {
+interface RouteScheduler {
     fun execute(block: () -> Unit)
 
     /** Runs [block] after [delayMillis]; the returned function cancels it. */
@@ -42,7 +42,7 @@ internal interface RouteScheduler {
  * A refused call is not retried at once: [carPlayCallsUseCarAudio] turns false for [failureBackoffMillis], so
  * calls in that window fall back to DiPlay's own echo canceller instead of having neither.
  */
-internal class PhoneAudioRouteController(
+class PhoneAudioRouteController(
     private val backend: PhoneAudioBackend,
     private val scheduler: RouteScheduler,
     private val enabled: (PhoneAudioReason) -> Boolean,
@@ -164,7 +164,7 @@ object PhoneAudioRoute {
     }
 
     /** Whether a call on another app currently wants the car's phone audio. */
-    internal fun voipApp(active: Boolean) {
+    fun voipApp(active: Boolean) {
         controller?.setWanted(PhoneAudioReason.VOIP_APP, active)
     }
 
@@ -181,7 +181,7 @@ object PhoneAudioRoute {
     fun carPlayCallsUseCarAudio(): Boolean = controller?.carPlayCallsUseCarAudio() == true
 
     /** DiPlay's own call microphone shows up in the recording list; it is not another app's call. */
-    internal fun ownCarPlayCallActive(): Boolean = carPlayCallActive
+    fun ownCarPlayCallActive(): Boolean = carPlayCallActive
 
     private fun enabledFor(context: Context, reason: PhoneAudioReason): Boolean = when (reason) {
         PhoneAudioReason.CARPLAY_CALL -> BydOutputSettings.phoneAudioRoute(context)

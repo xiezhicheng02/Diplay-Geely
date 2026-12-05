@@ -16,7 +16,7 @@ enum class AppAppearance(val key: String) {
 }
 
 /** Resolves DiPlay chrome without changing the day/night mode sent to CarPlay. */
-internal fun resolveAppNight(
+fun resolveAppNight(
     appearance: AppAppearance,
     carPlayMode: CarPlayNightMode,
     schedule: CarPlayNightSchedule,
@@ -34,7 +34,7 @@ internal fun resolveAppNight(
     }
 }
 
-internal fun shouldDeferAppearanceRender(windowKeyLearning: Boolean, serviceKeyLearning: Boolean): Boolean =
+fun shouldDeferAppearanceRender(windowKeyLearning: Boolean, serviceKeyLearning: Boolean): Boolean =
     windowKeyLearning || serviceKeyLearning
 
 fun Context.resolveAppNightNow(hostNight: Boolean? = AppAppearanceRuntime.hostNight()): Boolean {
@@ -97,7 +97,7 @@ object AppAppearanceRuntime {
         return { synchronized(lock) { observers.remove(token) } }
     }
 
-    internal fun resetForTest() {
+    fun resetForTest() {
         synchronized(lock) {
             hostOwner = null
             hostNight = null

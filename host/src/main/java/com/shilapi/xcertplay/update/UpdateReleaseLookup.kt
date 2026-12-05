@@ -3,7 +3,7 @@ package com.shilapi.xcertplay.update
 import java.net.URL
 import java.net.URLConnection
 
-internal object UpdateReleaseLookup {
+object UpdateReleaseLookup {
     fun latest(
         installedVersion: String,
         userAgent: String,

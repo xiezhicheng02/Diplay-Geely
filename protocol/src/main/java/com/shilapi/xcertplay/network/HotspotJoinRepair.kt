@@ -62,9 +62,9 @@ class HotspotJoinRepair {
 
     companion object {
         private val operations = ReentrantLock()
-        internal const val HEADER = "DIPLAY_HOTSPOT_JOIN_V1"
-        internal fun validToken(value: String) = value.matches(Regex("[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}"))
-        internal fun command(apk: String, packageName: String, action: String, request: String, token: String?): String {
+        const val HEADER = "DIPLAY_HOTSPOT_JOIN_V1"
+        fun validToken(value: String) = value.matches(Regex("[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}"))
+        fun command(apk: String, packageName: String, action: String, request: String, token: String?): String {
             require(packageName.matches(Regex("[a-zA-Z][a-zA-Z0-9_]*(?:\\.[a-zA-Z0-9_]+)+")))
             require(action in setOf("check", "apply", "restore", "cancel") && validToken(request))
             require(token == null || validToken(token))
@@ -72,7 +72,7 @@ class HotspotJoinRepair {
             val quoted = "'" + apk.replace("'", "'\"'\"'") + "'"
             return "umask 077; CLASSPATH=$quoted app_process /system/bin ${HotspotJoinRepairMain::class.java.name} $packageName $action $request ${token ?: "-"}"
         }
-        internal fun parse(output: String?): Result {
+        fun parse(output: String?): Result {
             val fields = output?.trim()?.split('|') ?: return Result(Code.UNKNOWN)
             if (fields.size != 4 || fields[0] != HEADER || fields[3] !in setOf("0", "1")) return Result(Code.UNKNOWN)
             val code = Code.entries.firstOrNull { it.name == fields[1] } ?: return Result(Code.UNKNOWN)

@@ -7,7 +7,7 @@ import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicBoolean
 
 /** DiLink 3 cluster modes have their own recovery journal; OEM package holds are independent. */
-internal object BydDiLink3ClusterOutput {
+object BydDiLink3ClusterOutput {
     private const val TAG = "DiPlay-BYD-DiLink3"
     private const val JOURNAL = "restore_stock_mode"
     private val shell = BydAdbShell(TAG)
@@ -104,7 +104,7 @@ internal object BydDiLink3ClusterOutput {
         ).also { session = it }
     }
 
-    internal fun adbClusterRouteSelected(context: Context): Boolean =
+    fun adbClusterRouteSelected(context: Context): Boolean =
         context.getSharedPreferences("xcertplay_airplay", Context.MODE_PRIVATE).let {
             it.getBoolean("adb_cluster_activity_enabled", false) ||
                 it.getBoolean("platform21_cluster_enabled", false)

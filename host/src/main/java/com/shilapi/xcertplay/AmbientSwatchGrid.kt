@@ -17,7 +17,7 @@ import kotlin.math.roundToInt
  * The car's 31 ambient colors as tappable swatches, drawn with the stock settings' preview colors.
  * [single] picks one color; otherwise any number may be selected, but never none.
  */
-internal class AmbientSwatchGrid(
+class AmbientSwatchGrid(
     context: Context,
     private val accent: Int,
     initial: Set<Int>,
@@ -154,7 +154,7 @@ internal class AmbientSwatchGrid(
 
     private fun dp(value: Int) = (value * density).roundToInt()
 
-    internal companion object {
+    companion object {
         const val COLORS = 31
         private const val SWATCH_DP = 44
         private const val MARGIN_DP = 5

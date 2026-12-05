@@ -4,7 +4,7 @@ import com.shilapi.xcertplay.hud.BydAmbientLightPolicy
 import java.util.concurrent.CompletableFuture
 
 /** Serialized lamp lifecycle used by the real controller and fake-client tests. No audio or timer thread here. */
-internal class AmbientLampSession(
+class AmbientLampSession(
     private val factory: () -> Client,
     private val dispatch: (() -> Unit) -> Unit,
     private val now: () -> Long,

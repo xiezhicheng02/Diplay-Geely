@@ -2,7 +2,7 @@ package com.shilapi.xcertplay
 
 import com.shilapi.xcertplay.network.WirelessStartupPolicy
 
-internal class WirelessStartupRetryBudget {
+class WirelessStartupRetryBudget {
     var retries = 0
         private set
     private var frameSession: Any? = null

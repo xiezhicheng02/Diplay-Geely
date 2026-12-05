@@ -131,7 +131,7 @@ object AirPlayCrypto {
      * Null when the platform has no ChaCha20-Poly1305 or refuses this use of it (a desktop JDK rejects
      * reusing a key and nonce for encryption, which tests do); a failed tag still throws.
      */
-    internal fun platformChacha(
+    fun platformChacha(
         mode: Int,
         key: ByteArray,
         nonce: ByteArray,
@@ -169,7 +169,7 @@ object AirPlayCrypto {
         ))
             .apply { clear(); limit(size) }
 
-    internal fun chachaSealBouncyCastle(
+    fun chachaSealBouncyCastle(
         key: ByteArray,
         nonce: ByteArray,
         plaintext: ByteArray,
@@ -183,7 +183,7 @@ object AirPlayCrypto {
         return output
     }
 
-    internal fun chachaOpenBouncyCastle(
+    fun chachaOpenBouncyCastle(
         key: ByteArray,
         nonce: ByteArray,
         ciphertextAndTag: ByteArray,

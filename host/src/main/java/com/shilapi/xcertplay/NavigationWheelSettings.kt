@@ -11,9 +11,9 @@ object NavigationWheelSettings {
         WheelKeyService.settingsChanged()
         if (enabled) WheelKeyService.restoreIfNeeded(context)
     }
-    internal fun recordAuthorization(context: Context) {
+    fun recordAuthorization(context: Context) {
         prefs(context).edit().putBoolean("authorized", true).apply()
     }
-    internal fun restoreAllowed(context: Context): Boolean =
+    fun restoreAllowed(context: Context): Boolean =
         enabled(context) && prefs(context).getBoolean("authorized", false)
 }

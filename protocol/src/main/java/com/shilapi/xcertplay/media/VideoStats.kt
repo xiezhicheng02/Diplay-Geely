@@ -3,7 +3,7 @@ package com.shilapi.xcertplay.media
 import android.util.Log
 
 /** Five-second video counters that separate network/iPhone gaps from decoder throughput. */
-internal class VideoStats(
+class VideoStats(
     private val label: String = "",
     private val nanoTime: () -> Long = System::nanoTime,
 ) {

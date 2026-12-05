@@ -2,7 +2,7 @@ package com.shilapi.xcertplay
 
 import com.shilapi.xcertplay.host.R
 
-internal fun addSystemBarControls(
+fun addSystemBarControls(
     hideTopBar: Boolean,
     hideBottomBar: Boolean,
     onHideTopBarChanged: (Boolean) -> Unit,

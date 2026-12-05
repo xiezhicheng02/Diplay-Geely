@@ -41,7 +41,7 @@ object BydBootStartRepair {
         return Result(lines)
     }
 
-    internal fun isWhitelisted(output: String?, packageName: String): Boolean =
+    fun isWhitelisted(output: String?, packageName: String): Boolean =
         output?.lineSequence()?.any { line ->
             val fields = line.trim().split(',')
             fields.size >= 3 && fields[0] in setOf("system", "system-excidle", "user") &&

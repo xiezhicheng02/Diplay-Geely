@@ -9,7 +9,7 @@ import java.util.Collections
 import java.util.concurrent.atomic.AtomicBoolean
 
 /** Observes startup without changing connection deadlines, address selection or retry behavior. */
-internal class WirelessStartupDiagnostics(
+class WirelessStartupDiagnostics(
     private val sample: () -> String,
     private val log: (String) -> Unit,
     private val intervalMillis: Long = 10_000,
@@ -110,7 +110,7 @@ internal class WirelessStartupDiagnostics(
 }
 
 /** Counts are useful in exported reports; literals, hardware identifiers and names are not. */
-internal object WirelessInterfaceDiagnostics {
+object WirelessInterfaceDiagnostics {
     fun snapshot(interfaceName: String?): String {
         if (interfaceName == null) return "interfaceState=unknown"
         return try {

@@ -28,7 +28,7 @@ class Iap2WirelessIdentification(
         }
     }
 
-    internal fun bluetoothMacBytes(): ByteArray = macBytes.copyOf()
+    fun bluetoothMacBytes(): ByteArray = macBytes.copyOf()
 
     private companion object {
         private val MAC_ADDRESS = Regex("^[0-9A-Fa-f]{2}(:[0-9A-Fa-f]{2}){5}$")
@@ -107,7 +107,7 @@ data class Iap2IdentificationConfig(
 }
 
 /** The two iAP2 links used during one wireless CarPlay connection have different responsibilities. */
-internal enum class Iap2WirelessLinkRole {
+enum class Iap2WirelessLinkRole {
     /** Short-lived RFCOMM link used only to authenticate and hand the iPhone the Wi-Fi endpoint. */
     BLUETOOTH_BOOTSTRAP,
 
@@ -120,7 +120,7 @@ internal enum class Iap2WirelessLinkRole {
  * Bluetooth: iOS can bind Location or Vehicle to that endpoint and reject the same data on Wi-Fi
  * after RFCOMM closes.
  */
-internal fun Iap2IdentificationConfig.forWirelessLink(
+fun Iap2IdentificationConfig.forWirelessLink(
     role: Iap2WirelessLinkRole,
     wirelessIdentification: Iap2WirelessIdentification,
 ): Iap2IdentificationConfig {
@@ -155,14 +155,14 @@ sealed class Iap2IdentificationException(message: String) : IOException(message)
 }
 
 /** Bounded diagnostic values from IdentificationRejected parameter 6 or 7, not negotiated features. */
-data class Iap2RejectedMessageList internal constructor(
+data class Iap2RejectedMessageList constructor(
     val messageIds: List<Int>,
     val payloadCount: Int,
     val emptyPayloadCount: Int,
     val malformedPayloadCount: Int,
     val omittedMessageCount: Int,
 ) {
-    internal fun diagnostic(): String =
+    fun diagnostic(): String =
         "${messageIds.hexadecimalIds()} " +
             "payloads=$payloadCount empty=$emptyPayloadCount malformed=$malformedPayloadCount " +
             "duplicateParameters=${payloadCount > 1} " +
@@ -194,7 +194,7 @@ class Iap2IdentificationClient(private val session: Iap2Session) {
 
     companion object {
         /** The identification exchange over any message link; [identify] runs it on the session. */
-        internal fun exchange(
+        fun exchange(
             awaitReady: (Long) -> Boolean,
             recv: (Long) -> Iap2Frame?,
             send: (Iap2Frame, Long) -> Unit,
@@ -239,7 +239,7 @@ class Iap2IdentificationClient(private val session: Iap2Session) {
         private const val NANOS_PER_MILLISECOND = 1_000_000L
         private const val MAX_REJECTED_MESSAGE_IDS = 32
 
-        internal fun identificationRejection(frame: Iap2Frame): Iap2IdentificationException.Rejected {
+        fun identificationRejection(frame: Iap2Frame): Iap2IdentificationException.Rejected {
             val parameters = Iap2BodyReader.of(frame).list()
             return Iap2IdentificationException.Rejected(
                 parameterIds = parameters.mapTo(LinkedHashSet()) { it.id },
@@ -289,7 +289,7 @@ class Iap2IdentificationClient(private val session: Iap2Session) {
          * only the two message-list parameters are rejected, their IDs are intact, and none is an
          * authentication message. Null when identification cannot be corrected this way.
          */
-        internal fun Iap2IdentificationException.Rejected.omittableMessages(): Set<Int>? {
+        fun Iap2IdentificationException.Rejected.omittableMessages(): Set<Int>? {
             if (parameterIds.isEmpty() || !MESSAGE_LIST_PARAMETERS.containsAll(parameterIds)) return null
             val lists = listOfNotNull(unsupportedMessagesSent, unsupportedMessagesReceived)
             if (lists.any { it.malformedPayloadCount > 0 || it.omittedMessageCount > 0 }) return null

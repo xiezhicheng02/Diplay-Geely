@@ -16,7 +16,7 @@ data class ProfileApplication(
     val message: String,
 )
 
-internal object AutomaticVehicleProfile {
+object AutomaticVehicleProfile {
     fun apply(context: Context, client: VehicleBridgeClient, report: String, time: Long,
               progress: (String) -> Unit): ProfileApplication {
         progress("正在分析属性")

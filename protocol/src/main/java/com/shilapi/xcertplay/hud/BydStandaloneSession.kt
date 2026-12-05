@@ -1,7 +1,7 @@
 package com.shilapi.xcertplay.hud
 
 /** Single-worker lifecycle; all vehicle writes and persistence stay off the phone thread. */
-internal class BydStandaloneSession(
+class BydStandaloneSession(
     private val send: (String) -> Unit,
     private val rememberPendingClear: (Boolean) -> Unit,
     needsRecovery: Boolean = false,

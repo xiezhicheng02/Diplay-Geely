@@ -81,7 +81,7 @@ object BydNavigationOutputs {
         BydCarPlayCall.attach(app)
     }
 
-    internal fun onFrame(frame: Iap2Frame) {
+    fun onFrame(frame: Iap2Frame) {
         if (frame.messageId == ClusterSongState.NOW_PLAYING_UPDATE) {
             BydClusterSong.onFrame(frame)
             return

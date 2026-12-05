@@ -14,7 +14,7 @@ import com.shilapi.xcertplay.AirPlayPersistence
  *
  * Keep the class names in sync with the page declarations in `:app-headunit` and its manifest.
  */
-internal object UiRoutes {
+object UiRoutes {
     const val DIPLAY_MAIN = "com.shilapi.xcertplay.DiPlayActivity"
     const val CARPLAY_HOST = "com.shilapi.xcertplay.CarPlayHostActivity"
     const val CARPLAY_SAME_TASK = "com.shilapi.xcertplay.SameTaskCarPlayHostActivity"

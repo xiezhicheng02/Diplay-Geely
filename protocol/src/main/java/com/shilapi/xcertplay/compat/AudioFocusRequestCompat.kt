@@ -48,7 +48,7 @@ class AudioFocusRequestCompat(
             manager.abandonAudioFocus(legacyListener)
         }
 
-    internal companion object {
+    companion object {
         /** The stream Android 7.x derives from these usages for its own focus bookkeeping. */
         fun legacyStreamType(usage: Int): Int = when (usage) {
             AudioAttributes.USAGE_VOICE_COMMUNICATION -> AudioManager.STREAM_VOICE_CALL

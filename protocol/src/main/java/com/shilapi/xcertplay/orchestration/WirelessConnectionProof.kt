@@ -1,7 +1,7 @@
 package com.shilapi.xcertplay.orchestration
 
 /** Confirms one current session only after authenticated tunnel readiness AND a rendered frame. */
-internal class WirelessConnectionProof<S : Any> {
+class WirelessConnectionProof<S : Any> {
     private var generation = -1
     private var session: S? = null
     private var authenticated = false

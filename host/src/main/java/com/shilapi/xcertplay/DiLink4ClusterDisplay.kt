@@ -5,7 +5,7 @@ import com.shilapi.xcertplay.airplay.AirPlaySafeArea
 import com.shilapi.xcertplay.airplay.SafeAreaRect
 
 /** 2022 Seal / DiLink 4.0: 1920x720 logical display, 1920x624 observed activity area. */
-internal object DiLink4ClusterDisplay {
+object DiLink4ClusterDisplay {
     const val NAME = "fission_bg_xdjaVirtualSurface"
 
     // Controller 13 and 17 firmware list the same 1920x720 cluster surface under other names (#552).

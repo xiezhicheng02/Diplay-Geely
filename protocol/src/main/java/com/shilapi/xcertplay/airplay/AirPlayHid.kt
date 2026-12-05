@@ -25,7 +25,7 @@ object AirPlayHid {
     const val MEDIA_HID_UID = 0x2a2a2a2c
     const val TELEPHONY_HID_UID = 0x2a2a2a2d
 
-    internal const val TOUCH_CONTACTS = 2
+    const val TOUCH_CONTACTS = 2
     private const val BYTES_PER_FINGER = 6
 
     fun touchHidDevice(xMax: Int, yMax: Int, displayUuid: String): Map<String, Any?> =

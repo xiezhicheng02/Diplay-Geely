@@ -7,7 +7,7 @@ import java.lang.ref.WeakReference
  * Keyed by the session's controller, so a new session reads as not pending without any callback.
  * Weak, so an ended session's controller is not kept alive by this marker.
  */
-internal object PendingReconnect {
+object PendingReconnect {
     private var session = WeakReference<Any>(null)
 
     fun mark(session: Any) { this.session = WeakReference(session) }

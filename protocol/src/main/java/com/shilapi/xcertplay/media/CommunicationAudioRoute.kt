@@ -8,7 +8,7 @@ import android.os.Build
 import android.os.SystemClock
 import java.io.Closeable
 
-internal class CommunicationAudioRoute(context: Context?, private val report: (String) -> Unit) : Closeable {
+class CommunicationAudioRoute(context: Context?, private val report: (String) -> Unit) : Closeable {
     private val manager = context?.getSystemService(AudioManager::class.java)
     private var output: AudioOutputDevice? = null
     private var input: AudioOutputDevice? = null

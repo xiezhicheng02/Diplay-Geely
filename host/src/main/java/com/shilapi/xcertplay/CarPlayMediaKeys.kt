@@ -819,10 +819,10 @@ object CarPlayMediaKeys {
     }
 
     /** A steering-wheel media key captured outside the Android key stream (Geely/Lynk). */
-    internal fun onExternalMediaKey(index: Int) = send(index, "geely-wheel")
+    fun onExternalMediaKey(index: Int) = send(index, "geely-wheel")
 
     /** The steering-wheel microphone key captured outside the Android key stream (Geely/Lynk). */
-    internal fun onExternalSiriKey(): Boolean {
+    fun onExternalSiriKey(): Boolean {
         val active = synchronized(this) { controller } ?: return false
         return runCatching { active.requestSiri() }.getOrDefault(false)
     }
@@ -835,10 +835,10 @@ object CarPlayMediaKeys {
     )
 
     /** Whether [next] changes what the media session's metadata shows; position and play state do not. */
-    internal fun metadataChanged(previous: CarPlayNowPlaying, next: CarPlayNowPlaying): Boolean =
+    fun metadataChanged(previous: CarPlayNowPlaying, next: CarPlayNowPlaying): Boolean =
         previous.copy(elapsedMillis = null, playing = false) != next.copy(elapsedMillis = null, playing = false)
 
-    internal fun androidMetadata(info: CarPlayNowPlaying, artwork: Bitmap? = null): MediaMetadata =
+    fun androidMetadata(info: CarPlayNowPlaying, artwork: Bitmap? = null): MediaMetadata =
         MediaMetadata.Builder().apply {
             info.title?.let {
                 putString(MediaMetadata.METADATA_KEY_TITLE, it)
@@ -861,7 +861,7 @@ object CarPlayMediaKeys {
     private fun shownArtworkLocked(): Bitmap? =
         artwork ?: placeholder ?: appContext?.let(::placeholderArt)?.also { placeholder = it }
 
-    internal fun placeholderArt(context: Context): Bitmap? = context
+    fun placeholderArt(context: Context): Bitmap? = context
         .getDrawable(R.drawable.art_now_playing_placeholder)
         ?.toBitmap(MAX_ARTWORK_DIMENSION, MAX_ARTWORK_DIMENSION)
 
@@ -869,7 +869,7 @@ object CarPlayMediaKeys {
      * The art to show once the iPhone names transfer [id]. A pending transfer keeps [current], so the
      * placeholder does not flash between tracks.
      */
-    internal fun nextArtwork(id: Int?, cache: Map<Int, Bitmap?>, current: Bitmap?): Bitmap? = when {
+    fun nextArtwork(id: Int?, cache: Map<Int, Bitmap?>, current: Bitmap?): Bitmap? = when {
         id == null -> null
         cache.containsKey(id) -> cache[id]
         else -> current
@@ -911,7 +911,7 @@ object CarPlayMediaKeys {
      * Fits [source] inside a transparent square of at most [MAX_ARTWORK_DIMENSION]. Car clusters draw
      * art in a square box and stretch it, so 16:9 video thumbnails looked squashed.
      */
-    internal fun squareArtwork(source: Bitmap): Bitmap {
+    fun squareArtwork(source: Bitmap): Bitmap {
         val largest = maxOf(source.width, source.height)
         if (source.width == source.height && largest <= MAX_ARTWORK_DIMENSION) return source
         val side = minOf(largest, MAX_ARTWORK_DIMENSION)
@@ -941,7 +941,7 @@ object CarPlayMediaKeys {
  * A button that is not a CarPlay key goes to [notUsed]: a car that sends its own code for a wheel key
  * then shows that code in the report, instead of looking like a car that sent nothing (#610).
  */
-internal class CarPlayMediaCallback(
+class CarPlayMediaCallback(
     private val experimentalDiLink3Keys: () -> Boolean = { false },
     private val notUsed: (source: String) -> Unit = {},
     private val consumesKey: (Int) -> Boolean = { false },

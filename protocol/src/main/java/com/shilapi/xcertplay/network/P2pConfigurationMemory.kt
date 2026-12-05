@@ -4,7 +4,7 @@ import android.content.Context
 import java.util.UUID
 
 /** Only radio settings are stored: never network credentials, phone identifiers or addresses. */
-internal class P2pConfigurationMemory(context: Context) {
+class P2pConfigurationMemory(context: Context) {
     private val prefs = context.getSharedPreferences("carplay_wifi_p2p_success", Context.MODE_PRIVATE)
     data class Record(val encoded: String, val request: P2pCreationRequest, val stationMHz: Int?)
 

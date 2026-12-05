@@ -6,7 +6,7 @@ package com.shilapi.xcertplay.transport
  * report (#473), and reports cut off by GitHub's size limits lost the lines that mattered (#536,
  * #606). Those two are logged the first [first] times, then once every [every] with a count.
  */
-internal class Iap2RxLog(private val first: Int = 5, private val every: Int = 100) {
+class Iap2RxLog(private val first: Int = 5, private val every: Int = 100) {
     private val counts = HashMap<Int, Int>()
 
     fun line(messageId: Int): String? {

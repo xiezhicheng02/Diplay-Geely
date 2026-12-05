@@ -9,7 +9,7 @@ import android.graphics.Color
  * (0 = hide image, 255 = keep). The accessory fills the cut portions in black (#635).
  * Decode off the UI and RTSP control threads; the returned bitmap belongs to its overlay.
  */
-internal class IphoneCornerMask private constructor(
+class IphoneCornerMask private constructor(
     val blackPixels: Bitmap,
     val size: Int,
     val displayWidth: Int,

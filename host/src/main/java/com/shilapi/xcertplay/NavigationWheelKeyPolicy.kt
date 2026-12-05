@@ -1,7 +1,7 @@
 package com.shilapi.xcertplay
 
 /** Keep a consumed press paired even if guidance ends between DOWN and UP. */
-internal class NavigationWheelKeyPolicy {
+class NavigationWheelKeyPolicy {
     private data class Press(val device: Int, val key: Int, val downTime: Long)
     private val consumed = mutableSetOf<Press>()
 
@@ -34,10 +34,10 @@ internal class NavigationWheelKeyPolicy {
 }
 
 /** Stream 14 bypasses the public minimum validator on the verified head unit. */
-internal fun navigationWheelMinimum(stream: Int, sdk: Int, publicMinimum: (Int) -> Int): Int =
+fun navigationWheelMinimum(stream: Int, sdk: Int, publicMinimum: (Int) -> Int): Int =
     if (stream == 14 || sdk < 28) 0 else publicMinimum(stream)
 
-internal fun navigationWheelTarget(current: Int, minimum: Int, maximum: Int, delta: Int): Int? {
+fun navigationWheelTarget(current: Int, minimum: Int, maximum: Int, delta: Int): Int? {
     if (minimum > maximum || current !in minimum..maximum || delta !in listOf(-1, 1)) return null
     return (current.toLong() + delta).coerceIn(minimum.toLong(), maximum.toLong()).toInt()
 }

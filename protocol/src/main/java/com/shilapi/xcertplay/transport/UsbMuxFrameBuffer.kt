@@ -1,6 +1,6 @@
 package com.shilapi.xcertplay.transport
 
-internal data class UsbMuxFrame(
+data class UsbMuxFrame(
     val protocol: Int,
     val length: Int,
     val word8: Int,
@@ -9,7 +9,7 @@ internal data class UsbMuxFrame(
 )
 
 /** Incremental framing; callers serialize access with their USBMUX state lock. */
-internal class UsbMuxFrameBuffer(private val diagnostic: (String) -> Unit = {}) {
+class UsbMuxFrameBuffer(private val diagnostic: (String) -> Unit = {}) {
     private var bytes = ByteArray(0)
     private var optionalReplyPadding: UsbMuxFrame? = null
     private var paddingReports = 0

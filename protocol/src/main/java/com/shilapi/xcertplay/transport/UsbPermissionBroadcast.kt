@@ -5,7 +5,7 @@ import android.content.Context
 import android.content.IntentFilter
 import android.os.Build
 
-internal object UsbPermissionBroadcast {
+object UsbPermissionBroadcast {
     /** Signature permission declared in the manifest. Only this app can hold it. */
     fun senderPermission(context: Context): String = "${context.packageName}.USB_PERMISSION_RESULT"
 

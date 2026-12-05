@@ -32,7 +32,7 @@ object BydAdbAccess {
     fun checkState(context: Context, mayAsk: Boolean): State =
         LocalAdb(AdbKeys.load(context)).use { state(it.connect(mayAsk)) }
 
-    internal fun state(access: LocalAdb.Access): State = when (access) {
+    fun state(access: LocalAdb.Access): State = when (access) {
         LocalAdb.Access.READY -> State.READY
         LocalAdb.Access.NOT_APPROVED -> State.NOT_APPROVED
         LocalAdb.Access.UNREACHABLE -> State.ADB_OFF
@@ -40,7 +40,7 @@ object BydAdbAccess {
     }
 
     /** Read and publish the same battery data that the settings page reports as ready. */
-    internal fun readStatus(context: Context, shell: (String) -> String?): Status {
+    fun readStatus(context: Context, shell: (String) -> String?): Status {
         val mode = BydClusterNaviMode.parseRead(shell(BydClusterNaviMode.READ_COMMAND))
         val battery = BydBatteryStatus.read(context) { BydBattery.read(context, shell) }
         val speedKmh = BydWheelSpeed.metersPerSecond(shell(BydWheelSpeed.speedCommand(context)))?.times(3.6)

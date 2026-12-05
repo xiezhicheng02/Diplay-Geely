@@ -4,7 +4,7 @@ import kotlin.math.abs
 import kotlin.math.sqrt
 
 /** Estimates onsets from played energy, not from a free-running color timer. */
-internal class AmbientMusicColorDetector(initial: Int = 1,
+class AmbientMusicColorDetector(initial: Int = 1,
     selectedColors: List<Int> = (1..31).toList(),
     private val speed: AmbientColorSpeed = AmbientColorSpeed.STANDARD,
     private var randomIndex: ((Int) -> Int)? = null) {
@@ -130,9 +130,9 @@ enum class AmbientColorMode { ENERGY, BEAT, TEMPO, BASS, SMART }
 enum class AmbientColorSpeed(val beatsPerColor: Int, val energyIntervalMillis: Long) {
     SLOW(4, 1500), STANDARD(2, 500), FAST(1, 200)
 }
-internal fun normalizeAmbientPalette(colors: List<Int>, fallback: Int = 1): List<Int> =
+fun normalizeAmbientPalette(colors: List<Int>, fallback: Int = 1): List<Int> =
     colors.filter { it in 1..31 }.distinct().sorted().ifEmpty { listOf(fallback.coerceIn(1, 31)) }
 
 /** UI speed affects brightness transitions only, never the production beat/color detector. */
-internal fun ambientMusicColorDetector(initial: Int, palette: List<Int>): AmbientMusicColorDetector =
+fun ambientMusicColorDetector(initial: Int, palette: List<Int>): AmbientMusicColorDetector =
     AmbientMusicColorDetector(initial, palette, AmbientColorSpeed.STANDARD)

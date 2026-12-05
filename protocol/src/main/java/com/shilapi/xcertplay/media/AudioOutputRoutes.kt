@@ -10,13 +10,13 @@ data class AudioOutputRoutes(
     val phoneMicrophone: AudioOutputDevice? = null,
     val assistantMicrophone: AudioOutputDevice? = null,
 ) {
-    internal fun device(channel: AudioChannel): AudioOutputDevice? = when (channel) {
+    fun device(channel: AudioChannel): AudioOutputDevice? = when (channel) {
         AudioChannel.MEDIA -> media
         AudioChannel.NAVIGATION -> navigation
         AudioChannel.PHONE -> phone
         AudioChannel.ASSISTANT -> assistant
         AudioChannel.RINGTONE -> ringtone
     }
-    internal fun microphone(audioType: String): AudioOutputDevice? = if (isPhoneAudio(audioType)) phoneMicrophone
+    fun microphone(audioType: String): AudioOutputDevice? = if (isPhoneAudio(audioType)) phoneMicrophone
         else assistantMicrophone.takeIf { audioType.equals("speechrecognition", true) }
 }

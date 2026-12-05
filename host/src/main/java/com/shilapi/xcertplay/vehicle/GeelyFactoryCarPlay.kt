@@ -10,7 +10,7 @@ import org.json.JSONObject
 import java.io.File
 
 /** Public routing and artwork from the installed Geely CarPlay configuration. */
-class GeelyFactoryCarPlay private constructor(private val config: JSONObject?) {
+class GeelyFactoryCarPlay private constructor(private val config: JSONObject?) : FactoryAudioProfile {
     val manufacturer: String = config?.optJSONObject("ManufacturerInfo")
         ?.optString("Manufacturer")?.takeIf { it.isNotBlank() } ?: "Geely"
     val model: String = config?.optJSONObject("ManufacturerInfo")
@@ -35,7 +35,7 @@ class GeelyFactoryCarPlay private constructor(private val config: JSONObject?) {
         }.getOrNull()
     }
 
-    fun audioUsage(kind: String, fallback: Int): Int {
+    override fun audioUsage(kind: String, fallback: Int): Int {
         val name = "AUDIO_USAGE_CP_$kind"
         frameworkValue(AudioAttributes::class.java, name)?.let { return it }
         val value = config?.optJSONObject("AudioAttrs")?.optJSONObject("AudioUsage")?.optInt(name, -1)
@@ -43,7 +43,7 @@ class GeelyFactoryCarPlay private constructor(private val config: JSONObject?) {
         return value?.takeIf { it > 0 && (kind == "MEDIA" || it != AudioAttributes.USAGE_MEDIA) } ?: fallback
     }
 
-    fun microphoneSource(audioType: String, sampleRate: Int, wireless: Boolean): Int? {
+    override fun microphoneSource(audioType: String, sampleRate: Int, wireless: Boolean): Int? {
         val kind = when (audioType.lowercase()) {
             "speechrecognition" -> "SIRI"
             "telephony" -> when {

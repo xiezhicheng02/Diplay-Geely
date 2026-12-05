@@ -52,7 +52,7 @@ object ClusterTurnCardOverlay {
     fun snap(value: Int, choices: List<Int>): Int =
         choices.minByOrNull { kotlin.math.abs(it - value) } ?: choices.first()
 
-    internal fun visibleWindow(panelWidth: Int, panelHeight: Int): CardRect {
+    fun visibleWindow(panelWidth: Int, panelHeight: Int): CardRect {
         val area = CarPlayClusterDisplay.SAFE_AREA_PERCENT
         val left = panelWidth * area.left / 100
         val top = panelHeight * area.top / 100

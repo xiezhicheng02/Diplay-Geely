@@ -1,4 +1,4 @@
-﻿package com.shilapi.xcertplay.network
+package com.shilapi.xcertplay.network
 
 import android.annotation.SuppressLint
 import android.content.Context
@@ -400,7 +400,7 @@ class ManualHotspotManager(
         val hardwareAddress: String?,
     )
 
-    internal companion object {
+    companion object {
         private const val TAG = "xcertplay-usb"
         private val FIVE_GHZ_SUFFIXES = listOf("_5G", "-5G")
 

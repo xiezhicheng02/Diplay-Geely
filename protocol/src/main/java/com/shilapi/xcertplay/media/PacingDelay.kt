@@ -13,7 +13,7 @@ package com.shilapi.xcertplay.media
  * refresh instead of shifting every later frame at once. It rises faster than it falls: frames that miss
  * their time are already shown unevenly.
  */
-internal class PacingDelay(
+class PacingDelay(
     initialNanos: Long,
     private val minNanos: Long = 30_000_000L,
     private val maxNanos: Long = 200_000_000L,

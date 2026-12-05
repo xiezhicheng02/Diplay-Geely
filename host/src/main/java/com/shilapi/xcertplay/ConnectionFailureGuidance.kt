@@ -9,7 +9,7 @@ import com.shilapi.xcertplay.orchestration.WirelessHotspotMode
 import java.util.Locale
 
 /** Suggested user action, never a diagnosis inferred from an arbitrary exception message. */
-internal object ConnectionFailureGuidance {
+object ConnectionFailureGuidance {
     @StringRes
     fun message(
         failure: CarPlayStatus.Failed,

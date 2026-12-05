@@ -6,7 +6,7 @@ import com.shilapi.xcertplay.adb.LocalAdb
 import java.io.File
 
 /** Strict projection target, discovered afresh through the authorized shell. */
-internal object AdbClusterRouter {
+object AdbClusterRouter {
     private const val REPORT = "adb-cluster-route.txt"
     data class Result(val success: Boolean, val report: String)
 
@@ -23,7 +23,7 @@ internal object AdbClusterRouter {
     }
 
     // Match only the base logical display, not a device's layer-stack number or override record.
-    internal fun displayId(dump: String): Int? {
+    fun displayId(dump: String): Int? {
         val candidates = dump.lineSequence().mapNotNull { line ->
             if (!line.contains("mBaseDisplayInfo=DisplayInfo{\"${DiLink4ClusterDisplay.NAME}, displayId ") ||
                 !Regex("\\breal 1920 x 720\\b").containsMatchIn(line) ||
@@ -34,7 +34,7 @@ internal object AdbClusterRouter {
     }
 
     // Direct shell launch, following Hanxu4131's legacy platform-21 adapter.
-    internal fun launchCommand(pkg: String, display: Int, token: String): String {
+    fun launchCommand(pkg: String, display: Int, token: String): String {
         require(display > 0)
         require(Regex("[A-Za-z_][A-Za-z0-9_]*(?:\\.[A-Za-z_][A-Za-z0-9_]*)+").matches(pkg))
         require(runCatching { java.util.UUID.fromString(token).toString() == token }.getOrDefault(false))
@@ -42,11 +42,11 @@ internal object AdbClusterRouter {
             "-n $pkg/com.shilapi.xcertplay.AdbClusterActivity --es cluster_launch_token $token"
     }
 
-    internal fun accepted(output: String): Boolean =
+    fun accepted(output: String): Boolean =
         (output.contains("Starting: Intent {") || Regex("(?m)^Status: ok\\s*$").containsMatchIn(output)) &&
         !Regex("(?i)error|exception|permission\\s*deni(?:al|ed)").containsMatchIn(output)
 
-    internal fun activityDisplay(dump: String, pkg: String, task: Int): Int? {
+    fun activityDisplay(dump: String, pkg: String, task: Int): Int? {
         var display: Int? = null
         val matches = mutableListOf<Int>()
         val component = "$pkg/com.shilapi.xcertplay.AdbClusterActivity"

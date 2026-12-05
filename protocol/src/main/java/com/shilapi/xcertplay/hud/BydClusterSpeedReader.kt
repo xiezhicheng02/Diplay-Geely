@@ -30,7 +30,7 @@ object BydClusterSpeedReader {
         }
     }
 
-    internal fun kmh(metersPerSecond: Double?): Int? = metersPerSecond
+    fun kmh(metersPerSecond: Double?): Int? = metersPerSecond
         ?.takeIf { it.isFinite() && it >= 0 && it * 3.6 <= 300 }
         ?.let { (it * 3.6).roundToInt() }
 }

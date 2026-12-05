@@ -7,7 +7,7 @@ import com.shilapi.xcertplay.host.R
 import com.shilapi.xcertplay.media.AudioOutputDevice
 import com.shilapi.xcertplay.media.AudioOutputRoutes
 
-internal enum class VehicleAudioRole(val label: Int, val usage: Int, val factoryKind: String, val input: Boolean = false) {
+enum class VehicleAudioRole(val label: Int, val usage: Int, val factoryKind: String, val input: Boolean = false) {
     MEDIA(R.string.vehicle_audio_media, AudioAttributes.USAGE_MEDIA, "MEDIA"),
     NAVIGATION(R.string.vehicle_audio_navigation, AudioAttributes.USAGE_ASSISTANCE_NAVIGATION_GUIDANCE, "GUIDANCE"),
     PHONE(R.string.vehicle_audio_phone, AudioAttributes.USAGE_VOICE_COMMUNICATION, "PHONE"),
@@ -17,7 +17,7 @@ internal enum class VehicleAudioRole(val label: Int, val usage: Int, val factory
     ASSISTANT_MICROPHONE(R.string.vehicle_audio_assistant_microphone, AudioAttributes.USAGE_ASSISTANT, "SIRI", true),
 }
 
-internal object VehicleAudioRoutes {
+object VehicleAudioRoutes {
     private fun prefs(context: Context) = context.getSharedPreferences("vehicle_audio_routes", Context.MODE_PRIVATE)
     // carlito | Only navigation and media are configurable; old per-call/microphone overrides are ignored.
     fun get(context: Context, role: VehicleAudioRole): AudioOutputDevice? = when (role) {

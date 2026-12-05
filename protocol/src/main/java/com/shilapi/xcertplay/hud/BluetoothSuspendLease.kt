@@ -1,13 +1,13 @@
 package com.shilapi.xcertplay.hud
 
 /** A durable promise to restore a radio observed ON before our disable command. */
-internal interface BluetoothRestoreJournal {
+interface BluetoothRestoreJournal {
     fun pending(): Boolean
     fun write(pending: Boolean): Boolean
 }
 
 /** Cancellation stays fast even when an already-issued radio command is blocked. */
-internal class BluetoothSuspendLease(
+class BluetoothSuspendLease(
     private val journal: BluetoothRestoreJournal,
     private val readEnabled: () -> Boolean?,
     private val requestEnabled: (Boolean) -> Unit,
@@ -103,7 +103,7 @@ internal class BluetoothSuspendLease(
 }
 
 /** One report line for each pause attempt, so a report shows why calls still ring on the car (#18). */
-internal object BluetoothPauseOutcome {
+object BluetoothPauseOutcome {
     fun describe(paused: Boolean, radioBefore: Boolean?, stillCurrent: Boolean, adbAccess: String?): String = when {
         paused -> "car Bluetooth paused: Android Bluetooth is off until CarPlay ends"
         !stillCurrent -> "car Bluetooth pause cancelled: CarPlay ended first"

@@ -14,7 +14,7 @@ package com.shilapi.xcertplay.media
  * [resetNanos] or shrinks by more than [maxEarlyNanos], and a frame's local time is never more than
  * [maxEarlyNanos] after it arrived.
  */
-internal class FramePacer(
+class FramePacer(
     private val window: Int = 240,
     private val percentile: Int = 5,
     private val refreshEvery: Int = 30,

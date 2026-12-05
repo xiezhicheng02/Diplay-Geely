@@ -14,7 +14,7 @@ import java.util.concurrent.atomic.AtomicBoolean
  * driver picks Small or Full. Without ADB access, or when the mode cannot be read, the map streams
  * as before.
  */
-internal object BydClusterMapPause {
+object BydClusterMapPause {
     private const val TAG = "DiPlay-BYD-ClusterMap"
     private const val READ_MILLIS = 1_000L
 
@@ -29,7 +29,7 @@ internal object BydClusterMapPause {
     @Volatile var streamControl: ((Boolean) -> Unit)? = null
 
     /** Reads the mode over adb. Blocking, and only called on the ticker thread; tests replace it. */
-    @Volatile internal var readMode: (Context) -> BydClusterNaviMode? = { app ->
+    @Volatile var readMode: (Context) -> BydClusterNaviMode? = { app ->
         BydClusterNaviMode.parseRead(shell.run(app, BydClusterNaviMode.READ_COMMAND))
     }
 

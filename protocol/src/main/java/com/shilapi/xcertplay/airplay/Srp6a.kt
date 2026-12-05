@@ -28,22 +28,22 @@ object Srp6a {
         return Srp6aSession(salt, publicKeyB, identifier, verifier, privateExponent)
     }
 
-    internal fun toBytes(value: BigInteger): ByteArray {
+    fun toBytes(value: BigInteger): ByteArray {
         if (value.signum() == 0) return byteArrayOf(0)
         val encoded = value.toByteArray()
         return if (encoded.size > 1 && encoded[0] == 0.toByte()) encoded.copyOfRange(1, encoded.size) else encoded
     }
 
-    internal fun toBigInt(bytes: ByteArray): BigInteger = BigInteger(1, bytes)
+    fun toBigInt(bytes: ByteArray): BigInteger = BigInteger(1, bytes)
 
-    internal fun pad(value: BigInteger): ByteArray {
+    fun pad(value: BigInteger): ByteArray {
         val bytes = toBytes(value)
         if (bytes.size >= N_BYTES) return bytes
         return ByteArray(N_BYTES).also { bytes.copyInto(it, N_BYTES - bytes.size) }
     }
 
-    internal fun modulus(): BigInteger = n
-    internal fun generator(): BigInteger = g
+    fun modulus(): BigInteger = n
+    fun generator(): BigInteger = g
 
     /** RFC 5054 3072-bit prime. */
     private const val N_HEX =
@@ -70,7 +70,7 @@ data class Srp6aResult(
     val serverProof: ByteArray? = null,
 )
 
-class Srp6aSession internal constructor(
+class Srp6aSession constructor(
     val salt: ByteArray,
     private val publicKeyB: BigInteger,
     private val identifier: ByteArray,

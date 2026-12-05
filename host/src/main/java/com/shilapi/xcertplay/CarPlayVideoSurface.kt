@@ -1,9 +1,9 @@
-﻿package com.shilapi.xcertplay
+package com.shilapi.xcertplay
 
 import com.shilapi.xcertplay.media.CarPlayVideoLayout
 import kotlin.math.roundToInt
 
-internal enum class CarPlayVideoSurfaceMode { TEXTURE, SURFACE }
+enum class CarPlayVideoSurfaceMode { TEXTURE, SURFACE }
 
 /**
  * Decide from the attached window, not the declared manifest flag or vehicle model. Smooth video also
@@ -12,7 +12,7 @@ internal enum class CarPlayVideoSurfaceMode { TEXTURE, SURFACE }
  * own drawing, which can save about a refresh. So does a decoder whose pictures the app's drawing
  * cannot take as a texture ([textureUnsafeDecoder]).
  */
-internal fun carPlayVideoSurfaceMode(
+fun carPlayVideoSurfaceMode(
     hardwareAccelerated: Boolean,
     smoothVideo: Boolean = false,
     directVideoOutput: Boolean = false,
@@ -22,7 +22,7 @@ internal fun carPlayVideoSurfaceMode(
     else CarPlayVideoSurfaceMode.SURFACE
 
 /** An installed video decoder, in MediaCodecList order. */
-internal data class VideoDecoderInfo(val name: String, val types: List<String>)
+data class VideoDecoderInfo(val name: String, val types: List<String>)
 
 /**
  * The decoder MediaCodec.createDecoderByType picks for one of [mimes] (the first that lists it) when its
@@ -32,7 +32,7 @@ internal data class VideoDecoderInfo(val name: String, val types: List<String>)
  * SurfaceView shows the same pictures, composited by the system. Other FFmpeg-backed Codec2 decoders
  * share its output, so the family is matched by name.
  */
-internal fun textureUnsafeDecoder(decoders: List<VideoDecoderInfo>, mimes: List<String>): String? =
+fun textureUnsafeDecoder(decoders: List<VideoDecoderInfo>, mimes: List<String>): String? =
     mimes.asSequence()
         .mapNotNull { mime -> decoders.firstOrNull { decoder -> decoder.types.any { it.equals(mime, ignoreCase = true) } } }
         .firstOrNull { it.name.startsWith(FFMPEG_CODEC2_PREFIX, ignoreCase = true) }
@@ -41,7 +41,7 @@ internal fun textureUnsafeDecoder(decoders: List<VideoDecoderInfo>, mimes: List<
 private const val FFMPEG_CODEC2_PREFIX = "c2.ffmpeg."
 
 /** Integer compositor bounds retain overscan when a CarPlay view area crops the canvas. */
-internal data class CarPlaySurfaceBounds(val left: Int, val top: Int, val width: Int, val height: Int) {
+data class CarPlaySurfaceBounds(val left: Int, val top: Int, val width: Int, val height: Int) {
     companion object {
         fun from(content: CarPlayVideoLayout): CarPlaySurfaceBounds {
             val left = content.left.roundToInt()
@@ -59,24 +59,24 @@ internal data class CarPlaySurfaceBounds(val left: Int, val top: Int, val width:
  * (p90 69-77 ms at about 56 fps, runs A1/A2 in docs/SMOOTH_WIRELESS.md), so it starts at three frame
  * intervals plus 40 ms: 90 ms at 60 fps.
  */
-internal fun smoothVideoDelayMillis(fps: Int): Int = 40 + 3_000 / fps.coerceIn(30, 60)
+fun smoothVideoDelayMillis(fps: Int): Int = 40 + 3_000 / fps.coerceIn(30, 60)
 
 /**
  * Whether the last picture shown over a SurfaceView that came back can go: a frame was rendered since it came
  * back ([rendered] moved on from [baseline], also from 0 on a new decoder), or [maxMillis] passed.
  */
-internal fun lastPictureDone(rendered: Long, baseline: Long, elapsedMillis: Long, maxMillis: Long): Boolean =
+fun lastPictureDone(rendered: Long, baseline: Long, elapsedMillis: Long, maxMillis: Long): Boolean =
     (rendered > 0 && rendered != baseline) || elapsedMillis > maxMillis
 
 /**
  * A retained background session can be adopted only when its sink's pacing matches the video view this
  * host built: the sink fixes pacing at creation and the host picks its view once.
  */
-internal fun backgroundSessionMatchesView(sinkPaces: Boolean, viewSmoothVideo: Boolean): Boolean =
+fun backgroundSessionMatchesView(sinkPaces: Boolean, viewSmoothVideo: Boolean): Boolean =
     sinkPaces == viewSmoothVideo
 
 /** Texture wrappers are ours to release; SurfaceHolder surfaces belong to the framework. */
-internal class CarPlayVideoSurfaceOwner<T : Any>(
+class CarPlayVideoSurfaceOwner<T : Any>(
     private val detach: (T) -> Unit,
     private val release: (T) -> Unit,
 ) {

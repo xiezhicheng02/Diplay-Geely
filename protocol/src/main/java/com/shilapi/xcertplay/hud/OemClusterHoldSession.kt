@@ -1,7 +1,7 @@
 package com.shilapi.xcertplay.hud
 
 /** Used only on one serial worker. The journal is durable before the first OEM write. */
-internal class OemClusterHoldSession(
+class OemClusterHoldSession(
     private val readState: (Target) -> Int?,
     private val setState: (Target, Int) -> Boolean,
     private val loadJournal: () -> Journal?,

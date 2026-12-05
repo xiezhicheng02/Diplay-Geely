@@ -5,7 +5,7 @@ import android.net.Network
 import android.net.NetworkCapabilities
 
 /** Finds an internet route without changing the process-wide network used by CarPlay. */
-internal object InternetNetworkSelector {
+object InternetNetworkSelector {
     fun select(connectivity: ConnectivityManager): Network? {
         val active = connectivity.activeNetwork
         val candidates = buildList {
@@ -23,6 +23,6 @@ internal object InternetNetworkSelector {
             validated = capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED),
         )
 
-    internal fun isValidatedInternet(hasInternet: Boolean, validated: Boolean): Boolean =
+    fun isValidatedInternet(hasInternet: Boolean, validated: Boolean): Boolean =
         hasInternet && validated
 }

@@ -76,7 +76,7 @@ object VehicleMapSettings {
 }
 
 /** Survives Activity replacement with the same controller/sink; all view mutations run on main. */
-internal object VehicleMapProjection {
+object VehicleMapProjection {
     private val main = Handler(Looper.getMainLooper())
     private var app: Context? = null
     private var controller: CarPlayController? = null

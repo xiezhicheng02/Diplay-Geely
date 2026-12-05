@@ -1,7 +1,7 @@
 package com.shilapi.xcertplay.media
 
 /** Identity-bound phone playback signal; null means no authoritative phone state is known. */
-internal class AmbientPhonePlaybackState {
+class AmbientPhonePlaybackState {
     private var owner: Any? = null
     private var playing: Boolean? = null
 

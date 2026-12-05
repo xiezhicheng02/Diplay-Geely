@@ -417,7 +417,7 @@ class IphoneUsbHost(
 
         /** usbmuxd reads 3:3:3:0 in the initial mode and 5:3:3:0 once a mode is set. */
         /** iOS 12 and 15 answer the mode request with 3 bytes instead of 4 (#509, #455); keep them. */
-        internal fun usbModeDiagnostic(read: Int, mode: ByteArray, deviceVersion: String?, configurations: List<String>): String {
+        fun usbModeDiagnostic(read: Int, mode: ByteArray, deviceVersion: String?, configurations: List<String>): String {
             val bytes = mode.copyOf(read.coerceIn(0, mode.size)).joinToString(":") { (it.toInt() and 0xff).toString() }
             val current = when (read) {
                 mode.size -> bytes
@@ -428,7 +428,7 @@ class IphoneUsbHost(
                 "usbVersion=${deviceVersion ?: "unknown"} configurations=$configurations"
         }
 
-        internal fun isHub(deviceClass: Int, interfaceClasses: List<Int>): Boolean =
+        fun isHub(deviceClass: Int, interfaceClasses: List<Int>): Boolean =
             deviceClass == UsbConstants.USB_CLASS_HUB ||
                 interfaceClasses.isNotEmpty() && interfaceClasses.all { it == UsbConstants.USB_CLASS_HUB }
     }
@@ -440,7 +440,7 @@ class IphoneUsbHost(
  *
  * All operations must run off the Android main thread. The session does not parse iAP2 frames.
  */
-class Iap2UsbSession internal constructor(
+class Iap2UsbSession constructor(
     private val connection: UsbDeviceConnection,
     private val outEndpoint: UsbEndpoint,
     private val inEndpoint: UsbEndpoint,
@@ -595,7 +595,7 @@ class Iap2UsbSession internal constructor(
     }
 }
 
-internal fun describeUsbEndpoint(endpoint: UsbEndpoint): String =
+fun describeUsbEndpoint(endpoint: UsbEndpoint): String =
     "0x${endpoint.address.toString(16)}(direction=${endpoint.direction}," +
         "type=${endpoint.type},maxPacket=${endpoint.maxPacketSize})"
 

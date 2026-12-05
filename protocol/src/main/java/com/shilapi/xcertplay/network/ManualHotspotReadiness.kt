@@ -6,7 +6,7 @@ import java.net.Inet4Address
 import java.net.Inet6Address
 import java.net.InetAddress
 
-internal data class HotspotInterfaceSnapshot(
+data class HotspotInterfaceSnapshot(
     val name: String,
     val index: Int,
     val up: Boolean,
@@ -14,7 +14,7 @@ internal data class HotspotInterfaceSnapshot(
     val wireless: Boolean,
 )
 
-internal data class HotspotNetworkSnapshot(
+data class HotspotNetworkSnapshot(
     val interfaces: List<HotspotInterfaceSnapshot>,
     val apInterfaces: Set<String>?,
     val wifiUpstreams: Set<String>?,
@@ -25,7 +25,7 @@ internal data class HotspotNetworkSnapshot(
     val vendorHostAddresses: Map<String, InetAddress> = emptyMap(),
 )
 
-internal data class HotspotSelection(val name: String, val index: Int, val address: InetAddress,
+data class HotspotSelection(val name: String, val index: Int, val address: InetAddress,
     val factoryRoute: Boolean = false) {
     fun sameAddress(other: HotspotSelection): Boolean = name == other.name && index == other.index &&
         address.address.contentEquals(other.address.address) &&
@@ -33,7 +33,7 @@ internal data class HotspotSelection(val name: String, val index: Int, val addre
         factoryRoute == other.factoryRoute
 }
 
-internal fun selectHotspotInterface(snapshot: HotspotNetworkSnapshot, log: (String) -> Unit): HotspotSelection? {
+fun selectHotspotInterface(snapshot: HotspotNetworkSnapshot, log: (String) -> Unit): HotspotSelection? {
     // tianwen | Android AP off no longer rejects the whole sample: a verified factory route may still match.
     if (!snapshot.consistent) {
         log("hotspot sample rejected: network_changed=${!snapshot.consistent} apEnabled=${snapshot.apEnabled}")
@@ -91,7 +91,7 @@ internal fun selectHotspotInterface(snapshot: HotspotNetworkSnapshot, log: (Stri
         .firstOrNull()?.second
 }
 
-internal class ManualHotspotReadiness(
+class ManualHotspotReadiness(
     private val sample: () -> HotspotNetworkSnapshot,
     private val cancelled: () -> Boolean,
     private val pause: (Long) -> Unit,

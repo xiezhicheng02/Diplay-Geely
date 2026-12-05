@@ -29,7 +29,7 @@ import kotlin.math.hypot
  * stream here, so the dashboard keeps its map. Needs "display over other apps"
  * (SYSTEM_ALERT_WINDOW). A tap opens CarPlay, dragging moves the card and pinching resizes it.
  */
-internal object CenterMapOverlay {
+object CenterMapOverlay {
     const val TAG = "DiPlay-CenterMap"
     private const val SHOW_DELAY_MILLIS = 600L
     private const val RELEASE_DELAY_MILLIS = 1_000L

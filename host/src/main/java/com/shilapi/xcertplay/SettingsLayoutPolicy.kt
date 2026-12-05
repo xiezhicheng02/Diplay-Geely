@@ -1,7 +1,7 @@
 package com.shilapi.xcertplay
 
 /** Chooses the settings information architecture from usable window dimensions, not pixels. */
-internal object SettingsLayoutPolicy {
+object SettingsLayoutPolicy {
     // 840 keeps 1280-pixel units at 240 dpi (853 dp) on the rail.
     const val EXPANDED_MIN_WIDTH_DP = 840
     // The rail scrolls on its own, so short ultrawide units (1920x720 at 240 dpi, 480 dp) still get it.

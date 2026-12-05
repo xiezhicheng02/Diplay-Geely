@@ -8,7 +8,7 @@ import android.util.Log
  * Encodes 20 ms chunks of 48 kHz mono PCM into raw Opus access units for the CarPlay
  * microphone uplink, using Android's MediaCodec encoder (Android 10 and later).
  */
-internal class OpusEncoder(bitrate: Int) : MicrophoneOpusEncoder {
+class OpusEncoder(bitrate: Int) : MicrophoneOpusEncoder {
     override val implementation: String = "mediacodec"
 
     private val codec: MediaCodec? = try {

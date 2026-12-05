@@ -74,7 +74,7 @@ fun CarPlayBonjourEvent.diagnosticSummary(): String = when (this) {
 
 /** Pure protocol values shared by the Android runtime and JVM tests. */
 object CarPlayBonjourProtocol {
-    internal fun featuresTxt(features: Long): String {
+    fun featuresTxt(features: Long): String {
         val low = "0x${(features and 0xffffffffL).toString(16)}"
         val high = features ushr 32
         return if (high == 0L) low else "$low,0x${high.toString(16)}"

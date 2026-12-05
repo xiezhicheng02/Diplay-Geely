@@ -4,7 +4,7 @@ import java.io.Closeable
 import java.io.File
 
 /** Bounded, private diagnostics. Each write is redacted before touching storage. */
-internal class SessionLogFile(val file: File) : Closeable {
+class SessionLogFile(val file: File) : Closeable {
     private val lock = Any()
     @Volatile private var closed = false
     private var size = UNKNOWN_SIZE
@@ -55,7 +55,7 @@ internal class SessionLogFile(val file: File) : Closeable {
         }.onFailure { size = UNKNOWN_SIZE }
     }
 
-    internal fun awaitIdle(timeoutMillis: Long): Boolean = writer.awaitIdle(timeoutMillis)
+    fun awaitIdle(timeoutMillis: Long): Boolean = writer.awaitIdle(timeoutMillis)
 
     private fun rotate() {
         if (!file.exists() || file.length() == 0L) return

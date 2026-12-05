@@ -8,7 +8,7 @@ import android.graphics.Paint
 import android.view.TextureView
 
 /** Pixel adjustments for CarPlay video textures, not Android or OEM UI. */
-internal object CarPlayPicture {
+object CarPlayPicture {
     const val BRIGHTNESS = "brightness"
     const val CONTRAST = "contrast"
     const val SATURATION = "saturation"

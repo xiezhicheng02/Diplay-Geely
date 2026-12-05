@@ -15,14 +15,14 @@ import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
 
 /** Dashboard song; [line] preserves title-only HUD text, [source] selects a note's music icon. */
-internal data class ClusterSong(val text: String, val playing: Boolean, val line: String = text, val source: Int? = null)
+data class ClusterSong(val text: String, val playing: Boolean, val line: String = text, val source: Int? = null)
 
 /**
  * The CarPlay song for the dashboard, from iAP2 NowPlayingUpdate (0x5001): title (1) and artist (12)
  * in MediaItemAttributes, playback status in PlaybackAttributes. Updates carry only what changed;
  * omitted fields retain their previous values, while an explicitly cleared title forgets the item.
  */
-internal class ClusterSongState {
+class ClusterSongState {
     private var title: String? = null
     private var artist: String? = null
     private var playing = false
@@ -96,7 +96,7 @@ internal class ClusterSongState {
  * user, so DiPlay runs [BydClusterSongTool] from its own APK under the head unit's adb shell. The card
  * appears as BYD's "other" music source; CarPlay's own source value is not drawn on this dashboard.
  */
-internal object BydClusterSong {
+object BydClusterSong {
     private const val TAG = "DiPlay-BYD-Song"
     private const val SOURCE_OTHERS = 11
     private const val STATE_PLAYING = 1
@@ -331,7 +331,7 @@ internal object BydClusterSong {
      * CarPlay runs in its own task (root com.shilapi.xcertplay.CarPlayHostActivity, affinity .carplay). With "Keep
      * CarPlay in the launcher card" it runs on top of DiPlay's own task instead, as SameTaskCarPlayHostActivity.
      */
-    internal fun isCarPlayTask(baseActivity: String?, topActivity: String?): Boolean =
+    fun isCarPlayTask(baseActivity: String?, topActivity: String?): Boolean =
         listOfNotNull(baseActivity, topActivity).any { it.endsWith("CarPlayHostActivity") }
 
     private fun clear(app: Context) {
@@ -350,7 +350,7 @@ internal object BydClusterSong {
 }
 
 /** Validate the complete app_process write response, rather than treating an empty response as success. */
-internal object ClusterSongWriteResult {
+object ClusterSongWriteResult {
     // The PR reporter observed this result on a DiLink 4 Seal while the music card updated.
     // Accept it only for the instrument writes below; it is not a general shell success code.
     private const val OBSERVED_VENDOR_RESULT = -2147482648

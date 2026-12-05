@@ -10,13 +10,13 @@ import android.graphics.drawable.StateListDrawable
 import android.widget.Button
 import androidx.core.graphics.ColorUtils
 
-internal enum class DiPlayButtonKind { PRIMARY, SECONDARY, DANGER, TONAL_DANGER }
+enum class DiPlayButtonKind { PRIMARY, SECONDARY, DANGER, TONAL_DANGER }
 
 /**
  * Button for views built in code outside `DiPlayActivity`, whose own `button()` stays private.
  * The corner radius follows the control height, as in `DiPlayActivity.buttonShape`.
  */
-internal class DiPlayButton(context: Context) : Button(context) {
+class DiPlayButton(context: Context) : Button(context) {
     private var kind = DiPlayButtonKind.SECONDARY
     private var palette: DiPlayPalette? = null
     private var overlay = false

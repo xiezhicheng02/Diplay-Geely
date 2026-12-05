@@ -19,7 +19,7 @@ import java.util.Locale
 import java.util.concurrent.TimeUnit
 
 /** carlito | Reads the car-owned AP; no configuration, tethering or client limits are changed. */
-internal class EcarxHotspotReader(
+class EcarxHotspotReader(
     private val context: Context,
     private val log: (String) -> Unit = {},
 ) : Closeable {
@@ -359,7 +359,7 @@ internal class EcarxHotspotReader(
             runCatching { Class.forName(name, false, apiLoader(context)) }.isSuccess
         }
 
-        internal fun numericAddress(value: String?): InetAddress? {
+        fun numericAddress(value: String?): InetAddress? {
             val raw = value?.trim()?.takeIf { it.isNotEmpty() } ?: return null
             val ipv4 = raw.matches(Regex("[0-9]{1,3}(\\.[0-9]{1,3}){3}")) &&
                 raw.split('.').all { it.toInt() in 0..255 }
@@ -368,12 +368,12 @@ internal class EcarxHotspotReader(
             return if (ipv4 || ipv6) runCatching { InetAddress.getByName(raw) }.getOrNull() else null
         }
 
-        internal fun normalizeMac(value: String?): String? = value?.trim()?.lowercase(Locale.ROOT)
+        fun normalizeMac(value: String?): String? = value?.trim()?.lowercase(Locale.ROOT)
             ?.takeIf { it.matches(Regex("[0-9a-f]{2}(:[0-9a-f]{2}){5}")) &&
                 it != "00:00:00:00:00:00" && it != "02:00:00:00:00:00" &&
                 it.substringBefore(':').toInt(16) and 1 == 0 }
 
-        internal fun neighborEntry(line: String, clientMacs: Set<String>): Pair<String, String>? {
+        fun neighborEntry(line: String, clientMacs: Set<String>): Pair<String, String>? {
             val fields = line.trim().split(Regex("\\s+"))
             if (fields.size < 6 || fields.last() !in setOf("REACHABLE", "STALE", "DELAY", "PROBE", "PERMANENT")) return null
             val macIndex = fields.indexOf("lladdr")
@@ -386,7 +386,7 @@ internal class EcarxHotspotReader(
             return if (address.isLinkLocalAddress) fields.first() to name else null
         }
 
-        internal fun sameSubnet(first: ByteArray, second: ByteArray, prefix: Int): Boolean {
+        fun sameSubnet(first: ByteArray, second: ByteArray, prefix: Int): Boolean {
             if (first.size != second.size || prefix !in 1..first.size * 8) return false
             return (0 until prefix).all { bit ->
                 val mask = 1 shl (7 - bit % 8)

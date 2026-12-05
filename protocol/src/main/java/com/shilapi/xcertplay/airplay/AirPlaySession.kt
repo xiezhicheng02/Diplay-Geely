@@ -81,12 +81,12 @@ class AirPlaySession(
     private val listener: AirPlaySessionListener,
     private val media: AirPlayMediaHandler,
 ) : Closeable {
-    internal val pairSetup = PairSetup(identity, pairings)
-    internal val pairVerify = PairVerify(identity, pairings)
-    internal var cipher: ControlCipher? = null
-    internal var encBuf = ByteArray(0)
-    internal var deviceBtMac = ""
-    internal val activeStreams = linkedSetOf<Int>()
+    val pairSetup = PairSetup(identity, pairings)
+    val pairVerify = PairVerify(identity, pairings)
+    var cipher: ControlCipher? = null
+    var encBuf = ByteArray(0)
+    var deviceBtMac = ""
+    val activeStreams = linkedSetOf<Int>()
 
     /** Counts the iPhone's cluster stream setups; 0 while no cluster stream is up. */
     @Volatile var clusterStream = 0
@@ -98,7 +98,7 @@ class AirPlaySession(
     val hasRenderedMainFrame: Boolean get() = mainFrameRendered && !closed.get()
 
     private val closed = AtomicBoolean(false)
-    internal val isClosed: Boolean get() = closed.get()
+    val isClosed: Boolean get() = closed.get()
     private val notified = AtomicBoolean(false)
     private var eventServer: ServerSocket? = null
     private var eventSocket: Socket? = null
@@ -118,7 +118,7 @@ class AirPlaySession(
     val host: String = socket.inetAddress?.hostAddress ?: ""
     val localAddress: InetAddress? = socket.localAddress
     private val peerAddress: InetAddress? = socket.inetAddress
-    internal val remoteAddress: InetAddress?
+    val remoteAddress: InetAddress?
         get() = (socket.remoteSocketAddress as? InetSocketAddress)?.address
     val controllerId: String? get() = pairVerify.verifiedControllerId
     val sharedSecret: ByteArray? get() = pairVerify.shared?.copyOf()
@@ -134,15 +134,15 @@ class AirPlaySession(
 
     fun syncedNtp(): BigInteger = ntp.syncedNtp()
 
-    internal fun logDebug(message: String) = debugLog(message)
+    fun logDebug(message: String) = debugLog(message)
 
-    internal fun videoFrameRendered() {
+    fun videoFrameRendered() {
         if (closed.get()) return
         mainFrameRendered = true
         listener.onVideoFrameRendered(this)
     }
 
-    internal fun logTrace(message: String) = trace { message }
+    fun logTrace(message: String) = trace { message }
 
     fun start() {
         Thread(::runControl, "airplay-control").apply {
@@ -166,7 +166,7 @@ class AirPlaySession(
     }
 
     /** Stable identity of the usable primary screen; replaced on SETUP, absent after teardown/close. */
-    internal fun mainScreenSessionToken(): Any? = if (closed.get()) null else mainScreenToken
+    fun mainScreenSessionToken(): Any? = if (closed.get()) null else mainScreenToken
 
     /**
      * Asks the iPhone to draw CarPlay's cluster UI on the alt screen (showUI with the display's URL,
@@ -205,7 +205,7 @@ class AirPlaySession(
     fun clusterUrl(): String? = clusterContentRoute()?.second
 
     /** One immutable snapshot keeps content and generation checks consistent without locking keys. */
-    internal fun clusterContentRoute(): Triple<Int, String?, Any>? {
+    fun clusterContentRoute(): Triple<Int, String?, Any>? {
         val content = clusterContent ?: return null
         if (closed.get() || content.stream != clusterStream) return null
         return Triple(content.stream, content.displayed, content.token)
@@ -229,7 +229,7 @@ class AirPlaySession(
     }
 
     /** Seeds a retained controller selection even when this phone has not set up its cluster yet. */
-    internal fun restoreClusterUrl(url: String, send: Boolean): Boolean = synchronized(clusterCommandLock) {
+    fun restoreClusterUrl(url: String, send: Boolean): Boolean = synchronized(clusterCommandLock) {
         val content = synchronized(clusterContentLock) {
             if (closed.get() || config.cluster == null) return false
             requestedClusterUrl = url
@@ -318,7 +318,7 @@ class AirPlaySession(
      * Video in car: retains whether video may play now and sends the latest value once SETUP has
      * enabled video and the event channel is ready. An iPhone without the feature gets no command.
      */
-    internal fun setVideoPlaybackAllowed(allowed: Boolean): VideoPlaybackDelivery =
+    fun setVideoPlaybackAllowed(allowed: Boolean): VideoPlaybackDelivery =
         videoPlaybackAvailability.setDesired(allowed)
 
     private fun sendCommandLocked(command: Map<String, Any?>, extraHeaders: String = ""): Boolean {
@@ -997,14 +997,14 @@ class AirPlaySession(
 
 /** The features SETUP enables; video in car only when configured and the iPhone [proposed] it. */
 /** The session feature the iPhone proposes for main buffered audio. */
-internal const val MAIN_BUFFERED_FEATURE = "mainBuffered"
+const val MAIN_BUFFERED_FEATURE = "mainBuffered"
 
-internal object IPhoneCornerMaskWireLimit {
+object IPhoneCornerMaskWireLimit {
     const val MAX_PNG_BYTES = 512 * 1024
 }
 
 /** The mask may arrive inside the screen stream SETUP entry or in a runtime parameter plist. */
-internal fun findIphoneCornerMask(value: Any?, depth: Int = 0): ByteArray? {
+fun findIphoneCornerMask(value: Any?, depth: Int = 0): ByteArray? {
     if (depth > 6) return null
     return when (value) {
         is Map<*, *> -> {
@@ -1017,7 +1017,7 @@ internal fun findIphoneCornerMask(value: Any?, depth: Int = 0): ByteArray? {
     }
 }
 
-internal fun setupEnabledFeatures(config: AirPlayConfig, proposed: List<*>?): List<String> {
+fun setupEnabledFeatures(config: AirPlayConfig, proposed: List<*>?): List<String> {
     val features = mutableListOf<String>()
     if (config.hevc) features.add("hevc")
     features.add("iAPChannel")
@@ -1034,7 +1034,7 @@ internal fun setupEnabledFeatures(config: AirPlayConfig, proposed: List<*>?): Li
  * type-130 streams can be open, the iAP tunnel (streamID 1) and video in car's data streams; tearing
  * down one of the latter must not close the iAP tunnel.
  */
-internal fun teardownStreamTypes(body: Any?): List<Int>? {
+fun teardownStreamTypes(body: Any?): List<Int>? {
     val entries = ((body as? Map<*, *>)?.get("streams") as? List<*>).orEmpty().mapNotNull { entry ->
         val stream = entry as? Map<*, *> ?: return@mapNotNull null
         val type = (stream["type"] as? Number)?.toInt() ?: return@mapNotNull null
@@ -1044,7 +1044,7 @@ internal fun teardownStreamTypes(body: Any?): List<Int>? {
     return entries.filterNot { (type, streamId) -> type == 130 && streamId != null && streamId != 1L }.map { it.first }
 }
 
-internal fun safeClose(closeable: Closeable?) {
+fun safeClose(closeable: Closeable?) {
     try {
         closeable?.close()
     } catch (_: Exception) {

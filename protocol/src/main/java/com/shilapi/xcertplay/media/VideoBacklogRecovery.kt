@@ -1,7 +1,7 @@
 package com.shilapi.xcertplay.media
 
 /** Recover a growing input backlog, while allowing delayed bursts and static tail frames to finish. */
-internal class VideoBacklogRecovery {
+class VideoBacklogRecovery {
     private var episodeStartNs: Long? = null
     private var initialSpanNs = 0L
     private var initialPendingFrames = 0

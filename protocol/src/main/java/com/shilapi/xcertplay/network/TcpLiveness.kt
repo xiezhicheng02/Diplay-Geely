@@ -9,7 +9,7 @@ import java.io.FileDescriptor
 import java.net.Socket
 
 /** Detect a vanished peer, without treating a legitimately idle CarPlay screen as a failure. */
-internal object TcpLiveness {
+object TcpLiveness {
     // Linux UAPI <linux/tcp.h>; Android's SDK omits these three OsConstants fields.
     private const val TCP_KEEPIDLE = 4
     private const val TCP_KEEPINTVL = 5

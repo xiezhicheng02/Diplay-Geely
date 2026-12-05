@@ -98,7 +98,7 @@ class LockdownPairRecord private constructor(
             )
         }
 
-        internal fun create(
+        fun create(
             hostId: String,
             systemBuid: String,
             wifiMacAddress: String,
@@ -144,7 +144,7 @@ object LockdownPairRecordGenerator {
     }
 }
 
-internal class CertificateMaterial(
+class CertificateMaterial(
     deviceCertificatePem: ByteArray,
     hostPrivateKeyPem: ByteArray,
     hostCertificatePem: ByteArray,

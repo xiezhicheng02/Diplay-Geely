@@ -22,7 +22,7 @@ data class SteeringObservedKey(
 )
 
 /** DiPlay owns both the system-log stream and receivers for actions discovered in that stream. */
-internal class SteeringKeyLogMonitor(
+class SteeringKeyLogMonitor(
     context: Context,
     private val bindings: List<SteeringBinding>,
     private val discovering: Boolean,

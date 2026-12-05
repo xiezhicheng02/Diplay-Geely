@@ -16,12 +16,12 @@ import androidx.work.WorkerParameters
 import com.shilapi.xcertplay.CarPlayBackgroundSession
 import java.util.concurrent.TimeUnit
 
-internal object BackgroundUpdatePolicy {
+object BackgroundUpdatePolicy {
     /** A stored but inactive session is connecting or recovering. Active sessions are safe. */
     fun connectionBusy(hasSession: Boolean, active: Boolean): Boolean = hasSession && !active
 }
 
-internal class BackgroundUpdateWorker(context: Context, parameters: WorkerParameters) :
+class BackgroundUpdateWorker(context: Context, parameters: WorkerParameters) :
     Worker(context, parameters) {
     override fun doWork(): Result {
         if (!UpdateAvailability.backgroundChecksEnabled(applicationContext)) return Result.success()
@@ -70,7 +70,7 @@ internal class BackgroundUpdateWorker(context: Context, parameters: WorkerParame
     }
 }
 
-internal object BackgroundUpdateScheduler {
+object BackgroundUpdateScheduler {
     private const val PERIODIC_WORK = "diplay-periodic-update-check"
     private const val OPEN_WORK = "diplay-open-update-check"
 

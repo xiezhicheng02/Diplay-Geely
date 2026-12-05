@@ -20,7 +20,7 @@ import android.view.View
 import com.shilapi.xcertplay.host.R
 
 /** Local music card inside the existing projection; does not change any OEM cluster mode. */
-internal class ClusterMusicView(context: Context) : View(context) {
+class ClusterMusicView(context: Context) : View(context) {
     private val main = Handler(Looper.getMainLooper())
     private var stopState: (() -> Unit)? = null
     private var stopSettings: (() -> Unit)? = null
@@ -195,7 +195,7 @@ internal class ClusterMusicView(context: Context) : View(context) {
     companion object {
         // Sample once when artwork changes, never on animation frames. Reuse the album hue
         // selector; monochrome covers fall back to their average instead of an unrelated hue.
-        internal fun coverFrameColor(artwork: Bitmap?): Int {
+        fun coverFrameColor(artwork: Bitmap?): Int {
             if (artwork == null || artwork.isRecycled) return Color.rgb(28, 32, 40)
             val sample = Bitmap.createScaledBitmap(artwork, 24, 24, true)
             val pixels = IntArray(24 * 24)
@@ -210,7 +210,7 @@ internal class ClusterMusicView(context: Context) : View(context) {
         }
 
         const val FADE_MILLIS = 400L
-        internal fun progress(now: Long, started: Long): Float =
+        fun progress(now: Long, started: Long): Float =
             ((now - started).toFloat() / FADE_MILLIS).coerceIn(0f, 1f)
         const val TEMPORARY_MILLIS = 8_000L
         // 100% matches the default speedometer tile height on a 1280x480 panel.

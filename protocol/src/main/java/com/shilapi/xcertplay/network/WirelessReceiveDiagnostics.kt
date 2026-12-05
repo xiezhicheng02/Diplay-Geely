@@ -8,7 +8,7 @@ import java.io.IOException
  * Android/OEM policy may hide these files; an inaccessible source is tried only once per run.
  * UDP counters cover the device network namespace, not a particular interface, app or RTP stream.
  */
-internal class WirelessReceiveDiagnostics(
+class WirelessReceiveDiagnostics(
     interfaceName: String?,
     private val read: (String, Int) -> String = ::readBoundedDiagnosticFile,
     private val nowNs: () -> Long = System::nanoTime,
@@ -73,7 +73,7 @@ internal class WirelessReceiveDiagnostics(
         )
         private val UDP_COUNTERS = listOf("InDatagrams", "InErrors", "RcvbufErrors", "InCsumErrors")
 
-        internal fun parseUdp4(text: String): Map<String, Long> {
+        fun parseUdp4(text: String): Map<String, Long> {
             if (text.length > MAX_PROC_BYTES) throw IOException()
             val rows = text.lineSequence().filter { it.startsWith("Udp:") }.take(3).toList()
             if (rows.size != 2) throw IOException()
@@ -83,7 +83,7 @@ internal class WirelessReceiveDiagnostics(
             return selectedUdpCounters(names.zip(values).toMap())
         }
 
-        internal fun parseUdp6(text: String): Map<String, Long> {
+        fun parseUdp6(text: String): Map<String, Long> {
             if (text.length > MAX_PROC_BYTES) throw IOException()
             val values = linkedMapOf<String, String>()
             text.lineSequence().filter { it.startsWith("Udp6") }.forEach { row ->
@@ -111,7 +111,7 @@ internal class WirelessReceiveDiagnostics(
 }
 
 /** Read only a small, fixed diagnostic file; never export its content or a read exception message. */
-internal fun readBoundedDiagnosticFile(path: String, maxBytes: Int): String = File(path).inputStream().use { input ->
+fun readBoundedDiagnosticFile(path: String, maxBytes: Int): String = File(path).inputStream().use { input ->
     val bytes = ByteArray(maxBytes + 1)
     var count = 0
     while (count < bytes.size) {

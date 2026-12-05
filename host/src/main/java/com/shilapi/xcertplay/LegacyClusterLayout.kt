@@ -3,7 +3,7 @@ package com.shilapi.xcertplay
 import kotlin.math.roundToInt
 
 /** A complete 8:3 map inside the app's projection canvas; never changes the vehicle's layers. */
-internal object LegacyClusterLayout {
+object LegacyClusterLayout {
     data class Settings(val horizontal: Int = 50, val vertical: Int = 50, val widthPercent: Int = 50)
     data class Plan(val left: Int, val top: Int, val width: Int, val height: Int)
     private const val ASPECT = 8.0 / 3.0

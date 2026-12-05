@@ -53,12 +53,12 @@ class PhoneBluetoothReceiver : BroadcastReceiver() {
         const val EXTRA_AUTO_CONNECT = "com.shihab.diplay.AUTO_CONNECT_SELECTED_PHONE"
 
         /** DiPlayActivity is exported. Only this process knows the token, so only its own launch can connect. */
-        internal val launchToken: String = java.util.UUID.randomUUID().toString()
+        val launchToken: String = java.util.UUID.randomUUID().toString()
     }
 }
 
 /** Only a timestamp and fixed outcome; the Bluetooth address and broadcast extras stay out of reports. */
-internal object PhoneWakeDiagnostics {
+object PhoneWakeDiagnostics {
     private const val PREFS = "diplay_phone_wake_diagnostics"
 
     fun record(context: Context, result: String, error: Throwable? = null) {

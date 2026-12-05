@@ -4,7 +4,7 @@ import android.media.MediaCodecList
 import android.os.Build
 
 /** Optional MediaTek decoder modes exposed by old MTK ACodec implementations. */
-internal enum class MtkDecoderMode(val diagnosticName: String) {
+enum class MtkDecoderMode(val diagnosticName: String) {
     NONE("off"),
     LOW_LATENCY("low-latency"),
     LOW_LATENCY_NO_REORDER("low-latency+no-reorder"),
@@ -44,7 +44,7 @@ object MtkDecoderTuning {
                 name.endsWith(".low_latency", ignoreCase = true))
 
     /** Prefer a dedicated MTK Codec2 low-latency component; otherwise use the default legacy OMX decoder. */
-    internal fun selectedDecoder(candidates: List<MtkDecoderCandidate>): MtkDecoderCandidate? =
+    fun selectedDecoder(candidates: List<MtkDecoderCandidate>): MtkDecoderCandidate? =
         candidates.firstOrNull { isCodec2LowLatencyDecoder(it.name, it.lowLatency) }
             ?: candidates.firstOrNull()?.takeIf { supportsLegacyAcodecKeys(it.name) }
 
@@ -77,12 +77,12 @@ object MtkDecoderTuning {
     }.getOrDefault(emptyList())
 }
 
-internal data class MtkDecoderCandidate(val name: String, val lowLatency: Boolean = false)
+data class MtkDecoderCandidate(val name: String, val lowLatency: Boolean = false)
 
-internal fun appliedMtkDecoderMode(requested: MtkDecoderMode, codecName: String): MtkDecoderMode =
+fun appliedMtkDecoderMode(requested: MtkDecoderMode, codecName: String): MtkDecoderMode =
     requested.takeIf { MtkDecoderTuning.supportsLegacyAcodecKeys(codecName) } ?: MtkDecoderMode.NONE
 
-internal fun MtkDecoderMode.formatKeys(): List<String> = when (this) {
+fun MtkDecoderMode.formatKeys(): List<String> = when (this) {
     MtkDecoderMode.NONE -> emptyList()
     MtkDecoderMode.LOW_LATENCY -> listOf(MtkDecoderTuning.LOW_LATENCY_KEY)
     MtkDecoderMode.LOW_LATENCY_NO_REORDER ->

@@ -251,7 +251,7 @@ class MapEmbedService : Service() {
         const val ERROR_TOO_MANY = "too_many" // this app or all apps already show the most maps allowed
 
         /** Keeps the stream's shape (8:3 or 16:9) and fills the view, cutting the edges that do not fit. */
-        internal fun cropToFill(view: TextureView, width: Int, height: Int) {
+        fun cropToFill(view: TextureView, width: Int, height: Int) {
             if (width <= 0 || height <= 0) return
             val viewAspect = width.toFloat() / height
             val stream = MapMirrors.streamAspect.toFloat()

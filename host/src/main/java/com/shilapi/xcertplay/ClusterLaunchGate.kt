@@ -6,7 +6,7 @@ package com.shilapi.xcertplay
  * 点击中控恢复焦点后尺寸变大，又触发重连。焦点等待仍保留超时和离开前台的出口。
  * 此门控仅在中控首帧后使用，仪表路由确认不再阻塞 CarPlay 启动。
  */
-internal class ClusterLaunchGate(
+class ClusterLaunchGate(
     private val focusWaitMillis: Long = FOCUS_WAIT_MILLIS,
 ) {
     private var awaitingFocusSince = -1L

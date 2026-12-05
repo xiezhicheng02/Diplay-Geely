@@ -244,7 +244,7 @@ class Iap2WirelessControlClient(
         private const val MAX_POST_TRANSPORT_WIFI_CONFIGURATION_SENDS = 2
 
         /** Malformed optional availability metadata must not change existing control behavior. */
-        internal fun carPlayAvailabilityDiagnostic(frame: Iap2Frame): String = try {
+        fun carPlayAvailabilityDiagnostic(frame: Iap2Frame): String = try {
             val value = Iap2CarPlayMessages.availability(frame)
             "iap2 availability wired=${value.wired?.available ?: "unknown"} " +
                 "wireless=${value.wireless?.available ?: "unknown"} " +
@@ -361,7 +361,7 @@ data class Iap2WirelessControlResult(
 /** 仅在 StartSession 发送成功后产生，不通过日志驱动超时。 */
 data class Iap2StartSessionSent(val sentAtNanos: Long)
 
-internal fun sendStartSession(
+fun sendStartSession(
     endpoint: Iap2WirelessCarPlayEndpoint,
     send: (Iap2Frame) -> Unit,
     onSent: (Iap2StartSessionSent) -> Unit,
@@ -371,7 +371,7 @@ internal fun sendStartSession(
 }
 
 /** A bounded bring-up deadline that a proven live session can extend for ongoing control updates. */
-internal class WirelessControlDeadline(timeoutMillis: Long, private val nowNanos: () -> Long = System::nanoTime) {
+class WirelessControlDeadline(timeoutMillis: Long, private val nowNanos: () -> Long = System::nanoTime) {
     private var extendedForLiveSession = false
     private val deadlineNanos = if (timeoutMillis == Iap2WirelessControlClient.NO_TIMEOUT_MILLIS) {
         Long.MAX_VALUE

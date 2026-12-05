@@ -15,7 +15,7 @@ import java.net.Inet6Address
 import java.net.NetworkInterface
 import java.util.Collections
 
-internal class ManualHotspotInterfaces(
+class ManualHotspotInterfaces(
     private val context: Context,
     private val onDiagnostic: (String) -> Unit = {},
     private val configuredInterface: String? = null,
@@ -184,14 +184,14 @@ internal class ManualHotspotInterfaces(
 }
 
 /** An address a hotspot publishes to its clients: a usable IPv4, or a scoped link-local IPv6. */
-internal fun publishesHotspotAddress(address: java.net.InetAddress): Boolean = when (address) {
+fun publishesHotspotAddress(address: java.net.InetAddress): Boolean = when (address) {
     is Inet4Address -> !address.isLoopbackAddress && !address.isAnyLocalAddress &&
         !address.isLinkLocalAddress && !address.isMulticastAddress
     is Inet6Address -> address.isLinkLocalAddress
     else -> false
 }
 
-internal fun legacyHotspotInterfaces(tethered: List<String>, wifiRegexes: List<String>): Set<String>? {
+fun legacyHotspotInterfaces(tethered: List<String>, wifiRegexes: List<String>): Set<String>? {
     if (wifiRegexes.isEmpty()) return null
     val patterns = wifiRegexes.map(::Regex)
     val matched = tethered.filter { name -> patterns.any { it.matches(name) } }.toSet()
@@ -204,9 +204,9 @@ internal fun legacyHotspotInterfaces(tethered: List<String>, wifiRegexes: List<S
  * BYD units, #921) and MediaTek's ccmni…. Several of them hold an address while the car is online, and none carries
  * the hotspot an iPhone joins.
  */
-internal fun mobileDataInterfaceName(name: String): Boolean =
+fun mobileDataInterfaceName(name: String): Boolean =
     name.startsWith("rmnet") || name.startsWith("r_rmnet") || name.startsWith("ccmni")
 
-internal fun wirelessInterfaceName(name: String): Boolean =
+fun wirelessInterfaceName(name: String): Boolean =
     name.startsWith("wlan") || name.startsWith("swlan") || name.startsWith("ap") ||
         name.contains("softap", ignoreCase = true) || name.startsWith("wifi") || name.startsWith("p2p")

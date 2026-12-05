@@ -11,7 +11,7 @@ import java.io.File
 import java.io.IOException
 
 /** Copies a verified APK where a file manager can reach it, for head units that cannot use the system installer. */
-internal object UpdateApkExport {
+object UpdateApkExport {
     private const val APK_MIME = "application/vnd.android.package-archive"
     private val DOWNLOADS_DIRECTORY = "${Environment.DIRECTORY_DOWNLOADS}/DiPlay"
 

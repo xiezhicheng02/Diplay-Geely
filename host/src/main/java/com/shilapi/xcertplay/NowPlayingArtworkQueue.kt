@@ -4,7 +4,7 @@ import com.shilapi.xcertplay.transport.Iap2FileTransferReceiver
 import java.util.concurrent.Executor
 
 /** Bounds compressed artwork waiting for decode and decoded images waiting for the main thread. */
-internal class NowPlayingArtworkQueue<Image : Any>(
+class NowPlayingArtworkQueue<Image : Any>(
     private val worker: Executor,
     private val main: Executor,
     private val decode: (ByteArray) -> Image?,

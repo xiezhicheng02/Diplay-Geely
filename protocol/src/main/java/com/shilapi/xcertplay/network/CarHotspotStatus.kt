@@ -28,7 +28,7 @@ object CarHotspotStatus {
         }
     }
 
-    internal fun androidEnabled(context: Context): Boolean? {
+    fun androidEnabled(context: Context): Boolean? {
         val app = context.applicationContext
         val wifi = app.getSystemService(WifiManager::class.java)
         return read(
@@ -38,9 +38,9 @@ object CarHotspotStatus {
         )
     }
 
-    internal fun stateEnabled(state: Int?): Boolean? = state?.takeIf { it in 10..14 }?.let { it == 13 }
+    fun stateEnabled(state: Int?): Boolean? = state?.takeIf { it in 10..14 }?.let { it == 13 }
 
-    internal fun read(state: () -> Int?, enabled: () -> Boolean?, sticky: () -> Intent?): Boolean? {
+    fun read(state: () -> Int?, enabled: () -> Boolean?, sticky: () -> Intent?): Boolean? {
         stateEnabled(runCatching(state).getOrNull())?.let { return it }
         runCatching(enabled).getOrNull()?.let { return it }
         val intent = runCatching(sticky).getOrNull() ?: return null

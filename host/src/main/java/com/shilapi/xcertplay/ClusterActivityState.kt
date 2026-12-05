@@ -1,7 +1,7 @@
 package com.shilapi.xcertplay
 
 /** Only these stock cluster activities affect our overlay; head-unit apps are irrelevant. */
-internal class ClusterActivityState {
+class ClusterActivityState {
     data class Snapshot(
         val theme: DiLink51ClusterLayout.Theme?,
         val mapVisible: Boolean,

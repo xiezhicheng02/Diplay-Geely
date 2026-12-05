@@ -24,7 +24,7 @@ private const val ADDRESS = "carplay@diplay"
 private const val START_TIMEOUT_MILLIS = 3_000L
 
 /** Places the self-managed call through Telecom and waits until the system has accepted it. */
-internal class TelecomPhoneAudioBackend(private val context: Context) : PhoneAudioBackend {
+class TelecomPhoneAudioBackend(private val context: Context) : PhoneAudioBackend {
     override fun start(): Boolean {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
             Log.i(TAG, "self-managed calls need Android 8 or newer")
@@ -65,7 +65,7 @@ internal class TelecomPhoneAudioBackend(private val context: Context) : PhoneAud
 }
 
 /** The one Telecom connection DiPlay keeps open, shared between the backend and [PhoneAudioConnectionService]. */
-internal object PhoneAudioCall {
+object PhoneAudioCall {
     private val lock = Any()
     private var created: CountDownLatch? = null
     private var connection: Connection? = null

@@ -4,7 +4,7 @@ import com.shilapi.xcertplay.airplay.AirPlayListenerIdentity
 import com.shilapi.xcertplay.airplay.AirPlayTcpAccepted
 import com.shilapi.xcertplay.network.WirelessStartupPolicy
 
-internal class FirstTcpWatchdog(
+class FirstTcpWatchdog(
     val listener: AirPlayListenerIdentity,
     private val schedule: (Long, () -> Unit) -> (() -> Unit),
     private val onTimeout: () -> Unit,

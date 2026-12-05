@@ -5,7 +5,7 @@ import java.net.Inet6Address
 import java.net.InetAddress
 
 /** Addresses can appear after the framework reports a newly created group ready. */
-internal class HotspotAddressRecovery(
+class HotspotAddressRecovery(
     private val sample: () -> List<InetAddress>,
     private val cancelled: () -> Boolean,
     private val pause: (Long) -> Unit,

@@ -5,12 +5,12 @@ import android.os.Build
 
 /** The small read-only BYD data surface DiPlay can forward to CarPlay. */
 enum class BydVehicleField(
-    internal val symbol: String,
-    internal val symbolAliases: List<String>,
-    internal val deviceName: String,
-    internal val defaultDevice: Int,
-    internal val defaultFid: Int,
-    internal val transaction: Int,
+    val symbol: String,
+    val symbolAliases: List<String>,
+    val deviceName: String,
+    val defaultDevice: Int,
+    val defaultFid: Int,
+    val transaction: Int,
 ) {
     SPEED("Speed.SPEED_AUTO_SPEED", emptyList(), "SPEED", 1013, -1807745016, 7),
     GEAR("Gearbox.GEARBOX_AUTO_MODE_TYPE", emptyList(), "GEARBOX", 1011, 555745336, 5),

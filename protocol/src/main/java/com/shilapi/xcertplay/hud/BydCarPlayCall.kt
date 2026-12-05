@@ -113,7 +113,7 @@ class CarPlayCallState(private val clock: () -> Long = System::currentTimeMillis
  */
 object BydCarPlayCall {
     private const val TAG = "DiPlay-BYD-Call"
-    @Volatile internal var watcherReadyMillis = 8_000L
+    @Volatile var watcherReadyMillis = 8_000L
     private const val WATCHER_PROBE_INTERVAL_MILLIS = 250L
 
     private val shell = BydAdbShell(TAG)

@@ -1,7 +1,7 @@
 package com.shilapi.xcertplay.media
 
 /** Decides whether enabled ambient control follows playback, holds its lowest level, or restores OEM state. */
-internal enum class AmbientMusicTarget { RESTORE_OEM, LOWEST, STATIC, FOLLOW_PLAYBACK }
+enum class AmbientMusicTarget { RESTORE_OEM, LOWEST, STATIC, FOLLOW_PLAYBACK }
 
 /**
  * What the lamps do while enabled control has no music to follow. The lowest raw level switches the lamps fully off
@@ -20,10 +20,10 @@ enum class AmbientIdleBehavior {
  * Whether the car's own music rhythm should run: CarPlay's media track is open and playing, and the iPhone has not
  * reported a pause ([phonePlaying] is null before it reports anything).
  */
-internal fun carRhythmPlaying(rendererActive: Boolean, trackPlaying: Boolean?, phonePlaying: Boolean?): Boolean =
+fun carRhythmPlaying(rendererActive: Boolean, trackPlaying: Boolean?, phonePlaying: Boolean?): Boolean =
     rendererActive && trackPlaying == true && phonePlaying != false
 
-internal object AmbientMusicActivityPolicy {
+object AmbientMusicActivityPolicy {
     /** Track changes and short pauses keep the lamps; the car's lighting returns only after this much silence. */
     const val RESTORE_AFTER_MILLIS = 15_000L
 

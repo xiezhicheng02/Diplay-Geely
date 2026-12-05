@@ -27,7 +27,7 @@ import android.util.Log
  * the car's own cluster support. The switch is head-unit-wide and shared with the stock map, so the
  * state is read back as well ([status]) and re-asserted when the map hands it back.
  */
-internal object GeelyClusterProjection {
+object GeelyClusterProjection {
 
     private const val TAG = "DiPlay-Cluster"
     private const val SERVICE = "DimNaviService"
@@ -132,7 +132,7 @@ internal object GeelyClusterProjection {
 }
 
 /** What [GeelyClusterProjection.releaseStale] does with the claim a previous run may have left. */
-internal enum class StaleProjectionAction {
+enum class StaleProjectionAction {
     /** Leave the switch and the claim alone: DiPlay never claimed it, or it is about to project again. */
     NONE,
     /** The claim no longer describes the switch: forget it without touching the head unit. */
@@ -151,7 +151,7 @@ internal enum class StaleProjectionAction {
  * back first would take the wheel-key map off the cluster. A reading that cannot be taken keeps the
  * claim for the next run ([GeelyClusterProjection.status] returns null then).
  */
-internal fun staleProjectionAction(
+fun staleProjectionAction(
     heldInProcess: Boolean,
     claimed: Boolean,
     mapEnabled: Boolean,

@@ -27,7 +27,7 @@ object BydVehicleCapabilityProbe {
         }
     }
 
-    internal fun finishProbe(
+    fun finishProbe(
         context: Context,
         access: BydAdbAccess.State,
         batch: ProbeBatch,
@@ -52,7 +52,7 @@ object BydVehicleCapabilityProbe {
 
     private fun shellQuote(value: String): String = "'" + value.replace("'", "'\"'\"'") + "'"
 
-    internal data class ProbeBatch(
+    data class ProbeBatch(
         val capabilities: BydVehicleCapabilities,
         val transportReplies: Int,
         val repliedFields: Int,
@@ -62,7 +62,7 @@ object BydVehicleCapabilityProbe {
             failedReads == 0 && repliedFields == BydVehicleField.entries.size
     }
 
-    internal fun probeFields(
+    fun probeFields(
         catalogOutput: String?,
         sdkInt: Int,
         shell: (String) -> String?,
@@ -147,7 +147,7 @@ object BydVehicleCapabilityProbe {
         }
     }
 
-    internal fun publishBatteryReading(context: Context, capabilities: BydVehicleCapabilities) {
+    fun publishBatteryReading(context: Context, capabilities: BydVehicleCapabilities) {
         if (!BydOutputSettings.legacyVehicleProbe(context)) return
         if (!capabilities.batterySupported) return
         val percent = capabilities.result(BydVehicleField.SOC).value ?: return

@@ -100,7 +100,7 @@ object AmbientMusicController {
         return token
     }
 
-    @Synchronized internal fun openRenderer(sink: Long, envelope: AmbientMusicEnvelope,
+    @Synchronized fun openRenderer(sink: Long, envelope: AmbientMusicEnvelope,
         playback: () -> Pair<Int, Boolean>): Long {
         if (sink == 0L || sink != activeSink.get()) return 0L
         val token = sequence.incrementAndGet()
@@ -116,11 +116,11 @@ object AmbientMusicController {
 
     private fun feeding() = settings.carRhythm && settings.carRhythmFeed
 
-    internal fun wantsPcm(token: Long): Boolean = token != 0L && token == activeRenderer.get() &&
+    fun wantsPcm(token: Long): Boolean = token != 0L && token == activeRenderer.get() &&
         ((settings.enabled && settings.music) || feeding())
 
     /** Whether the played PCM should also be reduced to the 16 rhythm bands for the car. */
-    internal fun wantsBands(token: Long): Boolean = token != 0L && token == activeRenderer.get() && feeding()
+    fun wantsBands(token: Long): Boolean = token != 0L && token == activeRenderer.get() && feeding()
 
     /** Binds phone playback callbacks to the current CarPlay media owner. */
     @Synchronized fun claimPlaybackOwner(owner: Any) {
@@ -201,7 +201,7 @@ object AmbientMusicController {
     /** Silence that began before this session: the car's own lighting returns without a first lamp session. */
     private fun longIdle() = android.os.SystemClock.uptimeMillis() - AmbientMusicActivityPolicy.RESTORE_AFTER_MILLIS
 
-    @Synchronized internal fun closeRenderer(token: Long) {
+    @Synchronized fun closeRenderer(token: Long) {
         if (token == 0L || !activeRenderer.compareAndSet(token, 0L)) return
         executor.execute {
             if (activeRenderer.get() != 0L) return@execute

@@ -43,7 +43,7 @@ import kotlin.math.roundToInt
  * it also works on a head unit whose launcher hosts only its own cards and would never list an
  * installed app (see #650 and docs/LAUNCHER_INTEGRATION.md).
  */
-internal object LauncherBubble {
+object LauncherBubble {
     const val TAG = "DiPlay-Bubble"
 
     private const val SHOW_DELAY_MILLIS = 600L

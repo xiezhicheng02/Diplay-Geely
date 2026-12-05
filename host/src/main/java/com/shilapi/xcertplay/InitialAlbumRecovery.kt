@@ -3,7 +3,7 @@ package com.shilapi.xcertplay
 import com.shilapi.xcertplay.media.CarPlayNowPlaying
 
 /** One send attempt for each identifiable playing media of a playback owner. */
-internal class InitialAlbumRecovery {
+class InitialAlbumRecovery {
     private var reference: Int? = null
     private var sourceApp: String? = null
     private var bound = false

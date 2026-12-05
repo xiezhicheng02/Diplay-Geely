@@ -1,7 +1,7 @@
 package com.shilapi.xcertplay.hud
 
 /** One serial worker owns all DiLink 3 writes. Persist recovery before a command can change the car. */
-internal class DiLink3ClusterModeSession(
+class DiLink3ClusterModeSession(
     private val run: (String) -> String?,
     private val loadRecovery: () -> Boolean,
     private val saveRecovery: (Boolean) -> Boolean,

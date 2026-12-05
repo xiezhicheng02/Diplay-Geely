@@ -16,7 +16,7 @@ import android.view.View
  * Draw above either TextureView or SurfaceView output, below touch handling and in-car menus.
  * A picture fitted into a letterbox uses [content] rather than the entire Activity window.
  */
-internal class CarPlayBlackCornerOverlay(context: Context) : View(context) {
+class CarPlayBlackCornerOverlay(context: Context) : View(context) {
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.BLACK; style = Paint.Style.FILL }
     private val content = RectF()
     private val ring = Path()

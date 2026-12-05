@@ -4,7 +4,7 @@ import kotlin.math.PI
 import kotlin.math.sqrt
 
 /** Two one-pole low-passes form a 40–180Hz band estimate at the actual PCM sample rate. */
-internal class AmbientMusicBassAnalyzer(sampleRate: Int, private val channels: Int) {
+class AmbientMusicBassAnalyzer(sampleRate: Int, private val channels: Int) {
     private val alpha180 = 1.0 - kotlin.math.exp(-2.0 * PI * 180 / sampleRate.coerceAtLeast(1))
     private val alpha40 = 1.0 - kotlin.math.exp(-2.0 * PI * 40 / sampleRate.coerceAtLeast(1))
     private var low180 = 0.0

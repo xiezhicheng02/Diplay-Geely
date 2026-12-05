@@ -8,7 +8,7 @@ import java.io.Closeable
 import java.io.IOException
 
 /** Signals the normal, retryable state where the MFi address probe found no chip. */
-internal class MfiCoprocessorNotFoundException(
+class MfiCoprocessorNotFoundException(
     message: String = "No MFi authentication coprocessor responded to the device probe",
 ) : IOException(message)
 

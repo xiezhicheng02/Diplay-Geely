@@ -7,7 +7,7 @@ import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicBoolean
 
-internal object WifiP2pLegacyChannels {
+object WifiP2pLegacyChannels {
 
     const val LISTEN_CHANNEL = 6
 
@@ -80,5 +80,5 @@ internal object WifiP2pLegacyChannels {
     private fun failureClass(failure: Throwable): String = (failure.cause ?: failure).javaClass.simpleName
 }
 
-internal class LegacyChannelOutcomeUnknown(message: String, cause: Throwable? = null) :
+class LegacyChannelOutcomeUnknown(message: String, cause: Throwable? = null) :
     IOException(message, cause)

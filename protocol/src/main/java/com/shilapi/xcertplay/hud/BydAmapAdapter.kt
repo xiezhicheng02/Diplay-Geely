@@ -5,7 +5,7 @@ package com.shilapi.xcertplay.hud
  * DiLink 3 (Android 10, Qualcomm 6125, "1for2" cluster) ships the same receiver as
  * com.example.amapservice, and its cluster shows the guidance card only in simple-navigation mode.
  */
-internal enum class BydAmapAdapter(val packageName: String, val needsSimpleNavigationMode: Boolean) {
+enum class BydAmapAdapter(val packageName: String, val needsSimpleNavigationMode: Boolean) {
     BYD("com.byd.amapservice", needsSimpleNavigationMode = false),
     DILINK3("com.example.amapservice", needsSimpleNavigationMode = true);
 
@@ -39,7 +39,7 @@ enum class BydClusterProjectionShape(val key: String) {
  * ClusterDebug labels 16 "full-screen projection on", 17 "half-screen projection on",
  * 18 "projection off" (the stock state) and 39 "simple navigation".
  */
-internal object BydDiLink3ClusterMode {
+object BydDiLink3ClusterMode {
     enum class Mode(val info: Int, private val enterVia: Int? = null) {
         // Half screen keeps the cluster's own speed and status readouts beside the map. After 18 the
         // cluster ignores 17 alone and stays empty; it shows the projection display again only once 16
@@ -86,7 +86,7 @@ internal object BydDiLink3ClusterMode {
 }
 
 /** The DiLink 3 adapter shows these preformatted strings, not the numeric distance and time extras. */
-internal object BydDiLink3GuidanceText {
+object BydDiLink3GuidanceText {
     fun distance(meters: Int): String? = when {
         meters < 0 -> null
         meters < 1000 -> "$meters m"

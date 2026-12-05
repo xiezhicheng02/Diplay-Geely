@@ -18,7 +18,7 @@ data class AirPlayTcpAccepted(
     val acceptedAtNanos: Long,
 )
 
-internal fun isInternalAirPlayPeer(peer: InetAddress, local: InetAddress): Boolean =
+fun isInternalAirPlayPeer(peer: InetAddress, local: InetAddress): Boolean =
     peer.isLoopbackAddress || peer == local ||
         runCatching { NetworkInterface.getByInetAddress(peer) != null }.getOrDefault(true)
 
@@ -27,7 +27,7 @@ internal fun isInternalAirPlayPeer(peer: InetAddress, local: InetAddress): Boole
  * Java reports an IPv4-mapped peer as its IPv4 address and ignores the scope of a link-local one,
  * so a plain address comparison covers the hotspot, Wi-Fi Direct and USB NCM paths.
  */
-internal fun ServerSocket.acceptFrom(expected: InetAddress, onRejected: (InetAddress?) -> Unit = {}): Socket {
+fun ServerSocket.acceptFrom(expected: InetAddress, onRejected: (InetAddress?) -> Unit = {}): Socket {
     while (true) {
         val socket = accept()
         if (socket.inetAddress == expected) return socket

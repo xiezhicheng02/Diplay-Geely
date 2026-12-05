@@ -13,7 +13,7 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-internal sealed interface ConnectionProblem {
+sealed interface ConnectionProblem {
     data class Cause(val cause: ConnectionFailureCause) : ConnectionProblem
     data class Startup(val failure: WirelessStartupFailure) : ConnectionProblem
     data class UsbNotListed(val otherDevice: Boolean) : ConnectionProblem
@@ -38,7 +38,7 @@ internal sealed interface ConnectionProblem {
     }
 }
 
-internal object LastConnectionProblem {
+object LastConnectionProblem {
     data class Record(val problem: ConnectionProblem, val atMillis: Long)
 
     private const val PREFS = "diplay_last_problem"

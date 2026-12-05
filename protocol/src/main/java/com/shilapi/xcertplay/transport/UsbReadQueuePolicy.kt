@@ -3,10 +3,10 @@ package com.shilapi.xcertplay.transport
 import android.os.Build
 import java.nio.ByteBuffer
 
-internal data class UsbReadQueueResult(val queued: Boolean, val firstBytes: Int, val fallbackBytes: Int? = null)
+data class UsbReadQueueResult(val queued: Boolean, val firstBytes: Int, val fallbackBytes: Int? = null)
 
 /** Upper bound enforced by Android 8.0/8.1's queue(ByteBuffer) overload. */
-internal const val USBFS_BULK_URB_CEILING_BYTES = 16 * 1024
+const val USBFS_BULK_URB_CEILING_BYTES = 16 * 1024
 
 /**
  * Android 8.0/8.1 queue(ByteBuffer) throws above 16 KiB, so cap the first submission there.
@@ -17,7 +17,7 @@ internal const val USBFS_BULK_URB_CEILING_BYTES = 16 * 1024
  * cached successful size reduced the first submission. Short regions are never retried.
  * Call under the pipe's state lock, including publication, queueing and the open-state checks.
  */
-internal class UsbReadQueuePolicy(private val queueCeiling: Int? = null) {
+class UsbReadQueuePolicy(private val queueCeiling: Int? = null) {
     private var successfulLimit: Int? = null
 
     fun queue(buffer: ByteBuffer, checkOpen: () -> Unit, submit: (ByteBuffer) -> Boolean): UsbReadQueueResult {

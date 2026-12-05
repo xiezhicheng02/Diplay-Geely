@@ -17,8 +17,8 @@ import java.util.Locale
  * The service is handed every hardware key, a connected keyboard's too. A key that writes text is counted
  * and never listed, and no input device name is kept.
  */
-internal object WheelKeyLog {
-    internal const val ENTRIES = 40
+object WheelKeyLog {
+    const val ENTRIES = 40
 
     private class Entry(val atMillis: Long, val text: String, var times: Int = 1, var lastMillis: Long = atMillis) {
         fun copy() = Entry(atMillis, text, times, lastMillis)
@@ -98,7 +98,7 @@ internal object WheelKeyLog {
             code in KeyEvent.KEYCODE_ZENKAKU_HANKAKU..KeyEvent.KEYCODE_KANA
 
     @Synchronized
-    internal fun reset() {
+    fun reset() {
         entries.clear()
         boundAtMillis = null
         presses = 0

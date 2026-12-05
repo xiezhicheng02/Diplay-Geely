@@ -15,8 +15,8 @@ import kotlin.system.exitProcess
 private const val FIRST_APPLICATION_UID = 10_000
 
 /** Grants iPhone USB access when Android 7.1 through 9 has no permission activity to show. */
-internal object IphoneUsbAdbGrant {
-    internal const val HEADER = "DIPLAY_USB_GRANT_V1"
+object IphoneUsbAdbGrant {
+    const val HEADER = "DIPLAY_USB_GRANT_V1"
     enum class Code { GRANTED, NO_DEVICE, ADB_UNAVAILABLE, UNSUPPORTED, DENIED, ERROR }
 
     data class Result(
@@ -53,7 +53,7 @@ internal object IphoneUsbAdbGrant {
         }
     }
 
-    internal fun command(
+    fun command(
         apk: String,
         packageName: String,
         targetUid: Int,
@@ -68,7 +68,7 @@ internal object IphoneUsbAdbGrant {
             "$packageName $targetUid $vendorId $productId"
     }
 
-    internal fun parse(output: String?): Result {
+    fun parse(output: String?): Result {
         val fields = output?.trim()?.lineSequence()?.lastOrNull()?.split('|') ?: return Result(Code.ERROR)
         if (fields.size != 4 || fields[0] != HEADER) return Result(Code.ERROR)
         val code = Code.entries.firstOrNull { it.name == fields[1] } ?: return Result(Code.ERROR)
@@ -78,7 +78,7 @@ internal object IphoneUsbAdbGrant {
         return Result(code, counts[0], counts[1])
     }
 
-    internal fun packageMatchesUid(
+    fun packageMatchesUid(
         packageName: String,
         targetUid: Int,
         packagesForUid: Array<String>?,

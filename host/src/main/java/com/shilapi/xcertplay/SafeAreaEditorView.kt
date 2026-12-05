@@ -10,7 +10,7 @@ import com.shilapi.xcertplay.airplay.AirPlaySafeArea
 import com.shilapi.xcertplay.airplay.SafeAreaRect
 
 /** Full-screen editor for the two horizontal and two vertical safe-area boundaries. */
-internal class SafeAreaEditorView(
+class SafeAreaEditorView(
     context: Context,
     palette: DiPlayPalette = DiPlayPalette.DARK,
 ) : View(context) {

@@ -17,7 +17,7 @@ import java.util.concurrent.TimeUnit
  * activity in the owner's Usage Access events or Accessibility events.
  * Overlays and panels are not activities, so they leave the answer as it is.
  */
-internal class HomeScreenMonitor(context: Context, private val onChange: (Boolean) -> Unit) {
+class HomeScreenMonitor(context: Context, private val onChange: (Boolean) -> Unit) {
     private val context = context.applicationContext
     private val main = Handler(Looper.getMainLooper())
     private var executor: ScheduledExecutorService? = null

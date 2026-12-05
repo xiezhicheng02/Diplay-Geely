@@ -19,7 +19,7 @@ import java.io.Closeable
 import java.util.Locale
 
 @SuppressLint("MissingPermission")
-internal class BluetoothAudioHandoff(
+class BluetoothAudioHandoff(
     context: Context, address: String, private val report: (String) -> Unit,
     private val onPlaying: ((Boolean) -> Unit)? = null,
 ) : Closeable {

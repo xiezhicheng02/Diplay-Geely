@@ -23,7 +23,7 @@ import androidx.annotation.RequiresApi
  * DiPlay holds, so recordings never go away on their own. Those helpers play nothing; the call does.
  */
 @RequiresApi(Build.VERSION_CODES.O)
-internal class VoipCallWatcher(context: Context, private val onChange: (Boolean) -> Unit) {
+class VoipCallWatcher(context: Context, private val onChange: (Boolean) -> Unit) {
     private val audio = context.applicationContext.getSystemService(AudioManager::class.java)
     private val handler = Handler(Looper.getMainLooper())
     private var recordingSources = emptyList<Int>()

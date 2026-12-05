@@ -12,12 +12,12 @@ import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicReference
 
 /** Reads tethered AP capabilities under shell UID; station band support is not AP support. */
-internal object HotspotJoinCapability {
+object HotspotJoinCapability {
     class Snapshot(private val fiveGhz: Boolean, private val channels: Set<Int>) {
         fun allows(channel: Int): Boolean = fiveGhz && channels.isNotEmpty() &&
             channels.all { it > 0 } && (channel == 0 || channel in channels)
     }
-    internal interface Registration {
+    interface Registration {
         fun register(callback: IInterface)
         fun unregister(callback: IInterface)
     }
@@ -33,7 +33,7 @@ internal object HotspotJoinCapability {
     } catch (_: Exception) { null }
 
     /** Android sends the current SoftApCapability immediately on registration, even with AP off. */
-    internal fun read(registration: Registration, timeoutMillis: Long = 2_000): Snapshot? {
+    fun read(registration: Registration, timeoutMillis: Long = 2_000): Snapshot? {
         require(timeoutMillis in 1..2_000)
         var callback: IInterface? = null
         var attempted = false

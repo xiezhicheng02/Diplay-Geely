@@ -7,7 +7,7 @@ package com.shilapi.xcertplay.airplay
  * stream because of that is unknown; these lines let a report tell it apart from packet loss.
  * Diagnostics only: the reported position is not changed.
  */
-internal class FeedbackPositionMonitor(
+class FeedbackPositionMonitor(
     private val sampleRate: Int,
     private val repeatNs: Long = 10_000_000_000L,
 ) {
@@ -42,7 +42,7 @@ internal class FeedbackPositionMonitor(
             "aheadMs=${ahead * 1000 / sampleRate}" + if (overrun) " overrun=true" else ""
     }
 
-    internal companion object {
+    companion object {
         /** More than a packet of slack, so a position inside the newest packet is not an over-run. */
         const val OVERRUN_SECONDS = 0.1
 

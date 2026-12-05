@@ -228,7 +228,7 @@ class LockdownPairingClient(
 }
 
 /** Successful pairing material kept in memory only. Byte-array accessors return defensive copies. */
-class PairedRecord internal constructor(
+class PairedRecord constructor(
     val pairRecord: LockdownPairRecord,
     escrowBag: ByteArray?,
 ) {

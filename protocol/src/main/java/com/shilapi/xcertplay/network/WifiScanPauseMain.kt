@@ -19,8 +19,8 @@ import kotlin.system.exitProcess
  * (CONNECTIVITY_INTERNAL on Android 7.1-10, NETWORK_SETTINGS on 11+). Prints only the protocol line.
  */
 object WifiScanPauseMain {
-    internal const val PAUSE = "pause"
-    internal const val RESTORE = "restore"
+    const val PAUSE = "pause"
+    const val RESTORE = "restore"
     private const val DEADLINE_MS = 12_000L
     private const val ROOT_UID = 0
     private const val SHELL_UID = 2000
@@ -58,7 +58,7 @@ object WifiScanPauseMain {
  * Android 13+ also reports the current setting, so one that someone else turned off is left alone
  * and every change is read back.
  */
-internal class WifiAutojoinSwitch(
+class WifiAutojoinSwitch(
     private val wifi: Any,
     listenerType: Class<*>? = runCatching { Class.forName(LISTENER) }.getOrNull(),
     private val queryTimeoutMillis: Long = 5_000,
@@ -90,7 +90,7 @@ internal class WifiAutojoinSwitch(
     }
 
     /** Android 13+: the current setting; null when this release cannot report it in time. */
-    internal fun read(): Boolean? {
+    fun read(): Boolean? {
         val method = query ?: return null
         val type = method.parameterTypes[0]
         val answer = AtomicReference<Boolean>()

@@ -12,7 +12,7 @@ import android.util.Log
  * 0.2.12), and the uncaught exception closed DiPlay every time it opened in the card. The start is retried once
  * from the application context in a task of its own; a second refusal is logged and DiPlay stays open.
  */
-internal object OwnScreenStart {
+object OwnScreenStart {
     private const val TAG = "DiPlay"
 
     fun start(activity: Activity, intent: Intent, log: (String) -> Unit = { Log.w(TAG, it) }): Boolean {

@@ -9,7 +9,7 @@ import java.io.ByteArrayOutputStream
  * icon was saved as a 1024-pixel PNG, which can be megabytes for a photo, and the iPhone stopped
  * connecting after it was replaced (#567). Send it at the size of the packaged icon instead.
  */
-internal object AirPlayIconSizing {
+object AirPlayIconSizing {
     const val MAX_PIXELS = 192
 
     /** Square PNG bytes no larger than [MAX_PIXELS]; null when [encoded] is not a square image. */

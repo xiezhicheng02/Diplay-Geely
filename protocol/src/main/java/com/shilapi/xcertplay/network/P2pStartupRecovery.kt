@@ -3,16 +3,16 @@ package com.shilapi.xcertplay.network
 import android.net.wifi.p2p.WifiP2pManager
 import java.io.IOException
 
-internal enum class P2pCreationMode {
+enum class P2pCreationMode {
     ALIGNED_5_GHZ, ALIGNED_2_GHZ, FIXED_5_GHZ, FIXED_2_GHZ, SYSTEM_DEFAULT, PREFERRED_CHANNEL,
     /** Band-only request (API 29+): the driver picks the channel inside the band. */
     BAND_5_GHZ, BAND_2_GHZ,
 }
 
-internal data class P2pCreationRequest(val mode: P2pCreationMode, val frequencyMHz: Int? = null)
+data class P2pCreationRequest(val mode: P2pCreationMode, val frequencyMHz: Int? = null)
 
 /** [replyMillis]: from createGroup to this answer, when known. */
-internal class P2pCreateRejected(val reason: Int, message: String, val replyMillis: Long? = null) : IOException(message)
+class P2pCreateRejected(val reason: Int, message: String, val replyMillis: Long? = null) : IOException(message)
 
 /**
  * Android 13 can ask the driver before Wi-Fi Direct stops another Wi-Fi role, such as the car
@@ -20,7 +20,7 @@ internal class P2pCreateRejected(val reason: Int, message: String, val replyMill
  * channel in the plan and per retry. The prompt waits for a person; a firmware's own per-channel
  * BUSY does not, and keeps walking the plan.
  */
-internal object P2pHotspotConflict {
+object P2pHotspotConflict {
     const val PROMPT_REPLY_MILLIS = 1_000L
 
     fun failure(sdk: Int, hotspotOn: Boolean?, rejection: P2pCreateRejected): WirelessStartupException? {
@@ -32,11 +32,11 @@ internal object P2pHotspotConflict {
 }
 
 /** Raised only for a recognized framework defect before createGroup has been called. */
-internal class P2pConfigBuildCompatibilityFailure(cause: NoSuchMethodError) :
+class P2pConfigBuildCompatibilityFailure(cause: NoSuchMethodError) :
     IOException("Wi-Fi P2P custom configuration unavailable on this Android 10 framework", cause)
 
 /** Only a rejection or recognized pre-create defect permits retry; timeout may still create a group. */
-internal object P2pStartupRecovery {
+object P2pStartupRecovery {
     fun rememberedFrequency(frequency: Int): P2pCreationRequest? = when {
         frequency in 2412..2462 && (frequency - 2412) % 5 == 0 ->
             P2pCreationRequest(P2pCreationMode.FIXED_2_GHZ, frequency)

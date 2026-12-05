@@ -3,7 +3,7 @@ package com.shilapi.xcertplay
 import android.content.Context
 import android.content.SharedPreferences
 
-internal object ClusterMusicSettings {
+object ClusterMusicSettings {
     private const val PREFIX = "cluster_music_"
     private fun prefs(context: Context) = context.getSharedPreferences("xcertplay_airplay", Context.MODE_PRIVATE)
     fun enabled(context: Context) = prefs(context).getBoolean(PREFIX + "enabled", false)

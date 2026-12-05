@@ -27,9 +27,9 @@ import kotlin.system.exitProcess
  * IConnectivityManager; Android 11 moved tethering to TetheringManager.
  */
 object CarHotspotStartMain {
-    internal const val HEADER = "DIPLAY_HOTSPOT_START_V1"
-    internal const val APCONFIG_HEADER = "DIPLAY_HOTSPOT_APCONFIG_V1"
-    internal const val APCONFIG_READ_HEADER = "DIPLAY_HOTSPOT_APCONFIG_READ_V1"
+    const val HEADER = "DIPLAY_HOTSPOT_START_V1"
+    const val APCONFIG_HEADER = "DIPLAY_HOTSPOT_APCONFIG_V1"
+    const val APCONFIG_READ_HEADER = "DIPLAY_HOTSPOT_APCONFIG_READ_V1"
     private const val APCONFIG_COMMAND = "apconfig"
     private const val APCONFIG_READ_COMMAND = "apconfig-read"
     private const val DEADLINE_MS = 10_000L

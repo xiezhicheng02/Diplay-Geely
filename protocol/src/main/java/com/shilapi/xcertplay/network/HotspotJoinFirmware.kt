@@ -5,7 +5,7 @@ import java.io.File
 import java.security.MessageDigest
 
 /** Wi-Fi Mainline modules and vendor images can change independently of Build.FINGERPRINT. */
-internal object HotspotJoinFirmware {
+object HotspotJoinFirmware {
     fun identity(properties: Map<String, String>, modules: Map<String, String>): String? {
         if (modules.isEmpty() || modules.values.any { it.isBlank() }) return null
         val parts = properties.toSortedMap().entries + modules.toSortedMap().entries

@@ -12,7 +12,7 @@ import com.shilapi.xcertplay.media.LiveVideoMeter
 import com.shilapi.xcertplay.media.LiveVideoReading
 
 /** The counter's colour for [shownFps]: green from 50 fps, yellow from 30, red below. */
-internal fun fpsCounterColor(shownFps: Int): Int = when {
+fun fpsCounterColor(shownFps: Int): Int = when {
     shownFps >= 50 -> 0xFF4CD964.toInt()
     shownFps >= 30 -> 0xFFFFCC00.toInt()
     else -> 0xFFFF3B30.toInt()
@@ -23,7 +23,7 @@ internal fun fpsCounterColor(shownFps: Int): Int = when {
  * second, frames received from the iPhone per second, and the average decode time, refreshed twice a
  * second. It never takes touches, so CarPlay under it keeps working.
  */
-internal class FpsCounterOverlay(
+class FpsCounterOverlay(
     context: Context,
     private val handler: Handler,
     private val counters: () -> LiveVideoCounters?,

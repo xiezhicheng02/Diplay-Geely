@@ -116,7 +116,7 @@ class VehicleSpeedLocationProvider(
         speedSamples = 0
     }
 
-    internal companion object {
+    companion object {
         const val SUMMARY_MILLIS = 60_000L
     }
 }

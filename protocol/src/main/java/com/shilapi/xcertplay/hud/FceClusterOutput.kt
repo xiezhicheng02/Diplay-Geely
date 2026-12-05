@@ -10,7 +10,7 @@ package com.shilapi.xcertplay.hud
  * property selects a glyph and the distance property is shown in metres (the cluster formats
  * kilometres itself). Verified on a vehicle with this head unit.
  */
-internal object FceClusterProperties {
+object FceClusterProperties {
     /** 2 = navigating, 1 = cruise, 0 = map closed. The stock app sends 1 then 0 at route end. */
     const val NAVI_STATUS = 0x214000a5
     /** Maneuver glyph, see [FceClusterIcons]. Reaches the cluster unchanged. */
@@ -25,7 +25,7 @@ internal object FceClusterProperties {
 }
 
 /** Cluster glyph codes (AutoNavi TBT table), right-hand-traffic variants. */
-internal object FceClusterIcons {
+object FceClusterIcons {
     const val NONE = 0
     const val DESTINATION = 3
     const val STRAIGHT = 16
@@ -44,15 +44,15 @@ internal object FceClusterIcons {
     const val ROUNDABOUT_ENTER = 53
 }
 
-internal data class FceClusterGuidance(val icon: Int, val distanceMeters: Int)
+data class FceClusterGuidance(val icon: Int, val distanceMeters: Int)
 
-internal fun interface FcePropertyWriter {
+fun interface FcePropertyWriter {
     /** Returns false when the value did not reach the vehicle HAL. */
     fun setInt(propertyId: Int, value: Int): Boolean
 }
 
 /** Sends guidance to the cluster, writing only what changed. Not thread-safe: call from one thread. */
-internal class FceClusterOutput(private val writer: FcePropertyWriter) {
+class FceClusterOutput(private val writer: FcePropertyWriter) {
     var active = false
         private set
     private var lastIcon: Int? = null
@@ -128,7 +128,7 @@ internal class FceClusterOutput(private val writer: FcePropertyWriter) {
  * navigation view is still unlocked for them. Each update carries only some parameters, so the
  * last known value of each is kept.
  */
-internal class FceNavigationState {
+class FceNavigationState {
     private var state: Int? = null
     private var source: String? = null
 
@@ -194,7 +194,7 @@ internal class FceNavigationState {
  * U-turn direction. Roundabout exits above 10 and unknown types fall back to the plain roundabout
  * or no arrow: a wrong arrow at a real turn is worse than none, and the distance stays.
  */
-internal object FceManeuverCodes {
+object FceManeuverCodes {
     /** [drivingSide] 1 is Apple's left-hand driving. */
     fun icon(appleType: Int, drivingSide: Int): Int {
         val leftHand = drivingSide == 1

@@ -27,13 +27,13 @@ data class CarPlayNightSchedule(val startMinute: Int = 18 * 60, val endMinute: I
     }
 }
 
-internal data class NightTimeSnapshot(val minuteOfDay: Int, val millisUntilNextMinute: Long)
+data class NightTimeSnapshot(val minuteOfDay: Int, val millisUntilNextMinute: Long)
 
-internal interface NightTimeSource {
+interface NightTimeSource {
     fun snapshot(): NightTimeSnapshot
 }
 
-internal object SystemNightTimeSource : NightTimeSource {
+object SystemNightTimeSource : NightTimeSource {
     override fun snapshot(): NightTimeSnapshot = Calendar.getInstance().let {
         // Appearance and the next tick must use the same instant across a minute boundary.
         NightTimeSnapshot(
@@ -44,7 +44,7 @@ internal object SystemNightTimeSource : NightTimeSource {
 }
 
 /** Main-thread controller. Only its output is sent to CarPlay; Android theme is never changed. */
-internal class CarPlayNightModeController(
+class CarPlayNightModeController(
     private val light: LightSource,
     private val scheduler: Scheduler,
     initialNight: Boolean,

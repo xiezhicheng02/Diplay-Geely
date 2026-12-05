@@ -1,7 +1,7 @@
 package com.shilapi.xcertplay.airplay
 
 /** Receive-thread timing only: no payloads, endpoint addresses, or route data. */
-internal class StreamReceiveStats(
+class StreamReceiveStats(
     private val label: String,
     private val report: (String) -> Unit,
     private val nowNs: () -> Long = System::nanoTime,

@@ -3,7 +3,7 @@ package com.shilapi.xcertplay
 import android.graphics.Color
 
 /** Semantic colors for DiPlay-owned chrome. Media canvases and cluster-specific palettes stay separate. */
-internal data class DiPlayPalette(
+data class DiPlayPalette(
     val background: Int,
     val surface: Int,
     val button: Int,

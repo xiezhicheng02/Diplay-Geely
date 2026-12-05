@@ -1,4 +1,4 @@
-﻿package com.shilapi.xcertplay
+package com.shilapi.xcertplay
 
 import android.accessibilityservice.AccessibilityService
 import android.content.ComponentName
@@ -46,7 +46,7 @@ class WheelKeyService : AccessibilityService() {
     private val joystick = WheelJoystick()
     private val siriKey = WheelSiriKey()
     /** A remapped media key is handled by the same accessibility input filter as the Siri key. */
-    internal var sendMedia: (Int) -> Boolean = { index ->
+    var sendMedia: (Int) -> Boolean = { index ->
         CarPlayBackgroundSession.snapshot()?.controller?.sendMediaButton(index) == true
     }
     private val handler = Handler(Looper.getMainLooper())
@@ -72,12 +72,12 @@ class WheelKeyService : AccessibilityService() {
         if (keys.timeOut() && eligibleRoute() != null) announce(zoomOn = false)
     }
     // This read is nonblocking: no ADB, input-device query or network lock in the periodic poll.
-    internal var navigationPlayback: () -> com.shilapi.xcertplay.media.NavigationPlaybackSnapshot = { NavigationPlayback.snapshot() }
-    internal var mapRoute: () -> Any? = { CarPlayBackgroundSession.snapshot()?.controller?.dashboardMapRoute() }
-    internal var session: () -> Any? = { CarPlayBackgroundSession.snapshot()?.controller?.activeAirPlaySessionToken() }
-    internal var knob: (AirPlayKnobState) -> Boolean = { CarPlayBackgroundSession.snapshot()?.controller?.sendKnob(it) == true }
-    internal var routeActive: () -> Boolean = { CarPlayGlance.snapshot().maneuverType != null }
-    internal var requestSiri: () -> Boolean = { CarPlayBackgroundSession.snapshot()?.controller?.requestSiri() == true }
+    var navigationPlayback: () -> com.shilapi.xcertplay.media.NavigationPlaybackSnapshot = { NavigationPlayback.snapshot() }
+    var mapRoute: () -> Any? = { CarPlayBackgroundSession.snapshot()?.controller?.dashboardMapRoute() }
+    var session: () -> Any? = { CarPlayBackgroundSession.snapshot()?.controller?.activeAirPlaySessionToken() }
+    var knob: (AirPlayKnobState) -> Boolean = { CarPlayBackgroundSession.snapshot()?.controller?.sendKnob(it) == true }
+    var routeActive: () -> Boolean = { CarPlayGlance.snapshot().maneuverType != null }
+    var requestSiri: () -> Boolean = { CarPlayBackgroundSession.snapshot()?.controller?.requestSiri() == true }
 
     // With the auto-off setting the joystick ends a while after the last press and when a route starts,
     // so the keys go back to music and volume without a thought.
@@ -483,11 +483,11 @@ class WheelKeyService : AccessibilityService() {
     }
 
     companion object {
-        internal const val TAG = "DiPlay-WheelKeys"
+        const val TAG = "DiPlay-WheelKeys"
         private const val ZOOM_NOTE_SOURCE = 6
         private const val ELIGIBILITY_POLL_MILLIS = 250L
         private const val ROUTE_CHECK_MILLIS = 1_000L
-        internal const val LEARNING_TIMEOUT_MILLIS = 10_000L
+        const val LEARNING_TIMEOUT_MILLIS = 10_000L
         private const val RESTORE_GRACE_MILLIS = 4_000L
         private const val RESTORE_RETRY_MILLIS = 10_000L
         private const val RESTORE_ATTEMPTS = 6
@@ -499,7 +499,7 @@ class WheelKeyService : AccessibilityService() {
         fun connected(): Boolean = running != null
 
         /** The window uses this to avoid duplicating an event that the bound input filter processed. */
-        internal fun observedDoubleSiri(event: KeyEvent): Boolean =
+        fun observedDoubleSiri(event: KeyEvent): Boolean =
             running != null && lastObservedDoubleSiriEvent == WheelKeyEventFingerprint.of(event)
 
         /** The next key pressed is assigned to [role]; [done] runs on the service's thread. */
@@ -554,7 +554,7 @@ class WheelKeyService : AccessibilityService() {
         }
 
         /** Failed reads and shell commands must not replace the accessibility list or claim success. */
-        internal fun applyServiceSettings(context: Context, shell: (String) -> String?,
+        fun applyServiceSettings(context: Context, shell: (String) -> String?,
             shouldContinue: () -> Boolean = { true }): Boolean = synchronized(UsbPermissionSetup.accessibilityLock) {
             applyServiceSettingsLocked(context, shell, shouldContinue)
         }
@@ -589,14 +589,14 @@ class WheelKeyService : AccessibilityService() {
                 Settings.Secure.getInt(context.contentResolver, Settings.Secure.ACCESSIBILITY_ENABLED, 0) == 1
         }
 
-        internal fun needsRestore(context: Context): Boolean = !connected() && wanted(context)
+        fun needsRestore(context: Context): Boolean = !connected() && wanted(context)
 
         /**
          * The call controls need the service too: outside the CarPlay screen the call key reaches DiPlay
          * only through it, and without it BYD's window manager opens its own phone app instead. So does the
          * watcher for other apps' calls, which runs only while something keeps DiPlay alive.
          */
-        internal fun wanted(context: Context): Boolean = WheelZoomSettings.anyEnabled(context) ||
+        fun wanted(context: Context): Boolean = WheelZoomSettings.anyEnabled(context) ||
             BydOutputSettings.carPlayCallControls(context) || NavigationWheelSettings.restoreAllowed(context) ||
             BydOutputSettings.phoneAudioRouteApps(context)
 
@@ -637,7 +637,7 @@ class WheelKeyService : AccessibilityService() {
          * "Allowed, starting…" until DiPlay was force-stopped (#606, #619). Unreachable adb, or a service
          * that the rewritten list did not bind yet, is tried again; a key the driver has not approved is not.
          */
-        internal fun restoreWithRetries(
+        fun restoreWithRetries(
             needsRestore: () -> Boolean,
             restore: () -> LocalAdb.Access,
             sleep: (Long) -> Unit,
@@ -679,7 +679,7 @@ class WheelKeyService : AccessibilityService() {
          * The allowed-services setting without and with [ours]: the first is null when [ours] is not listed,
          * the second keeps every other service in its place.
          */
-        internal fun allowedServices(current: String?, ours: String): Pair<String?, String>? {
+        fun allowedServices(current: String?, ours: String): Pair<String?, String>? {
             val value = current?.trim() ?: return null
             val component = Regex("[A-Za-z0-9_.]+/[A-Za-z0-9_.$]+")
             if (!component.matches(ours)) return null
@@ -706,7 +706,7 @@ private fun note(message: String) {
 
 // CarPlay's iAP2 call state can be active even when the head unit leaves Android's mode normal.
 // Native Bluetooth calls also use a call/communication audio mode.
-internal fun inCall(context: Context): Boolean =
+fun inCall(context: Context): Boolean =
     BydNavigationOutputs.carPlayCall() != null ||
         (context.getSystemService(Context.AUDIO_SERVICE) as? AudioManager)?.mode.let { it != null && it != AudioManager.MODE_NORMAL }
 
@@ -745,7 +745,7 @@ private data class WheelKeyEventFingerprint(
 }
 
 /** Keep the system's key stream well-formed even if settings/calls/routes change mid-press. */
-internal class WheelKeyPresses {
+class WheelKeyPresses {
     private val consumed = mutableMapOf<Any, Boolean>()
 
     fun hasConsumedPress(key: Any): Boolean = consumed[key] == true
@@ -787,7 +787,7 @@ class WheelZoomKeys {
     private var route: Any? = null
     private val presses = WheelKeyPresses()
 
-    internal fun hasConsumedPress(key: Any): Boolean = presses.hasConsumedPress(key)
+    fun hasConsumedPress(key: Any): Boolean = presses.hasConsumedPress(key)
 
     /** A new phone/stream or a lost map never inherits the old session's zoom mode. */
     fun updateEligibility(route: Any?): Boolean {

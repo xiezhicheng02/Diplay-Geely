@@ -10,7 +10,7 @@ import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicReference
 
 /** Token-bound app_process bridge. It accepts only the explicit interior-lamp operations below. */
-internal object BydAmbientLightWorkerProtocol {
+object BydAmbientLightWorkerProtocol {
     private const val MAX_LINE_BYTES = 512
     private val tokenPattern = Regex("[0-9a-f]{32}")
     data class Request(val op: String, val args: List<Int> = emptyList())

@@ -19,7 +19,7 @@ import kotlin.math.roundToLong
  * real time, and realtime music over Wi-Fi comes in bursts, so playback starts partway through one and the rest
  * lands on top (#1068).
  */
-internal class MediaClockTrim(
+class MediaClockTrim(
     private val sampleRate: Int,
     private var targetFrames: Long,
     private var integral: Double = learnedTrim,
@@ -133,7 +133,7 @@ internal class MediaClockTrim(
         return next
     }
 
-    internal companion object {
+    companion object {
         /** At most 1.5 % slower or faster: 26 cents, above the 0.76 % seen on #610. */
         const val MAX_TRIM = 0.015
         const val KP = 0.03

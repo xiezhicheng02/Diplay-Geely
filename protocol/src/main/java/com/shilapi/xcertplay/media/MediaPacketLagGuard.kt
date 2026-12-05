@@ -6,7 +6,7 @@ import java.util.concurrent.LinkedBlockingQueue
  * Detects a *sustained* compressed-media backlog using RTP timestamps, independently of
  * packet-count or codec frame size. A short Wi-Fi catch-up burst must not be discarded.
  */
-internal class MediaPacketLagGuard(private val clockRate: Int) {
+class MediaPacketLagGuard(private val clockRate: Int) {
     private var congestionSinceNs = 0L
     private var recovering = false
 
@@ -55,7 +55,7 @@ internal class MediaPacketLagGuard(private val clockRate: Int) {
         return removed
     }
 
-    internal companion object {
+    companion object {
         const val MAX_VALID_SPAN_SECONDS = 16
         const val CONGESTION_THRESHOLD_NS = 1_500_000_000L
         const val CONGESTION_GRACE_NS = 1_500_000_000L

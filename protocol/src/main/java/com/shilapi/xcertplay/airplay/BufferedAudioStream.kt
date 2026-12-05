@@ -21,7 +21,7 @@ import java.util.concurrent.atomic.AtomicBoolean
  * streams. They are kept here and handed to the [MediaSink] about [LEAD_MILLIS] ahead of playback, so
  * the media renderer (focus, ducking, channel settings) treats them like any music stream.
  */
-internal class BufferedAudioStream(
+class BufferedAudioStream(
     private val key: ByteArray,
     private val format: AudioFormat,
     private val sink: MediaSink,
@@ -30,13 +30,13 @@ internal class BufferedAudioStream(
     private val pause: (Long) -> Unit = { Thread.sleep(it) },
     private val expectedPeer: InetAddress = InetAddress.getLoopbackAddress(),
 ) : Closeable {
-    internal class Frame(val sequence: Int, val timestamp: Long, val rtp: ByteArray)
+    class Frame(val sequence: Int, val timestamp: Long, val rtp: ByteArray)
 
     private val id = AudioStreamId(format.payloadType, format.audioType)
     private val closed = AtomicBoolean(false)
     private val started = AtomicBoolean(false)
     private var cleanupStarted = false // guarded by lock; permits reentrant close without recursion
-    @Volatile internal var outputCleanupComplete = false
+    @Volatile var outputCleanupComplete = false
         private set
     private val server = ServerSocket(0)
     private val boundPort = server.localPort
@@ -337,9 +337,9 @@ internal class BufferedAudioStream(
         private const val PACED_FILL_FLOOR_MILLIS = 15_000L
         /** Ceiling on the intake past that floor, as a multiple of real time. */
         private const val FILL_RATE_MULTIPLE = 4L
-        internal const val LEAD_MILLIS = 1_000L
+        const val LEAD_MILLIS = 1_000L
         /** About when the first fed sample is heard: the media renderer's start level and the decoder. */
-        internal const val START_LATENCY_MILLIS = 400L
+        const val START_LATENCY_MILLIS = 400L
         private const val FEED_POLL_MILLIS = 20L
         private const val STATS_WINDOW_NS = 10_000_000_000L
         private const val SAMPLES_PER_FRAME = 1024L
@@ -355,7 +355,7 @@ internal class BufferedAudioStream(
          * One buffered frame: RTP header, ChaCha20-Poly1305 ciphertext and tag sealed with [key] (the
          * header's timestamp and SSRC as associated data), then an 8-byte nonce. Null when it does not open.
          */
-        internal fun open(key: ByteArray, body: ByteArray): Frame? {
+        fun open(key: ByteArray, body: ByteArray): Frame? {
             if (body.size < RTP_HEADER + TAG_BYTES + NONCE_BYTES) return null
             // This wire format has exactly a 12-byte RTP v2 header; extensions, padding and CSRCs
             // cannot be interpreted as ciphertext or passed to the AAC renderer.
@@ -373,18 +373,18 @@ internal class BufferedAudioStream(
          * The anchor plist: RTP sample [rtp] plays at [ntp] (NTP64 on the session's timing clock). The
          * iPhone reads networkTimeSecs on the 1970 epoch and networkTimeFrac as a 64-bit fraction.
          */
-        internal fun anchorPlist(rtp: Long, ntp: BigInteger, rate: Int): Map<String, Any?> = linkedMapOf(
+        fun anchorPlist(rtp: Long, ntp: BigInteger, rate: Int): Map<String, Any?> = linkedMapOf(
             "rtpTime" to (rtp and U32),
             "networkTimeSecs" to ntp.shiftRight(32).toLong() - NTP_UNIX_OFFSET,
             "networkTimeFrac" to ntp.and(BigInteger.valueOf(U32)).shiftLeft(32),
             "rate" to rate,
         )
 
-        internal fun millisToNtp(millis: Long): BigInteger =
+        fun millisToNtp(millis: Long): BigInteger =
             BigInteger.valueOf(millis).shiftLeft(32).divide(BigInteger.valueOf(1000))
 
         /** Whether RTP timestamp [a] comes before [b], across the 32-bit wrap. */
-        internal fun before(a: Long, b: Long): Boolean = ((a - b) and U32) >= 0x8000_0000L
+        fun before(a: Long, b: Long): Boolean = ((a - b) and U32) >= 0x8000_0000L
 
         private fun u32(bytes: ByteArray, offset: Int): Long =
             ((bytes[offset].toLong() and 0xff) shl 24) or ((bytes[offset + 1].toLong() and 0xff) shl 16) or

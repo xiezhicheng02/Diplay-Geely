@@ -12,7 +12,7 @@ import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicLong
 
 /** Async API for UI/music callers. All ADB startup, reads, writes and restore waits run on its executor. */
-internal class BydAmbientLightClient(context: Context) : AutoCloseable {
+class BydAmbientLightClient(context: Context) : AutoCloseable {
     data class State(val frontColor: Int, val backColor: Int, val frontBrightness: Int, val backBrightness: Int, val area: Int)
     enum class Phase { IDLE, STARTING, ACTIVE, RESTORING, FAILED, CLOSED }
     data class Status(val phase: Phase, val generation: Long, val lastError: String? = null)

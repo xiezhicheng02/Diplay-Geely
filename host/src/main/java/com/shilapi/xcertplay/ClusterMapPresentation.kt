@@ -1,4 +1,4 @@
-﻿package com.shilapi.xcertplay
+package com.shilapi.xcertplay
 
 import android.app.Presentation
 import android.content.Context
@@ -38,7 +38,7 @@ import com.shilapi.xcertplay.hud.ClusterTurnGuidance
  * com.byd.containerservice (DiLink 5) or com.xdja.containerservice (DiLink 4). The
  * cluster only shows this display while its projection mode is on, which DiPlay cannot switch.
  */
-internal class ClusterMapPresentation(
+class ClusterMapPresentation(
     context: Context,
     display: Display,
     private val theme: DiLink51ClusterLayout.Theme = DiLink51ClusterLayout.theme(context),

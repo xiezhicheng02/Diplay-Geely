@@ -5,7 +5,7 @@ package com.shilapi.xcertplay.transport
  * iPhone that never tried (no frames, or no TCP connection attempt) from one whose packets arrive but do not reach
  * DiPlay's listener (#889, #890). Only headers are read, never payloads. Free of Android types for JVM tests.
  */
-internal class NcmTrafficCounter(private val nanoTime: () -> Long = System::nanoTime) {
+class NcmTrafficCounter(private val nanoTime: () -> Long = System::nanoTime) {
     private var fromIphone = 0L
     private var ipv6 = 0L
     private var ipv4 = 0L

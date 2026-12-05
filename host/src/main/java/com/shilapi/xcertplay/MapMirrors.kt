@@ -10,7 +10,7 @@ import java.util.concurrent.CopyOnWriteArraySet
  * such as the centre card ([CARD]) and maps embedded by launchers ("launcher:<n>"). The CarPlay screen hands them to its media sink, now and after
  * every reconnect. Main thread.
  */
-internal object MapMirrors {
+object MapMirrors {
     const val CARD = "card"
 
     /** The physical dashboard stream's shape (1920x720, sent scaled to 1600x600 by default). */

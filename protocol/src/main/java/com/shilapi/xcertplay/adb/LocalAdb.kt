@@ -145,7 +145,7 @@ class LocalAdb(
     }
 
     /** One request at a time, with strict stream ownership, byte/packet limits and a total deadline. */
-    class InteractiveShell internal constructor(
+    class InteractiveShell constructor(
         private val local: Int,
         private val remote: Int,
         private val sendPacket: (AdbPacket) -> Unit,
@@ -274,7 +274,7 @@ class LocalAdb(
         nextStreamId = 1
     }
 
-    internal companion object {
+    companion object {
         const val DEFAULT_PORT = 5555
         /** Ports a head unit's adbd may listen on: standard network adb (5555) and this car's 5037. */
         val CANDIDATE_PORTS = intArrayOf(5555, 5037)
@@ -288,7 +288,7 @@ class LocalAdb(
 }
 
 /** ADB payload boundaries need not coincide with UTF-8 characters or response lines. */
-internal class InteractiveResponseBuffer {
+class InteractiveResponseBuffer {
     private val bytes = java.io.ByteArrayOutputStream()
     var complete = false
         private set

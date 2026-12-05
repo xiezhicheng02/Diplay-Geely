@@ -3,7 +3,7 @@ package com.shilapi.xcertplay.hud
 import java.io.ByteArrayOutputStream
 
 /** Wire shape emitted by BYD HUD's DirectTbtPayload; field order matters to the HUD firmware. */
-internal object BydHudPayload {
+object BydHudPayload {
     private const val MIN_DISTANCE_METERS = 11 // the glass garbles 0..10 m readouts
     private const val MAX_TEXT_BYTES = 200
 

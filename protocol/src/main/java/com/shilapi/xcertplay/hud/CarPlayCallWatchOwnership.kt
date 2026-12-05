@@ -5,7 +5,7 @@ import java.io.RandomAccessFile
 import java.util.UUID
 
 /** Shared by shell commands/watchers so an old process cannot reset a newer call. */
-internal class CarPlayCallWatchOwnership(private val directory: File = File("/data/local/tmp")) {
+class CarPlayCallWatchOwnership(private val directory: File = File("/data/local/tmp")) {
     private val owner = File(directory, "diplay-carplay-call-owner")
     private val lock = File(directory, "diplay-carplay-call-lock")
 

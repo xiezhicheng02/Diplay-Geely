@@ -18,7 +18,7 @@ import com.shilapi.xcertplay.orchestration.CarPlayController
  * the hang-up and multifunction keys end or decline the call. The call key comes as a key event, to the
  * wheel key service or to the CarPlay screen; the hang-up keys only as BYD's hang-up broadcast.
  */
-internal object CarPlayCallKeys {
+object CarPlayCallKeys {
     private const val TAG = "DiPlay-CallKeys"
     // BYD's window manager opens its phone app on the call key's release; CarPlay comes back after it.
     private const val RETURN_DELAY_MILLIS = 700L

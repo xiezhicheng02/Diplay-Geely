@@ -50,7 +50,7 @@ interface MediaSink {
  * past it can still hand over one item; the successor's configuration and keyframe follow it. The iPhone
  * connects after SETUP returns the port, which is after the stream is registered as current.
  */
-internal fun currentScreenListener(type: Int, sink: MediaSink, isCurrent: () -> Boolean) = object : ScreenStream.Listener {
+fun currentScreenListener(type: Int, sink: MediaSink, isCurrent: () -> Boolean) = object : ScreenStream.Listener {
     override fun onCodec(codec: VideoCodec) { if (isCurrent()) sink.onVideoCodec(type, codec) }
     override fun onConfig(codecData: ByteArray) { if (isCurrent()) sink.onVideoConfig(type, codecData) }
     override fun onFrame(naluBytes: ByteArray) { if (isCurrent()) sink.onVideoFrame(type, naluBytes) }
@@ -64,7 +64,7 @@ class CarPlayMediaEngine(
     private val microphoneEnabled: Boolean = false,
     private val audioCaptureDirectory: File? = null,
 ) : AirPlayMediaHandler {
-    internal data class StreamKey(
+    data class StreamKey(
         val session: AirPlaySession,
         val type: Int,
         val audioType: String = "",
@@ -680,7 +680,7 @@ class CarPlayMediaEngine(
     private fun isScreenStreamType(type: Int): Boolean =
         type == STREAM_TYPE_MAIN_SCREEN || type == STREAM_TYPE_ALT_SCREEN
 
-    internal companion object {
+    companion object {
         /**
          * Calls and Siri always record. App audio ("default", e.g. a WhatsApp voice note) also carries
          * guidance prompts, so it records only when the iPhone asks for input: an explicit `input` flag,
@@ -712,7 +712,7 @@ class CarPlayMediaEngine(
     }
 }
 
-internal fun unsignedPlistDecimal(value: Any?): String? = when (value) {
+fun unsignedPlistDecimal(value: Any?): String? = when (value) {
     is Long -> java.lang.Long.toUnsignedString(value)
     is Int -> Integer.toUnsignedString(value)
     is Short -> (value.toInt() and 0xffff).toString()
@@ -721,7 +721,7 @@ internal fun unsignedPlistDecimal(value: Any?): String? = when (value) {
     else -> (value as? Number)?.toLong()?.let(java.lang.Long::toUnsignedString)
 }
 
-internal fun unsignedPlistInteger(value: Any?): Any = when (value) {
+fun unsignedPlistInteger(value: Any?): Any = when (value) {
     is Long -> if (value < 0) BigInteger(java.lang.Long.toUnsignedString(value)) else value
     is Int -> if (value < 0) BigInteger(Integer.toUnsignedString(value)) else value
     else -> value ?: 0L

@@ -50,7 +50,7 @@ object Byd13CatalogProbeMain {
     )
 }
 
-internal data class BydFirmwareCatalog(
+data class BydFirmwareCatalog(
     val symbols: Map<String, Int>,
     val devices: Map<String, Int>,
 ) {

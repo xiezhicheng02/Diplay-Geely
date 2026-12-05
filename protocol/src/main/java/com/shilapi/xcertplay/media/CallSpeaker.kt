@@ -9,7 +9,7 @@ import android.os.Build
  * that mode on its earpiece and records it with the handset microphone, so a CarPlay call was heard only close
  * to the screen (#701). Android 12+ chooses the communication device; older versions use the speakerphone flag.
  */
-internal class CallSpeaker private constructor(private val undo: () -> Unit) {
+class CallSpeaker private constructor(private val undo: () -> Unit) {
     fun restore() {
         runCatching(undo)
     }

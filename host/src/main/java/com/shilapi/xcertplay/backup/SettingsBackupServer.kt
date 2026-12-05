@@ -298,7 +298,7 @@ class SettingsBackupServer(
                 .toList()
         }.getOrDefault(emptyList())
 
-        internal fun rank(name: String, preferredPrefix: String?): Int = when {
+        fun rank(name: String, preferredPrefix: String?): Int = when {
             preferredPrefix != null && name.startsWith(preferredPrefix) -> 0
             name.startsWith("ap") || name.startsWith("swlan") -> 1
             name.startsWith("p2p") -> 2

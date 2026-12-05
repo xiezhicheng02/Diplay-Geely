@@ -17,7 +17,7 @@ import java.lang.reflect.Method
  * (non-SDK restrictions, or class access checks), so the method is looked up on the interface first,
  * then on the proxy with forced access, and finally, on Android 9 and 10, with a hidden API exemption.
  */
-internal object PlatformTetheringStart {
+object PlatformTetheringStart {
     class Candidate(val types: Array<Class<*>>, val arguments: (receiver: Any?, packageName: String) -> Array<Any?>)
 
     private val candidates = listOf(
@@ -68,7 +68,7 @@ internal object PlatformTetheringStart {
      * Calls the first reachable startTethering. Returns false when none could be called; a call that
      * reached the system and threw ([InvocationTargetException]) is reported and rethrown.
      */
-    internal fun invoke(
+    fun invoke(
         service: Any,
         owners: List<Class<*>>,
         candidates: List<Candidate>,
@@ -134,7 +134,7 @@ internal object PlatformTetheringStart {
      * first prefix also covers IConnectivityManager.Stub and its Proxy. An exemption lasts for the
      * process's life and DiPlay's process also runs CarPlay, so nothing else may be exempted.
      */
-    internal val HIDDEN_API_EXEMPTIONS = arrayOf(
+    val HIDDEN_API_EXEMPTIONS = arrayOf(
         "Landroid/net/IConnectivityManager",
         "Landroid/net/ConnectivityManager;->mService",
         "Landroid/os/ServiceManager;",
@@ -153,7 +153,7 @@ internal object PlatformTetheringStart {
         true
     }.getOrDefault(false)
 
-    internal fun describe(error: Throwable): String {
+    fun describe(error: Throwable): String {
         val cause = (error as? InvocationTargetException)?.targetException ?: error.cause
         return error.javaClass.simpleName + (error.message?.let { ": ${it.take(160)}" } ?: "") +
             (cause?.takeIf { it !== error }?.let { " <- ${it.javaClass.simpleName}" } ?: "")

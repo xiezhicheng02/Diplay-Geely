@@ -12,7 +12,7 @@ import java.util.concurrent.TimeUnit
  * Publishes CarPlay arrows and distance to the BYD instrument cluster through the stock
  * AMap adapter (see [BydAmapAdapter]), independently of the SOME/IP windshield HUD path.
  */
-internal object BydClusterBridge {
+object BydClusterBridge {
     private const val TAG = "DiPlay-BYD-Cluster"
     private const val AMAP_ACTION = "AUTONAVI_STANDARD_BROADCAST_SEND"
     private const val KEY_GUIDANCE = 10001

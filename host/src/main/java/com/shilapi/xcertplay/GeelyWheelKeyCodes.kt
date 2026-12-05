@@ -5,7 +5,7 @@ package com.shilapi.xcertplay
  *
  * No Android types, so the double-fire rule is unit-tested without a device or Robolectric.
  */
-internal object GeelyWheelKeyCodes {
+object GeelyWheelKeyCodes {
     // KeyCode.KEYCODE_R_MEDIA_* in the head unit's com.geely.lib.oneosapi.input.
     const val KEY_PLAY_PAUSE = 200085
     const val KEY_NEXT = 200087

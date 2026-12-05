@@ -1,6 +1,6 @@
 package com.shilapi.xcertplay.hud
 
-internal data class BydHudGuidance(
+data class BydHudGuidance(
     val distanceMeters: Int,
     /** Native HUD arrow (field 28). */
     val maneuver: Int,
@@ -12,7 +12,7 @@ internal data class BydHudGuidance(
     val remainingMeters: Long? = null,
 )
 
-internal data class BydAppleManeuver(
+data class BydAppleManeuver(
     val distanceMeters: Int,
     val type: Int,
     val drivingSide: Int,
@@ -22,14 +22,14 @@ internal data class BydAppleManeuver(
     val arrivalEpochSeconds: Long? = null,
 )
 
-internal enum class BydHudRouteChange {
+enum class BydHudRouteChange {
     NONE,
     GUIDANCE,
     CLEAR,
 }
 
 /** Decodes the iAP2 route-guidance subset needed by the BYD windshield HUD and cluster. */
-internal class BydHudRouteState(
+class BydHudRouteState(
     private val nanoTime: () -> Long = System::nanoTime,
     private val staleRouteNs: Long = STALE_ROUTE_NS,
     private val emptyListHideNs: Long = EMPTY_LIST_HIDE_NS,

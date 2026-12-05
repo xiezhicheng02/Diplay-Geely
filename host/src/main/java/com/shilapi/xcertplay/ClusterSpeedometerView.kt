@@ -17,7 +17,7 @@ import com.shilapi.xcertplay.airplay.ClusterSpeedometerOverlay
  * overlay remains available on clusters where full-screen projection hides the
  * OEM numerical speed readout.
  */
-internal class ClusterSpeedometerView(
+class ClusterSpeedometerView(
     context: Context,
     private val observeSpeed: ((Int?) -> Unit) -> (() -> Unit) = { changed ->
         com.shilapi.xcertplay.hud.BydClusterSpeedReader.observe(context, changed)

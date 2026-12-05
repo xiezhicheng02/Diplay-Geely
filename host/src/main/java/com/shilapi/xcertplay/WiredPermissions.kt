@@ -10,7 +10,7 @@ import android.os.Build
  * never answered until [Manifest.permission.ACCESS_LOCAL_NETWORK] was granted, so link-local IPv6
  * cannot be relied on to stay exempt (see [WirelessPermissions]).
  */
-internal object WiredPermissions {
+object WiredPermissions {
     fun required(sdkInt: Int): List<String> =
         if (sdkInt >= Build.VERSION_CODES.CINNAMON_BUN) listOf(Manifest.permission.ACCESS_LOCAL_NETWORK) else emptyList()
 }

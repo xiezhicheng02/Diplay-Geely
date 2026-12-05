@@ -171,7 +171,7 @@ class Ch341UsbHost(
 }
 
 /** Claimed CH341 USB resources. All transfer methods are blocking and must run off the main thread. */
-class Ch341UsbSession internal constructor(
+class Ch341UsbSession constructor(
     private val connection: UsbDeviceConnection,
     private val usbInterface: UsbInterface,
     val inputEndpoint: UsbEndpoint,
@@ -180,7 +180,7 @@ class Ch341UsbSession internal constructor(
     private var closed = false
 
     @Synchronized
-    internal fun bulkWrite(data: ByteArray, timeoutMillis: Int) {
+    fun bulkWrite(data: ByteArray, timeoutMillis: Int) {
         val transferred = transfer(outputEndpoint, data, timeoutMillis, "write")
         if (transferred != data.size) {
             Log.w(TAG, "bulk write sent $transferred of ${data.size} bytes: ${data.toHexPreview()}")
@@ -200,7 +200,7 @@ class Ch341UsbSession internal constructor(
      * [allowEmpty] accepts a packet the controller chooses not to answer at all.
      */
     @Synchronized
-    internal fun bulkReadAtMost(
+    fun bulkReadAtMost(
         maxLength: Int,
         firstPacketMillis: Int,
         quietMillis: Int,

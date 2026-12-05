@@ -4,15 +4,15 @@ import java.net.URI
 import org.json.JSONArray
 
 /** The published release that a newer build can be downloaded from. */
-internal data class UpdateRelease(
+data class UpdateRelease(
     val tagName: String,
     val apkName: String,
     val apkUrl: String,
     val checksumsUrl: String,
 )
 
-internal object UpdateCatalog {
-    internal const val CHECKSUMS_FILE = "SHA256SUMS.txt"
+object UpdateCatalog {
+    const val CHECKSUMS_FILE = "SHA256SUMS.txt"
     // The update installs over the DiPlay app, so only the app APK is offered.
     // The vehicle bridge is a separate package and its asset must never be downloaded here.
     private const val APP_APK_PREFIX = "Diplay"
@@ -27,7 +27,7 @@ internal object UpdateCatalog {
     }
 
     /** Returns the first published release that carries an APK and its checksums, or null. */
-    internal fun parse(json: String): UpdateRelease? {
+    fun parse(json: String): UpdateRelease? {
         val releases = JSONArray(json)
         for (index in 0 until releases.length()) {
             val release = releases.optJSONObject(index) ?: continue

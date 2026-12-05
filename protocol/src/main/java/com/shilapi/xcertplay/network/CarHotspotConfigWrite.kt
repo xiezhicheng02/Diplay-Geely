@@ -67,7 +67,7 @@ object CarHotspotConfigWrite {
     }
 
     /** Android 7.1 stores raw (unquoted) SSID and passphrase, like the framework's own default AP configuration. */
-    internal fun writeApp(
+    fun writeApp(
         credentials: HotspotCredentials,
         newConfig: () -> WifiConfiguration,
         write: (WifiConfiguration) -> Boolean?,
@@ -134,13 +134,13 @@ object CarHotspotConfigWrite {
     }
 
     /** True when the saved configuration is not open, so an open write would strip its password. */
-    internal fun isSecured(config: WifiConfiguration?): Boolean {
+    fun isSecured(config: WifiConfiguration?): Boolean {
         if (config == null) return false
         if (config.allowedKeyManagement.get(WifiConfiguration.KeyMgmt.NONE)) return false
         return !config.preSharedKey.isNullOrEmpty() || config.allowedKeyManagement.cardinality() != 0
     }
 
-    internal fun applyTo(config: WifiConfiguration, credentials: HotspotCredentials) {
+    fun applyTo(config: WifiConfiguration, credentials: HotspotCredentials) {
         config.SSID = credentials.ssid
         if (credentials.security == ManualHotspotSecurity.WPA2) {
             config.allowedKeyManagement.set(WifiConfiguration.KeyMgmt.WPA2_PSK)
@@ -153,7 +153,7 @@ object CarHotspotConfigWrite {
         }
     }
 
-    internal fun matches(saved: WifiConfiguration?, credentials: HotspotCredentials): Boolean {
+    fun matches(saved: WifiConfiguration?, credentials: HotspotCredentials): Boolean {
         if (saved == null) return false
         val sameKey = when (credentials.security) {
             ManualHotspotSecurity.WPA2 -> saved.allowedKeyManagement.get(WifiConfiguration.KeyMgmt.WPA2_PSK) &&
@@ -196,7 +196,7 @@ object CarHotspotConfigWrite {
         return outcome.get() ?: WriteOutcome(Result.FAILED).also { log("car hotspot config: ADB write did not finish") }
     }
 
-    internal fun writeAdb(
+    fun writeAdb(
         shell: (String, Int, ByteArray?) -> String?,
         apk: String,
         credentials: HotspotCredentials,

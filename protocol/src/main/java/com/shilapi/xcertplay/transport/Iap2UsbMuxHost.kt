@@ -79,7 +79,7 @@ class Iap2UsbMuxHost private constructor(
         }
     }
 
-    internal fun sendTcp(
+    fun sendTcp(
         sourcePort: Int,
         destinationPort: Int,
         sequence: Int,
@@ -100,7 +100,7 @@ class Iap2UsbMuxHost private constructor(
         sendFrame(PROTOCOL_TCP, tcp)
     }
 
-    internal fun removeConnection(connection: Iap2UsbMuxTcpConnection) {
+    fun removeConnection(connection: Iap2UsbMuxTcpConnection) {
         synchronized(stateLock) {
             if (connections[connection.sourcePort] === connection) {
                 connections.remove(connection.sourcePort)
@@ -332,9 +332,9 @@ class Iap2UsbMuxHost private constructor(
 }
 
 /** A blocking TCP byte stream carried by [Iap2UsbMuxHost]. */
-class Iap2UsbMuxTcpConnection internal constructor(
+class Iap2UsbMuxTcpConnection constructor(
     private val host: Iap2UsbMuxHost,
-    internal val sourcePort: Int,
+    val sourcePort: Int,
     private val destinationPort: Int,
 ) : BlockingDuplexByteStream {
     private val stateLock = Object()
@@ -432,11 +432,11 @@ class Iap2UsbMuxTcpConnection internal constructor(
         host.removeConnection(this)
     }
 
-    internal fun beginConnect() {
+    fun beginConnect() {
         sendControl(TCP_SYN)
     }
 
-    internal fun awaitConnected(timeoutMillis: Long): Boolean {
+    fun awaitConnected(timeoutMillis: Long): Boolean {
         val deadline = System.nanoTime() + timeoutMillis * NANOS_PER_MILLISECOND
         synchronized(stateLock) {
             while (!connected && !closed) {
@@ -454,7 +454,7 @@ class Iap2UsbMuxTcpConnection internal constructor(
         }
     }
 
-    internal fun abort() {
+    fun abort() {
         val shouldSendReset = synchronized(stateLock) {
             if (closed) return
             closed = true
@@ -471,14 +471,14 @@ class Iap2UsbMuxTcpConnection internal constructor(
         host.removeConnection(this)
     }
 
-    internal fun closeFromHost(error: IphoneUsbException? = null) = synchronized(stateLock) {
+    fun closeFromHost(error: IphoneUsbException? = null) = synchronized(stateLock) {
         if (closed) return@synchronized
         failure = error ?: failure
         closed = true
         stateLock.notifyAll()
     }
 
-    internal fun onPacket(flags: Int, sequence: Int, payload: ByteArray) {
+    fun onPacket(flags: Int, sequence: Int, payload: ByteArray) {
         if ((flags and TCP_RST) != 0) {
             synchronized(stateLock) {
                 failure = IphoneUsbException.DeviceUnavailable("USBMUX TCP connection was reset by the peer")

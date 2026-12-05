@@ -1116,7 +1116,7 @@ object AirPlayPersistence {
             .putBoolean("cluster_speedometer_album_color", enabled).apply()
     }
 
-    internal fun observeClusterSpeedometer(context: Context, changed: () -> Unit): () -> Unit {
+    fun observeClusterSpeedometer(context: Context, changed: () -> Unit): () -> Unit {
         val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         val listener =
             android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
@@ -1189,7 +1189,7 @@ object AirPlayPersistence {
     }
 
     /** Observe consent changes for already attached launcher maps; call the returned function to unregister. */
-    internal fun observeLauncherMapSharing(
+    fun observeLauncherMapSharing(
         context: Context,
         changed: (Boolean) -> Unit
     ): () -> Unit {

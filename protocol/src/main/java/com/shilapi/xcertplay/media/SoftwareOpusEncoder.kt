@@ -7,7 +7,7 @@ import org.concentus.OpusSignal
  * Opus encoder in pure Java (Concentus, a port of the Opus reference library) for head units whose
  * Android has no MediaCodec Opus encoder. Kept free of Android types so it stays testable on the JVM.
  */
-internal class SoftwareOpusEncoder(
+class SoftwareOpusEncoder(
     bitrate: Int,
     complexity: Int = DEFAULT_COMPLEXITY,
     private val onError: (String, Throwable) -> Unit = { _, _ -> },
@@ -58,7 +58,7 @@ internal class SoftwareOpusEncoder(
         encoder = null
     }
 
-    internal companion object {
+    companion object {
         const val SAMPLE_RATE = 48_000
         const val CHANNELS = 1
         const val FRAME_SAMPLES = 960

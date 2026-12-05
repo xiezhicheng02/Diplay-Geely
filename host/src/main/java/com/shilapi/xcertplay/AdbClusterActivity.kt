@@ -23,7 +23,7 @@ class AdbClusterActivity : Activity() {
     private var videoTexture: ClusterVideoTexture? = null
     private var turnCard: ClusterTurnCardView? = null
     private var safeAreaPreview: SafeAreaEditorView? = null
-    internal var routeStatus = ""
+    var routeStatus = ""
         private set
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -90,13 +90,13 @@ class AdbClusterActivity : Activity() {
         updateStream()
     }
 
-    internal fun updateStream() {
+    fun updateStream() {
         waiting?.visibility = if (ClusterActivityOutput.streamActive) View.GONE else View.VISIBLE
         waiting?.text = ""
         updateTurnCard()
     }
 
-    internal fun updateTurnCard() {
+    fun updateTurnCard() {
         turnCard?.setLayout(ClusterActivityOutput.cardX, ClusterActivityOutput.cardY, ClusterActivityOutput.cardSize)
         turnCard?.setOpacity(ClusterActivityOutput.cardOpacity)
         turnCard?.setNightMode(ClusterActivityOutput.cardNight)
@@ -104,7 +104,7 @@ class AdbClusterActivity : Activity() {
         updateSafeAreaPreview()
     }
 
-    internal fun updateSafeAreaPreview() {
+    fun updateSafeAreaPreview() {
         val rect = ClusterActivityOutput.previewRect
         safeAreaPreview?.apply {
             visibility = if (rect == null) View.GONE else View.VISIBLE
@@ -123,7 +123,7 @@ class AdbClusterActivity : Activity() {
         updateStream()
     }
 
-    internal fun route() { ClusterActivityOutput.retry() }
+    fun route() { ClusterActivityOutput.retry() }
 
     // Losing focus must not detach stream 111. The texture owns the rendering lifetime.
     override fun onDestroy() {
@@ -142,7 +142,7 @@ class AdbClusterActivity : Activity() {
 }
 
 /** Main-thread handoff, with identity checks so a stale activity cannot clear a newer surface. */
-internal object ClusterActivityOutput {
+object ClusterActivityOutput {
     var activity = WeakReference<AdbClusterActivity>(null)
     var launchPending = false
     private val main = Handler(Looper.getMainLooper())
@@ -292,7 +292,7 @@ internal object ClusterActivityOutput {
     }
 
     /** Actual display confirmation overrides an inconclusive shell reply. Main thread only. */
-    internal fun completeLaunch(token: String, current: Boolean, accepted: Boolean, release: () -> Unit) {
+    fun completeLaunch(token: String, current: Boolean, accepted: Boolean, release: () -> Unit) {
         if (!current) { release(); return }
         launchPending = false
         if (!hasConfirmedRoute()) {

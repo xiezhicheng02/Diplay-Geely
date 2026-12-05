@@ -7,7 +7,7 @@ import java.nio.channels.FileLock
 import java.nio.channels.OverlappingFileLockException
 
 /** A zero-data OS lock, held through the worker's final restoration. Process death releases it. */
-internal class AmbientWorkerOwnerLock private constructor(
+class AmbientWorkerOwnerLock private constructor(
     private val file: RandomAccessFile,
     private val lock: FileLock,
 ) : AutoCloseable {

@@ -1,4 +1,4 @@
-﻿package com.shilapi.xcertplay.update
+package com.shilapi.xcertplay.update
 
 import java.io.ByteArrayOutputStream
 import java.io.File
@@ -8,19 +8,19 @@ import java.net.HttpURLConnection
 import java.net.URL
 import java.net.URLConnection
 
-internal object UpdateClient {
-    internal const val RELEASES_URL =
+object UpdateClient {
+    const val RELEASES_URL =
         // carlito | Update the installed Geely fork, preserving its signing identity and features.
         // This fork polls its own releases; a foreign fork's APKs would fail to install anyway.
         "https://api.github.com/repos/tianwenbro/DiPlay-GeeLy/releases?per_page=3"
     private const val CONNECT_TIMEOUT_MILLIS = 10_000
     private const val READ_TIMEOUT_MILLIS = 30_000
     // Far above the release APKs (under 20 MB at v0.2.21). It stops a body that never ends.
-    internal const val MAXIMUM_DOWNLOAD_BYTES = 64L * 1024 * 1024
+    const val MAXIMUM_DOWNLOAD_BYTES = 64L * 1024 * 1024
     private const val MAXIMUM_TEXT_BYTES = 4 * 1024 * 1024
     private const val BUFFER_BYTES = 64 * 1024
 
-    internal fun fetchText(
+    fun fetchText(
         url: String,
         accept: String?,
         userAgent: String,
@@ -45,7 +45,7 @@ internal object UpdateClient {
         }
     }
 
-    internal fun download(url: String, destination: File, onProgress: (Long, Long?) -> Unit) {
+    fun download(url: String, destination: File, onProgress: (Long, Long?) -> Unit) {
         destination.parentFile?.mkdirs()
         val connection = URL(url).openConnection() as HttpURLConnection
         try {

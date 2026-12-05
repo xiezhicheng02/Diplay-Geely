@@ -5,7 +5,7 @@ import java.net.Inet4Address
 import java.net.Inet6Address
 import java.net.InetAddress
 
-internal data class EcarxIpv4Route(
+data class EcarxIpv4Route(
     val destination: Inet4Address,
     val prefix: Int,
     val interfaceName: String,
@@ -14,7 +14,7 @@ internal data class EcarxIpv4Route(
     val table: String,
 )
 
-internal object EcarxClientRoute {
+object EcarxClientRoute {
     // carlito | Reuse the address policy for current SDK clients and their owned local source.
     fun usableIpv4(address: InetAddress): Boolean =
         address is Inet4Address && HotspotAddressPolicy.select(listOf(address)) != null

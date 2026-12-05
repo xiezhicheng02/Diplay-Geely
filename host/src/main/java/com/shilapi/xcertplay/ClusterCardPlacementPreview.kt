@@ -11,7 +11,7 @@ import com.shilapi.xcertplay.host.R
 import kotlin.math.min
 
 /** A proportional placement sketch: one diagram per card so each position reads alone. */
-internal class ClusterCardPlacementPreview(context: Context, private val mode: Mode = Mode.FULL) : View(context) {
+class ClusterCardPlacementPreview(context: Context, private val mode: Mode = Mode.FULL) : View(context) {
     enum class Mode { FULL, SMALL }
     private val stroke = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         color = Color.rgb(160, 171, 193)

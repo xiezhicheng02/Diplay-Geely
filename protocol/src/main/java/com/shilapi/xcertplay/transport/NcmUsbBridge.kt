@@ -20,7 +20,7 @@ import java.util.concurrent.atomic.AtomicBoolean
  * bridge claims only the NCM control/data interfaces and owns the connection thereafter. All
  * calls may block and must run away from the Android main thread.
  */
-class NcmUsbBridge internal constructor(
+class NcmUsbBridge constructor(
     private val connection: UsbDeviceConnection,
     private val outEndpoint: UsbEndpoint,
     private val inEndpoint: UsbEndpoint,
@@ -415,11 +415,11 @@ class NcmUsbBridge internal constructor(
         private const val MAX_RESYNCS_PER_WINDOW = 16
         private const val RESYNC_WINDOW_NANOS = 10_000_000_000L
         private const val LOGGED_RESYNCS = 5
-        internal const val USB_SETUP_ATTEMPTS = 5
+        const val USB_SETUP_ATTEMPTS = 5
         private const val USB_SETUP_RETRY_MILLIS = 100L
         private const val STATUS_POLL_TIMEOUT_MILLIS = 20
         private const val STATUS_POLL_INTERVAL_MILLIS = 500L
-        internal const val NOT_READY_WRITE_TIMEOUT_MILLIS = 20
+        const val NOT_READY_WRITE_TIMEOUT_MILLIS = 20
         private const val MAX_QUEUED_FRAMES = 256
         private const val MAX_QUEUED_BYTES = 1 shl 20
         private const val NANOS_PER_MILLISECOND = 1_000_000L
@@ -428,7 +428,7 @@ class NcmUsbBridge internal constructor(
          * Retries a USB setup call that a vendor kernel can lose to its own cdc_ncm driver, which may
          * rebind between Android's forced detach and the claim (#518). Returns the successful attempt.
          */
-        internal fun retryUsbSetup(
+        fun retryUsbSetup(
             attempts: Int = USB_SETUP_ATTEMPTS,
             pause: (Long) -> Unit = Thread::sleep,
             action: () -> Boolean,

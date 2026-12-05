@@ -1,7 +1,7 @@
 package com.shilapi.xcertplay.orchestration
 
 /** Scalar transport timings only. No payloads, addresses, names, UUIDs or failure messages. */
-internal class ConnectionIoDiagnostics(
+class ConnectionIoDiagnostics(
     private val report: (String) -> Unit,
     private val clockNanos: () -> Long = System::nanoTime,
 ) {

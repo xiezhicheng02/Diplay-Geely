@@ -10,7 +10,7 @@ import com.shilapi.xcertplay.media.AmbientMusicSettings
  * brightness 0 holds the lowest level; while paused, stopped or disconnected the lamps follow the idle choice
  * (steady glow, the car's own lighting after a pause, or the lowest level); only the chosen area follows the music.
  */
-internal object AmbientBehaviorText {
+object AmbientBehaviorText {
     fun lines(context: Context, values: AmbientMusicSettings.Values): List<String> {
         if (!values.enabled) return listOf(context.getString(R.string.settings_ambient_behavior_off))
         val area = context.getString(

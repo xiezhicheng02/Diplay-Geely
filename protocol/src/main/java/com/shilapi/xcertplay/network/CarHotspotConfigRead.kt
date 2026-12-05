@@ -52,7 +52,7 @@ object CarHotspotConfigRead {
         return readApp({ managerType.getMethod("getWifiApConfiguration").invoke(wifi) as? WifiConfiguration }, log)
     }
 
-    internal fun readApp(read: () -> WifiConfiguration?, log: (String) -> Unit): Outcome = try {
+    fun readApp(read: () -> WifiConfiguration?, log: (String) -> Unit): Outcome = try {
         val config = read()
         val keyManagement = config?.allowedKeyManagement
         val credentials = savedCredentials(
@@ -73,7 +73,7 @@ object CarHotspotConfigRead {
     }
 
     /** Uses and closes [adb]. Asking adds the driver's approval time to the read's 15 s. */
-    internal fun readWithAdb(adb: LocalAdb, apk: String, mayAsk: Boolean, log: (String) -> Unit): Outcome {
+    fun readWithAdb(adb: LocalAdb, apk: String, mayAsk: Boolean, log: (String) -> Unit): Outcome {
         val outcome = AtomicReference<Outcome?>()
         val approval = if (mayAsk) LocalAdb.APPROVAL_TIMEOUT_MS * 1_000_000L else 0L
         val deadline = System.nanoTime() + 15_000_000_000L + approval
@@ -95,7 +95,7 @@ object CarHotspotConfigRead {
             ?: Outcome(reason = Reason.UNAVAILABLE).also { log("car hotspot config: ADB read did not finish") }
     }
 
-    internal fun readAdb(
+    fun readAdb(
         shell: (String, Int) -> String?,
         apk: String,
         timeoutMillis: Int,
@@ -116,7 +116,7 @@ object CarHotspotConfigRead {
     }
 
     /** The SoftApConfiguration security constants of Android 11: 0 open, 1 WPA2, 2 transition, 3 SAE. */
-    internal fun securityOf(securityType: Int): ManualHotspotSecurity? = when (securityType) {
+    fun securityOf(securityType: Int): ManualHotspotSecurity? = when (securityType) {
         0 -> ManualHotspotSecurity.OPEN
         1 -> ManualHotspotSecurity.WPA2
         2 -> ManualHotspotSecurity.WPA3_TRANSITION

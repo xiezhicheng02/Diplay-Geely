@@ -3,7 +3,7 @@ package com.shilapi.xcertplay
 import android.content.res.Configuration
 
 /** Samples only Android's existing theme signal; never infers a theme from vehicle state. */
-internal class ThemeModeDiagnostics {
+class ThemeModeDiagnostics {
     enum class Source(val label: String, val force: Boolean = false) {
         CARPLAY_MODE("carplay-mode"),
         CREATE("create", true),

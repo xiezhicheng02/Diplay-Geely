@@ -12,7 +12,7 @@ import java.util.concurrent.atomic.AtomicBoolean
  * never came. Calls still wait for their downlink: call capture uses the far-end audio as its echo
  * reference.
  */
-internal class MicrophoneStart(private val start: () -> Unit) {
+class MicrophoneStart(private val start: () -> Unit) {
     private val claimed = AtomicBoolean()
     @Volatile private var silentStart: Future<*>? = null
 

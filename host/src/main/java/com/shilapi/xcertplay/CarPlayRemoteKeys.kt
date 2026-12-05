@@ -13,7 +13,7 @@ import com.shilapi.xcertplay.orchestration.CarPlayController
  * for normal focus traversal. Select and Back preserve real down/up transitions so long-press
  * semantics remain available to CarPlay. Touchscreen input is completely separate and unchanged.
  */
-internal object CarPlayRemoteKeys {
+object CarPlayRemoteKeys {
     private const val WHEEL_STEP = 1
     private const val HELD_REPEAT_INTERVAL = 3
 
@@ -63,7 +63,7 @@ internal object CarPlayRemoteKeys {
     fun dispatch(event: KeyEvent, controller: CarPlayController?): Boolean =
         dispatchToKnob(event) { state, momentary -> controller?.sendKnob(state, momentary) == true }
 
-    internal fun dispatchToKnob(event: KeyEvent, sendKnob: (AirPlayKnobState, Boolean) -> Boolean): Boolean {
+    fun dispatchToKnob(event: KeyEvent, sendKnob: (AirPlayKnobState, Boolean) -> Boolean): Boolean {
         val wheelDelta = when (event.keyCode) {
             KeyEvent.KEYCODE_DPAD_UP,
             KeyEvent.KEYCODE_DPAD_LEFT,

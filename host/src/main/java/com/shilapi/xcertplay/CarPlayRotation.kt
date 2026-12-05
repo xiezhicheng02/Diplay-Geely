@@ -85,7 +85,7 @@ object CarPlayRotation {
      * not the swapped amounts: with a 120 px navigation bar, a 2560x1440 screen gives 2560x1320 and
      * 1440x2440, not 1320x2560. Without a known screen size, the other window is the turned one.
      */
-    internal fun turningAreas(
+    fun turningAreas(
         side: Int,
         windowWidth: Int,
         windowHeight: Int,
@@ -102,7 +102,7 @@ object CarPlayRotation {
      * CarPlay's full window on a landscape and on a portrait screen, from the window now and the screen in
      * the same orientation; see [turningAreas] for why the bars keep their edges.
      */
-    internal fun turnedWindows(
+    fun turnedWindows(
         windowWidth: Int,
         windowHeight: Int,
         screenWidth: Int,

@@ -27,7 +27,7 @@ import com.shilapi.xcertplay.airplay.SafeAreaRect
  * This car reports `ecarx` / `FX11_LOW`, so selection is gated to the identifiers below.
  * The identifiers only admit the route; the display still has to look like this cluster.
  */
-internal object GeelyClusterDisplay {
+object GeelyClusterDisplay {
 
     /** Device name this head unit reports (`ro.product.device`). */
     private const val DEVICE = "ecarx"

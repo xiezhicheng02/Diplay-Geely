@@ -8,13 +8,13 @@ import java.util.ArrayDeque
 import kotlin.math.min
 
 /** Nullable platform getters matter on head units that expose a socket without usable streams. */
-internal interface BluetoothRfcommSocketAccess {
+interface BluetoothRfcommSocketAccess {
     fun inputStream(): InputStream?
     fun outputStream(): OutputStream?
     fun close()
 }
 
-class BluetoothRfcommStreamException internal constructor(
+class BluetoothRfcommStreamException constructor(
     val operation: Operation,
     val reason: Reason,
     cause: Throwable? = null,
@@ -29,7 +29,7 @@ class BluetoothRfcommStreamException internal constructor(
  * Android's RFCOMM input has no per-read timeout, so one daemon reader performs the blocking
  * reads. [close] closes the owned socket, which unblocks that reader.
  */
-class BluetoothRfcommDuplexStream internal constructor(
+class BluetoothRfcommDuplexStream constructor(
     private val socket: BluetoothRfcommSocketAccess,
     private val onDiagnostic: (String) -> Unit = {},
 ) : BlockingDuplexByteStream {
@@ -341,5 +341,5 @@ class BluetoothRfcommDuplexStream internal constructor(
 private val PERMISSION_ERRNO = Regex("\\bE(ACCES|PERM)\\b")
 
 /** A permission refusal as android.system.ErrnoException words it: "ioctl failed: EACCES (…)". */
-internal fun refusedIoctl(error: Throwable): Boolean =
+fun refusedIoctl(error: Throwable): Boolean =
     generateSequence(error) { it.cause }.take(8).any { it.message?.contains(PERMISSION_ERRNO) == true }

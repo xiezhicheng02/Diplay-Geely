@@ -27,7 +27,7 @@ import java.util.concurrent.TimeUnit
  * next opens, and the framework resets the setting itself when the car restarts. Nothing happens
  * without adb approval, and this never asks for it.
  */
-internal class WifiScanPause(
+class WifiScanPause(
     context: Context,
     private val log: (String) -> Unit,
     private val control: WifiScanPauseControl = ProcessWifiScanPause,
@@ -51,12 +51,12 @@ internal class WifiScanPause(
         control.release(app, owner, log)
     }
 
-    internal companion object {
-        internal const val TAG = "DiPlayWifiScan"
-        internal const val HEADER = "DIPLAY_WIFI_SCAN_V1"
+    companion object {
+        const val TAG = "DiPlayWifiScan"
+        const val HEADER = "DIPLAY_WIFI_SCAN_V1"
 
         /** app_process start-up on a slow head unit plus the helper's own deadline. */
-        internal const val HELPER_TIMEOUT_MS = 15_000
+        const val HELPER_TIMEOUT_MS = 15_000
 
         fun eligible(backend: WirelessHotspotBackend, sdk: Int = Build.VERSION.SDK_INT): Boolean =
             backend == WirelessHotspotBackend.WIFI_P2P && sdk >= Build.VERSION_CODES.N_MR1
@@ -89,7 +89,7 @@ internal class WifiScanPause(
     }
 }
 
-internal interface WifiScanPauseControl {
+interface WifiScanPauseControl {
     fun acquire(app: Context, owner: Any, current: () -> Boolean, log: (String) -> Unit)
     fun release(app: Context, owner: Any, log: (String) -> Unit)
 }

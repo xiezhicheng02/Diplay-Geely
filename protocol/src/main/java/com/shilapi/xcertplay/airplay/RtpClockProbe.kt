@@ -4,7 +4,7 @@ package com.shilapi.xcertplay.airplay
  * Measures the RTP clock the iPhone uses on one audio stream from its own downlink packets, so a
  * report shows which clock a microphone uplink on that stream must count in.
  */
-internal class RtpClockProbe(private val windowNs: Long = 2_000_000_000L) {
+class RtpClockProbe(private val windowNs: Long = 2_000_000_000L) {
     private var firstSample = 0L
     private var firstNs = 0L
     private var started = false

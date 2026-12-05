@@ -13,7 +13,7 @@ package com.shilapi.xcertplay.transport
  * (USBDEVFS_CONNECT), which undid the detach before the switch in 0.2.19, so the claims are
  * dropped by closing the connection instead: usbfs releases them on close without reattaching.
  */
-internal object UsbConfigurationSelection {
+object UsbConfigurationSelection {
     data class Outcome(
         val target: Int,
         val selected: Boolean,

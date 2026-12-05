@@ -6,7 +6,7 @@ package com.shilapi.xcertplay.airplay
  * finger that is gone, and every finger when the list is empty, is released where it last was: a
  * release at (0,0) drags it to the corner first. A finger beyond the free slots is left out.
  */
-internal class AirPlayTouchSlots(private val slots: Int) {
+class AirPlayTouchSlots(private val slots: Int) {
     private val pointers = arrayOfNulls<Int>(slots)
     private val held = arrayOfNulls<AirPlayContact>(slots)
 

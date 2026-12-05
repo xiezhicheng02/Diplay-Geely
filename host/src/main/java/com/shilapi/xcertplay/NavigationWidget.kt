@@ -30,7 +30,7 @@ class NavigationWidget : AppWidgetProvider() {
 }
 
 /** Follows [CarPlayGlance] and redraws every placed widget, at most once a second. */
-internal object NavigationWidgetUpdater {
+object NavigationWidgetUpdater {
     private const val MIN_INTERVAL_MILLIS = 1_000L
 
     private val worker = Handler(HandlerThread("diplay-widget").apply { start() }.looper)

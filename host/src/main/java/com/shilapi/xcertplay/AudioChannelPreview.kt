@@ -1,4 +1,4 @@
-﻿package com.shilapi.xcertplay
+package com.shilapi.xcertplay
 
 import android.content.Context
 import android.media.AudioAttributes
@@ -20,7 +20,7 @@ import java.util.concurrent.atomic.AtomicReference
 import kotlin.math.sin
 
 /** Plays one short tone through the same legacy stream route used by CarPlay audio. */
-internal class AudioChannelPreview(context: Context? = null, private val onUnavailable: (Int) -> Unit) : Closeable {
+class AudioChannelPreview(context: Context? = null, private val onUnavailable: (Int) -> Unit) : Closeable {
     private val factoryAudio = context?.applicationContext?.let(GeelyFactoryCarPlay::load)
     private val audioManager = context?.getSystemService(AudioManager::class.java)
     private val focusEnabled = context?.let(AirPlayPersistence::loadAudioFocusEnabled) == true

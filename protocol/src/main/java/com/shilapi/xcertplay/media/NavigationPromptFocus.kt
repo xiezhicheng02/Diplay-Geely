@@ -9,7 +9,7 @@ import android.util.Log
 import com.shilapi.xcertplay.compat.AudioFocusRequestCompat
 
 /** The attributes the navigation renderer plays with, for a focus request made before its track exists. */
-internal fun navigationRouteAttributes(navigationChannel: Int): AudioAttributes =
+fun navigationRouteAttributes(navigationChannel: Int): AudioAttributes =
     LegacyAudioFallback.attributes(navigationChannel) ?: AudioAttributes.Builder()
         .setUsage(AudioAttributes.USAGE_ASSISTANCE_NAVIGATION_GUIDANCE)
         .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
@@ -23,7 +23,7 @@ internal fun navigationRouteAttributes(navigationChannel: Int): AudioAttributes 
  * the prompt, and other sound can duck instead of being muted. Nothing is requested while the Audio
  * focus setting is off.
  */
-internal class NavigationPromptFocus(
+class NavigationPromptFocus(
     context: Context?,
     private val promptFocusEnabled: Boolean,
     private val audioFocusEnabled: Boolean,
@@ -115,7 +115,7 @@ internal class NavigationPromptFocus(
         runCatching { report(line) }
     }
 
-    internal companion object {
+    companion object {
         const val TAG = "DiPlay-AudioFocus"
         /** Covers the playout delay after unduckAudio and joins back-to-back prompts. */
         const val RELEASE_DELAY_MILLIS = 1_000L

@@ -5,7 +5,7 @@ import com.shilapi.xcertplay.airplay.VideoCodec
 import java.util.concurrent.LinkedBlockingQueue
 import java.util.concurrent.TimeUnit
 
-internal sealed interface VideoJob {
+sealed interface VideoJob {
     data class Config(val codec: VideoCodec, val codecData: ByteArray) : VideoJob
     data class Frame(
         val nalus: ByteArray,
@@ -23,7 +23,7 @@ internal sealed interface VideoJob {
 }
 
 /** Do not resume dependent pictures after losing a reference frame. */
-internal class VideoReferenceChain {
+class VideoReferenceChain {
     var needsKeyFrame = true
         private set
     fun reset() { needsKeyFrame = true }
@@ -33,7 +33,7 @@ internal class VideoReferenceChain {
 }
 
 /** Limit latency and memory without ever dropping a reference frame silently. */
-internal class VideoDecodeQueue(
+class VideoDecodeQueue(
     // Recovery observes sustained backlog; short delayed bursts keep their reference chain.
     private val maxFrames: Int = 60,
     private val maxBytes: Int = 8 * 1024 * 1024,
@@ -89,7 +89,7 @@ internal class VideoDecodeQueue(
 }
 
 /** Drain output while waiting for input: full output buffers can otherwise starve input forever. Video and audio decoders share it. */
-internal object DecoderInputPump {
+object DecoderInputPump {
     fun acquire(
         running: () -> Boolean,
         drain: () -> Unit,

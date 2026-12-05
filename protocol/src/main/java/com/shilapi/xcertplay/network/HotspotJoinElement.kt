@@ -1,7 +1,7 @@
 package com.shilapi.xcertplay.network
 
 /** Policy for the one experimentally verified Apple Device IE. No model/brand allowlist. */
-internal object HotspotJoinElement {
+object HotspotJoinElement {
     data class Element(val id: Int, val idExt: Int, val payload: String)
     val apple5Ghz = Element(221, 0, "00a0400000020021")
 

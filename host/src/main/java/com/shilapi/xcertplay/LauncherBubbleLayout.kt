@@ -7,7 +7,7 @@ import kotlin.math.roundToInt
  * Where the home-screen bubble goes and what a touch on it means, as plain arithmetic: no window,
  * no context, so it can be tested on its own ([LauncherBubble] owns the overlay itself).
  */
-internal object LauncherBubbleLayout {
+object LauncherBubbleLayout {
 
     /** Bubble height as a share of the screen height; the width follows the icon's own ratio. */
     val sizePercents: List<Int> = listOf(8, 10, 12, 16)

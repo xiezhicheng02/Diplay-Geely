@@ -80,14 +80,14 @@ object BydCallPopupGuard {
         }
     }
 
-    internal fun runPrepared(value: Long, channel: BydCallPopupChannel) {
+    fun runPrepared(value: Long, channel: BydCallPopupChannel) {
         synchronized(gate) { leased = true }
         runSession(channel, { current(value) }, {
             synchronized(gate) { if (current(value)) gate.wait(2_000) }
         }) { status = it }
     }
 
-    internal fun runSession(channel: BydCallPopupChannel, current: () -> Boolean,
+    fun runSession(channel: BydCallPopupChannel, current: () -> Boolean,
         waitHeartbeat: () -> Unit, report: (String) -> Unit) {
         var terminal = false
         try {
@@ -112,7 +112,7 @@ object BydCallPopupGuard {
     }
 }
 
-internal class BydCallPopupChannel private constructor(
+class BydCallPopupChannel private constructor(
     private val base: String,
     private val shell: (String) -> String?,
 ) : Closeable {

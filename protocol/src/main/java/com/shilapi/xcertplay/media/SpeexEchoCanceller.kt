@@ -4,7 +4,7 @@ import android.util.Log
 import java.io.Closeable
 
 /** One active mono call canceller; the uplink owns its processing and teardown. */
-internal interface CallEchoCanceller : Closeable {
+interface CallEchoCanceller : Closeable {
     val frameSamples: Int
     fun process(frame: ByteArray, reference: ShortArray): Boolean
 }
@@ -14,7 +14,7 @@ internal interface CallEchoCanceller : Closeable {
  * Apple expects the accessory to cancel echo; head units that play third-party calls as music do
  * not run their own canceller on them, so the far end otherwise hears itself.
  */
-internal class SpeexEchoCanceller private constructor(
+class SpeexEchoCanceller private constructor(
     private var handle: Long,
     override val frameSamples: Int,
 ) : CallEchoCanceller {

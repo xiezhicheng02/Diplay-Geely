@@ -11,7 +11,7 @@ import android.util.Log
 import java.security.MessageDigest
 
 /** Ordinary-app IPC to the real stock receiver. No shell, local socket or permission grant. */
-internal class BydStandaloneHudOutput private constructor(context: Context) {
+class BydStandaloneHudOutput private constructor(context: Context) {
     private val app = context.applicationContext
     private val prefs = app.getSharedPreferences("byd_standalone_hud", Context.MODE_PRIVATE)
     private val session = BydStandaloneSession(

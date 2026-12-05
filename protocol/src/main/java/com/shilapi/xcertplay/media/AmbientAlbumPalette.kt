@@ -76,7 +76,7 @@ object AmbientAlbumPalette {
                 abs(saturation(rgb) - saturation(bydPreviewRgb[it])) * 3 } + 1
     }
 
-    internal fun neighbors(center: Int): List<Int> {
+    fun neighbors(center: Int): List<Int> {
         if (center == 29 || center == 30) return listOf(29, 30)
         val target = colorHue(bydPreviewRgb[center - 1])
         return bydPreviewRgb.indices.filter { saturation(bydPreviewRgb[it]) >= 0.20 &&
@@ -97,7 +97,7 @@ object AmbientAlbumPalette {
     }
 }
 
-internal fun ambientColorPalette(source: AmbientColorSource, selected: List<Int>, albumColor: Int?): List<Int> {
+fun ambientColorPalette(source: AmbientColorSource, selected: List<Int>, albumColor: Int?): List<Int> {
     if (source == AmbientColorSource.SELECTED) return normalizeAmbientPalette(selected)
     val center = albumColor?.takeIf { it in 1..31 } ?: return (1..31).toList()
     return AmbientAlbumPalette.neighbors(center)

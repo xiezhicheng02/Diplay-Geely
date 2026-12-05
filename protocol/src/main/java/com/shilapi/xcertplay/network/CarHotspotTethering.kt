@@ -90,19 +90,19 @@ object CarHotspotTethering {
     /** The shell's own tethering call ([CarHotspotStartMain]), for firmware without a hotspot command. */
     private fun shellTetheringHelper(context: Context): String = CarHotspotStartMain.command(context.applicationInfo.sourceDir)
 
-    internal fun describe(error: Throwable): String {
+    fun describe(error: Throwable): String {
         val cause = (error as? InvocationTargetException)?.targetException ?: error
         val reason = cause.javaClass.simpleName + (cause.message?.let { ": ${it.take(100)}" } ?: "")
         return if (cause === error) reason else "${error.javaClass.simpleName} caused by $reason"
     }
 
     /** An ADB observation supplements hidden platform status, but never overrides a current off state. */
-    internal fun stateWithAdbObservation(
+    fun stateWithAdbObservation(
         platformState: () -> Boolean?,
         observation: AtomicReference<Boolean?>,
     ): () -> Boolean? = { platformState() ?: observation.get() }
 
-    internal fun enable(
+    fun enable(
         timeoutMillis: Long,
         isCancelled: () -> Boolean,
         canWrite: () -> Boolean,
@@ -110,7 +110,7 @@ object CarHotspotTethering {
         start: (ResultReceiver) -> Unit,
     ): Result = enable(timeoutMillis, isCancelled, canWrite, isEnabled, null, start)
 
-    internal fun enable(
+    fun enable(
         timeoutMillis: Long,
         isCancelled: () -> Boolean,
         canWrite: () -> Boolean,

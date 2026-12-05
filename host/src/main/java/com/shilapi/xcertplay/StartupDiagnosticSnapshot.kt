@@ -3,7 +3,7 @@ package com.shilapi.xcertplay
 import android.content.Context
 
 /** Only the latest received boot event and launch result; no Intent extras or device identifiers. */
-internal object StartupDiagnosticSnapshot {
+object StartupDiagnosticSnapshot {
     private const val PREFS = "diplay_startup_diagnostics"
 
     fun received(context: Context, launchEnabled: Boolean) {

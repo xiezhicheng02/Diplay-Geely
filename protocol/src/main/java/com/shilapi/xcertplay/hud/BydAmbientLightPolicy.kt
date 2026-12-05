@@ -1,7 +1,7 @@
 package com.shilapi.xcertplay.hud
 
 /** Pure validation and restore-order rules for the narrowly scoped interior-lamp worker. */
-internal object BydAmbientLightPolicy {
+object BydAmbientLightPolicy {
     const val TYPE = 1023
     const val LEASE_MILLIS = 15_000L
     const val MIN_APPLY_INTERVAL_MILLIS = 200L

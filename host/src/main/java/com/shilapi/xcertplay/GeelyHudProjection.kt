@@ -307,7 +307,7 @@ object GeelyHudProjection : DisplayManager.DisplayListener {
     }
 }
 
-internal class GeelyHudGuidanceView(context: Context, initialScalePercent: Int) : View(context) {
+class GeelyHudGuidanceView(context: Context, initialScalePercent: Int) : View(context) {
     var scalePercent = initialScalePercent
         set(value) {
             field = value

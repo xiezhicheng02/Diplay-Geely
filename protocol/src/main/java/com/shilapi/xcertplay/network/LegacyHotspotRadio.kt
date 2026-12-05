@@ -1,7 +1,7 @@
 package com.shilapi.xcertplay.network
 
 /** Read-only, ordinary-UID fallback for drivers with Wireless Extensions (not an AP setter). */
-internal object LegacyHotspotRadio {
+object LegacyHotspotRadio {
     data class Reading(val frequencyMHz: Int?, val error: String?)
 
     fun read(interfaceName: String, band: String?): Reading {

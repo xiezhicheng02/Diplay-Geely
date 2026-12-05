@@ -7,18 +7,18 @@ data class NavigationPlaybackSnapshot(val active: Boolean, val legacyStreamType:
 object NavigationPlayback {
     private val tracker = NavigationPlaybackTracker()
     fun snapshot(): NavigationPlaybackSnapshot = tracker.snapshot()
-    internal fun open() = tracker.open()
-    internal fun played(token: NavigationPlaybackTracker.Token, streamType: Int?, bufferedMillis: Long, priorityVoice: Boolean = false) =
+    fun open() = tracker.open()
+    fun played(token: NavigationPlaybackTracker.Token, streamType: Int?, bufferedMillis: Long, priorityVoice: Boolean = false) =
         tracker.played(token, streamType, bufferedMillis, priorityVoice)
-    internal fun close(token: NavigationPlaybackTracker.Token) = tracker.close(token)
+    fun close(token: NavigationPlaybackTracker.Token) = tracker.close(token)
 }
 
 /** Per-renderer ownership prevents one navigation stream from clearing another stream. */
-internal class NavigationPlaybackTracker(
+class NavigationPlaybackTracker(
     private val nowMillis: () -> Long = { System.nanoTime() / 1_000_000L },
     private val quietTailMillis: Long = 900L,
 ) {
-    class Token internal constructor() { internal var closed = false }
+    class Token constructor() { var closed = false }
     private data class Entry(val streamType: Int?, val untilMillis: Long, val priorityVoice: Boolean)
     private val entries = LinkedHashMap<Token, Entry>()
 

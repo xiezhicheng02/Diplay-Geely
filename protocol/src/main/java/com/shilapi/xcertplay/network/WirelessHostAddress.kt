@@ -4,7 +4,7 @@ import java.net.Inet4Address
 import java.net.Inet6Address
 import java.net.InetAddress
 
-internal fun wirelessHostAddress(addresses: List<InetAddress>, interfaceIndex: Int): InetAddress? {
+fun wirelessHostAddress(addresses: List<InetAddress>, interfaceIndex: Int): InetAddress? {
     val selected = HotspotAddressPolicy.select(addresses) ?: return null
     if (selected is Inet6Address && interfaceIndex > 0) {
         return Inet6Address.getByAddress(null, selected.address, interfaceIndex)
@@ -13,7 +13,7 @@ internal fun wirelessHostAddress(addresses: List<InetAddress>, interfaceIndex: I
 }
 
 /** Station LAN discovery must cover IPv4 multicast as well as scoped link-local IPv6. */
-internal fun existingWifiHostAddresses(addresses: List<InetAddress>, interfaceIndex: Int): List<InetAddress> {
+fun existingWifiHostAddresses(addresses: List<InetAddress>, interfaceIndex: Int): List<InetAddress> {
     val ipv4 = addresses.firstOrNull {
         it is Inet4Address && !it.isLoopbackAddress && !it.isLinkLocalAddress &&
             !it.isAnyLocalAddress && !it.isMulticastAddress

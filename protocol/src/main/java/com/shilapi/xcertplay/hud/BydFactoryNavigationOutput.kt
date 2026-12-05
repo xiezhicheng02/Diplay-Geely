@@ -5,7 +5,7 @@ import android.util.Log
 import java.lang.reflect.InvocationTargetException
 
 /** Temporary HUD-test output using the installed factory SDK and the app's own identity. */
-internal class BydFactoryNavigationOutput(private val context: Context) {
+class BydFactoryNavigationOutput(private val context: Context) {
     private var device: Any? = null
     private var disabled = false
     private var showing = false

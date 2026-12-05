@@ -7,7 +7,7 @@ import java.nio.ByteBuffer
 import java.nio.ByteOrder
 
 /** One ADB message: a 24-byte little-endian header followed by its payload. */
-internal class AdbPacket(val command: Int, val arg0: Int, val arg1: Int, val payload: ByteArray) {
+class AdbPacket(val command: Int, val arg0: Int, val arg1: Int, val payload: ByteArray) {
     fun encode(): ByteArray = ByteBuffer.allocate(HEADER_BYTES + payload.size).order(ByteOrder.LITTLE_ENDIAN).apply {
         putInt(command)
         putInt(arg0)

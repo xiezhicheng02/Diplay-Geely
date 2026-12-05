@@ -1,7 +1,7 @@
 package com.shilapi.xcertplay.media
 
 /** A failed configure/start still owns the created codec and must release it before propagating. */
-internal object MediaCodecStartup {
+object MediaCodecStartup {
     fun <T> create(
         create: () -> T,
         configure: (T) -> Unit,

@@ -14,7 +14,7 @@ import java.util.IdentityHashMap
  * records `reason=java_crash`, which left a crash inside the DiYou launcher card without a cause (#463). The record
  * stays on the head unit, and the report redacts it like any log line.
  */
-internal object CrashRecord {
+object CrashRecord {
     private const val FILE = "logs/last-crash.txt"
     private const val MAX_CAUSES = 4
     private const val MAX_FRAMES = 12
@@ -37,7 +37,7 @@ internal object CrashRecord {
         }
     }
 
-    internal fun format(threadName: String, error: Throwable, atMillis: Long): String = buildString {
+    fun format(threadName: String, error: Throwable, atMillis: Long): String = buildString {
         appendLine("crash atEpochMs=$atMillis thread=${threadName.take(40)}")
         val seen = Collections.newSetFromMap(IdentityHashMap<Throwable, Boolean>())
         var current: Throwable? = error

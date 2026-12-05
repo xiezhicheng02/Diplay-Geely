@@ -16,7 +16,7 @@ object OpusEncoderSupport {
         software = { SoftwareOpusEncoder(bitrate = 48_000) },
     )
 
-    internal fun isAvailable(
+    fun isAvailable(
         platformAvailable: () -> Boolean,
         software: () -> MicrophoneOpusEncoder,
     ): Boolean {

@@ -4,7 +4,7 @@ import kotlin.math.exp
 import kotlin.math.sqrt
 
 /** Peak normalization is unchanged; speed controls only attack/release of the light level. */
-internal class AmbientMusicBrightness(private val speed: AmbientColorSpeed = AmbientColorSpeed.FAST) {
+class AmbientMusicBrightness(private val speed: AmbientColorSpeed = AmbientColorSpeed.FAST) {
     private var peak = 0.05
     private var previousTime: Long? = null
     private var smoothed = 1.0
@@ -33,7 +33,7 @@ internal class AmbientMusicBrightness(private val speed: AmbientColorSpeed = Amb
 }
 
 /** Detection is 20Hz; this separate gate allows at most five lamp submissions per second. */
-internal class AmbientMusicApplyCadence {
+class AmbientMusicApplyCadence {
     private var lastSubmit: Long? = null
     fun trySubmit(nowMillis: Long): Boolean {
         if (lastSubmit?.let { nowMillis - it < 200 } == true) return false

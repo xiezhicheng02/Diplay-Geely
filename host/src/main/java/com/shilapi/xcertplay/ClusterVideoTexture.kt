@@ -1,4 +1,4 @@
-﻿package com.shilapi.xcertplay
+package com.shilapi.xcertplay
 
 import android.content.Context
 import android.graphics.SurfaceTexture
@@ -6,7 +6,7 @@ import android.view.Surface
 import android.view.TextureView
 
 /** Owns only the Surface wrapper; returning true lets TextureView release its texture. */
-internal class ClusterVideoTexture(
+class ClusterVideoTexture(
     context: Context,
     private val bufferWidth: Int = 1920,
     private val bufferHeight: Int = 720,

@@ -25,7 +25,7 @@ import com.shilapi.xcertplay.hud.ClusterTurnGuidance
  * Maneuver glyphs are Material Symbols (Apache 2.0), tinted the system blue; the roundabout
  * exit number sits in a small badge on the glyph.
  */
-internal class ClusterTurnCardView(context: Context) : View(context) {
+class ClusterTurnCardView(context: Context) : View(context) {
     private var guidance: ClusterTurnGuidance? = null
     private var night = false
     private var xPercent = ClusterTurnCardOverlay.DEFAULT_X_PERCENT

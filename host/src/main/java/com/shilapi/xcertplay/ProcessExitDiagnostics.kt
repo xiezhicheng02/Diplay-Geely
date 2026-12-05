@@ -5,11 +5,11 @@ import android.content.Context
 import android.os.Build
 
 /** Own-app numeric exit metadata only; never read traces, descriptions or process state blobs. */
-internal object ProcessExitDiagnostics {
+object ProcessExitDiagnostics {
     private const val MAX_RECORDS = 3
     private const val UNSUPPORTED = "Process exits available=false requiresApi=30"
 
-    internal data class Record(
+    data class Record(
         val timestampMillis: Long,
         val reason: Int,
         val status: Int,
@@ -29,7 +29,7 @@ internal object ProcessExitDiagnostics {
         }
     }
 
-    internal fun report(sdkInt: Int, nowMillis: Long, read: () -> List<Record>): String {
+    fun report(sdkInt: Int, nowMillis: Long, read: () -> List<Record>): String {
         if (sdkInt < Build.VERSION_CODES.R) return UNSUPPORTED
         val records = try {
             read().take(MAX_RECORDS)

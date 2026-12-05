@@ -20,7 +20,7 @@ class Iap2Parameter(id: Int, payload: ByteArray) {
     /** A defensive copy of the parameter payload, excluding its header. */
     val payload: ByteArray get() = bytes.copyOf()
 
-    internal fun payloadView(): ByteArray = bytes
+    fun payloadView(): ByteArray = bytes
 
     override fun equals(other: Any?): Boolean =
         other is Iap2Parameter && id == other.id && bytes.contentEquals(other.bytes)

@@ -5,7 +5,7 @@ import java.util.Date
 import java.util.Locale
 
 /** Queued entries retain only their exact file target and a redacted, bounded metadata string. */
-internal object AsyncDiagnosticLog {
+object AsyncDiagnosticLog {
     private data class Entry(val target: SessionLogFile, val line: String)
     private val writer = BoundedDiagnosticWriter<Entry> { it.target.appendNow(it.line) }
 
@@ -16,5 +16,5 @@ internal object AsyncDiagnosticLog {
         runCatching { writer.enqueue(Entry(target, "$timestamp  $safe")) }
     }
 
-    internal fun awaitIdle(timeoutMillis: Long): Boolean = writer.awaitIdle(timeoutMillis)
+    fun awaitIdle(timeoutMillis: Long): Boolean = writer.awaitIdle(timeoutMillis)
 }

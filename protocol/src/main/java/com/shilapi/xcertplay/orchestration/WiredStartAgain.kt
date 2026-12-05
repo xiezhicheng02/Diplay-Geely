@@ -12,7 +12,7 @@ import com.shilapi.xcertplay.transport.Iap2WiredControlClient.StartAgain
  * makes it connect at once. A link that was open before the request let the iPhone's own attempt through, as on head
  * units where it opens first (#888, #890), so the request is not repeated there.
  */
-internal object WiredStartAgain {
+object WiredStartAgain {
     /** How long the iPhone may stay silent on the opened link before the request is repeated. */
     const val QUIET_MILLIS = 2_000L
 

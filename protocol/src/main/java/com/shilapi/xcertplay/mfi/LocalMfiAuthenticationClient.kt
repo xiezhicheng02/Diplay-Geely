@@ -87,7 +87,7 @@ class LocalMfiAuthenticationClient private constructor(
             output.toByteArray().also { require(it.isNotEmpty()) { "Local identity file is empty" } }
         }
 
-        internal fun derToRaw(der: ByteArray): ByteArray {
+        fun derToRaw(der: ByteArray): ByteArray {
             val sequence = ASN1Sequence.getInstance(der)
             require(sequence.size() == 2) { "Invalid ECDSA signature" }
             val result = ByteArray(64)

@@ -18,7 +18,7 @@ package com.shilapi.xcertplay
  * [holdsProjection] and [shouldHandBack]. While the stock map owns the cluster an on reading looks
  * exactly like DiPlay's own, so only an off reading is treated as evidence.
  */
-internal class ClusterProjectionWatchdog(
+class ClusterProjectionWatchdog(
     private val falseReadings: Int = FALSE_READINGS,
 ) {
     private var consecutiveOff = 0

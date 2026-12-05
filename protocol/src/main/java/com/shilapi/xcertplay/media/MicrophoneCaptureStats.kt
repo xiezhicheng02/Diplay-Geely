@@ -3,13 +3,13 @@ package com.shilapi.xcertplay.media
 import android.media.MediaRecorder
 import com.shilapi.xcertplay.airplay.MicrophoneConfig
 
-internal enum class MicrophoneFailureStage {
+enum class MicrophoneFailureStage {
     MIN_BUFFER, ENCODER, RECORDER_CREATION, RECORDER_INITIALIZATION, SOCKET_CREATION,
     RECORDING, READ, CAPTURE, START,
 }
 
 /** Capture-thread counters only. Never retains PCM, encoded packets, keys or endpoint metadata. */
-internal class MicrophoneCaptureStats(
+class MicrophoneCaptureStats(
     config: MicrophoneConfig,
     private val report: (String) -> Unit,
     private val nowNs: () -> Long = System::nanoTime,
@@ -127,7 +127,7 @@ internal class MicrophoneCaptureStats(
         private const val REPORT_INTERVAL_NS = 5_000_000_000L
 
         /** Whole dBFS of a 16-bit peak; "silent" when every sample was zero. */
-        internal fun peakDbfs(peak: Int): String =
+        fun peakDbfs(peak: Int): String =
             if (peak <= 0) "silent" else Math.round(20 * kotlin.math.log10(peak / 32768.0)).toString()
 
         private val SOURCE_NAMES = mapOf(
@@ -145,7 +145,7 @@ internal class MicrophoneCaptureStats(
             1999 to "HOTWORD",
         )
 
-        internal fun sourceName(source: Int): String = SOURCE_NAMES[source] ?: source.toString()
+        fun sourceName(source: Int): String = SOURCE_NAMES[source] ?: source.toString()
 
         private fun typeAndSource(audioType: String): Pair<String, String> = when (audioType) {
             "telephony" -> "telephony" to "VOICE_COMMUNICATION"

@@ -1,4 +1,4 @@
-﻿package com.shilapi.xcertplay
+package com.shilapi.xcertplay
 
 import android.content.Context
 import android.graphics.Color
@@ -8,7 +8,7 @@ import com.shilapi.xcertplay.host.R
 import com.shilapi.xcertplay.settings.SettingsWidgets
 
 /** An in-activity overlay: no dimmed background, decoder restart, or stream negotiation. */
-internal class CarPlayPicturePanel(
+class CarPlayPicturePanel(
     context: Context,
     adjustmentsAvailable: Boolean = true,
     initialPalette: DiPlayPalette = DiPlayPalette.DARK,

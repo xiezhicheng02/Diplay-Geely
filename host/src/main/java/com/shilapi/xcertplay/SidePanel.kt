@@ -31,14 +31,14 @@ object SidePanelSettings {
 }
 
 /** What a touch that starts on the side panel's pull tab turns out to be. */
-internal enum class SidePanelTabIntent { UNDECIDED, OPEN_PANEL, CARPLAY }
+enum class SidePanelTabIntent { UNDECIDED, OPEN_PANEL, CARPLAY }
 
 /**
  * A touch on the pull tab drags the panel out only when it first moves towards the inside of the screen by
  * at least [slop], and more than along the edge. Movement along the edge or back towards it belongs to CarPlay
  * under the tab (for example a list scrolled near the edge), and so does a tap or a long press.
  */
-internal fun sidePanelTabIntent(inward: Float, along: Float, slop: Float): SidePanelTabIntent = when {
+fun sidePanelTabIntent(inward: Float, along: Float, slop: Float): SidePanelTabIntent = when {
     inward >= slop && inward >= along -> SidePanelTabIntent.OPEN_PANEL
     along >= slop || -inward >= slop -> SidePanelTabIntent.CARPLAY
     else -> SidePanelTabIntent.UNDECIDED

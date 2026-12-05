@@ -15,7 +15,7 @@ data class BydTyreReading(val pressureKpa: List<Int?>, val temperatureC: List<In
  * tyre device (1016), whose addresses are the same in the BYD SDK catalogs seen so far; temperature from the
  * instrument device (1007) on CAN-FD firmware. On my Tang (DiLink 5) both match what the cluster's TPMS page shows.
  */
-internal object BydTyres {
+object BydTyres {
     private const val TYRE_DEVICE = 1016
     private val PRESSURE_IDS = listOf(-1728052956, -1728052952, -1728052948, -1728052944)
     private const val INSTRUMENT_DEVICE = 1007

@@ -59,7 +59,7 @@ interface WirelessHotspotManager : Closeable {
  * Android's [android.net.wifi.p2p.WifiP2pGroup.getFrequency] reports MHz, while the iAP2
  * wireless CarPlay payload expects a channel number.
  */
-internal fun wifiFrequencyMhzToChannel(frequencyMHz: Int): Int? = when {
+fun wifiFrequencyMhzToChannel(frequencyMHz: Int): Int? = when {
     frequencyMHz in 2412..2472 && (frequencyMHz - 2407) % 5 == 0 ->
         (frequencyMHz - 2407) / 5
     frequencyMHz == 2484 -> 14
@@ -71,7 +71,7 @@ internal fun wifiFrequencyMhzToChannel(frequencyMHz: Int): Int? = when {
 }
 
 /** Converts an IEEE 802.11 channel number to MHz when its band is known. */
-internal fun wifiChannelToFrequencyMhz(channel: Int, band: Int? = null): Int? = when {
+fun wifiChannelToFrequencyMhz(channel: Int, band: Int? = null): Int? = when {
     channel == 0 -> null
     band == 1 && channel in 1..13 -> 2407 + channel * 5
     band == 1 && channel == 14 -> 2484
@@ -81,7 +81,7 @@ internal fun wifiChannelToFrequencyMhz(channel: Int, band: Int? = null): Int? = 
 }
 
 /** Maps Android's [android.net.wifi.SoftApConfiguration] band constants to a user-facing label. */
-internal fun wifiBandLabel(band: Int?): String? = when (band) {
+fun wifiBandLabel(band: Int?): String? = when (band) {
     1 -> "2.4 GHz"
     2 -> "5 GHz"
     3 -> "2.4 / 5 GHz (auto)"
@@ -90,7 +90,7 @@ internal fun wifiBandLabel(band: Int?): String? = when (band) {
 }
 
 /** WifiConfiguration uses 0/1/-1; SoftApConfiguration uses a 1/2/4 bit mask. */
-internal fun legacyHotspotBandToSoftApBand(band: Int?): Int? = when (band) {
+fun legacyHotspotBandToSoftApBand(band: Int?): Int? = when (band) {
     0 -> 1
     1 -> 2
     -1 -> 3
@@ -101,7 +101,7 @@ internal fun legacyHotspotBandToSoftApBand(band: Int?): Int? = when (band) {
  * Returns only a channel observed from Android. An unknown channel must stay unknown instead of
  * echoing the user's desired channel back to the iPhone in 0x5703.
  */
-internal fun observedManualHotspotChannel(
+fun observedManualHotspotChannel(
     apChannel: Int,
     connectionFrequencyMHz: Int?,
     scanFrequencyMHz: Int?,

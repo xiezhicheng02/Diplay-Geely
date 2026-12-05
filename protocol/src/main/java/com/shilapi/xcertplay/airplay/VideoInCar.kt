@@ -4,14 +4,14 @@ import com.shilapi.xcertplay.compat.Base64Compat
 import java.math.BigInteger
 
 /** Whether the latest video availability update was sent now or retained for a later AirPlay stage. */
-internal enum class VideoPlaybackDelivery { SENT, QUEUED, UNCHANGED }
+enum class VideoPlaybackDelivery { SENT, QUEUED, UNCHANGED }
 
 /**
  * Keeps the latest parked-state decision until both SETUP has enabled video playback and the
  * encrypted AirPlay event channel is ready. AirPlay establishes those asynchronously, so dropping
  * an early update can leave the iPhone in audio-only mode for the rest of the session.
  */
-internal class VideoPlaybackAvailability(
+class VideoPlaybackAvailability(
     private val send: (Boolean) -> Boolean,
 ) {
     private var desired: Boolean? = null

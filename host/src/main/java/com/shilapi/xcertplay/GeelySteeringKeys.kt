@@ -3,7 +3,7 @@ package com.shilapi.xcertplay
 
 import android.os.Build
 
-internal data class GeelySteeringKeyEvent(
+data class GeelySteeringKeyEvent(
     val keyCode: Int,
     val rawKeyCode: Int,
     val action: Int,
@@ -18,7 +18,7 @@ internal data class GeelySteeringKeyEvent(
     }
 }
 
-internal object GeelySteeringKeyCodes {
+object GeelySteeringKeyCodes {
     const val MEDIA_PLAY_PAUSE = 200_085
     const val MEDIA_NEXT = 200_087
     const val MEDIA_PREVIOUS = 200_088

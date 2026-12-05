@@ -46,7 +46,7 @@ object WifiP2pChannels {
     }
 }
 
-internal class P2pChannelUnavailableException(channel: Int, details: String, cause: Throwable? = null) :
+class P2pChannelUnavailableException(channel: Int, details: String, cause: Throwable? = null) :
     ConnectionFailureException(
         ConnectionFailureCause.WIFI_DIRECT_CHANNEL_UNAVAILABLE,
         WifiP2pChannels.band(channel)?.let { "Wi-Fi Direct could not use the ${it.label} band. Choose Auto or another channel. $details" }

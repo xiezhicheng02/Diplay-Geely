@@ -10,7 +10,7 @@ import kotlin.math.sign
  * audio is still queued ahead of the speaker. That anchors a speaker clock, so the microphone can ask
  * for the samples that were playing over the window it just captured.
  */
-internal class EchoReference(val sampleRate: Int, capacityMillis: Int = 2_000) {
+class EchoReference(val sampleRate: Int, capacityMillis: Int = 2_000) {
     private val ring = ShortArray(sampleRate * capacityMillis / 1000)
     private var written = 0L
     private var anchorSample = NOT_PLAYING

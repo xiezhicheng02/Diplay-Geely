@@ -14,7 +14,7 @@ import java.util.concurrent.Executor
  * SystemApi. Use it only where available; never substitute the station's channel or use shell.
  * The observer follows the reservation and publishes no SSID/password/client information.
  */
-internal class LocalOnlyHotspotRadioInfo(private val wifi: WifiManager) : Closeable {
+class LocalOnlyHotspotRadioInfo(private val wifi: WifiManager) : Closeable {
     data class Radio(val bssid: String?, val frequencyMHz: Int)
 
     private data class Snapshot(val radios: List<Radio>, val changedNs: Long)

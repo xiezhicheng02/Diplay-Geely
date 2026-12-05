@@ -9,7 +9,7 @@ import java.util.concurrent.TimeUnit
  * another surface, parked on its own offscreen consumer, or released. A worker that shuts down completes
  * its pending requests after releasing the codec.
  */
-internal class SurfaceDetachRequest(val surface: Any, val park: Boolean) {
+class SurfaceDetachRequest(val surface: Any, val park: Boolean) {
     private val done = CountDownLatch(1)
     @Volatile var outcome: DetachOutcome? = null
         private set
@@ -49,14 +49,14 @@ internal class SurfaceDetachRequest(val surface: Any, val park: Boolean) {
     }
 }
 
-internal enum class DetachOutcome { NOT_RENDERING, PARKED, RELEASED }
+enum class DetachOutcome { NOT_RENDERING, PARKED, RELEASED }
 
 /**
  * What the worker does for a detach request, from the surface its codec actually renders to (not the
  * sink's latest wish, which can run ahead of the queue): nothing when that is another surface already,
  * otherwise park the codec when asked and possible, else release it.
  */
-internal fun detachAction(current: Any?, leaving: Any, park: Boolean, hasDecoder: Boolean): DetachOutcome = when {
+fun detachAction(current: Any?, leaving: Any, park: Boolean, hasDecoder: Boolean): DetachOutcome = when {
     current !== leaving -> DetachOutcome.NOT_RENDERING
     park && hasDecoder -> DetachOutcome.PARKED
     else -> DetachOutcome.RELEASED

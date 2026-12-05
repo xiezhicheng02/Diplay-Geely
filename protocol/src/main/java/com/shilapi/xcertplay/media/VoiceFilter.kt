@@ -10,7 +10,7 @@ import kotlin.math.sin
  * needs little below 200 Hz (phone calls stop at 300 Hz), so a fourth-order Butterworth high-pass
  * at [cutoffHz] keeps voices clear and also feeds less energy back into the microphone.
  */
-internal class VoiceFilter(sampleRate: Int, private val channels: Int, cutoffHz: Double = DEFAULT_CUTOFF_HZ) {
+class VoiceFilter(sampleRate: Int, private val channels: Int, cutoffHz: Double = DEFAULT_CUTOFF_HZ) {
     private class Biquad(val b0: Double, val b1: Double, val b2: Double, val a1: Double, val a2: Double)
 
     private val stages: List<Biquad> = BUTTERWORTH_Q.map { highPass(sampleRate, cutoffHz, it) }

@@ -8,8 +8,8 @@ import java.util.concurrent.TimeUnit
 
 /** Opt-in stock-map hold for the validated private-display route. All state belongs to worker. */
 object BydOemClusterNavi {
-    internal const val STOCK_MAP = "com.byd.automap"
-    internal const val STOCK_MAP_CLUSTER_ACTIVITY = "$STOCK_MAP.extra.MeterActivity"
+    const val STOCK_MAP = "com.byd.automap"
+    const val STOCK_MAP_CLUSTER_ACTIVITY = "$STOCK_MAP.extra.MeterActivity"
     private const val TAG = "DiPlay-BYD-OemCluster"
     private const val JOURNAL = "restore_journal"
     private val shell = BydAdbShell(TAG)
@@ -73,7 +73,7 @@ object BydOemClusterNavi {
         return OemClusterHoldSession.Journal(OemClusterHoldSession.Target.valueOf(parts[0]), parts[1].toInt(), parts[2])
     }
 
-    internal fun command(target: OemClusterHoldSession.Target, state: Int): String {
+    fun command(target: OemClusterHoldSession.Target, state: Int): String {
         val operation = when (state) {
             0 -> "default-state"
             1 -> "enable"

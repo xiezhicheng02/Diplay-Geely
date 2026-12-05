@@ -6,7 +6,7 @@ import com.shilapi.xcertplay.iap2.wire.Iap2Frame
 import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
 
-internal object BydStandaloneNavigationBridge {
+object BydStandaloneNavigationBridge {
     private val lock = Any()
     private val route = BydHudRouteState()
     private var context: Context? = null

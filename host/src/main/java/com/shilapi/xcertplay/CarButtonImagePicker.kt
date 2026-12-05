@@ -11,7 +11,7 @@ import androidx.activity.result.contract.ActivityResultContracts
  * system document picker may still have an app that answers every intent, so there the content
  * picker goes first.
  */
-internal fun launchCarButtonImagePicker(
+fun launchCarButtonImagePicker(
     openDocument: () -> Unit,
     getContent: () -> Unit,
     documentPickerIsSystem: Boolean = true,
@@ -27,7 +27,7 @@ internal fun launchCarButtonImagePicker(
 }
 
 /** False only when apps answer the image document intent and none of them is part of the system image. */
-internal fun Context.documentPickerIsSystem(): Boolean {
+fun Context.documentPickerIsSystem(): Boolean {
     val handlers = packageManager.queryIntentActivities(
         ActivityResultContracts.OpenDocument().createIntent(this, arrayOf("image/*")),
         PackageManager.MATCH_DEFAULT_ONLY,

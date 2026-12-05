@@ -24,7 +24,7 @@ class SettingsTheme private constructor(
         @JvmField val OVERLAY = overlay(DiPlayPalette.DARK)
         @JvmField val entries = listOf(CARD, OVERLAY)
 
-        internal fun card(palette: DiPlayPalette) = SettingsTheme(
+        fun card(palette: DiPlayPalette) = SettingsTheme(
             isOverlay = false,
             textPrimary = palette.primaryText,
             textSecondary = palette.secondaryText,
@@ -36,7 +36,7 @@ class SettingsTheme private constructor(
             focusRing = palette.focusRing,
         )
 
-        internal fun overlay(palette: DiPlayPalette) = SettingsTheme(
+        fun overlay(palette: DiPlayPalette) = SettingsTheme(
             isOverlay = true,
             textPrimary = palette.overlayPrimaryText,
             textSecondary = palette.overlaySecondaryText,

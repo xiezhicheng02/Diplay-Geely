@@ -1,7 +1,7 @@
 package com.shilapi.xcertplay.hud
 
 /** One instrument-cluster frame in the AMap broadcast vocabulary accepted by the stock AMap adapter. */
-internal data class BydClusterFrame(
+data class BydClusterFrame(
     val icon: Int,
     val roundaboutExit: Int,
     val distanceMeters: Int,

@@ -11,7 +11,7 @@ android {
 
     defaultConfig {
         minSdk = 28
-        consumerProguardFiles("vehicle-probe-consumer-rules.pro")
+        consumerProguardFiles("host-consumer-rules.pro")
     }
 
     compileOptions {
@@ -21,6 +21,7 @@ android {
 
     buildFeatures {
         compose = true
+        aidl = true
     }
 
     testOptions {

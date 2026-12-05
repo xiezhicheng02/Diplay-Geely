@@ -17,7 +17,7 @@ import java.util.concurrent.TimeoutException
  * The owner must be the only `requestWait` user on the connection, and must cancel its requests
  * before [close] so that the helper thread can finish.
  */
-internal class UsbRequestQueue(private val connection: UsbDeviceConnection, threadName: String) : Closeable {
+class UsbRequestQueue(private val connection: UsbDeviceConnection, threadName: String) : Closeable {
     private val reaper = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) null else {
         UsbCompletionReaper(threadName) { connection.requestWait() }
     }
@@ -56,7 +56,7 @@ internal class UsbRequestQueue(private val connection: UsbDeviceConnection, thre
  * completed yet: with nothing in flight it would block until the device detaches.
  * A null from [reapBlocking] means the connection failed; every later [await] then returns null.
  */
-internal class UsbCompletionReaper<T : Any>(
+class UsbCompletionReaper<T : Any>(
     private val threadName: String,
     private val reapBlocking: () -> T?,
 ) : Closeable {

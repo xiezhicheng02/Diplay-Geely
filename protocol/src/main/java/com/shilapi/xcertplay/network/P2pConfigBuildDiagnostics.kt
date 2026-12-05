@@ -1,7 +1,7 @@
 package com.shilapi.xcertplay.network
 
 /** Distinguishes config construction from group creation without reading credentials. */
-internal object P2pConfigBuildDiagnostics {
+object P2pConfigBuildDiagnostics {
     fun <T> build(
         sdkInt: Int,
         selection: P2pCreationRequest,
@@ -27,7 +27,7 @@ internal object P2pConfigBuildDiagnostics {
     }
 
     /** Only the reported API 29 builder defect is safe to classify before createGroup. */
-    internal fun isKnownApi29BuilderFailure(sdkInt: Int, error: Throwable): Boolean {
+    fun isKnownApi29BuilderFailure(sdkInt: Int, error: Throwable): Boolean {
         if (sdkInt != 29 || error !is NoSuchMethodError) return false
         return runCatching {
             val message = error.message ?: return@runCatching false

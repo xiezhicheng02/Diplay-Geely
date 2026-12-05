@@ -1,7 +1,7 @@
 package com.shilapi.xcertplay.transport
 
 /** CH341 I2C clock selections documented by the project's CH341 interface baseline. */
-enum class Ch341I2cSpeed(internal val command: Int, internal val bitsPerSecond: Int) {
+enum class Ch341I2cSpeed(val command: Int, val bitsPerSecond: Int) {
     KHZ_20(0x60, 20_000),
     KHZ_100(0x61, 100_000),
     KHZ_400(0x62, 400_000),

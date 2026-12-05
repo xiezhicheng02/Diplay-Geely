@@ -1,7 +1,7 @@
 package com.shilapi.xcertplay.media
 
 /** Bounded failure metadata for exported reports; exception messages can contain private inputs. */
-internal object MediaFailureSummary {
+object MediaFailureSummary {
     fun describe(error: Throwable): String {
         val failures = mutableListOf<Throwable>()
         var current: Throwable? = error

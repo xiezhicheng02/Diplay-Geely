@@ -16,7 +16,7 @@ import java.util.concurrent.TimeUnit
  * The ids are BYD SDK 1.0.5's speed (km/h) and gearbox devices; on DiLink 5.0 they read 0.0 and 1
  * while parked.
  */
-internal object BydWheelSpeed {
+object BydWheelSpeed {
     const val SPEED = "service call autoservice 7 i32 1013 i32 -1807745016" // float km/h
     const val GEAR = "service call autoservice 5 i32 1011 i32 555745336" // 1 P, 2 R, 3 N, 4 D
 
@@ -46,7 +46,7 @@ internal object BydWheelSpeed {
  * Optional, needs ADB over network: wheel speed for the iPhone's dead reckoning in tunnels. Reads the
  * speed four times a second and the gear once a second, only while the iPhone asks for location.
  */
-internal object BydWheelSpeedSource : VehicleSpeedSource {
+object BydWheelSpeedSource : VehicleSpeedSource {
     private const val TAG = "DiPlay-BYD-Speed"
     private const val READ_MILLIS = 250L
     private const val GEAR_EVERY_READS = 4
@@ -127,7 +127,7 @@ internal object BydWheelSpeedSource : VehicleSpeedSource {
  * What the wheel-speed reads returned since the source started. A DiLink 4.0 sent no speed for a whole drive
  * (#807) and the report could not say whether the speed or the gear read failed, or what the car answered.
  */
-internal class WheelSpeedReads {
+class WheelSpeedReads {
     private var speedReads = 0
     private var speedValues = 0
     private var speedReply: String? = null

@@ -1,4 +1,4 @@
-﻿package com.shilapi.xcertplay.media
+package com.shilapi.xcertplay.media
 
 import android.content.Context
 import android.content.BroadcastReceiver
@@ -28,7 +28,7 @@ import com.shilapi.xcertplay.airplay.MicrophoneConfig
 import com.shilapi.xcertplay.airplay.MicrophoneCounters
 import com.shilapi.xcertplay.airplay.VideoCodec
 import com.shilapi.xcertplay.airplay.toHexString
-import com.shilapi.xcertplay.vehicle.GeelyFactoryCarPlay
+import com.shilapi.xcertplay.vehicle.FactoryAudioProfile
 import com.shilapi.xcertplay.compat.AudioFocusRequestCompat
 import com.shilapi.xcertplay.hud.BydBluetoothSuspend
 import java.io.Closeable
@@ -42,7 +42,7 @@ import java.util.concurrent.atomic.AtomicLong
 import java.util.concurrent.TimeUnit
 
 /** AudioTrack's attributes getter is only available from Android 10. */
-internal fun audioTrackAttributesForFocus(track: AudioTrack, configured: AudioAttributes): AudioAttributes =
+fun audioTrackAttributesForFocus(track: AudioTrack, configured: AudioAttributes): AudioAttributes =
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) track.audioAttributes else configured
 
 /**
@@ -100,11 +100,13 @@ class AndroidMediaSink(
     private val mtkDecoderTuningEnabled: Boolean = false,
     /** Opt-in (#946): navigation prompts request duckable focus while the iPhone ducks audio. Needs [audioFocusEnabled]. */
     navigationPromptAudioFocus: Boolean = false,
+    /** The head unit factory audio profile, injected by the app; null when the unit has none. */
+    private val factoryAudio: FactoryAudioProfile? = null,
 ) : MediaSink {
     // Each downlink publishes its own reference; a mic must match that stream and sample rate.
     private val callEchoReferences = ConcurrentHashMap<AudioStreamId, EchoReference>()
     private val appContext = context?.applicationContext
-    private val factoryAudio = appContext?.let(GeelyFactoryCarPlay::load)
+
     private val vehicleAudioRouting = unifiedMediaOutput || bluetoothOutput || factoryAudio != null
     private val ambientSinkToken = AmbientMusicController.openSink(appContext)
     private val audioManager = appContext?.getSystemService(AudioManager::class.java)
@@ -158,8 +160,8 @@ class AndroidMediaSink(
     private val closingVideoDecoders = ConcurrentHashMap.newKeySet<VideoDecoder>()
     // How long a surface detach waits for decoders to confirm, and then for an unconfirmed one to exit
     // after it is closed. Variables so tests can shorten them.
-    internal var detachTimeoutNanos = 2_000_000_000L
-    internal var detachGraceNanos = 500_000_000L
+    var detachTimeoutNanos = 2_000_000_000L
+    var detachGraceNanos = 500_000_000L
     private val mediaAudioTypes = mutableSetOf<AudioStreamId>()
     private val telephonyAudioTypes = mutableSetOf<AudioStreamId>()
     private val audioRenderers = ConcurrentHashMap<AudioStreamId, AudioRenderer>()
@@ -288,8 +290,8 @@ class AndroidMediaSink(
     }
 
     /** A surface detach in flight across one sink's decoders; see [beginSurfaceDetach]. */
-    class SurfaceDetach internal constructor(
-        internal val requests: List<SurfaceDetachRequest>,
+    class SurfaceDetach constructor(
+        val requests: List<SurfaceDetachRequest>,
         private val steps: List<() -> Boolean>,
     ) {
         /**
@@ -865,7 +867,7 @@ private const val MAIN_SCREEN_TYPE = 110
  * on its own thread, so it keeps draining while the main thread waits on a surface handoff. Only the
  * decoder worker creates and closes it, after the codec no longer renders to it.
  */
-internal class ParkingOutput(width: Int, height: Int) {
+class ParkingOutput(width: Int, height: Int) {
     private val consumerLock = Any()
     private var closed = false
     private val thread = android.os.HandlerThread("carplay-video-parking").apply { start() }
@@ -911,10 +913,10 @@ internal class ParkingOutput(width: Int, height: Int) {
  * decoder's median time from queueing a frame to dequeueing its output was 8.5–9 ms lower with it.
  * Mirrors and the cluster stream keep the format they had.
  */
-internal fun videoOperatingRate(type: Int, statsLabel: String?, frameRate: Int): Int =
+fun videoOperatingRate(type: Int, statsLabel: String?, frameRate: Int): Int =
     if (type == MAIN_SCREEN_TYPE && statsLabel == null && frameRate > 0) frameRate else 0
 
-internal data class DecoderAttempt(
+data class DecoderAttempt(
     val codecName: String?,
     val tuned: Boolean,
     val operatingRate: Int = 0,
@@ -927,7 +929,7 @@ internal data class DecoderAttempt(
  * first on its own, so a decoder that refuses it keeps the tuned format it gets without one. A
  * [lowLatencyDecoder] gets its tuned attempts before the default decoder's.
  */
-internal fun videoDecoderAttempts(
+fun videoDecoderAttempts(
     operatingRate: Int,
     softwareDecoder: String?,
     lowLatencyDecoder: String? = null,
@@ -948,7 +950,7 @@ internal fun videoDecoderAttempts(
  * The operating rate to ask for at the next configure: none once a later attempt ([used]) worked after
  * the rate was refused, so the refusal is not paid again; unchanged when every attempt failed.
  */
-internal fun nextOperatingRate(requested: Int, used: DecoderAttempt?): Int =
+fun nextOperatingRate(requested: Int, used: DecoderAttempt?): Int =
     if (requested > 0 && used != null && used.operatingRate == 0) 0 else requested
 
 /**
@@ -957,24 +959,24 @@ internal fun nextOperatingRate(requested: Int, used: DecoderAttempt?): Int =
  * queued (docs/SMOOTH_WIRELESS.md). Empty for other decoders. CarPlay's screen stream has no B-frames,
  * so decode order is display order.
  */
-internal fun vendorLowLatencyKeys(codecName: String): List<String> =
+fun vendorLowLatencyKeys(codecName: String): List<String> =
     if (codecName.startsWith("c2.qti.") || codecName.startsWith("OMX.qcom.")) {
         listOf("vendor.qti-ext-dec-low-latency.enable", "vendor.qti-ext-dec-picture-order.enable")
     } else emptyList()
 
 /** One regular decoder of the stream's type, as [lowLatencyDecoderName] sees it. */
-internal data class DecoderCandidate(val name: String, val hardware: Boolean, val alias: Boolean, val lowLatency: Boolean)
+data class DecoderCandidate(val name: String, val hardware: Boolean, val alias: Boolean, val lowLatency: Boolean)
 
 /**
  * The decoder the main screen tries first with smooth video: the first hardware decoder (not an alias) that
  * advertises the low-latency feature, whose tuned format then asks for low latency. On my Tang this is
  * c2.qti.avc.decoder.low_latency; the default c2.qti.avc.decoder does not advertise the feature.
  */
-internal fun lowLatencyDecoderName(candidates: List<DecoderCandidate>): String? =
+fun lowLatencyDecoderName(candidates: List<DecoderCandidate>): String? =
     candidates.firstOrNull { it.lowLatency && it.hardware && !it.alias }?.name
 
 /** The low-latency decoder to try at the next configure: none once another decoder ([used]) worked after it. */
-internal fun nextLowLatencyDecoder(requested: String?, used: DecoderAttempt?): String? =
+fun nextLowLatencyDecoder(requested: String?, used: DecoderAttempt?): String? =
     if (requested != null && used != null && used.codecName != requested) null else requested
 
 /**
@@ -983,7 +985,7 @@ internal fun nextLowLatencyDecoder(requested: String?, used: DecoderAttempt?): S
  * without reordered (B) frames; the iPhone's CarPlay H.264 had none. It is set only for the main screen's H.264
  * with smooth video, and only on a decoder that lists the parameter.
  */
-internal const val PICTURE_ORDER_PARAMETER = "vendor.qti-ext-dec-picture-order.enable"
+const val PICTURE_ORDER_PARAMETER = "vendor.qti-ext-dec-picture-order.enable"
 
 /** Serial MediaCodec video decoder: one worker owns configure and frame feeding. */
 private class VideoDecoder(
@@ -1829,7 +1831,7 @@ private class VideoDecoder(
 }
 
 /** Use the existing hard backlog age only when a newer frame remains in this control segment. */
-internal object VideoRecoveryFrameAge {
+object VideoRecoveryFrameAge {
     fun isObsolete(nowNs: Long, receivedNs: Long, backlog: VideoDecodeQueue.Backlog): Boolean =
         nowNs >= receivedNs && nowNs - receivedNs >= 1_500_000_000L &&
             backlog.pendingFrames > 0 && backlog.newestPendingReceivedNs?.let {
@@ -1859,7 +1861,7 @@ private class AudioRenderer(
     private val navigationStreamType: Int,
     private val mediaBufferMillis: Int,
     private val report: (String) -> Unit,
-    private val factoryAudio: GeelyFactoryCarPlay?,
+    private val factoryAudio: FactoryAudioProfile?,
     private val audioManager: AudioManager?,
     private val navigationOutputDevice: AudioOutputDevice?,
     private val audioOutputRoutes: AudioOutputRoutes,

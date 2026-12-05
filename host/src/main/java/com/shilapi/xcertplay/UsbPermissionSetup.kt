@@ -8,9 +8,9 @@ import java.io.Closeable
 import java.util.concurrent.atomic.AtomicBoolean
 
 /** Explicit settings action; connection startup never grants these permissions. */
-internal object UsbPermissionSetup {
+object UsbPermissionSetup {
     // Keep wheel-service rebinding and explicit USB setup from overwriting each other's service list.
-    internal val accessibilityLock = Any()
+    val accessibilityLock = Any()
     enum class Permission {
         ACCESSIBILITY, USAGE, OVERLAY;
 
@@ -26,7 +26,7 @@ internal object UsbPermissionSetup {
 
     fun snapshot(context: Context): Map<Permission, Boolean> = Permission.entries.associateWith { it.granted(context) }
 
-    internal interface Client : Closeable {
+    interface Client : Closeable {
         fun connect(): LocalAdb.Access
         fun shell(command: String): String?
         fun cancel()
@@ -105,7 +105,7 @@ internal object UsbPermissionSetup {
     private fun quote(value: String): String = "'" + value.replace("'", "'\\''") + "'"
 
     /** Read and append in the device shell; neither path replaces the other enabled services. */
-    internal fun command(permission: Permission, packageName: String): String {
+    fun command(permission: Permission, packageName: String): String {
         require(Regex("[A-Za-z0-9_]+(?:\\.[A-Za-z0-9_]+)+").matches(packageName))
         val pkg = quote(packageName)
         return when (permission) {

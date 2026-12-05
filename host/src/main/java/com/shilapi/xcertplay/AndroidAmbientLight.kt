@@ -9,7 +9,7 @@ import android.os.Handler
 import android.os.Looper
 
 /** Activity-owned adapter. Sensor events and delayed transitions share the main looper. */
-internal class AndroidAmbientLight(context: Context) :
+class AndroidAmbientLight(context: Context) :
     CarPlayNightModeController.LightSource, SensorEventListener {
     private val manager = context.getSystemService(SensorManager::class.java)
     private val sensor = manager?.getDefaultSensor(Sensor.TYPE_LIGHT)
@@ -42,7 +42,7 @@ internal class AndroidAmbientLight(context: Context) :
     override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) = Unit
 }
 
-internal class MainThreadNightModeScheduler : CarPlayNightModeController.Scheduler {
+class MainThreadNightModeScheduler : CarPlayNightModeController.Scheduler {
     private val handler = Handler(Looper.getMainLooper())
     override fun postDelayed(task: Runnable, delayMillis: Long) {
         handler.postDelayed(task, delayMillis)

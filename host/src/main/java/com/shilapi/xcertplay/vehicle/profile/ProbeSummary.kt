@@ -45,7 +45,7 @@ data class ProbeSummary(val total: Int = 0, val readable: Int = 0, val invalid: 
 }
 
 // Reports contain quoted ranges, embedded commas and escaped quotes.
-internal fun csvFields(line: String): List<String> {
+fun csvFields(line: String): List<String> {
     val fields = mutableListOf<String>()
     val value = StringBuilder()
     var quoted = false

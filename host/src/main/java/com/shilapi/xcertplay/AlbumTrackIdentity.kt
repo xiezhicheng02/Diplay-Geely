@@ -3,7 +3,7 @@ package com.shilapi.xcertplay
 import com.shilapi.xcertplay.media.CarPlayNowPlaying
 
 /** Lyrics can occupy title. A title change alone must not invalidate the decoded cover. */
-internal fun albumTrackChanged(previous: CarPlayNowPlaying, next: CarPlayNowPlaying): Boolean {
+fun albumTrackChanged(previous: CarPlayNowPlaying, next: CarPlayNowPlaying): Boolean {
     if (previous.artworkTransferId != next.artworkTransferId) return true
     fun changed(old: Any?, new: Any?) = old != null && old != new
     if (changed(previous.sourceApp, next.sourceApp) || changed(previous.artist, next.artist) ||
