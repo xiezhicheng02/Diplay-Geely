@@ -221,7 +221,7 @@ vehicle-bridge（独立 APK，不依赖任何模块，AIDL 自带一份）
 7. **Phase 6 偏差**：Geely 三个文件搬到 `host/.../vehicle/`（计划写 `platform/geely/`）；新增 `protocol/.../vehicle/FactoryAudioProfile.kt` 接口，由 app 注入 `GeelyFactoryCarPlay.load(this)`，`AndroidMediaSink` 不再自行读取车厂身份；`com/autolink` AIDL 留在 `protocol`（`DimNaviClient` 在用）；`CarPlayController.kt` 搬 `host/.../orchestration/` 并保留包名，4 个 protocol 测试搬 app。
 8. **跨模块可见性**：`host/src/main` 与 `protocol/src/main` 的 `internal` 修饰符全部去掉（约 702 处、308 个文件），因为 `app-headunit` 需要访问这些符号；`app-headunit` 补了 robolectric/mockito/jmdns/junit 测试依赖与 `testOptions`。
 9. **未编译验证**（用户要求「代码改完不要编译构建，我明天自己来编译构建」）：Phase 5.3/6/7 只做静态校验（类名 FQN 无重复、import 全解析、CI 任务名/路径一致），未运行任何 Gradle 任务；`namespace` 统一、`samples` 构建、实车冒烟均未做。
-10. 其他：`host/vehicle-probe-consumer-rules.pro` 更名为 `host/host-consumer-rules.pro`；`README.en.md`/`THIRD_PARTY_NOTICES.md` 中模块名同步更新。
+10. 其他：`host/vehicle-probe-consumer-rules.pro` 更名为 `host/host-consumer-rules.pro`；`readme/README.en.md`/`THIRD_PARTY_NOTICES.md` 中模块名同步更新。
 
 **验证结果（本机 Windows）**
 
