@@ -8,7 +8,7 @@
 
 **在线网站**：[tianwenbro.github.io/DiPlay-GeeLy](https://tianwenbro.github.io/DiPlay-GeeLy/) · **下载**：[Releases](https://github.com/tianwenbro/DiPlay-GeeLy/releases/latest) · **问题反馈**：[Issues](https://github.com/tianwenbro/DiPlay-GeeLy/issues/new/choose)
 
-![DiPlay home](site/assets/home.png)
+![DiPlay home](docs/assets/home.png)
 
 ## 01 安装到星越L（三步上车）
 

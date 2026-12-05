@@ -69,7 +69,7 @@ Requirements:
 - the driver turns on **Share the live map with other launchers** in DiPlay (off by default);
 - CarPlay connected with **CarPlay map on instrument cluster** on, for the map itself.
 
-A complete working example is the sample app in [`samples/maphost`](../samples/maphost/src/main/java/com/diplay/maphost/MainActivity.kt).
+The `samples/maphost` sample app that demonstrated this integration was removed in the 2026-11-20 module cleanup; implement the protocol below in your own app.
 
 ### Protocol
 
@@ -177,7 +177,7 @@ Behaviour:
 
 ## DiPlay Home (sample launcher)
 
-[`samples/home`](../samples/home/src/main/java/com/diplay/home/HomeActivity.kt) is a small launcher built on the public APIs above. It shows:
+The `samples/home` launcher that was built on the public APIs above was removed in the 2026-11-20 module cleanup. It showed:
 
 - the embedded live map, with a clock above it and buttons for Apps, CarPlay and BYD home below;
 - a column of any Android widgets, including **CarPlay navigation**;

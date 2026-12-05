@@ -182,11 +182,11 @@ vehicle-bridge（独立 APK，不依赖任何模块，AIDL 自带一份）
 ## Phase 7 · 收尾（0.5 天）
 
 - [ ] 统一 `namespace` 与包名（未做；盲改风险高，建议单独提交并在构建后验证）
-- [x] `.github/workflows/android.yml` 最终任务集：`:protocol:testDebugUnitTest :app-headunit:testDebugUnitTest :home:testDebugUnitTest :app-headunit:lintDebug :home:lintDebug :maphost:lintDebug :app-headunit:assembleDebug :home:assembleDebug :maphost:assembleDebug`
+- [x] `.github/workflows/android.yml` 最终任务集：`:protocol:testDebugUnitTest :app-headunit:testDebugUnitTest :app-headunit:lintDebug :app-headunit:assembleDebug`
 - [x] `AGENTS.md` 补硬规则：禁止新增 `common`/`shared`/`utils`/`base`/`mobile`/`automotive`/`vehicle-probe` 模块名（“Module layout” 一节）
 - [x] `README*.md`、`docs/BUILD*.md`、`docs/HOTSPOT_JOIN_VALIDATION.md`、`docs/THIRD_PARTY_NOTICES.md` 等模块名/命令/路径已更新
 - [x] `CHANGELOG.md` 记录：模块重命名、`vehicle-probe` 合并、`minSdk` 24→28、`versionCode` 44→45
-- [ ] `samples/home`、`samples/maphost` 构建未验证（本机未编译）
+- [x] `samples/home`、`samples/maphost`、上游站点生成目录 `site/`、私有 `server/` 与遗留脚本 `scripts/build_site.py`、`scripts/build-beta.py` 已于 2026-11-20 清理删除（截图迁至 `docs/assets/`）
 
 ---
 

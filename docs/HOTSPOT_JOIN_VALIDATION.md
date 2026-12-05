@@ -48,7 +48,7 @@ These checks do not replace the remaining physical-device acceptance below.
 Validation command:
 
 ```sh
-./gradlew :protocol:testDebugUnitTest :app-headunit:testDebugUnitTest :home:testDebugUnitTest :app-headunit:lintDebug :home:lintDebug :maphost:lintDebug :app-headunit:assembleDebug :home:assembleDebug :maphost:assembleDebug --console=plain
+./gradlew :protocol:testDebugUnitTest :app-headunit:testDebugUnitTest :app-headunit:lintDebug :app-headunit:assembleDebug --console=plain
 ```
 
 All tests, four debug lint checks and source-only APK builds passed using the

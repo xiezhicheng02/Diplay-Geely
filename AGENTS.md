@@ -7,9 +7,9 @@ Instructions for coding agents that work on DiPlay.
 Run the CI command from `.github/workflows/android.yml` before you report a change as done:
 
 ```sh
-./gradlew :protocol:testDebugUnitTest :app-headunit:testDebugUnitTest :home:testDebugUnitTest \
-  :app-headunit:lintDebug :home:lintDebug :maphost:lintDebug \
-  :app-headunit:assembleDebug :home:assembleDebug :maphost:assembleDebug
+./gradlew :protocol:testDebugUnitTest :app-headunit:testDebugUnitTest \
+  :app-headunit:lintDebug \
+  :app-headunit:assembleDebug
 ```
 
 Set `ANDROID_HOME` or `local.properties` if Gradle cannot find the SDK.

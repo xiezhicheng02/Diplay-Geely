@@ -24,7 +24,7 @@
 
 [Download & website](https://tianwenbro.github.io/DiPlay-GeeLy/) · [Release](https://github.com/tianwenbro/DiPlay-GeeLy/releases/latest) · [Report a problem](https://github.com/tianwenbro/DiPlay-GeeLy/issues/new/choose)
 
-![DiPlay home](site/assets/home.png)
+![DiPlay home](docs/assets/home.png)
 
 ## 0.2.22 — public preview
 
@@ -65,7 +65,7 @@ BYD DiLink 4.0 / Android 10 clean-install validation result.
 - [Compatibility and troubleshooting](docs/COMPATIBILITY.md)
 - [Smooth wireless CarPlay](docs/SMOOTH_WIRELESS.md)
 - [Privacy and diagnostic reports](docs/PRIVACY.md)
-- [Build from source](docs/BUILD.md) — select `mobile` for the main DiPlay app; `maphost` is a map sample.
+- [Build from source](docs/BUILD.md) — select `app-headunit` for the main DiPlay app.
 - [Validation](docs/VALIDATION.md)
 - [Release notes](CHANGELOG.md)
 - [Credits and licenses](docs/THIRD_PARTY_NOTICES.md)
@@ -76,7 +76,7 @@ The app and the website include English, Arabic, Russian, Ukrainian, Spanish, Si
 
 Based on [xcertplay](https://github.com/shilapi/xcertplay), GPL-3.0. The home/settings UI and website adapt [DiAuto](https://github.com/shihabal3amri/DiAuto), AGPL-3.0; that license is included in `docs/licenses`. Preserve those notices when distributing modifications. CarPlay and its icon belong to Apple Inc.; no Apple or BYD affiliation or endorsement is implied.
 
-The Geely vehicle integration — the vehicle-data bridge (now part of `host/vehicle`), vehicle map projection and Geely steering key support in `host`, the ECARX hotspot reading and audio coordination helpers in `protocol`, and the steering-profile server — incorporates code from the [carlito12345/DiPlay](https://github.com/carlito12345/DiPlay) fork, GPL-3.0, which is itself based on shihabal3amri/DiPlay. Original `carlito |` source comments and vehicle profile attributions are preserved as the license requires. The separately installed `vehicle-bridge` APK is an independent implementation and contains no code from that fork.
+The Geely vehicle integration — the vehicle-data bridge (now part of `host/vehicle`), vehicle map projection and Geely steering key support in `host`, the ECARX hotspot reading and audio coordination helpers in `protocol` — incorporates code from the [carlito12345/DiPlay](https://github.com/carlito12345/DiPlay) fork, GPL-3.0, which is itself based on shihabal3amri/DiPlay. Original `carlito |` source comments and vehicle profile attributions are preserved as the license requires. The separately installed `vehicle-bridge` APK is an independent implementation and contains no code from that fork.
 
 This repository starts with a clean public source snapshot. Local research, tester reports and release-signing secrets are excluded. The complete source corresponding to the APK is provided with every release; experimental runtime identity assets are described separately in the build instructions and notices.
 

@@ -5,22 +5,16 @@ Run the commands from the repository root, where `gradlew` and `settings.gradle.
 
 ## Select the application
 
-This repository contains several Android applications.
-Select `app-headunit` to build the main DiPlay app.
+This repository contains the main DiPlay Android application (`app-headunit`).
 
 | Gradle module | Purpose | Debug APK |
 | --- | --- | --- |
 | `:app-headunit` | Main DiPlay app for Android head units | `app-headunit/build/outputs/apk/debug/Diplay-Geely-25-XingYue-L-v<version>-hud-test.apk` |
-| `:maphost` | Sample application that displays a map from DiPlay | `samples/maphost/build/outputs/apk/debug/maphost-debug.apk` |
-| `:home` | Optional DiPlay Home launcher | `samples/home/build/outputs/apk/debug/home-debug.apk` |
 
 The `:host` and `:protocol` modules are libraries.
-The applications use these libraries.
+The application uses these libraries.
 
-If the installed app is **DiPlay map host**, you selected `:maphost` or its APK.
 Build `:app-headunit` and install its debug APK to install the main app.
-A command such as `./gradlew assembleDebug` can build more than one application.
-Use the module name in each build command to select the required application.
 
 ## Prepare the build environment
 
@@ -103,7 +97,6 @@ Run the unit tests, lint checks, and main debug build:
 
 Check that Gradle reports `BUILD SUCCESSFUL`.
 For the complete CI procedure, see [the Android workflow](../.github/workflows/android.yml).
-That workflow also checks and builds the `home` and `maphost` applications.
 
 ## Build a standalone car-test APK
 

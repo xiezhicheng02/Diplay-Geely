@@ -5,6 +5,7 @@
 - 全部页面迁入 `app-headunit`；`CarPlayController` 与车厂音频策略移入 `host`，`protocol` 不再包含页面跳转与车厂身份判断。
 - `minSdk` 24 -> 28（`targetSdk` 37 不变），`versionCode` 44 -> 45。
 - 构建与 CI 模块名同步：`.github/workflows/*.yml`、`AGENTS.md`、`docs/BUILD*.md`。
+- 删除 `samples/home`、`samples/maphost` 示例应用、上游站点生成目录 `site/`、私有 steering_profile 服务 `server/`，以及遗留脚本 `scripts/build_site.py`、`scripts/build-beta.py`；README 截图迁至 `docs/assets/`。
 
 # DiPlay 0.2.22 — 2026-10-28
 

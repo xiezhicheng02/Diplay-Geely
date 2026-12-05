@@ -4,7 +4,7 @@
 
 ## 語系與用語
 
-主要應用程式繁體中文資源位於 `host/src/main/res/values-zh-rTW/` 及 `protocol/src/main/res/values-zh-rTW/`，分散於多個 XML，不只 `strings.xml`。選用的 Home 與地圖範例資源位於 `samples/home/src/main/res/values-zh-rTW/` 及 `samples/maphost/src/main/res/values-zh-rTW/`，依系統語言顯示。主要應用程式語言代碼維持 `zh-TW`，網站使用 `zh-Hant`。語言選單維持 **繁體中文**，網站註明臺灣用語。
+主要應用程式繁體中文資源位於 `host/src/main/res/values-zh-rTW/` 及 `protocol/src/main/res/values-zh-rTW/`，分散於多個 XML，不只 `strings.xml`。主要應用程式語言代碼維持 `zh-TW`，網站使用 `zh-Hant`。語言選單維持 **繁體中文**，網站註明臺灣用語。
 
 | English | 繁體中文 |
 | --- | --- |
@@ -32,10 +32,4 @@
 
 繁體中文文件使用 `.zh-TW.md` 後綴，入口為 `README.zh-TW.md`。來源文件或功能變更時，同步更新中文步驟，並確認選單名稱與 `values-zh-rTW` 一致。深入英文文件尚未翻譯時，明確標示英文連結；不要將較舊版本的驗證紀錄寫成新版本保證。
 
-網站內容來源為 `site/content.json` 的 `zh-Hant` 區塊，透過以下指令產生靜態 HTML：
-
-```sh
-python scripts/build_site.py
-```
-
-網站的安裝、隱私及說明入口指向繁體中文文件。修改 JSON 後一併提交產生的 `site/zh-Hant/index.html`；產生頁面不代表已發布網站。推送與網站部署依專案的發布流程處理。
+本倉庫的線上網站由 `docs/` 目錄提供（`docs/index.html`，透過 GitHub Pages 的 Jekyll 流程部署），不再使用上游的 `site/` 靜態生成器。網站的安裝、隱私及說明入口指向對應文件；推送與網站部署依專案的發布流程處理。

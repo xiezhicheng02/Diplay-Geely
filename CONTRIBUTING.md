@@ -33,9 +33,9 @@ Thanks for your interest in improving DiPlay (Geely adaptation). This repository
 - Before opening a PR, run the CI command from [AGENTS.md](AGENTS.md):
 
   ```sh
-  ./gradlew :protocol:testDebugUnitTest :app-headunit:testDebugUnitTest :home:testDebugUnitTest \
-    :app-headunit:lintDebug :home:lintDebug :maphost:lintDebug \
-    :app-headunit:assembleDebug :home:assembleDebug :maphost:assembleDebug
+  ./gradlew :protocol:testDebugUnitTest :app-headunit:testDebugUnitTest \
+    :app-headunit:lintDebug \
+    :app-headunit:assembleDebug
   ```
 
 - Coding-agent conventions live in [AGENTS.md](AGENTS.md); testing notes in [docs/TESTING.md](docs/TESTING.md).

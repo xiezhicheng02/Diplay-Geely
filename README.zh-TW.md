@@ -8,7 +8,7 @@
 
 [下載與繁體中文網站](https://shihabal3amri.github.io/DiPlay/zh-Hant/) · [0.2.22 版本](https://github.com/shihabal3amri/DiPlay/releases/tag/v0.2.22) · [回報問題](https://github.com/shihabal3amri/DiPlay/issues/new/choose)
 
-![DiPlay 主畫面](site/assets/home.png)
+![DiPlay 主畫面](docs/assets/home.png)
 
 ## 開始使用
 
@@ -28,7 +28,7 @@
 
 Android 13 以上會與 Android 的個別應用程式語言設定同步；Android 7.0–12 由 DiPlay 儲存語言選擇。繁體中文使用臺灣用語；香港、澳門及明確指定 `Hant` 的語言選擇共用這份翻譯，並未提供獨立的地區版本。DiPlay 的語言選擇控制其自身介面，CarPlay 內的應用程式語言則由 iPhone 及各應用程式管理。
 
-選用的 **DiPlay Home** 啟動器與 **DiPlay map host** 範例也提供繁體中文，依各自的 Android 系統語言顯示，不共用主要 DiPlay 應用程式的語言偏好。第三方小工具與應用程式名稱由提供者決定。
+主要 DiPlay 應用程式的語言偏好只影響其自身介面，第三方小工具與應用程式名稱由提供者決定。
 
 ## 主要功能與 0.2.22 更新
 

@@ -9,10 +9,8 @@
 | Gradle 模組 | 用途 | Debug APK |
 | --- | --- | --- |
 | `:app-headunit` | 車機使用的主要 DiPlay 應用程式 | `app-headunit/build/outputs/apk/debug/Diplay-Geely-25-XingYue-L-v<版本>-hud-test.apk` |
-| `:home` | 選用的 DiPlay Home 啟動器 | `samples/home/build/outputs/apk/debug/home-debug.apk` |
-| `:maphost` | 接收 DiPlay 地圖的範例應用程式 | `samples/maphost/build/outputs/apk/debug/maphost-debug.apk` |
 
-`:host` 與 `:protocol` 是共用函式庫。要安裝主程式，請選 **app-headunit**；如果裝到「DiPlay map host」，表示選錯模組或 APK。單獨執行 `assembleDebug` 可能建置多個應用程式。
+`:host` 與 `:protocol` 是共用函式庫。要安裝主程式，請選 **app-headunit**。
 
 ## 準備環境
 
@@ -60,7 +58,7 @@ sdk.dir=C:/Users/YOUR_NAME/AppData/Local/Android/Sdk
 依 `AGENTS.md` 與 Android workflow 執行所有單元測試、lint 與 debug 建置。Windows：
 
 ```powershell
-.\gradlew.bat :protocol:testDebugUnitTest :app-headunit:testDebugUnitTest :home:testDebugUnitTest :app-headunit:lintDebug :home:lintDebug :maphost:lintDebug :app-headunit:assembleDebug :home:assembleDebug :maphost:assembleDebug --stacktrace
+.\gradlew.bat :protocol:testDebugUnitTest :app-headunit:testDebugUnitTest :app-headunit:lintDebug :app-headunit:assembleDebug --stacktrace
 ```
 
 Linux／macOS 將 `.\gradlew.bat` 換成 `./gradlew`。確認結果為 `BUILD SUCCESSFUL`。CI 另執行 `python3 scripts/check_public_tree.py`，避免認證容器或私密金鑰進入公開原始碼。
