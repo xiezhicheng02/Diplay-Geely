@@ -1,5 +1,6 @@
 package com.shilapi.xcertplay
 
+import com.shilapi.xcertplay.ui.UiRoutes
 import android.Manifest
 import android.bluetooth.BluetoothDevice
 import android.content.BroadcastReceiver
@@ -36,10 +37,10 @@ class PhoneBluetoothReceiver : BroadcastReceiver() {
         if (prefs.contains("last_launch_elapsed") && now >= previous && now - previous < 15_000) return
         prefs.edit().putLong("last_launch_elapsed", now).commit()
         PhoneWakeDiagnostics.record(context, "matched")
-        val launch = Intent(context, DiPlayActivity::class.java).apply {
+        val launch = context.packageManager.getLaunchIntentForPackage(context.packageName)?.apply {
             putExtra(EXTRA_AUTO_CONNECT, launchToken)
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
-        }
+        } ?: return
         runCatching { context.startActivity(launch) }
             .onSuccess { PhoneWakeDiagnostics.record(context, "startActivity-returned") }
             .onFailure { error ->

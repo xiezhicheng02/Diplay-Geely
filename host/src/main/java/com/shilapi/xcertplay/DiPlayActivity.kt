@@ -2,6 +2,7 @@
 // UI copy and visual language adapted from DiAuto. See docs/THIRD_PARTY_NOTICES.md.
 package com.shilapi.xcertplay
 
+import com.shilapi.xcertplay.ui.UiRoutes
 import android.Manifest
 import android.app.AlertDialog
 import android.app.Dialog
@@ -414,7 +415,7 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
 
     private fun cropIcon(uri: Uri?) {
         if (uri != null) iconCrop.launch(
-            Intent(this, ImageCropActivity::class.java).setData(uri)
+            UiRoutes.imageCrop(this).setData(uri)
                 .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         )
     }
@@ -445,7 +446,7 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
             if (uri != null) {
                 iconImageCrop.launch(
-                    Intent(this, ImageCropActivity::class.java)
+                    UiRoutes.imageCrop(this)
                         .setData(uri)
                         .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION),
                 )
@@ -3081,7 +3082,7 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
             ) { index -> GeelyHudProjection.setScale(this, hudScales[index]) }
             // carlito | Same layout serves the selected HUD or instrument display.
             card.addView(button(getString(R.string.projection_editor), false) {
-                startActivity(Intent(this, GeelyProjectionEditorActivity::class.java))
+                startActivity(UiRoutes.projectionEditor(this))
             }, matchButton(12, 56))
             toggle(
                 card, getString(R.string.projection_three_finger),
@@ -3095,7 +3096,7 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
             getString(R.string.settings_vehicle_map_experimental), R.drawable.ic_dp_navigation
         ) { card ->
             card.addView(button(getString(R.string.vehicle_map_configure), false) {
-                startActivity(Intent(this, VehicleMapProjectionActivity::class.java))
+                startActivity(UiRoutes.vehicleMap(this))
             }, matchButton(12, 56))
         }
         filteredSection(
@@ -3111,16 +3112,11 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
 
             card.addView(label(getString(R.string.steering_panel_intro), 17, MUTED))
             card.addView(button(getString(R.string.steering_identify), false) {
-                startActivity(Intent(this, SteeringControlsActivity::class.java))
+                startActivity(UiRoutes.steeringControls(this))
             }, matchButton(12, 60))
             // carlito | Physical wheel testing is a normal settings action.
             card.addView(button(getString(R.string.steering_test), false) {
-                startActivity(
-                    Intent(
-                        this,
-                        SteeringControlsActivity::class.java
-                    ).putExtra("wheelTest", true)
-                )
+                startActivity(UiRoutes.steeringControls(this).putExtra("wheelTest", true))
             }, matchButton(10, 60))
         }
         // carlito | Read-only vehicle scanning is available without developer unlock.
@@ -3912,12 +3908,7 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                     getString(R.string.steering_diagnostics),
                     false
                 ) {
-                    startActivity(
-                        Intent(
-                            this,
-                            SteeringControlsActivity::class.java
-                        ).putExtra("developer", true)
-                    )
+                    startActivity(UiRoutes.steeringControls(this).putExtra("developer", true))
                 }, matchButton(10, 56)
             )
             card.addView(updateRow())

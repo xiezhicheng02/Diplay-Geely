@@ -54,7 +54,7 @@ import kotlin.math.roundToInt
  * protected item that cannot play here is easy to tell apart.
  */
 @OptIn(UnstableApi::class)
-class CarPlayVideoActivity : Activity() {
+class CarPlayVideoActivity : Activity(), CarPlayVideoPlayer {
     private val main = Handler(Looper.getMainLooper())
     private lateinit var player: ExoPlayer
     private lateinit var controls: View
@@ -245,13 +245,15 @@ class CarPlayVideoActivity : Activity() {
         }
     }
 
+    override fun close() = finish()
+
     private fun time(millis: Long): String {
         val seconds = (millis / 1000).coerceAtLeast(0)
         return if (seconds >= 3600) String.format(Locale.ROOT, "%d:%02d:%02d", seconds / 3600, seconds / 60 % 60, seconds % 60)
         else String.format(Locale.ROOT, "%d:%02d", seconds / 60, seconds % 60)
     }
 
-    fun state(): VideoInCar.PlayerState {
+    override fun state(): VideoInCar.PlayerState {
         val duration = player.duration.takeIf { it != C.TIME_UNSET }?.coerceAtLeast(0) ?: 0
         return VideoInCar.PlayerState(
             prepared = prepared,
@@ -262,7 +264,7 @@ class CarPlayVideoActivity : Activity() {
         )
     }
 
-    fun load() {
+    override fun load() {
         val url = CarPlayVideo.url ?: return
         if (url == loadedUrl) return
         loadedUrl = url
@@ -278,19 +280,19 @@ class CarPlayVideoActivity : Activity() {
         applyRate()
     }
 
-    fun applyRate() {
+    override fun applyRate() {
         player.playWhenReady = CarPlayVideo.playing
         if (controls.visibility == View.VISIBLE) updatePlayPause()
     }
 
     /** Moves the playback position by [deltaMillis], within the video. */
-    fun skip(deltaMillis: Int) {
+    override fun skip(deltaMillis: Int) {
         if (!prepared) return
         val end = player.duration.takeIf { it != C.TIME_UNSET } ?: Long.MAX_VALUE
         player.seekTo((player.currentPosition + deltaMillis).coerceIn(0, end))
     }
 
-    fun applySeek() {
+    override fun applySeek() {
         val target = CarPlayVideo.pendingSeekMillis ?: return
         player.seekTo(target.toLong()) // ExoPlayer seeks to the exact position
         CarPlayVideo.pendingSeekMillis = null

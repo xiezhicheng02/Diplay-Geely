@@ -1,5 +1,6 @@
 package com.shilapi.xcertplay
 
+import com.shilapi.xcertplay.ui.UiRoutes
 import android.content.Context
 import android.content.Intent
 import android.os.Handler
@@ -46,7 +47,7 @@ internal object CarPlayVideo : CarPlayVideoListener {
     var playing = false
         private set
     var pendingSeekMillis: Int? = null
-    var activity: CarPlayVideoActivity? = null
+    var activity: CarPlayVideoPlayer? = null
 
     fun attach(context: Context, next: CarPlayController) {
         appContext = context.applicationContext
@@ -233,16 +234,14 @@ internal object CarPlayVideo : CarPlayVideoListener {
             url == null -> Log.w(TAG, "video player requested without a playable item")
             !VideoInCar.allowed -> Log.w(TAG, "video player requested while not parked")
             activity != null -> Unit
-            else -> context.startActivity(
-                Intent(context, CarPlayVideoActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
-            )
+            else -> context.startActivity(UiRoutes.carPlayVideo(context))
         }
     }
 
     private fun closePlayer(reason: String) {
         val player = activity ?: return
         Log.i(TAG, "closing the video player: $reason")
-        player.finish()
+        player.close()
     }
 
     private fun stop() {
@@ -250,6 +249,19 @@ internal object CarPlayVideo : CarPlayVideoListener {
         itemUuid = null
         playing = false
         pendingSeekMillis = null
-        activity?.finish()
+        activity?.close()
     }
+}
+
+/**
+ * What [CarPlayVideo] needs from the video player screen, which lives in `:app-headunit`. The screen
+ * implements this interface, so host code never names the activity class.
+ */
+interface CarPlayVideoPlayer {
+    fun load()
+    fun applyRate()
+    fun applySeek()
+    fun skip(deltaMillis: Int)
+    fun state(): VideoInCar.PlayerState?
+    fun close()
 }

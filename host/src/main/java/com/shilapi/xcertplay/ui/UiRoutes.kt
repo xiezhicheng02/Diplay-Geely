@@ -1,0 +1,55 @@
+package com.shilapi.xcertplay.ui
+
+import android.content.Context
+import android.content.Intent
+import com.shilapi.xcertplay.AirPlayPersistence
+
+/**
+ * Addresses the head-unit pages that live in `:app-headunit` from `host` code.
+ *
+ * `host` must not depend on `:app-headunit`, so a page is named as an explicit component inside the
+ * application's own package: the class strings below resolve against the app that ships them, which
+ * lets a page move to another module without changing the callers here. These entry points never
+ * leave the app, so they need no exported flag on the activity and no intent filter.
+ *
+ * Keep the class names in sync with the page declarations in `:app-headunit` and its manifest.
+ */
+internal object UiRoutes {
+    const val DIPLAY_MAIN = "com.shilapi.xcertplay.DiPlayActivity"
+    const val CARPLAY_HOST = "com.shilapi.xcertplay.CarPlayHostActivity"
+    const val CARPLAY_SAME_TASK = "com.shilapi.xcertplay.SameTaskCarPlayHostActivity"
+    const val IMAGE_CROP = "com.shilapi.xcertplay.ImageCropActivity"
+    const val CARPLAY_VIDEO = "com.shilapi.xcertplay.CarPlayVideoActivity"
+    const val PROJECTION_EDITOR = "com.shilapi.xcertplay.GeelyProjectionEditorActivity"
+    const val VEHICLE_MAP = "com.shilapi.xcertplay.VehicleMapProjectionActivity"
+    const val STEERING_CONTROLS = "com.shilapi.xcertplay.SteeringControlsActivity"
+    const val ADB_CLUSTER = "com.shilapi.xcertplay.AdbClusterActivity"
+    const val MAIN_SCREEN = "com.shilapi.xcertplay.MainActivity"
+
+    /** An explicit component for one page; add flags at the call site that needs them. */
+    fun page(context: Context, className: String): Intent =
+        Intent().setClassName(context.packageName, className)
+
+    /** The CarPlay screen the current setting asks for, in a new task. */
+    fun carPlay(context: Context): Intent =
+        page(context, if (AirPlayPersistence.loadCarPlaySameTask(context)) CARPLAY_SAME_TASK else CARPLAY_HOST)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+
+    /** DiPlay's settings screen, in a new task. */
+    fun diPlay(context: Context): Intent =
+        page(context, DIPLAY_MAIN).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+
+    fun imageCrop(context: Context): Intent = page(context, IMAGE_CROP)
+
+    fun projectionEditor(context: Context): Intent = page(context, PROJECTION_EDITOR)
+
+    fun vehicleMap(context: Context): Intent = page(context, VEHICLE_MAP)
+
+    fun steeringControls(context: Context): Intent = page(context, STEERING_CONTROLS)
+
+    fun adbCluster(context: Context): Intent = page(context, ADB_CLUSTER)
+
+    fun mainScreen(context: Context): Intent = page(context, MAIN_SCREEN)
+
+    fun carPlayVideo(context: Context): Intent = page(context, CARPLAY_VIDEO).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+}

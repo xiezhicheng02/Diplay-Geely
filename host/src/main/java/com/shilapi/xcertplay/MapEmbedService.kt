@@ -1,5 +1,6 @@
 package com.shilapi.xcertplay
 
+import com.shilapi.xcertplay.ui.UiRoutes
 import android.app.Service
 import android.content.Context
 import android.content.Intent
@@ -182,7 +183,7 @@ class MapEmbedService : Service() {
             addView(waiting, FrameLayout.LayoutParams(-1, -1))
             // A tap opens CarPlay, as a tap on the dashboard card does.
             setOnClickListener {
-                context.startActivity(CarPlayScreen.intent(context).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                context.startActivity(UiRoutes.carPlay(context))
             }
         }
 

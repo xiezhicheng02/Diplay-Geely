@@ -1,5 +1,6 @@
 package com.shilapi.xcertplay
 
+import com.shilapi.xcertplay.ui.UiRoutes
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -18,15 +19,13 @@ class BootReceiver : BroadcastReceiver() {
 
         // Shaped like the launcher icon's intent: a USB authenticator or iPhone plugged in can open CarPlay
         // before this broadcast, and DiPlayActivity then returns to that session instead of showing Home over it.
-        val launch = Intent(context, DiPlayActivity::class.java).apply {
-            action = Intent.ACTION_MAIN
-            addCategory(Intent.CATEGORY_LAUNCHER)
+        val launch = context.packageManager.getLaunchIntentForPackage(context.packageName)?.apply {
             addFlags(
                 Intent.FLAG_ACTIVITY_NEW_TASK or
                     Intent.FLAG_ACTIVITY_CLEAR_TOP or
                     Intent.FLAG_ACTIVITY_SINGLE_TOP,
             )
-        }
+        } ?: return
         try {
             context.startActivity(launch)
             StartupDiagnosticSnapshot.launchResult(context)

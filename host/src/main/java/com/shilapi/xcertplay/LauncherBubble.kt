@@ -1,5 +1,6 @@
 package com.shilapi.xcertplay
 
+import com.shilapi.xcertplay.ui.UiRoutes
 import android.animation.Animator
 import android.animation.AnimatorListenerAdapter
 import android.animation.ValueAnimator
@@ -305,14 +306,9 @@ internal object LauncherBubble {
 
     /** CarPlay when a session is up, the settings screen otherwise. */
     private fun openCarPlay(context: Context) {
-        val target = if (CarPlayGlance.snapshot().connected) {
-            CarPlayScreen.target(context)
-        } else {
-            DiPlayActivity::class.java
-        }
-        val intent = Intent(context, target).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        val intent = if (CarPlayGlance.snapshot().connected) UiRoutes.carPlay(context) else UiRoutes.diPlay(context)
         runCatching { context.startActivity(intent) }
-            .onSuccess { Log.i(TAG, "bubble opened ${target.simpleName}") }
+            .onSuccess { Log.i(TAG, "bubble opened ${intent.component?.className}") }
             .onFailure { Log.w(TAG, "bubble open failed", it) }
     }
 

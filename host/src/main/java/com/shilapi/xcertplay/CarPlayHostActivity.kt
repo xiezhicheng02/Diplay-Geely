@@ -1,5 +1,6 @@
 package com.shilapi.xcertplay
 
+import com.shilapi.xcertplay.ui.UiRoutes
 import android.app.AlertDialog
 import android.Manifest
 import android.content.ActivityNotFoundException
@@ -321,7 +322,7 @@ open class CarPlayHostActivity : ComponentActivity() {
             return
         }
         imageCrop.launch(
-            Intent(this, ImageCropActivity::class.java)
+            UiRoutes.imageCrop(this)
                 .setData(uri)
                 .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION),
         )
