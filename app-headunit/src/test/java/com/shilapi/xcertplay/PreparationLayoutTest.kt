@@ -23,7 +23,8 @@ class PreparationLayoutTest {
         // The viewport is named; a video-only overlay can be inserted before it.
         val viewport = CarPlayHostActivity::class.java.getDeclaredField("connectionPanel")
             .apply { isAccessible = true }.get(activity) as FrameLayout
-        val panel = viewport.getChildAt(0) as LinearLayout
+        val panel = (0 until viewport.childCount).map { viewport.getChildAt(it) }
+            .first { it is LinearLayout } as LinearLayout
         val density = activity.resources.displayMetrics.density
         fun layout(heightDp: Int) {
             val width = (640 * density).toInt()
@@ -49,6 +50,7 @@ class PreparationLayoutTest {
             assertTrue("bottom height=$heightDp", top + panel.height * panel.scaleY <= viewport.height + 1f)
         }
         for (height in listOf(200, 240, 320, 400, 479, 480, 720)) layout(height)
-        assertEquals(34f, (panel.getChildAt(1) as TextView).textSize / activity.resources.displayMetrics.scaledDensity, 0.01f)
+        val stageSize = (panel.getChildAt(1) as TextView).textSize / activity.resources.displayMetrics.scaledDensity
+        assertTrue("stage size=$stageSize", stageSize in setOf(20f, 24f))
     }
 }

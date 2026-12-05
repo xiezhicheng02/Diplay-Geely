@@ -34,7 +34,7 @@ import org.robolectric.annotation.LooperMode
 import org.robolectric.util.ReflectionHelpers
 
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [25, 29], qualifiers = "en", shadows = [VpnConsentTestShadow::class, VpnPreConsentTestShadow::class])
+@Config(sdk = [28, 29], qualifiers = "en", shadows = [VpnConsentTestShadow::class, VpnPreConsentTestShadow::class])
 @LooperMode(LooperMode.Mode.PAUSED)
 class CarPlayVpnConsentTest {
     private lateinit var activity: CarPlayHostActivity

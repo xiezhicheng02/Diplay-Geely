@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="projection_range">續航</string>
+    <string name="projection_ambient_temperature">車外溫度</string>
+    <string name="projection_cabin_temperature">車內溫度</string>
+</resources>

@@ -27,6 +27,7 @@ class HomeCompactLayoutTest {
     }
 
     private fun verifyCompactArrangement(landscape: Boolean) {
+        markSetupGuideSeen()
         val controller = Robolectric.buildActivity(DiPlayActivity::class.java).setup()
         val activity = controller.get()
         val root = activity.window.decorView
@@ -69,6 +70,7 @@ class HomeCompactLayoutTest {
     }
 
     private fun homeIsCompact(multiWindow: Boolean): Boolean {
+        markSetupGuideSeen()
         val activity = Robolectric.buildActivity(DiPlayActivity::class.java).setup().get()
         shadowOf(activity).setInMultiWindowMode(multiWindow)
         ReflectionHelpers.callInstanceMethod<Unit>(activity, "render")

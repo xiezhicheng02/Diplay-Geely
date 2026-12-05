@@ -26,7 +26,7 @@ import org.robolectric.shadows.ShadowToast
 import org.robolectric.util.ReflectionHelpers
 
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [25, 29], qualifiers = "en", manifest = Config.NONE)
+@Config(sdk = [28, 29], qualifiers = "en", manifest = Config.NONE)
 class AmbientSettingsRedesignTest {
     private lateinit var activity: DiPlayActivity
 

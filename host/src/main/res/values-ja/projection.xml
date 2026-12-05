@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="projection_range">航続距離</string>
+    <string name="projection_ambient_temperature">外気温</string>
+    <string name="projection_cabin_temperature">車内温度</string>
+</resources>

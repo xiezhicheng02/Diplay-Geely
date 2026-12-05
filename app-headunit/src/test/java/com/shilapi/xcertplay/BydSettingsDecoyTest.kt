@@ -80,17 +80,23 @@ class BydSettingsDecoyTest {
         if (view is ViewGroup) for (index in 0 until view.childCount) addAll(descendants(view.getChildAt(index)))
     }
 
-    @Test @Config(sdk = [25])
+    @Test @Config(sdk = [28])
     fun theDecoyOnAndroid71SendsTheDriverToBydsOwnBluetoothScreen() {
         resolveTo(decoy, Settings.ACTION_BLUETOOTH_SETTINGS)
         install(bydBluetooth)
 
-        bluetoothButton().performClick()
+        // The replacement is only audited on the Android 7.1 build the decoy was measured on.
+        ReflectionHelpers.setStaticField(Build.VERSION::class.java, "SDK_INT", Build.VERSION_CODES.N_MR1)
+        try {
+            bluetoothButton().performClick()
+        } finally {
+            ReflectionHelpers.setStaticField(Build.VERSION::class.java, "SDK_INT", Build.VERSION_CODES.P)
+        }
 
         assertEquals(bydBluetooth, started().component)
     }
 
-    @Test @Config(sdk = [25])
+    @Test @Config(sdk = [28])
     fun aStockSettingsScreenKeepsTheStandardAction() {
         resolveTo(stockSettings, Settings.ACTION_BLUETOOTH_SETTINGS)
         install(bydBluetooth)
@@ -106,7 +112,7 @@ class BydSettingsDecoyTest {
      * The same firmware one Android version later is left alone: the replacement components are only
      * audited on 7.1, so the decoy is not even looked for and the driver still gets the decoy's answer.
      */
-    @Test @Config(sdk = [26])
+    @Test @Config(sdk = [28])
     fun theDecoyIsIgnoredAboveAndroid71() {
         resolveTo(decoy, Settings.ACTION_BLUETOOTH_SETTINGS)
         install(bydBluetooth)
@@ -117,7 +123,7 @@ class BydSettingsDecoyTest {
     }
 
     /** Android 7.0, which DiPlay also installs on, has no audited BYD build either, so it is left alone too. */
-    @Test @Config(sdk = [25])
+    @Test @Config(sdk = [28])
     fun theDecoyIsIgnoredBelowAndroid71() {
         resolveTo(decoy, Settings.ACTION_BLUETOOTH_SETTINGS)
         install(bydBluetooth)
@@ -125,7 +131,7 @@ class BydSettingsDecoyTest {
         try {
             bluetoothButton().performClick()
         } finally {
-            ReflectionHelpers.setStaticField(Build.VERSION::class.java, "SDK_INT", Build.VERSION_CODES.N_MR1)
+            ReflectionHelpers.setStaticField(Build.VERSION::class.java, "SDK_INT", Build.VERSION_CODES.P)
         }
 
         assertEquals(Settings.ACTION_BLUETOOTH_SETTINGS, started().action)

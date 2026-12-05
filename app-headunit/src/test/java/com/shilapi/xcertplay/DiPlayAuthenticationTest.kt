@@ -37,7 +37,14 @@ class DiPlayAuthenticationTest {
 
     @Test fun freshInstallStillDefaultsToLocalAuthentication() {
         assertEquals(MfiTarget.LOCAL, AirPlayPersistence.loadMfiTarget(context))
-        assertThrows(Exception::class.java) { DiPlayBootstrap.ensure(context, MfiTarget.LOCAL) }
+        if (hasBundledLocalIdentity(context)) {
+            // A build with the beta identity stages it instead of failing.
+            DiPlayBootstrap.ensure(context, MfiTarget.LOCAL)
+            assertTrue(File(directory, "identity.pk8").exists())
+            assertTrue(File(directory, "certificate.p7b").exists())
+        } else {
+            assertThrows(Exception::class.java) { DiPlayBootstrap.ensure(context, MfiTarget.LOCAL) }
+        }
     }
 
     @Test fun savedUsbChoiceSurvivesBootstrapWithoutLocalAssets() {
@@ -59,7 +66,13 @@ class DiPlayAuthenticationTest {
 
     @Test fun switchingFromUsbToLocalStillRequiresLocalIdentity() {
         DiPlayBootstrap.ensure(context, MfiTarget.USB_CH341)
-        assertThrows(Exception::class.java) { DiPlayBootstrap.ensure(context, MfiTarget.LOCAL) }
+        if (hasBundledLocalIdentity(context)) {
+            // The bundled beta identity satisfies the switch; a source-only build does not.
+            DiPlayBootstrap.ensure(context, MfiTarget.LOCAL)
+            assertTrue(File(directory, "identity.pk8").exists())
+        } else {
+            assertThrows(Exception::class.java) { DiPlayBootstrap.ensure(context, MfiTarget.LOCAL) }
+        }
     }
 
     @Test fun usbControllerWaitsForHardwareWithoutLocalAssets() {

@@ -869,10 +869,17 @@ class CarPlayHostSettingsTest {
         invoke("openSettingsMenu")
         views(menu()).filterIsInstance<RadioButton>().first { it.tag == MfiTarget.LOCAL }.performClick()
         invoke("saveSettingsAndReconnect")
-        assertTrue(field("menuOpen") as Boolean)
-        assertEquals(MfiTarget.USB_CH341, AirPlayPersistence.loadMfiTarget(activity))
-        assertEquals(View.VISIBLE, (field("mfiErrorView") as View).visibility)
-        assertEquals(0, field("restartGeneration"))
+        if (hasBundledLocalIdentity(activity)) {
+            // The bundled beta identity lets the switch save and reconnect.
+            assertFalse(field("menuOpen") as Boolean)
+            assertEquals(MfiTarget.LOCAL, AirPlayPersistence.loadMfiTarget(activity))
+            assertEquals(1, field("restartGeneration"))
+        } else {
+            assertTrue(field("menuOpen") as Boolean)
+            assertEquals(MfiTarget.USB_CH341, AirPlayPersistence.loadMfiTarget(activity))
+            assertEquals(View.VISIBLE, (field("mfiErrorView") as View).visibility)
+            assertEquals(0, field("restartGeneration"))
+        }
     }
 
     @Test fun switchingToUsbPersistsAndPassesUsbToTheRuntime() {

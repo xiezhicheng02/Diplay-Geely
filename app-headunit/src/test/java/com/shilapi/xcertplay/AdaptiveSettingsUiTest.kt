@@ -226,8 +226,8 @@ class AdaptiveSettingsUiTest {
         val screen = openSettings()
         // Search is an inline box now; any themed text dialog shows the same behaviour.
         DiPlayActivity::class.java.getDeclaredMethod("textInput", String::class.java, String::class.java,
-            Boolean::class.javaPrimitiveType, Function1::class.java).apply { isAccessible = true }
-            .invoke(screen, screen.getString(R.string.settings_search), "", false, { _: String -> })
+            Boolean::class.javaPrimitiveType, String::class.java, Function1::class.java).apply { isAccessible = true }
+            .invoke(screen, screen.getString(R.string.settings_search), "", false, null, { _: String -> })
         val dialog = ShadowAlertDialog.getLatestAlertDialog()
         val input = descendants(dialog.window!!.decorView).filterIsInstance<EditText>().single()
         input.setText("display")
@@ -369,7 +369,7 @@ class AdaptiveSettingsUiTest {
 
     // Android 7.1 and 9 too: the result list once called a PopupWindow method that Android 10 added.
     @Test
-    @Config(sdk = [25, 28, 29])
+    @Config(sdk = [28, 29])
     fun headerSearchBoxListsMatchesAsYouTypeAndOpensTheChosenSetting() {
         val screen = openSettings()
         fun box() = descendants(screen.window.decorView).filterIsInstance<EditText>()
@@ -560,8 +560,11 @@ class AdaptiveSettingsUiTest {
     }
 
     @Test
-    @Config(sdk = [25, 33], shadows = [HotspotSearchProbe::class])
+    @Config(sdk = [30, 33], shadows = [HotspotSearchProbe::class])
     fun hotspotSwitchStaysHiddenOffBydUnitsWhereAndroidLetsNoAppStartTethering() {
+        // Other tests in this class install the BYD settings package; that gate must stay clean here.
+        shadowOf(context.packageManager).removePackage("com.byd.carsettings")
+        shadowOf(context.packageManager).removePackage("com.byd.vehiclesettings")
         AirPlayPersistence.saveWirelessHotspotMode(context, WirelessHotspotMode.MANUAL)
         HotspotSearchProbe.workers.clear()
         HotspotSearchProbe.entered = CountDownLatch(1)

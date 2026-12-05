@@ -3,6 +3,7 @@
 package com.shilapi.xcertplay
 
 import com.shilapi.xcertplay.ui.UiRoutes
+import android.annotation.SuppressLint
 import android.Manifest
 import android.app.AlertDialog
 import android.app.Dialog
@@ -6783,6 +6784,7 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         applyPendingAppearanceRender()
     }
 
+    @SuppressLint("RestrictedApi") // AndroidX restricts ComponentActivity.dispatchKeyEvent to its own group; calling super is intentional.
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
         if (event.action != KeyEvent.ACTION_DOWN && event.action != KeyEvent.ACTION_UP) return super.dispatchKeyEvent(
             event
@@ -9012,7 +9014,7 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
             val state = candidate?.state ?: AudioTrack.STATE_UNINITIALIZED
             candidate?.let { runCatching { it.release() } }
             Log.w("DiPlay", "playTestTone streamType=$streamType unavailable", error)
-            toast(getString(R.string.audio_stream_unavailable, streamType, state))
+            toast(getString(R.string.audio_stream_unavailable, streamType, state.toString()))
             return
         }
         Log.i(

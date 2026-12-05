@@ -20,7 +20,7 @@ import org.robolectric.shadows.ShadowBuild
 import org.robolectric.shadows.ShadowDisplayManager
 
 /**
- * The Geely FX11 cluster route: a plain 1920x720 presentation display selected only on the
+ * The Geely FX11 cluster route: a plain 2880x1080 presentation display selected only on the
  * measured head unit. Values mirror the measured panel.
  */
 @RunWith(RobolectricTestRunner::class)
@@ -30,15 +30,15 @@ class GeelyClusterDisplayTest {
     private val app get() = RuntimeEnvironment.getApplication()
 
     private companion object {
-        const val MEASURED_DEVICE = "msmnile_gvmq"
-        const val MEASURED_PRODUCT = "geely_fx11"
-        const val MEASURED_MODEL = "CS11_A4"
+        const val MEASURED_DEVICE = "ecarx"
+        const val MEASURED_PRODUCT = "ecarx"
+        const val MEASURED_MODEL = "FX11_LOW"
 
         /** Measured flags of displayId 2: FLAG_PRESENTATION | FLAG_SECURE | protected buffers | own content. */
         const val MEASURED_FLAGS = 0x8b
 
-        /** Robolectric's mdpi display qualifier yields exactly 1920x720 pixels. */
-        const val PANEL_QUALIFIER = "w1920dp-h720dp-mdpi"
+        /** Robolectric's mdpi display qualifier yields exactly 2880x1080 pixels. */
+        const val PANEL_QUALIFIER = "w2880dp-h1080dp-mdpi"
         const val PANEL_DISPLAY_ID = 5
     }
 
@@ -67,9 +67,9 @@ class GeelyClusterDisplayTest {
     @Test fun theDeviceGateNeedsTheDeviceTheProductAndTheModelTogether() {
         assertTrue(GeelyClusterDisplay.supported(MEASURED_DEVICE, MEASURED_PRODUCT, MEASURED_MODEL))
         assertTrue("the build fields are compared without case",
-            GeelyClusterDisplay.supported("MSMNILE_GVMQ", "GEELY_FX11", "cs11_a4"))
+            GeelyClusterDisplay.supported("ECARX", "ECARX", "fx11_low"))
 
-        assertFalse("msmnile_gvmq is Qualcomm's generic SA8155 board name, not this car",
+        assertFalse("ecarx is shared by several Geely head units and is not enough on its own",
             GeelyClusterDisplay.supported(MEASURED_DEVICE, "other_product", MEASURED_MODEL))
         assertFalse("the product alone is not this car",
             GeelyClusterDisplay.supported(MEASURED_DEVICE, MEASURED_PRODUCT, "other_model"))
@@ -87,9 +87,9 @@ class GeelyClusterDisplayTest {
     }
 
     @Test fun panelMatchNeedsThePresentationFlagTheSizeAndANonDefaultDisplay() {
-        assertTrue(GeelyClusterDisplay.matches(PANEL_DISPLAY_ID, 1920, 720, MEASURED_FLAGS))
+        assertTrue(GeelyClusterDisplay.matches(PANEL_DISPLAY_ID, 2880, 1080, MEASURED_FLAGS))
         assertFalse("the centre screen is never the cluster",
-            GeelyClusterDisplay.matches(Display.DEFAULT_DISPLAY, 1920, 720, MEASURED_FLAGS))
+            GeelyClusterDisplay.matches(Display.DEFAULT_DISPLAY, 2880, 1080, MEASURED_FLAGS))
         assertFalse("a non-presentation panel is not the cluster",
             GeelyClusterDisplay.matches(PANEL_DISPLAY_ID, 1920, 720, 0x03))
         assertFalse(GeelyClusterDisplay.matches(PANEL_DISPLAY_ID, 1280, 480, MEASURED_FLAGS))
@@ -98,18 +98,18 @@ class GeelyClusterDisplayTest {
 
     @Test fun streamConfigIsTheWholePanelAndKeepsTheSafeArea() {
         val plain = GeelyClusterDisplay.streamConfig(CarPlayClusterDisplay.Content.MAP)
-        assertEquals(1920, plain.widthPixels)
-        assertEquals(720, plain.heightPixels)
+        assertEquals(2880, plain.widthPixels)
+        assertEquals(1080, plain.heightPixels)
         assertEquals(CarPlayClusterDisplay.Content.MAP.url, plain.initialUrl)
 
         val inset = GeelyClusterDisplay.streamConfig(
             CarPlayClusterDisplay.Content.MAP,
-            safeAreaRect = SafeAreaRect(200, 0, 1720, 720),
+            safeAreaRect = SafeAreaRect(200, 0, 2680, 1080),
         )
         assertEquals(200, inset.safeArea!!.left)
         assertEquals(200, inset.safeArea!!.right)
         assertEquals(0, inset.safeArea!!.bottom)
-        assertEquals(1920, inset.widthPixels)
+        assertEquals(2880, inset.widthPixels)
     }
 
     @Test fun findDisplaySelectsThePanelOnTheMeasuredDeviceOnly() {
@@ -140,9 +140,9 @@ class GeelyClusterDisplayTest {
         try {
             val config = CarPlayHostActivity::class.java.getDeclaredMethod("clusterDisplayConfig")
                 .apply { isAccessible = true }.invoke(host) as com.shilapi.xcertplay.airplay.AirPlayDisplayConfig
-            assertEquals(1920, config.widthPixels)
-            assertEquals(720, config.heightPixels)
-            assertEquals(1920.0 / 720.0, MapMirrors.streamAspect, 0.00001)
+            assertEquals(2880, config.widthPixels)
+            assertEquals(1080, config.heightPixels)
+            assertEquals(2880.0 / 1080.0, MapMirrors.streamAspect, 0.00001)
         } finally {
             for (name in listOf("teardownExecutor", "airPlayCommandExecutor")) {
                 val executor = host.javaClass.getDeclaredField(name).apply { isAccessible = true }

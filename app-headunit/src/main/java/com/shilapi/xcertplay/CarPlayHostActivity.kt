@@ -1,6 +1,7 @@
 package com.shilapi.xcertplay
 
 import com.shilapi.xcertplay.ui.UiRoutes
+import android.annotation.SuppressLint
 import android.app.AlertDialog
 import android.Manifest
 import android.content.ActivityNotFoundException
@@ -1743,6 +1744,7 @@ open class CarPlayHostActivity : ComponentActivity() {
     }
 
     // Hardware navigation belongs to the iPhone-rendered CarPlay UI, not Android View focus.
+    @SuppressLint("RestrictedApi") // AndroidX restricts ComponentActivity.dispatchKeyEvent to its own group; calling super is intentional.
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
         val physicalKey = Triple(event.deviceId, event.keyCode, event.scanCode)
         val downOrUp = event.action == KeyEvent.ACTION_DOWN || event.action == KeyEvent.ACTION_UP
@@ -5216,6 +5218,7 @@ open class CarPlayHostActivity : ComponentActivity() {
     }
 
     /** Car Bluetooth audio: shows whether the iPhone keeps A2DP/HFP with the car now and once CarPlay runs. */
+    @SuppressLint("MissingPermission") // BLUETOOTH_CONNECT is declared in the manifest; the read is wrapped in runCatching.
     private fun logCarBluetoothAudio() {
         appendLog("Car Bluetooth audio: on; CarPlay audio not offered")
         val adapter = runCatching { getSystemService(android.bluetooth.BluetoothManager::class.java)?.adapter ?: android.bluetooth.BluetoothAdapter.getDefaultAdapter() }.getOrNull()

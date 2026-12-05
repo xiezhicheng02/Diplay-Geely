@@ -47,6 +47,7 @@ class ExternalIntentExtrasTest {
     }
 
     private fun open(intent: Intent): ActivityController<DiPlayActivity> {
+        markSetupGuideSeen()
         val controller = Robolectric.buildActivity(DiPlayActivity::class.java, intent).create()
         controllers += controller
         // Source-only test builds have no authentication assets.
@@ -94,7 +95,7 @@ class ExternalIntentExtrasTest {
     @Test fun launcherStartShowsHome() {
         val launcher = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
             .setClassName(app, DiPlayActivity::class.java.name)
-        app.getSharedPreferences("diplay", 0).edit().putBoolean("setup_seen", true).commit()
+        app.getSharedPreferences("diplay", 0).edit().putBoolean("setup_guide_seen", true).commit()
         assertEquals("home", page(open(launcher).get()))
     }
 

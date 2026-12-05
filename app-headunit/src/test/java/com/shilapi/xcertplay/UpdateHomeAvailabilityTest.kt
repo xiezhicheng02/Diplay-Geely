@@ -29,6 +29,7 @@ class UpdateHomeAvailabilityTest {
     @Test fun cachedUpdateAppearsBelowTheVersionAndOpensTheExistingDownloadFlow() {
         val release = release()
         UpdateAvailability.save(application, release)
+        markSetupGuideSeen(application)
         val controller = Robolectric.buildActivity(DiPlayActivity::class.java).setup()
         val activity = controller.get()
         val text = activity.getString(R.string.update_available_home)
@@ -51,6 +52,7 @@ class UpdateHomeAvailabilityTest {
     @Test fun cachedUpdateKeepsAnArmLengthTargetInCompactHome() {
         val release = release()
         UpdateAvailability.save(application, release)
+        markSetupGuideSeen(application)
         val controller = Robolectric.buildActivity(DiPlayActivity::class.java).setup()
         val activity = controller.get()
         val update = descendants(activity.window.decorView).filterIsInstance<TextView>().single {
@@ -63,6 +65,7 @@ class UpdateHomeAvailabilityTest {
     }
 
     @Test fun anUpdateFoundWhileDiPlayWasInTheBackgroundShowsWhenHomeReturns() {
+        markSetupGuideSeen(application)
         val controller = Robolectric.buildActivity(DiPlayActivity::class.java).setup()
         val activity = controller.get()
         val text = activity.getString(R.string.update_available_home)

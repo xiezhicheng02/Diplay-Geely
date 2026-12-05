@@ -20,21 +20,22 @@ class JapaneseTranslationsTest {
     private fun placeholders(value: String) = placeholder.findAll(value).map { it.value }.toList().sorted()
 
     private fun load(locale: String): Map<String, String> {
-        // Strings are spread across several files, not just strings.xml.
-        val files = File("src/main/res/$locale")
-            .listFiles { file -> file.extension == "xml" }
-            ?.sortedBy { it.name }
-            ?: error("Missing locale resources: $locale")
+        // Strings live in the host and protocol modules; the app module only carries app_name.
+        // Merge like the resource merger: protocol first, host wins on a duplicate key.
         val result = mutableMapOf<String, String>()
-        for (file in files) {
-            val document = DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(file)
-            val nodes = document.getElementsByTagName("string")
-            for (index in 0 until nodes.length) {
-                val node = nodes.item(index)
-                val key = node.attributes.getNamedItem("name").nodeValue
-                check(result.put(key, node.textContent) == null) { "Duplicate translation: $locale/$key" }
+        for (root in listOf(File("../protocol/src/main/res"), File("../host/src/main/res"))) {
+            val files = root.resolve(locale).listFiles { file -> file.extension == "xml" }?.sortedBy { it.name }
+                ?: continue
+            for (file in files) {
+                val document = DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(file)
+                val nodes = document.getElementsByTagName("string")
+                for (index in 0 until nodes.length) {
+                    val node = nodes.item(index)
+                    result[node.attributes.getNamedItem("name").nodeValue] = node.textContent
+                }
             }
         }
+        check(result.isNotEmpty()) { "Missing locale resources: $locale" }
         return result
     }
 }
