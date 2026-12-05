@@ -1,13 +1,14 @@
 // carlito | Self-contained scan metadata; raw property rows remain unchanged for import.
-package com.shilapi.xcertplay.vehicleprobe
+package com.shilapi.xcertplay.vehicle.profile
 
 import android.content.Context
 import android.os.Build
 import java.text.SimpleDateFormat
 import java.util.Date
+import com.shilapi.xcertplay.vehicle.VehicleBridgeClient
 import java.util.Locale
 
-internal object VehicleScanReport {
+object VehicleScanReport {
     fun fileName(time: Long): String =
         "DiPlay-Vehicle-${SimpleDateFormat("yyyyMMdd-HHmmss-SSS", Locale.ROOT).format(Date(time))}.txt"
 

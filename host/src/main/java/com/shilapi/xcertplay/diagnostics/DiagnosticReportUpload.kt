@@ -1,4 +1,4 @@
-package com.shilapi.xcertplay
+package com.shilapi.xcertplay.diagnostics
 
 import android.util.Base64
 import org.json.JSONObject

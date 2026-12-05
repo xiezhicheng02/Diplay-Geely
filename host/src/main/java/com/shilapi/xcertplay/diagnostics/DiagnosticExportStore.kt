@@ -1,4 +1,4 @@
-package com.shilapi.xcertplay.vehicleprobe
+package com.shilapi.xcertplay.diagnostics
 
 import android.content.ContentResolver
 import android.content.ContentValues

@@ -1,5 +1,5 @@
 // carlito | DiPlay vehicle probe integration. Adapted from GD, GPL-3.0.
-package com.shilapi.xcertplay.vehicleprobe
+package com.shilapi.xcertplay.vehicle
 
 import android.app.Notification
 import android.app.NotificationChannel
@@ -21,10 +21,18 @@ import java.util.concurrent.Executors
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
-import com.shilapi.xcertplay.EXTRA_HIDE_TOP_BAR
-import com.shilapi.xcertplay.EXTRA_HIDE_BOTTOM_BAR
+import com.shilapi.xcertplay.host.R
+import com.shilapi.xcertplay.diagnostics.DiagnosticExportStore
+import com.shilapi.xcertplay.diagnostics.VehicleReportDelivery
+import com.shilapi.xcertplay.ui.ACTION_VEHICLE_PROBE
+import com.shilapi.xcertplay.ui.EXTRA_HIDE_BOTTOM_BAR
+import com.shilapi.xcertplay.ui.EXTRA_HIDE_TOP_BAR
+import com.shilapi.xcertplay.vehicle.profile.AutomaticVehicleProfile
+import com.shilapi.xcertplay.vehicle.profile.ProbeSummary
+import com.shilapi.xcertplay.vehicle.profile.ProfileApplication
+import com.shilapi.xcertplay.vehicle.profile.VehicleScanReport
 
-internal data class ProbeState(
+data class ProbeState(
     val loading: Boolean = true,
     val running: Boolean = false,
     val summary: ProbeSummary = ProbeSummary(),
@@ -44,7 +52,7 @@ class ProbeService : Service() {
     private val worker = Executors.newSingleThreadExecutor()
     private val main = Handler(Looper.getMainLooper())
     @Volatile private var destroyed = false
-    @Volatile internal var state = ProbeState()
+    @Volatile var state = ProbeState()
         private set
 
     override fun onCreate() {
@@ -74,7 +82,7 @@ class ProbeService : Service() {
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         if (state.running) return START_NOT_STICKY
         val open = PendingIntent.getActivity(this, 0,
-            Intent(this, VehicleProbeActivity::class.java)
+            Intent(ACTION_VEHICLE_PROBE).setPackage(packageName)
                 .putExtra(EXTRA_HIDE_TOP_BAR, intent?.getBooleanExtra(EXTRA_HIDE_TOP_BAR, true) ?: true)
                 .putExtra(EXTRA_HIDE_BOTTOM_BAR, intent?.getBooleanExtra(EXTRA_HIDE_BOTTOM_BAR, true) ?: true),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
@@ -155,7 +163,7 @@ class ProbeService : Service() {
         return START_NOT_STICKY
     }
 
-    internal fun openReport(): InputStream = ProbeReports.open(applicationContext)
+    fun openReport(): InputStream = ProbeReports.open(applicationContext)
 
     override fun onDestroy() {
         destroyed = true
@@ -165,7 +173,7 @@ class ProbeService : Service() {
     }
 }
 
-internal object ProbeReports {
+object ProbeReports {
     fun file(context: Context): File = File(context.filesDir, "diplay-vehicle-report.txt")
     @Synchronized fun open(context: Context): InputStream = AtomicFile(file(context)).openRead()
 

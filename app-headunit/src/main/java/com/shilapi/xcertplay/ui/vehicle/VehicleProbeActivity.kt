@@ -1,6 +1,7 @@
 // carlito | DiPlay vehicle probe integration. GD source, GPL-3.0.
-package com.shilapi.xcertplay.vehicleprobe
+package com.shilapi.xcertplay.ui.vehicle
 
+import android.annotation.SuppressLint
 import android.app.Activity
 import android.app.AlertDialog
 import android.content.ComponentName
@@ -29,9 +30,21 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import java.util.concurrent.Executors
-import com.shilapi.xcertplay.EXTRA_HIDE_TOP_BAR
-import com.shilapi.xcertplay.EXTRA_HIDE_BOTTOM_BAR
-import com.shilapi.xcertplay.applyVehicleSystemBars
+import com.shilapi.xcertplay.diagnostics.DiagnosticExportStore
+import com.shilapi.xcertplay.diagnostics.VehicleReportDelivery
+import com.shilapi.xcertplay.ui.EXTRA_HIDE_BOTTOM_BAR
+import com.shilapi.xcertplay.ui.EXTRA_HIDE_TOP_BAR
+import com.shilapi.xcertplay.ui.applyVehicleSystemBars
+import com.shilapi.xcertplay.vehicle.ProbeReports
+import com.shilapi.xcertplay.vehicle.ProbeService
+import com.shilapi.xcertplay.vehicle.ProbeState
+import com.shilapi.xcertplay.vehicle.VehicleBridgeClient
+import com.shilapi.xcertplay.vehicle.profile.ReportPropertyImporter
+import com.shilapi.xcertplay.vehicle.profile.VehicleField
+import com.shilapi.xcertplay.vehicle.profile.VehiclePropertyBinding
+import com.shilapi.xcertplay.vehicle.profile.VehiclePropertyProfile
+import com.shilapi.xcertplay.vehicle.profile.VehiclePropertyProfiles
+import com.shilapi.xcertplay.vehicle.profile.VehicleScanReport
 
 class VehicleProbeActivity : Activity() {
     private val main = Handler(Looper.getMainLooper())
@@ -544,6 +557,7 @@ class VehicleProbeActivity : Activity() {
         dialog.show()
     }
 
+    @SuppressLint("GestureBackNavigation")
     @Deprecated("Uses platform back for Android 11")
     override fun onBackPressed() { if (diagnosticOpen) showHome() else super.onBackPressed() }
 

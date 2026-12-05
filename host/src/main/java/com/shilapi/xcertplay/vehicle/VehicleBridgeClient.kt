@@ -1,5 +1,5 @@
 // carlito | DiPlay client for the separately installed GD vehicle bridge APK.
-package com.shilapi.xcertplay.vehicleprobe
+package com.shilapi.xcertplay.vehicle
 
 import android.content.ComponentName
 import android.content.Context
@@ -11,6 +11,10 @@ import android.os.IBinder
 import android.os.Looper
 import android.os.ParcelFileDescriptor
 import com.geely.desktop.vehicle.properties.IVehicleProperties
+import com.shilapi.xcertplay.vehicle.profile.ReportPropertyImporter
+import com.shilapi.xcertplay.vehicle.profile.VehicleField
+import com.shilapi.xcertplay.vehicle.profile.VehiclePropertyProfile
+import com.shilapi.xcertplay.vehicle.profile.VehiclePropertyProfiles
 import java.io.Closeable
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
@@ -53,13 +57,13 @@ class VehicleBridgeClient(context: Context) : Closeable {
         if (bindings.isEmpty()) return Bundle().apply { putInt("schema", 1) }
         return service().readProperties(VehiclePropertyProfiles.encode(profile.copy(bindings = bindings)))
     }
-    internal fun presets(): List<VehiclePropertyProfile> = service().let { api ->
+    fun presets(): List<VehiclePropertyProfile> = service().let { api ->
         api.modelIds.map { VehiclePropertyProfiles.decode(api.getPreset(it)) }
     }
-    internal fun activeProfile(): VehiclePropertyProfile? = service().activeProfile
+    fun activeProfile(): VehiclePropertyProfile? = service().activeProfile
         ?.takeIf { it.isNotBlank() }?.let(VehiclePropertyProfiles::decode)
-    internal fun saveProfile(profile: VehiclePropertyProfile) { service().saveProfile(VehiclePropertyProfiles.encode(profile)) }
-    internal fun readProfile(profile: VehiclePropertyProfile): Map<VehicleField, Double?> {
+    fun saveProfile(profile: VehiclePropertyProfile) { service().saveProfile(VehiclePropertyProfiles.encode(profile)) }
+    fun readProfile(profile: VehiclePropertyProfile): Map<VehicleField, Double?> {
         val response = service().readProperties(VehiclePropertyProfiles.encode(profile))
         check(response.getInt("schema") == 1) { "车辆数据桥版本不兼容" }
         val values = response.getBundle("values") ?: Bundle()

@@ -1,5 +1,5 @@
 // carlito | Read-only report-to-profile integration for DiPlay. GPL-3.0.
-package com.shilapi.xcertplay.vehicleprobe
+package com.shilapi.xcertplay.vehicle.profile
 
 import android.content.Context
 import android.util.AtomicFile
@@ -8,7 +8,7 @@ import org.json.JSONObject
 import java.io.File
 import kotlin.math.abs
 
-internal enum class VehicleField(val title: String, vararg val symbols: String) {
+enum class VehicleField(val title: String, vararg val symbols: String) {
     SPEED("车速", "SENSOR_TYPE_CAR_SPEED", "SignalId_VehSpdLgtA", "car_speed"),
     RPM("发动机转速", "SENSOR_TYPE_RPM", "SignalId_EngNSafeEngN"),
     ODOMETER("总里程", "SENSOR_TYPE_ODOMETER"),
@@ -60,7 +60,7 @@ internal enum class VehicleField(val title: String, vararg val symbols: String) 
 }
 
 /** An address and its read channel, never a replay of the report's stale reading. */
-internal data class VehiclePropertyBinding(
+data class VehiclePropertyBinding(
     val field: VehicleField,
     val chain: String,
     val kind: String,
@@ -76,9 +76,9 @@ internal data class VehiclePropertyBinding(
     val hexId: String get() = "0x${propertyId.toUInt().toString(16).uppercase()}"
 }
 
-internal data class VehiclePropertyProfile(val model: String, val bindings: List<VehiclePropertyBinding>)
+data class VehiclePropertyProfile(val model: String, val bindings: List<VehiclePropertyBinding>)
 
-internal object ReportPropertyImporter {
+object ReportPropertyImporter {
     const val MAX_BYTES = 10 * 1024 * 1024
 
     /** Only exact published symbols can fill fields; checksum/counter/lookalike names cannot. */
@@ -113,7 +113,7 @@ internal object ReportPropertyImporter {
 }
 
 /** Atomic files are read afresh because the probe and CarPlay use different processes. */
-internal object VehiclePropertyProfiles {
+object VehiclePropertyProfiles {
     private fun file(context: Context) = AtomicFile(File(context.filesDir, "vehicle-property-profile.json"))
 
     fun load(context: Context): VehiclePropertyProfile? = runCatching {

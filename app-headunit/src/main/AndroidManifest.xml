@@ -24,8 +24,12 @@
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <!-- Optional, owner-enabled Usage Access for the verified DiLink 5.1 cluster profile. -->
     <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" tools:ignore="ProtectedPermissions" />
+    <uses-permission android:name="com.geely.desktop.permission.VEHICLE_PROPERTIES" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <!-- carlito | The separately installed GD vehicle bridge APK. -->
     <!-- The centre card also follows whichever launcher is the default home. -->
     <queries>
+        <package android:name="com.geely.desktop.vehicle.bridge" />
         <package android:name="com.autolink.carplay" />
         <package android:name="com.autolink.carplay.app" />
         <package android:name="com.geely.service.oneosapi" />
@@ -178,6 +182,17 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/navigation_widget_info" />
         </receiver>
+
+        <activity
+            android:name="com.shilapi.xcertplay.ui.vehicle.VehicleProbeActivity"
+            android:exported="false" android:process=":vehicle_probe"
+            android:label="车辆扫描" android:theme="@style/Theme.VehicleProbe"
+            android:resizeableActivity="true">
+            <intent-filter>
+                <action android:name="com.shilapi.xcertplay.action.VEHICLE_PROBE" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
 
         <service android:name="com.shilapi.xcertplay.shared.MyCarAppService" tools:node="remove" />
         <meta-data android:name="androidx.car.app.minCarApiLevel" tools:node="remove" />

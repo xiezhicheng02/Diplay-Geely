@@ -1,5 +1,5 @@
 // carlito | Preserve the v0.2.11 OEM immersive flags alongside the modern insets API.
-package com.shilapi.xcertplay
+package com.shilapi.xcertplay.ui
 
 import android.app.Activity
 import android.view.View

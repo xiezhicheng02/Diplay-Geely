@@ -1,4 +1,4 @@
-﻿package com.shilapi.xcertplay
+package com.shilapi.xcertplay
 
 import android.content.Context
 import android.content.Intent
@@ -25,8 +25,8 @@ import com.shilapi.xcertplay.hud.BydOutputSettings
 import com.shilapi.xcertplay.media.CarPlayNowPlaying
 import com.shilapi.xcertplay.orchestration.CarPlayController
 import com.shilapi.xcertplay.vehicle.GeelyFactoryCarPlay
-import com.shilapi.xcertplay.vehicleprobe.VehicleSteeringClient
-import com.shilapi.xcertplay.vehicleprobe.VehicleProjectionClient
+import com.shilapi.xcertplay.vehicle.VehicleSteeringClient
+import com.shilapi.xcertplay.vehicle.VehicleProjectionClient
 import java.util.concurrent.Executors
 import java.util.concurrent.Executor
 import kotlin.math.roundToInt

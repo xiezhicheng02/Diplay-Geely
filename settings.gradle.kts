@@ -48,7 +48,6 @@ include(":host")
 include(":app-headunit")
 include(":protocol")
 // tianwen | Client for the separate GD vehicle bridge APK.
-include(":vehicle-probe")
 // tianwen | The separately installed GD vehicle bridge APK itself.
 include(":vehicle-bridge")
 include(":maphost")

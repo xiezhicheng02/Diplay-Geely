@@ -21,7 +21,7 @@ import com.shilapi.xcertplay.glance.CarPlayGlance
 import com.shilapi.xcertplay.host.R
 import com.shilapi.xcertplay.media.AndroidMediaSink
 import com.shilapi.xcertplay.orchestration.CarPlayController
-import com.shilapi.xcertplay.vehicleprobe.VehicleProjectionClient
+import com.shilapi.xcertplay.vehicle.VehicleProjectionClient
 import kotlin.math.min
 import kotlin.math.roundToInt
 

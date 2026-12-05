@@ -11,6 +11,7 @@ android {
 
     defaultConfig {
         minSdk = 28
+        consumerProguardFiles("vehicle-probe-consumer-rules.pro")
     }
 
     compileOptions {
@@ -33,8 +34,7 @@ android {
 
 dependencies {
     api(project(":protocol"))
-    // tianwen | Vehicle scanning and report imports.
-    implementation(project(":vehicle-probe"))
+    // tianwen | Vehicle scanning and report imports now live here.
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.material3)

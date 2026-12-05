@@ -117,6 +117,12 @@ import java.io.IOException
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import com.shilapi.xcertplay.diagnostics.DiagnosticReportTooLargeException
+import com.shilapi.xcertplay.diagnostics.DiagnosticReportUpload
+import com.shilapi.xcertplay.ui.ACTION_VEHICLE_PROBE
+import com.shilapi.xcertplay.ui.EXTRA_HIDE_BOTTOM_BAR
+import com.shilapi.xcertplay.ui.EXTRA_HIDE_TOP_BAR
+import com.shilapi.xcertplay.ui.applyVehicleSystemBars
 import kotlin.math.roundToInt
 
 internal enum class SettingsCategory {
@@ -3124,10 +3130,7 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         ) { card ->
             card.addView(button(getString(R.string.vehicle_probe), false) {
                 startActivity(
-                    Intent(
-                        this,
-                        com.shilapi.xcertplay.vehicleprobe.VehicleProbeActivity::class.java
-                    )
+                    Intent(ACTION_VEHICLE_PROBE).setPackage(packageName)
                         .putExtra("developer", SteeringProfiles.developerUnlocked(this))
                         .putExtra(EXTRA_HIDE_TOP_BAR, AirPlayPersistence.loadHideTopBar(this))
                         .putExtra(EXTRA_HIDE_BOTTOM_BAR, AirPlayPersistence.loadHideBottomBar(this))
@@ -6691,7 +6694,7 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                     WheelZoomSettings.Role.ZOOM_IN,
                     WheelZoomSettings.Role.ZOOM_OUT
                 ) &&
-                com.shilapi.xcertplay.vehicleprobe.VehicleSteeringClient.installed(this)
+                com.shilapi.xcertplay.vehicle.VehicleSteeringClient.installed(this)
             ) {
                 appDialogBuilder().setTitle(R.string.vehicle_map_key_input)
                     .setItems(

@@ -1,5 +1,5 @@
 // carlito | Durable cloud delivery of vehicle scan reports, with bounded storage and retries.
-package com.shilapi.xcertplay.vehicleprobe
+package com.shilapi.xcertplay.diagnostics
 
 import android.app.job.JobInfo
 import android.app.job.JobParameters
@@ -9,7 +9,9 @@ import android.content.ComponentName
 import android.content.Context
 import android.util.AtomicFile
 import android.util.Log
-import com.shilapi.xcertplay.DiagnosticReportUpload
+import com.shilapi.xcertplay.diagnostics.DiagnosticReportUpload
+import com.shilapi.xcertplay.vehicle.profile.ReportPropertyImporter
+import com.shilapi.xcertplay.vehicle.profile.VehicleScanReport
 import org.json.JSONObject
 import java.io.File
 import java.net.HttpURLConnection
@@ -17,7 +19,7 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-internal object VehicleReportDelivery {
+object VehicleReportDelivery {
     private fun directory(context: Context) = File(context.filesDir, "vehicle-report-outbox").apply {
         check(isDirectory || mkdirs()) { "Report queue unavailable" }
     }
