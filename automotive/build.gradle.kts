@@ -56,8 +56,8 @@ android {
 }
 
 dependencies {
-    implementation(project(":common"))
-    implementation(project(":shared"))
+    implementation(project(":host"))
+    implementation(project(":protocol"))
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.app.automotive)

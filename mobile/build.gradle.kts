@@ -84,8 +84,8 @@ androidComponents {
 
 dependencies {
     implementation(platform(libs.androidx.compose.bom))
-    implementation(project(":common"))
-    implementation(project(":shared"))
+    implementation(project(":host"))
+    implementation(project(":protocol"))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.app.projected)
     implementation(libs.androidx.compose.material3)

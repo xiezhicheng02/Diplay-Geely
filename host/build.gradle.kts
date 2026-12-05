@@ -32,7 +32,7 @@ android {
 }
 
 dependencies {
-    api(project(":shared"))
+    api(project(":protocol"))
     // tianwen | Vehicle scanning and report imports.
     implementation(project(":vehicle-probe"))
     implementation(platform(libs.androidx.compose.bom))

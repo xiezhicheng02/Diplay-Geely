@@ -7,7 +7,7 @@ Instructions for coding agents that work on DiPlay.
 Run the CI command from `.github/workflows/android.yml` before you report a change as done:
 
 ```sh
-./gradlew :shared:testDebugUnitTest :common:testDebugUnitTest :home:testDebugUnitTest \
+./gradlew :protocol:testDebugUnitTest :host:testDebugUnitTest :home:testDebugUnitTest \
   :mobile:lintDebug :home:lintDebug :maphost:lintDebug \
   :mobile:assembleDebug :home:assembleDebug :maphost:assembleDebug
 ```
@@ -18,7 +18,7 @@ Set `ANDROID_HOME` or `local.properties` if Gradle cannot find the SDK.
 
 The Settings screen is grouped by driver goal, not by implementation.
 `SettingsCategory`, `SettingsSection` and `SettingsInformationArchitecture` at the top of
-`common/src/main/java/com/shilapi/xcertplay/DiPlayActivity.kt` define the groups.
+`host/src/main/java/com/shilapi/xcertplay/DiPlayActivity.kt` define the groups.
 `SettingsLayoutPolicyTest` fails when a section has no category or has more than one.
 
 ### Choose the category
@@ -57,7 +57,7 @@ Each locale MUST use its existing form: `(تجريبي)`, `(experimental)`, `(sp
    A setting that only takes effect at the next connection MUST call `markReconnectNeeded()` after it saves.
    This shows the "Reconnect now" bar. It MUST NOT drop a running session without the driver's consent.
    Reconnect at once (`reconnectIfRunning()`) only after a dialog button that says "Apply and reconnect", or when the description says that the change reconnects CarPlay.
-6. Add each new string to `common/src/main/res/values/` and to every `values-xx` locale folder.
+6. Add each new string to `host/src/main/res/values/` and to every `values-xx` locale folder.
    New Settings copy SHOULD use the `settings_` prefix. `SettingsTranslationsTest` fails when a `settings_*` string has no translation.
 7. A control that opens a choice uses `button()` with the text `"Title · Value"`.
    That form renders as a setting row with the value and a chevron, and Search indexes the title.

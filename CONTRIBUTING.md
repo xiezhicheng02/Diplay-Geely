@@ -33,7 +33,7 @@ Thanks for your interest in improving DiPlay (Geely adaptation). This repository
 - Before opening a PR, run the CI command from [AGENTS.md](AGENTS.md):
 
   ```sh
-  ./gradlew :shared:testDebugUnitTest :common:testDebugUnitTest :home:testDebugUnitTest \
+  ./gradlew :protocol:testDebugUnitTest :host:testDebugUnitTest :home:testDebugUnitTest \
     :mobile:lintDebug :home:lintDebug :maphost:lintDebug \
     :mobile:assembleDebug :home:assembleDebug :maphost:assembleDebug
   ```

@@ -44,10 +44,10 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "xcertplay"
-include(":common")
+include(":host")
 include(":mobile")
 include(":automotive")
-include(":shared")
+include(":protocol")
 // tianwen | Client for the separate GD vehicle bridge APK.
 include(":vehicle-probe")
 // tianwen | The separately installed GD vehicle bridge APK itself.
