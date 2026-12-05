@@ -29,7 +29,7 @@ import java.util.Date
 import java.util.Locale
 import kotlin.math.min
 
-internal data class GeelyHudDisplay(
+data class GeelyHudDisplay(
     val id: Int,
     val name: String,
     val width: Int,
@@ -37,7 +37,7 @@ internal data class GeelyHudDisplay(
 )
 
 /** CarPlay maneuver projection for a Geely head unit's secondary HUD display. */
-internal object GeelyHudProjection : DisplayManager.DisplayListener {
+object GeelyHudProjection : DisplayManager.DisplayListener {
     private const val TAG = "DiPlay-GeelyHud"
     private val mainHandler = Handler(Looper.getMainLooper())
     private var activityRef: WeakReference<Activity>? = null

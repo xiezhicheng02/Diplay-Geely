@@ -16,7 +16,7 @@ import java.net.URL
 import java.security.MessageDigest
 import java.text.Normalizer
 
-internal data class SteeringBinding(
+data class SteeringBinding(
     val operation: String,
     val keyCode: Int,
     val event: Int,
@@ -64,7 +64,7 @@ internal data class SteeringBinding(
     }
 }
 
-internal data class SteeringProfile(
+data class SteeringProfile(
     val carModel: String,
     val headUnitModel: String,
     val manufacturer: String = Build.MANUFACTURER.orEmpty(),
@@ -127,7 +127,7 @@ internal data class SteeringProfile(
 }
 
 /** Local profiles and a durable outbox. Network work belongs to [SteeringProfileUploadService]. */
-internal object SteeringProfiles {
+object SteeringProfiles {
     private const val TAG = "DiPlay-SteeringProfiles"
     private const val JOB_ID = 0x535750
     const val MAX_BYTES = 32 * 1024

@@ -25,7 +25,7 @@ import com.shilapi.xcertplay.vehicle.VehicleProjectionClient
 import kotlin.math.min
 import kotlin.math.roundToInt
 
-internal data class VehicleMapPlan(val screen: GeelyHudDisplay, val width: Int, val height: Int,
+data class VehicleMapPlan(val screen: GeelyHudDisplay, val width: Int, val height: Int,
     val visibleHeight: Int, val vehicleMode: Boolean, val automaticCanvas: Boolean = false) {
     fun config() = AirPlayDisplayConfig(width, height, fps = 30, primaryInputDevice = 0,
         viewArea = AirPlayInsets(bottom = height - visibleHeight),
@@ -34,7 +34,7 @@ internal data class VehicleMapPlan(val screen: GeelyHudDisplay, val width: Int, 
         safeAreaDrawOutside = false, initialUrl = CarPlayClusterDisplay.MAP_URL, features = 0)
 }
 
-internal object VehicleMapSettings {
+object VehicleMapSettings {
     private fun prefs(context: Context) = context.getSharedPreferences("vehicle_map_projection", Context.MODE_PRIVATE)
     fun enabled(context: Context) = prefs(context).getBoolean("enabled", false)
     fun setEnabled(context: Context, value: Boolean) { prefs(context).edit().putBoolean("enabled", value).apply() }

@@ -10,7 +10,7 @@ import android.view.KeyEvent
 import androidx.core.content.ContextCompat
 import java.util.concurrent.ConcurrentHashMap
 
-internal data class SteeringObservedKey(
+data class SteeringObservedKey(
     val keyCode: Int,
     val event: Int,
     val source: String,

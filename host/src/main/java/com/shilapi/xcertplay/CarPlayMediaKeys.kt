@@ -39,7 +39,7 @@ import kotlin.math.roundToInt
  * ends, but focus can be disabled on head units that otherwise route physical volume buttons to
  * DiPlay. Keys go to the iPhone as CarPlay media HID presses ([CarPlayMediaButton]).
  */
-internal object CarPlayMediaKeys {
+object CarPlayMediaKeys {
     private const val TAG = "DiPlay-MediaKeys"
     // Enough of the last steering keys to see one press end to end, but still one readable report.
     private const val BRIDGE_EVENT_LOG = 20

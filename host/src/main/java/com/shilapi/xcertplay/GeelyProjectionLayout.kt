@@ -20,7 +20,7 @@ import java.util.Date
 import java.util.Locale
 import kotlin.math.min
 
-internal enum class ProjectionField(val label: Int, val property: String? = null) {
+enum class ProjectionField(val label: Int, val property: String? = null) {
     NAVIGATION(R.string.projection_navigation), SPEED(R.string.projection_speed, "SPEED"),
     RPM(R.string.projection_rpm, "RPM"), LEFT_INDICATOR(R.string.projection_left_indicator, "LEFT_INDICATOR"),
     RIGHT_INDICATOR(R.string.projection_right_indicator, "RIGHT_INDICATOR"),
@@ -31,7 +31,7 @@ internal enum class ProjectionField(val label: Int, val property: String? = null
     CLOCK(R.string.projection_clock),
 }
 
-internal data class ProjectionElement(
+data class ProjectionElement(
     val field: ProjectionField, val x: Float, val y: Float, val width: Float, val height: Float,
     val visible: Boolean = true,
 ) {
@@ -42,7 +42,7 @@ internal data class ProjectionElement(
     }
 }
 
-internal object GeelyProjectionLayout {
+object GeelyProjectionLayout {
     fun defaults() = listOf(ProjectionElement(ProjectionField.NAVIGATION, 0f, 0f, 1f, 1f))
     private fun preferences(context: Context) = context.getSharedPreferences("geely_projection_layout", Context.MODE_PRIVATE)
     fun load(context: Context): List<ProjectionElement> = preferences(context).getString("layout", null)
@@ -71,7 +71,7 @@ internal object GeelyProjectionLayout {
     }
 }
 
-internal data class ProjectionVehicleValue(val number: Double, val unit: String) {
+data class ProjectionVehicleValue(val number: Double, val unit: String) {
     fun metersPerSecond(): Double? {
         val speed = when (unit.lowercase(Locale.ROOT).replace(" ", "")) {
             "km/h", "kph", "kmh" -> number / 3.6
@@ -81,7 +81,7 @@ internal data class ProjectionVehicleValue(val number: Double, val unit: String)
         return speed.takeIf { it.isFinite() && it in 0.0..(300.0 / 3.6) }
     }
 }
-internal data class ProjectionVehicleFrame(
+data class ProjectionVehicleFrame(
     val sampledAt: Long = 0L, val values: Map<String, ProjectionVehicleValue> = emptyMap(),
 ) {
     fun value(field: ProjectionField): ProjectionVehicleValue? = field.property?.let(::value)
@@ -90,7 +90,7 @@ internal data class ProjectionVehicleFrame(
 }
 
 /** Reuses the existing navigation renderer; coordinates remain proportional across screens. */
-internal class GeelyProjectionView(context: Context) : View(context) {
+class GeelyProjectionView(context: Context) : View(context) {
     var elements = GeelyProjectionLayout.defaults()
         set(value) { field = value; invalidate() }
     var guidance: CarPlayHudGuidance? = null

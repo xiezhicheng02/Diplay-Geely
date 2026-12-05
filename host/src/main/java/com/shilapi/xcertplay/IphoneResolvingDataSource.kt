@@ -18,7 +18,7 @@ import java.io.IOException
  * they need a licensed FairPlay receiver.
  */
 @OptIn(UnstableApi::class)
-internal class IphoneResolvingDataSource(
+class IphoneResolvingDataSource(
     private val upstream: DataSource,
     private val resolveOnIphone: (String) -> CarPlayVideo.LoadedUrl? = CarPlayVideo::resolveOnIphone,
 ) : DataSource {

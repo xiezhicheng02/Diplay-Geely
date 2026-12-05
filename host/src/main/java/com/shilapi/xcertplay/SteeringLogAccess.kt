@@ -7,7 +7,7 @@ import com.shilapi.xcertplay.adb.AdbKeys
 import com.shilapi.xcertplay.adb.LocalAdb
 
 /** Uses DiPlay's existing local car connection to grant access to its own log reader. */
-internal object SteeringLogAccess {
+object SteeringLogAccess {
     enum class Result { READY, APPROVAL_REQUIRED, UNAVAILABLE, DENIED }
     @Volatile private var lastAttempt = "NOT_REQUESTED"
 

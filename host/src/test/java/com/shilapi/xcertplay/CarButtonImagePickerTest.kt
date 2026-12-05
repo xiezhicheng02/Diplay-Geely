@@ -90,7 +90,7 @@ class CarButtonImagePickerTest {
         val uri = Uri.parse("content://test-images/icon")
         crop(activity, uri)
         assertEquals(uri, cropIntent!!.data)
-        assertEquals(ImageCropActivity::class.java.name, cropIntent!!.component!!.className)
+        assertEquals("com.shilapi.xcertplay.ImageCropActivity", cropIntent!!.component!!.className)
         assertTrue(cropIntent!!.flags and Intent.FLAG_GRANT_READ_URI_PERMISSION != 0)
         assertTrue(externalActivity(activity))
         crop(activity, null)

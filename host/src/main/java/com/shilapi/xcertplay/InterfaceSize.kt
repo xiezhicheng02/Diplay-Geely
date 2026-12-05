@@ -31,7 +31,7 @@ object InterfaceSize {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putInt(KEY, choice).apply()
     }
 
-    internal fun scale(choice: Int, smallestWidthDp: Int): Float = when {
+    fun scale(choice: Int, smallestWidthDp: Int): Float = when {
         choice != AUTO -> choice / 100f
         smallestWidthDp <= AUTO_SMALLEST_WIDTH_DP -> 1f
         else -> smallestWidthDp.toFloat() / AUTO_SMALLEST_WIDTH_DP
@@ -42,7 +42,7 @@ object InterfaceSize {
      * locales: before Android 13 the app language lives in the wrapped base context, and an override
      * without them falls back to the system language.
      */
-    internal fun override(base: Configuration, choice: Int): Configuration? {
+    fun override(base: Configuration, choice: Int): Configuration? {
         val scale = scale(choice, base.smallestScreenWidthDp)
         if (scale == 1f) return null
         return Configuration().apply {
@@ -60,31 +60,31 @@ object InterfaceSize {
      * configuration callback; explicit dimensions there would hide rotation and split-screen resizes.
      * The scaled dimensions are written to the live resources by [enforce] instead.
      */
-    internal fun contextOverride(scaled: Configuration): Configuration = Configuration().apply {
+    fun contextOverride(scaled: Configuration): Configuration = Configuration().apply {
         densityDpi = scaled.densityDpi
         setLocales(scaled.locales)
         setLayoutDirection(scaled.locales[0])
     }
 
     /** Applies the density override for [base] to [activity]; call from attachBaseContext. */
-    internal fun attach(activity: ContextThemeWrapper, base: Context): Configuration? =
+    fun attach(activity: ContextThemeWrapper, base: Context): Configuration? =
         override(base.resources.configuration, preference(base))?.also {
             activity.applyOverrideConfiguration(contextOverride(it))
         }
 
     /** Callbacks retain the context's scaled density, but report the system's fresh window dimensions. */
-    internal fun configurationChange(reported: Configuration, systemDensityDpi: Int, choice: Int): Configuration? =
+    fun configurationChange(reported: Configuration, systemDensityDpi: Int, choice: Int): Configuration? =
         override(Configuration(reported).apply { densityDpi = systemDensityDpi }, choice)
 
     /** An override with another density needs a new activity: applyOverrideConfiguration works once. */
-    internal fun needsRecreate(applied: Configuration?, next: Configuration?): Boolean =
+    fun needsRecreate(applied: Configuration?, next: Configuration?): Boolean =
         applied?.densityDpi != next?.densityDpi
 
     /**
      * Some head-unit frameworks run every app in a compatibility mode that puts their own density back
      * after the override. Writes the override into the live metrics again; returns true if it had to.
      */
-    internal fun enforce(resources: Resources, override: Configuration): Boolean {
+    fun enforce(resources: Resources, override: Configuration): Boolean {
         val metrics = resources.displayMetrics
         val configuration = resources.configuration
         if (metrics.densityDpi == override.densityDpi && configuration.densityDpi == override.densityDpi &&

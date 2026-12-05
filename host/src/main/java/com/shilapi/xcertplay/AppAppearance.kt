@@ -37,7 +37,7 @@ internal fun resolveAppNight(
 internal fun shouldDeferAppearanceRender(windowKeyLearning: Boolean, serviceKeyLearning: Boolean): Boolean =
     windowKeyLearning || serviceKeyLearning
 
-internal fun Context.resolveAppNightNow(hostNight: Boolean? = AppAppearanceRuntime.hostNight()): Boolean {
+fun Context.resolveAppNightNow(hostNight: Boolean? = AppAppearanceRuntime.hostNight()): Boolean {
     val now = Calendar.getInstance()
     return resolveAppNight(
         appearance = AirPlayPersistence.loadAppAppearance(this),
@@ -54,7 +54,7 @@ internal fun Context.resolveAppNightNow(hostNight: Boolean? = AppAppearanceRunti
  * The resumed CarPlay host owns the live controller result. Identity ownership prevents a stale
  * activity from clearing a newer host after recreation or multi-window task replacement.
  */
-internal object AppAppearanceRuntime {
+object AppAppearanceRuntime {
     private val lock = Any()
     private var hostOwner: Any? = null
     private var hostNight: Boolean? = null

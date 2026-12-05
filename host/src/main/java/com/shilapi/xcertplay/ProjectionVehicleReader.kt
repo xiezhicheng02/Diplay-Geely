@@ -10,7 +10,7 @@ import java.io.Closeable
 import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
 
-internal class ProjectionVehicleReader(context: Context, private val onFrame: (ProjectionVehicleFrame) -> Unit) : Closeable {
+class ProjectionVehicleReader(context: Context, private val onFrame: (ProjectionVehicleFrame) -> Unit) : Closeable {
     @Volatile private var closed = false
     private val poller = synchronized(lock) {
         (current ?: Poller(context.applicationContext).also { current = it }).also { it.listeners += this }
