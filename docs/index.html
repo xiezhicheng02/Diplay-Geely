@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Diplay Geely · 吉利星越L 2025款揽星 CarPlay 投屏适配</title>
-<meta name="description" content="Diplay Geely：吉利星越L（KX11，2025款揽星）实车验证的 CarPlay 投屏适配。有线/无线连接、方向盘按键直控、车速续航温度实时显示、导航投进仪表 HUD。免越狱、免改装，开源免费。">
-<meta name="keywords" content="吉利星越L, CarPlay, KX11, ECARX, 车机, DiPlay, Geely, Xingyue L, 无线CarPlay, HUD投屏">
+<title>Diplay Geely · 吉利博越L 2023款竖屏 CarPlay 投屏适配</title>
+<meta name="description" content="Diplay Geely：面向吉利博越L 2023款（FX11，竖屏车机）的 CarPlay 投屏适配，星越L（KX11，2025款揽星）实车验证。有线/无线连接、方向盘按键直控、车速续航温度实时显示、导航投进仪表 HUD。免越狱、免改装，开源免费。">
+<meta name="keywords" content="吉利博越L, 博越L 竖屏, CarPlay, FX11, ECARX, 车机, DiPlay, Geely, Boyue L, Xingyue L, 无线CarPlay, HUD投屏">
 <style>
   :root { color-scheme: light dark; }
   * { box-sizing: border-box; }
@@ -62,7 +62,7 @@
 <body>
 
 <div class="top">
-  <div class="logo">Diplay <span class="gold">Geely</span> <span style="color:#5b6470;font-weight:600">吉利星越L 2025款揽星</span></div>
+  <div class="logo">Diplay <span class="gold">Geely</span> <span style="color:#5b6470;font-weight:600">吉利博越L 2023款竖屏</span></div>
   <button id="langBtn" type="button">EN</button>
 </div>
 
@@ -70,13 +70,13 @@
 <div id="lang-zh">
   <div class="hero">
     <div class="badges">
-      <span class="badge ok">✔ 星越L 25款揽星 · KX11 实车验证</span>
+      <span class="badge ok">✔ 博越L 2023 · FX11 竖屏（星越L KX11 实车验证）</span>
       <span class="badge">v0.2.22.5</span>
       <span class="badge">GPL-3.0 开源</span>
       <span class="badge">免越狱 · 免改装</span>
     </div>
-    <h1>你的 iPhone，<br>在星越L 上安家。</h1>
-    <p class="sub">把有线 / 无线 CarPlay 带进吉利星越L（KX11）车机：方向盘按键直控、车速续航温度实时显示、导航投进仪表 HUD。</p>
+    <h1>你的 iPhone，<br>在博越L 竖屏上安家。</h1>
+    <p class="sub">把有线 / 无线 CarPlay 带进吉利博越L（FX11）竖屏车机：方向盘按键直控、车速续航温度实时显示、导航投进仪表 HUD；星越L（KX11）为参考验证机型。</p>
     <div class="cta">
       <a class="btn btn-pri" href="https://github.com/tianwenbro/DiPlay-GeeLy/releases/download/v0.2.22.5/Diplay-Geely-25-XingYue-L-v0.2.22.5.apk">下载主应用 APK ↓</a>
       <a class="btn btn-sec" href="https://github.com/tianwenbro/DiPlay-GeeLy/releases/download/v0.2.22.5/Geely-25-XingYue-L-Vehicle-Bridge-v0.2.22.5.apk">下载车桥 APK ↓</a>
@@ -86,14 +86,14 @@
     <p class="note dl-count" hidden>已累计下载 <bdi></bdi> 次（主应用 + 车桥 APK）</p>
   </div>
 
-  <h2 id="install"><span class="num">01</span>安装到星越L（三步上车）</h2>
+  <h2 id="install"><span class="num">01</span>安装到博越L（三步上车）</h2>
   <ol class="steps">
     <li><strong>下载并安装两个 APK</strong>：点击上方按钮，或到 <a href="https://github.com/tianwenbro/DiPlay-GeeLy/releases">Releases</a> 页下载；用 <span class="hl">U 盘</span>或 <code>adb install</code> 装进车机（车机浏览器无法安装）。<strong>先装车桥，再装主应用，两包必须配套安装、缺一不可</strong>——车桥负责读取车速 / 续航 / 温度等车况，只装主应用会缺车况数据，只装车桥无法投屏。</li>
-    <li><strong>配置车辆</strong>：打开主应用，授予蓝牙 / 位置 / 麦克风权限；先在<strong>设置 → 关于</strong>连点版本号 7 次解锁开发者选项，再进入<strong>设置 → 左侧「车辆」→ 车辆属性 → 车型属性配置</strong>，选择车辆 <span class="hl">星越 L · KX11（25 揽星）</span>并<strong>保存配置</strong>；进入<strong>「车辆扫描」</strong>页点<strong>右上角设置</strong>，车桥连接状态显示 READY 即正常。</li>
-    <li><strong>连接 iPhone</strong>：USB 数据线连接即插即用（首次 USB 连接前需按下方说明用 ADB 放行一次 VPN）。普通安卓会弹「VPN 连接请求」，星越L（OneOS 车机）通常不弹这个框；无线方式先连车机内置热点，完成一次蓝牙配对，再按设置里的连接引导操作，<strong>无线连接无需 ADB 授权</strong>。</li>
+    <li><strong>配置车辆</strong>：打开主应用，授予蓝牙 / 位置 / 麦克风权限；先在<strong>设置 → 关于</strong>连点版本号 7 次解锁开发者选项，再进入<strong>设置 → 左侧「车辆」→ 车辆属性 → 车型属性配置</strong>，选择车辆 <span class="hl">博越 L · FX11</span>（星越L 选 <span class="hl">星越 L · KX11（25 揽星）</span>）并<strong>保存配置</strong>；进入<strong>「车辆扫描」</strong>页点<strong>右上角设置</strong>，车桥连接状态显示 READY 即正常。</li>
+    <li><strong>连接 iPhone</strong>：USB 数据线连接即插即用（首次 USB 连接前需按下方说明用 ADB 放行一次 VPN）。普通安卓会弹「VPN 连接请求」，吉利车机（OneOS）通常不弹这个框；无线方式先连车机内置热点，完成一次蓝牙配对，再按设置里的连接引导操作，<strong>无线连接无需 ADB 授权</strong>。</li>
   </ol>
   <div class="tip" style="background:#fff4f0;border-color:#f5c6b8">
-    <strong>⚠ 星越L 用 USB 连接 CarPlay 必做：先用 ADB 放行 VPN（否则 USB 连不上 CarPlay）。</strong>此操作<strong>仅 USB 连接需要</strong>，蓝牙/无线连接不需要这一步。首次 USB 连接之前，车机连电脑开启 ADB 调试并执行：
+    <strong>⚠ 博越L / 星越L 用 USB 连接 CarPlay 必做：先用 ADB 放行 VPN（否则 USB 连不上 CarPlay）。</strong>此操作<strong>仅 USB 连接需要</strong>，蓝牙/无线连接不需要这一步。首次 USB 连接之前，车机连电脑开启 ADB 调试并执行：
     <br><code>adb shell appops set com.shihab.diplay ACTIVATE_VPN allow</code>
     <br>如果用的是 ATV Tools 等<strong>无线 ADB</strong>（手机连车机），在其终端里执行（无需 adb shell 前缀）：<code>appops set com.shihab.diplay ACTIVATE_VPN allow</code>
     <br>执行一次即可长期生效。应用内连接帮助页也会显示这条命令，车桥若有车机 ADB 权限也会尝试自动授权；换装不同包名的版本后需对新包名再执行一次。
@@ -114,7 +114,7 @@
 
   <h2><span class="num">03</span>适用范围</h2>
   <ul>
-    <li>本项目面向<strong>吉利星越L 2025 款 揽星</strong>（车机 KX11_A2 · ECARX / OneOS · Android 11），已在实车完成安装与验证。</li>
+    <li>本项目主要面向<strong>吉利博越L 2023 款</strong>（FX11 平台 · 竖屏车机 · 银河OS / OneOS · Android 11）；<strong>星越L 2025 款 揽星</strong>（车机 KX11_A2）已在实车完成安装与验证，作为同平台参考。</li>
     <li>其他吉利 / ECARX 车机可以尝试安装，但未做完整验证；<strong>非吉利车型请使用<a href="https://github.com/shihabal3amri/DiPlay">上游原版 DiPlay</a></strong>。</li>
     <li>基于 <a href="https://github.com/shihabal3amri/DiPlay">DiPlay</a>（GPL-3.0）与 <a href="https://github.com/carlito12345/DiPlay">carlito12345 fork</a> 的吉利集成，详见 <a href="dev/THIRD_PARTY_NOTICES.html">第三方声明</a>。</li>
   </ul>
@@ -126,7 +126,7 @@
 
   <footer>
     <p>仓库：<a href="https://github.com/tianwenbro/DiPlay-GeeLy">github.com/tianwenbro/DiPlay-GeeLy</a> · 问题反馈：<a href="https://github.com/tianwenbro/DiPlay-GeeLy/issues/new/choose">Issues</a></p>
-    <p>许可 GPL-3.0 · 适配车型：吉利星越L 2025 款 揽星（KX11）</p>
+    <p>许可 GPL-3.0 · 主要适配：吉利博越L 2023 款（FX11）· 参考验证：星越L 2025 款 揽星（KX11）</p>
   </footer>
 </div>
 
@@ -134,13 +134,13 @@
 <div id="lang-en" hidden>
   <div class="hero">
     <div class="badges">
-      <span class="badge ok">✔ Verified on Xingyue L 2025 (KX11)</span>
+      <span class="badge ok">✔ Primary target: Boyue L 2023 (FX11, portrait) · verified on Xingyue L 2025 (KX11)</span>
       <span class="badge">v0.2.22.5</span>
       <span class="badge">GPL-3.0</span>
       <span class="badge">No jailbreak · No hardware mods</span>
     </div>
-    <h1>Your iPhone,<br>at home in your Xingyue L.</h1>
-    <p class="sub">Wired and wireless CarPlay for the Geely Xingyue L (KX11) head unit: steering-wheel controls, live speed / range / temperature, and turn-by-turn HUD in the instrument cluster.</p>
+    <h1>Your iPhone,<br>at home in your Boyue L.</h1>
+    <p class="sub">Wired and wireless CarPlay for the Geely Boyue L (FX11) portrait head unit: steering-wheel controls, live speed / range / temperature, and turn-by-turn HUD in the instrument cluster.</p>
     <div class="cta">
       <a class="btn btn-pri" href="https://github.com/tianwenbro/DiPlay-GeeLy/releases/download/v0.2.22.5/Diplay-Geely-25-XingYue-L-v0.2.22.5.apk">Download main APK ↓</a>
       <a class="btn btn-sec" href="https://github.com/tianwenbro/DiPlay-GeeLy/releases/download/v0.2.22.5/Geely-25-XingYue-L-Vehicle-Bridge-v0.2.22.5.apk">Download bridge APK ↓</a>
@@ -150,14 +150,14 @@
     <p class="note dl-count" hidden><bdi></bdi> APK downloads so far (main app + bridge)</p>
   </div>
 
-  <h2 id="install"><span class="num">01</span>Install on the Xingyue L (3 steps)</h2>
+  <h2 id="install"><span class="num">01</span>Install on the Boyue L (3 steps)</h2>
   <ol class="steps">
     <li><strong>Download and install both APKs</strong> (buttons above, or the <a href="https://github.com/tianwenbro/DiPlay-GeeLy/releases">Releases</a> page) via <span class="hl">USB drive</span> or <code>adb install</code> — the head-unit browser cannot install them. <strong>Install the bridge first, then the main app — the two packages are a matched pair and both are required</strong>: the bridge reads speed / range / temperature; with only the main app there is no vehicle data, with only the bridge there is no projection.</li>
-    <li><strong>Configure the car</strong>: open the app, grant Bluetooth / location / microphone permissions; first unlock developer options (<strong>Settings → About</strong>, tap the version 7 times), then go to <strong>Settings → Vehicle in the left list → Vehicle properties → Model profile</strong>, select <span class="hl">Xingyue L · KX11 (2025)</span> and <strong>save the profile</strong>. To check the bridge, open the <strong>Vehicle scan</strong> page and tap the <strong>top-right settings</strong> — bridge connection status should show READY.</li>
-    <li><strong>Connect the iPhone</strong>: plug in USB and it just works (grant VPN once via ADB before the first USB session — see below). Stock Android shows a "VPN connection request" dialog; the Xingyue L (OneOS head unit) usually does not. For wireless, join the car's built-in hotspot, pair Bluetooth once, then follow the in-app connection guide — <strong>no ADB grant is needed for wireless</strong>.</li>
+    <li><strong>Configure the car</strong>: open the app, grant Bluetooth / location / microphone permissions; first unlock developer options (<strong>Settings → About</strong>, tap the version 7 times), then go to <strong>Settings → Vehicle in the left list → Vehicle properties → Model profile</strong>, select <span class="hl">Boyue L · FX11</span> (for the Xingyue L pick <span class="hl">Xingyue L · KX11 (2025)</span>) and <strong>save the profile</strong>. To check the bridge, open the <strong>Vehicle scan</strong> page and tap the <strong>top-right settings</strong> — bridge connection status should show READY.</li>
+    <li><strong>Connect the iPhone</strong>: plug in USB and it just works (grant VPN once via ADB before the first USB session — see below). Stock Android shows a "VPN connection request" dialog; Geely head units (OneOS) usually do not. For wireless, join the car's built-in hotspot, pair Bluetooth once, then follow the in-app connection guide — <strong>no ADB grant is needed for wireless</strong>.</li>
   </ol>
   <div class="tip" style="background:#fff4f0;border-color:#f5c6b8">
-    <strong>⚠ Required for USB CarPlay on the Xingyue L: grant VPN via ADB (otherwise USB CarPlay cannot connect).</strong> This grant is <strong>only needed for USB</strong> — Bluetooth / wireless connections do not require it. Before your first USB session, enable ADB debugging on the head unit and run:
+    <strong>⚠ Required for USB CarPlay on Geely head units: grant VPN via ADB (otherwise USB CarPlay cannot connect).</strong> This grant is <strong>only needed for USB</strong> — Bluetooth / wireless connections do not require it. Before your first USB session, enable ADB debugging on the head unit and run:
     <br><code>adb shell appops set com.shihab.diplay ACTIVATE_VPN allow</code>
     <br>If connecting over <strong>wireless ADB</strong> with ATV Tools or similar (phone to head unit), run in its terminal (no <code>adb shell</code> prefix): <code>appops set com.shihab.diplay ACTIVATE_VPN allow</code>
     <br>One run lasts. The in-app connection help shows the same command, and the bridge attempts to grant it automatically when it has head-unit ADB access. Re-run for a different package name after switching builds.
@@ -178,7 +178,7 @@
 
   <h2><span class="num">03</span>Scope</h2>
   <ul>
-    <li>Verified in-vehicle on the <strong>Geely Xingyue L 2025 (KX11_A2 · ECARX / OneOS · Android 11)</strong>.</li>
+    <li>Primary target: <strong>Geely Boyue L 2023</strong> (FX11 · portrait · OneOS · Android 11). Reference-verified in-vehicle on the <strong>Geely Xingyue L 2025 (KX11_A2 · ECARX / OneOS · Android 11)</strong>.</li>
     <li>Other Geely / ECARX units may work but are unverified; <strong>for non-Geely cars use <a href="https://github.com/shihabal3amri/DiPlay">upstream DiPlay</a></strong>.</li>
     <li>Built on <a href="https://github.com/shihabal3amri/DiPlay">DiPlay</a> (GPL-3.0) with Geely integration from the <a href="https://github.com/carlito12345/DiPlay">carlito12345 fork</a>; see <a href="dev/THIRD_PARTY_NOTICES.html">third-party notices</a>.</li>
   </ul>
@@ -190,7 +190,7 @@
 
   <footer>
     <p>Repo: <a href="https://github.com/tianwenbro/DiPlay-GeeLy">github.com/tianwenbro/DiPlay-GeeLy</a> · Issues: <a href="https://github.com/tianwenbro/DiPlay-GeeLy/issues/new/choose">report a problem</a></p>
-    <p>GPL-3.0 · Target: Geely Xingyue L 2025 (KX11)</p>
+    <p>GPL-3.0 · Primary target: Geely Boyue L 2023 (FX11) · reference: Xingyue L 2025 (KX11)</p>
   </footer>
 </div>
 
