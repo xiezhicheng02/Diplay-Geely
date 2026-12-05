@@ -169,4 +169,10 @@
     <string name="vehicle_map_visible_height">可見地圖高度（像素，0 為完整高度）</string>
     <string name="vehicle_map_waiting">正在等待導航地圖</string>
     <string name="vehicle_probe">車輛屬性掃描</string>
+    <string name="settings_diagnostic_upload_endpoint">診斷報告上傳位址</string>
+    <string name="settings_diagnostic_upload_endpoint_unset">已關閉</string>
+    <string name="settings_diagnostic_upload_endpoint_hint">留空則保持關閉。未設定位址前，報告只會保存在本機。</string>
+    <string name="settings_diagnostic_upload_endpoint_invalid">位址需以 http:// 或 https:// 開頭。</string>
+    <string name="settings_diagnostic_upload_default_off">上傳預設關閉。設定上方的上傳位址後，報告才會傳送到該位址。</string>
+    <string name="settings_diagnostic_upload_privacy">只有點擊上傳時，報告才會傳送到這個位址，不會上傳其他內容。</string>
 </resources>

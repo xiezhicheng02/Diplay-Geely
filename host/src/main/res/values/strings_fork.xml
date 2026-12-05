@@ -1,4 +1,4 @@
-﻿<resources>
+<resources>
     <string name="connection_notification_channel">CarPlay connection</string>
     <string name="connection_notification_running">CarPlay connection running</string>
     <string name="connection_notification_disconnect">Disconnect</string>
@@ -100,5 +100,11 @@
 <string name="navigation_output_unavailable">Device unavailable</string>
 <string name="navigation_output_test_note">Select a device or enter its number, then play a test sound to find the speaker you want.</string>
 <string name="vehicle_probe">Vehicle property scan</string>
+    <string name="settings_diagnostic_upload_endpoint">Report upload address</string>
+    <string name="settings_diagnostic_upload_endpoint_unset">Off</string>
+    <string name="settings_diagnostic_upload_endpoint_hint">Leave empty to keep uploads off. Reports stay on this device until an address is set.</string>
+    <string name="settings_diagnostic_upload_endpoint_invalid">Use an address that starts with http:// or https://.</string>
+    <string name="settings_diagnostic_upload_default_off">Upload is off by default. Reports stay on this device until you set an upload address above.</string>
+    <string name="settings_diagnostic_upload_privacy">Reports are only sent to this address, and only when you tap upload. Nothing else is uploaded.</string>
 </resources>
 

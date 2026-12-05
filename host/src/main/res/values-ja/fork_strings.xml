@@ -171,4 +171,10 @@
     <string name="vehicle_map_visible_height">地図の表示高さ（ピクセル、0 = 全体の高さ）</string>
     <string name="vehicle_map_waiting">ナビ地図を待機中</string>
     <string name="vehicle_probe">車両プロパティのスキャン</string>
+    <string name="settings_diagnostic_upload_endpoint">診断レポートの送信先</string>
+    <string name="settings_diagnostic_upload_endpoint_unset">オフ</string>
+    <string name="settings_diagnostic_upload_endpoint_hint">空欄のままにするとオフのままです。送信先を設定するまで、レポートはこの端末にのみ保存されます。</string>
+    <string name="settings_diagnostic_upload_endpoint_invalid">http:// または https:// で始まるアドレスを入力してください。</string>
+    <string name="settings_diagnostic_upload_default_off">送信は初期状態でオフです。上の送信先を設定すると、レポートがそのアドレスに送信されます。</string>
+    <string name="settings_diagnostic_upload_privacy">アップロードを選んだときだけ、レポートはこのアドレスに送信されます。それ以外は送信されません。</string>
 </resources>

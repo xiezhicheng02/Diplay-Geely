@@ -2332,6 +2332,8 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
             content, SettingsSection.DIAGNOSTICS,
             getString(R.string.diagnostics), R.drawable.ic_dp_diagnostics
         ) { card ->
+            val uploadEndpointConfigured =
+                AirPlayPersistence.loadDiagnosticUploadEndpoint(this).isNotBlank()
             exportButton = button(
                 if (exportInProgress) getString(R.string.saving_report) else getString(R.string.save_diagnostic_report),
                 false
@@ -2386,11 +2388,31 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                     reportIssueDescription = description
                     uploadDiagnostics(description)
                 }
-            }.apply { isEnabled = !reportUploadInProgress }
+            }.apply {
+                isEnabled = !reportUploadInProgress && uploadEndpointConfigured
+            }
             card.addView(reportUploadButton, matchButton(12, 60))
             card.addView(
                 label(
                     getString(R.string.report_upload_privacy),
+                    14,
+                    MUTED
+                ).apply { setPadding(0, dp(12), 0, 0) })
+            val uploadEndpoint = AirPlayPersistence.loadDiagnosticUploadEndpoint(this)
+            card.addView(
+                button(
+                    getString(R.string.settings_diagnostic_upload_endpoint) + VALUE_SEPARATOR +
+                        uploadEndpoint.ifBlank { getString(R.string.settings_diagnostic_upload_endpoint_unset) },
+                    false,
+                ) { editDiagnosticUploadEndpoint() },
+                matchButton(10, 60)
+            )
+            card.addView(
+                label(
+                    getString(
+                        if (uploadEndpointConfigured) R.string.settings_diagnostic_upload_privacy
+                        else R.string.settings_diagnostic_upload_default_off
+                    ),
                     14,
                     MUTED
                 ).apply { setPadding(0, dp(12), 0, 0) })
@@ -7882,10 +7904,17 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         toast(getString(R.string.saved_for_your_next_connection))
     }
 
-    private fun textInput(title: String, current: String, secret: Boolean, save: (String) -> Unit) {
+    private fun textInput(
+        title: String,
+        current: String,
+        secret: Boolean,
+        hint: String? = null,
+        save: (String) -> Unit,
+    ) {
         val input = EditText(appDialogContext()).apply {
             setText(current)
             setSingleLine()
+            if (hint != null) this.hint = hint
             inputType = if (secret) {
                 android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD
             } else {
@@ -8595,8 +8624,31 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         runCatching { export.launch(reportFileName()) }.onFailure { exportDiagnostics() }
     }
 
+    private fun editDiagnosticUploadEndpoint() {
+        val current = AirPlayPersistence.loadDiagnosticUploadEndpoint(this)
+        textInput(
+            getString(R.string.settings_diagnostic_upload_endpoint),
+            current,
+            secret = false,
+            hint = getString(R.string.settings_diagnostic_upload_endpoint_hint),
+        ) { raw ->
+            val endpoint = DiagnosticReportUpload.normalizedEndpoint(raw)
+            if (raw.isNotBlank() && endpoint == null) {
+                toast(getString(R.string.settings_diagnostic_upload_endpoint_invalid))
+            } else {
+                AirPlayPersistence.saveDiagnosticUploadEndpoint(this, endpoint.orEmpty())
+                render()
+            }
+        }
+    }
+
     private fun uploadDiagnostics(issueDescription: String) {
         if (reportUploadInProgress) return
+        val endpoint = AirPlayPersistence.loadDiagnosticUploadEndpoint(this)
+        if (endpoint.isBlank()) {
+            toast(getString(R.string.settings_diagnostic_upload_default_off))
+            return
+        }
         reportUploadInProgress = true
         reportUploadButton?.apply {
             isEnabled = false; text = getString(R.string.uploading_to_cloud)
@@ -8608,7 +8660,8 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                 DiagnosticReportUpload.upload(
                     fileName,
                     issueDescription,
-                    diagnosticReportText(appContext)
+                    diagnosticReportText(appContext),
+                    endpoint
                 )
             }
             runOnUiThread {

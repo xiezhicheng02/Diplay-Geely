@@ -1,3 +1,9 @@
+# 诊断报告上传改造 — 2026-11-20
+
+- 诊断报告与车辆扫描报告的上传地址改为可配置，默认关闭：设置 → 诊断 → 上传地址留空时，任何报告都不会离开本机。
+- 上传地址仅接受 http(s):// 地址；配置后仍可在设置内随时清空以关闭上传。
+- 截图资源从 asset/ 迁入 docs/assets/。
+
 # 模块化重构 — 2026-11-20
 
 - Gradle 模块重命名：`shared` -> `protocol`、`common` -> `host`；`mobile` 与 `automotive` 合并为唯一 `app-headunit`（`applicationId` 仍为 `com.shihab.diplay`，签名与产物命名不变）。

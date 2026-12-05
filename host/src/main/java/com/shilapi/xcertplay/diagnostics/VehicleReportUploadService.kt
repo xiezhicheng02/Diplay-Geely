@@ -9,6 +9,7 @@ import android.content.ComponentName
 import android.content.Context
 import android.util.AtomicFile
 import android.util.Log
+import com.shilapi.xcertplay.AirPlayPersistence
 import com.shilapi.xcertplay.diagnostics.DiagnosticReportUpload
 import com.shilapi.xcertplay.vehicle.profile.ReportPropertyImporter
 import com.shilapi.xcertplay.vehicle.profile.VehicleScanReport
@@ -20,10 +21,15 @@ import java.util.Date
 import java.util.Locale
 
 object VehicleReportDelivery {
+    /** Reports are only queued and uploaded when the driver configured an upload address. */
+    fun configured(context: Context) =
+        AirPlayPersistence.loadDiagnosticUploadEndpoint(context).isNotBlank()
+
     private fun directory(context: Context) = File(context.filesDir, "vehicle-report-outbox").apply {
         check(isDirectory || mkdirs()) { "Report queue unavailable" }
     }
-    @Synchronized fun enqueue(context: Context, time: Long, report: String): File {
+    @Synchronized fun enqueue(context: Context, time: Long, report: String): File? {
+        if (!configured(context)) return null
         require(report.toByteArray(Charsets.UTF_8).size <= ReportPropertyImporter.MAX_BYTES)
         val folder = directory(context)
         check(folder.listFiles().orEmpty().filter { it.name.endsWith(".json") }.sumOf { it.length() }
@@ -40,11 +46,13 @@ object VehicleReportDelivery {
     }
 
     @Synchronized fun deliver(context: Context, file: File, connectionReady: (HttpURLConnection) -> Unit = {}) {
+        val endpoint = AirPlayPersistence.loadDiagnosticUploadEndpoint(context)
+        if (endpoint.isEmpty()) return
         val marker = File(file.parentFile, file.nameWithoutExtension + ".uploaded")
         if (marker.isFile) { if (file.isFile) check(file.delete()); return }
         val json = JSONObject(AtomicFile(file).openRead().bufferedReader().use { it.readText() })
         val receipt = DiagnosticReportUpload.upload(json.getString("fileName"), "车辆属性扫描报告",
-            json.getString("report"), ReportPropertyImporter.MAX_BYTES, connectionReady,
+            json.getString("report"), endpoint, ReportPropertyImporter.MAX_BYTES, connectionReady,
             submittedAt = file.nameWithoutExtension.toLong())
         val atomic = AtomicFile(marker)
         val output = atomic.startWrite()
@@ -56,6 +64,7 @@ object VehicleReportDelivery {
     }
 
     fun status(context: Context, time: Long): String = runCatching {
+        if (!configured(context)) return "报告上传已关闭（未配置上传地址）"
         val folder = directory(context)
         when {
             File(folder, "$time.uploaded").isFile -> "报告已上传云端"
@@ -65,6 +74,7 @@ object VehicleReportDelivery {
     }.getOrDefault("报告尚未上传云端")
 
     fun retry(context: Context) {
+        if (!configured(context)) return
         check(context.getSystemService(JobScheduler::class.java).schedule(
             JobInfo.Builder(7402, ComponentName(context, VehicleReportUploadService::class.java))
                 .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY).setPersisted(true)
@@ -81,6 +91,10 @@ class VehicleReportUploadService : JobService() {
     }
     private var active: Run? = null
     override fun onStartJob(params: JobParameters): Boolean {
+        if (!VehicleReportDelivery.configured(this)) {
+            jobFinished(params, false)
+            return false
+        }
         val run = Run().also { active = it }
         Thread({
             var retry = false

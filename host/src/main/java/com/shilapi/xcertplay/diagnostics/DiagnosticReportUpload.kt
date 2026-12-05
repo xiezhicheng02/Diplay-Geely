@@ -11,16 +11,22 @@ import java.security.MessageDigest
 class DiagnosticReportTooLargeException : Exception()
 
 object DiagnosticReportUpload {
-    private const val UPLOAD_URL = "https://carlito.i234.me:5214/diplay-profiles/v1/reports"
     const val MAX_DESCRIPTION_LENGTH = 2_000
+    private val ENDPOINT_PATTERN = Regex("^https?://[^\\s]+$")
     private const val MAX_REPORT_BYTES = 1024 * 1024
     private const val CHUNK_BYTES = 16 * 1024
     private const val MAX_REQUEST_BYTES = 31 * 1024
     private const val MAX_RESPONSE_BYTES = 32 * 1024
 
-    fun upload(fileName: String, issueDescription: String, report: String, maxBytes: Int = MAX_REPORT_BYTES,
+    /** Trims and validates a user-configured endpoint; null when it is blank or not an http(s) URL. */
+    fun normalizedEndpoint(raw: String): String? =
+        raw.trim().takeIf { it.isNotEmpty() && ENDPOINT_PATTERN.matches(it) }
+
+    fun upload(fileName: String, issueDescription: String, report: String, endpoint: String,
+               maxBytes: Int = MAX_REPORT_BYTES,
                connectionReady: (HttpURLConnection) -> Unit = {},
                submittedAt: Long = System.currentTimeMillis()): String {
+        val target = requireNotNull(normalizedEndpoint(endpoint)) { "Invalid report endpoint" }
         require(maxBytes in 1..10 * 1024 * 1024)
         val description = issueDescription.trim()
         require(description.isNotEmpty() && description.length <= MAX_DESCRIPTION_LENGTH)
@@ -47,7 +53,7 @@ object DiagnosticReportUpload {
                 .toByteArray(Charsets.UTF_8)
             require(request.size in 1..MAX_REQUEST_BYTES)
             if (Thread.currentThread().isInterrupted) throw InterruptedException("Report upload cancelled")
-            val response = post(request, connectionReady)
+            val response = post(request, target, connectionReady)
             check(response.optBoolean("ok") && response.optString("receipt") == receipt)
             complete = response.optBoolean("complete")
         }
@@ -55,8 +61,8 @@ object DiagnosticReportUpload {
         return receipt
     }
 
-    private fun post(bytes: ByteArray, connectionReady: (HttpURLConnection) -> Unit): JSONObject {
-        val connection = URL(UPLOAD_URL).openConnection() as HttpURLConnection
+    private fun post(bytes: ByteArray, endpoint: String, connectionReady: (HttpURLConnection) -> Unit): JSONObject {
+        val connection = URL(endpoint).openConnection() as HttpURLConnection
         try {
             connectionReady(connection)
             connection.requestMethod = "POST"

@@ -68,6 +68,7 @@ object AirPlayPersistence {
     private const val KEY_MANUAL_HOTSPOT_CHANNEL = "manual_hotspot_channel"
     private const val KEY_MANUAL_HOTSPOT_SECURITY = "manual_hotspot_security"
     private const val KEY_MANUAL_HOTSPOT_INTERFACE = "manual_hotspot_interface"
+    private const val KEY_DIAGNOSTIC_UPLOAD_ENDPOINT = "diagnostic_upload_endpoint"
     private const val KEY_DEBUG_LOGS_ENABLED = "debug_logs_enabled"
     private const val KEY_MANUFACTURER = "manufacturer"
     private const val KEY_MODEL = "model"
@@ -565,6 +566,18 @@ object AirPlayPersistence {
     fun saveManualHotspotInterface(context: Context, interfaceName: String) {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
             .putString(KEY_MANUAL_HOTSPOT_INTERFACE, interfaceName.trim())
+            .apply()
+    }
+
+    /** Destination for manual diagnostic reports; empty means uploading is off (the default). */
+    fun loadDiagnosticUploadEndpoint(context: Context): String =
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            .getString(KEY_DIAGNOSTIC_UPLOAD_ENDPOINT, null)
+            .orEmpty()
+
+    fun saveDiagnosticUploadEndpoint(context: Context, endpoint: String) {
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
+            .putString(KEY_DIAGNOSTIC_UPLOAD_ENDPOINT, endpoint.trim())
             .apply()
     }
 

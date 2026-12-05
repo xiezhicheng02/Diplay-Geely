@@ -46,4 +46,10 @@
     <string name="vehicle_audio_output_factory">原厂输出</string>
     <string name="vehicle_audio_output_mode">声音输出</string>
     <string name="vehicle_probe">车辆属性扫描</string>
+    <string name="settings_diagnostic_upload_endpoint">诊断报告上传地址</string>
+    <string name="settings_diagnostic_upload_endpoint_unset">已关闭</string>
+    <string name="settings_diagnostic_upload_endpoint_hint">留空则保持关闭。未设置地址前，报告只保存在本机。</string>
+    <string name="settings_diagnostic_upload_endpoint_invalid">地址需以 http:// 或 https:// 开头。</string>
+    <string name="settings_diagnostic_upload_default_off">上传默认关闭。设置上面的上传地址后，报告才会发送到该地址。</string>
+    <string name="settings_diagnostic_upload_privacy">只有点击上传时，报告才会发送到这个地址，不会上传其他内容。</string>
 </resources>

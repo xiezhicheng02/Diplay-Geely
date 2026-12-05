@@ -182,8 +182,13 @@ class VehicleProbeActivity : Activity() {
 
     // carlito | Scan, verify and apply read-only data in one action.
     private fun showUsageHelp() {
+        val uploadHint = if (VehicleReportDelivery.configured(applicationContext)) {
+            "报告会自动保存到“下载/DiPlay”并上传云端，断网后会自动重试。"
+        } else {
+            "报告只保存在本机。上传默认关闭，可在 DiPlay 设置 → 诊断 中配置上传地址。"
+        }
         AlertDialog.Builder(this).setTitle("扫描后如何使用属性").setMessage(
-            "1. 点击“一键扫描并应用属性”，等待扫描、分析和保存完成。报告会自动保存到“下载/DiPlay”并上传云端，断网后会自动重试。Android 9 首次使用请允许存储权限。\n\n" +
+            "1. 点击“一键扫描并应用属性”，等待扫描、分析和保存完成。报告会自动保存到“下载/DiPlay”。$uploadHint Android 9 首次使用请允许存储权限。\n\n" +
             "2. 页面会显示已应用项目数。点击“查看车辆数据”，检查车速、电量、温度、灯光等读数。暂不可用的项目会保留已有配置，不会用零值代替。\n\n" +
             "3. 返回“投屏编辑器”，添加需要的车辆数据项目并保存布局。导航可以单独使用。\n\n" +
             "已有配置的单位和校准会保留。新提取的属性如果只有原始值，可在“车型属性配置”核对单位和校准；程序不会猜测单位。\n\n" +
@@ -225,10 +230,11 @@ class VehicleProbeActivity : Activity() {
     private fun refresh() {
         if (diagnosticOpen || !::status.isInitialized) return
         val state = service?.state ?: ProbeState()
-        val delivery = if (state.lastScan > 0 && !state.running) VehicleReportDelivery.status(applicationContext, state.lastScan) else ""
+        val uploadConfigured = VehicleReportDelivery.configured(applicationContext)
+        val delivery = if (uploadConfigured && state.lastScan > 0 && !state.running) VehicleReportDelivery.status(applicationContext, state.lastScan) else ""
         cloudStatus.text = delivery
         cloudStatus.visibility = if (delivery.isEmpty()) View.GONE else View.VISIBLE
-        retryUpload.visibility = if (delivery.isNotEmpty() && delivery != "报告已上传云端") View.VISIBLE else View.GONE
+        retryUpload.visibility = if (uploadConfigured && delivery.isNotEmpty() && delivery != "报告已上传云端") View.VISIBLE else View.GONE
         retryUpload.isEnabled = !state.running
         export.isEnabled = state.lastScan > 0 && !exporting
         if (state == lastState && delivery == lastCloudStatus) return
