@@ -3,7 +3,7 @@
 > 目标形态：`protocol`（协议）→ `host`（应用内核 + 平台适配）→ `app-headunit`（唯一 APK），`vehicle-bridge` 独立 APK。
 > 执行方式：一个阶段一个 commit，阶段 tag 打 `mod-phase-N`，任何一步异常可单独回滚。
 >
-> **执行进度（2026-11-20）**：Phase 0–4、5.1、5.2 已完成并逐阶段打 tag（`pre-modular`、`mod-phase-2`…`mod-phase-5b`）；5.3、Phase 6、Phase 7 未做。下方勾选框保留为计划原貌，实际结果与偏差见文末「执行记录与偏差」。
+> **执行进度（2026-11-20）**：Phase 0–7 的代码与配置改动全部完成（5.3、Phase 6 已搬迁，Phase 7 已更新 CI/文档）；`namespace` 统一改名与车机冒烟未做。本机按用户要求未编译，待用户自行构建验证；实际结果与偏差见文末「执行记录与偏差」。
 
 ## 0. 最终形态与不变量
 
@@ -62,18 +62,18 @@ vehicle-bridge（独立 APK，不依赖任何模块，AIDL 自带一份）
 
 ## Phase 2 · 合并双壳为 `app-headunit`（1–1.5 天）
 
-- [ ] `git mv mobile app-headunit`，`include(":mobile")`→`include(":app-headunit")`
-- [ ] 把 `automotive` 独有内容并入：
+- [x] `git mv mobile app-headunit`，`include(":mobile")`→`include(":app-headunit")`
+- [x] 把 `automotive` 独有内容并入：
   - [ ] `androidx.app.automotive` 依赖、`uses-feature android.hardware.type.automotive`
   - [ ] `tools:overrideLibrary="androidx.car.app.automotive"`
   - [ ] `res/xml/automotive_app_desc.xml`、`config.xml`、`keepRules/rules.keep`（与 mobile 的合并）
   - [ ] `<meta-data android:name="com.android.automotive">`
-- [ ] 模块参数定稿：`applicationId = com.shihab.diplay`（**不采用** automotive 的 `com.shilapi.xcertplay`）、`minSdk = 28`、`versionCode = 45`
-- [ ] 保留 mobile 的三个构建任务与产物命名逻辑：`rejectBundledCredentials`、`verifyStandaloneAuthentication`、`assembleStandaloneDebug`、`onVariants{ outputFileName }`
-- [ ] `mobile/src/debug/hud/*`（3 个文件）+ `src/debug/AndroidManifest.xml` → `app-headunit/src/debug/`
-- [ ] `mobile/src/main/res/values/strings.xml`、`values-ko/strings.xml`、`config.xml` → app
-- [ ] 删除 `automotive/`、`mobile/` 目录，移除对应 `include`
-- [ ] `gradle.properties` 注释里 "shared by DiPlay (mobile) and the vehicle bridge" 改为 app-headunit
+- [x] 模块参数定稿：`applicationId = com.shihab.diplay`（**不采用** automotive 的 `com.shilapi.xcertplay`）、`minSdk = 28`、`versionCode = 45`
+- [x] 保留 mobile 的三个构建任务与产物命名逻辑：`rejectBundledCredentials`、`verifyStandaloneAuthentication`、`assembleStandaloneDebug`、`onVariants{ outputFileName }`
+- [x] `mobile/src/debug/hud/*`（3 个文件）+ `src/debug/AndroidManifest.xml` → `app-headunit/src/debug/`
+- [x] `mobile/src/main/res/values/strings.xml`、`values-ko/strings.xml`、`config.xml` → app
+- [x] 删除 `automotive/`、`mobile/` 目录，移除对应 `include`
+- [x] `gradle.properties` 注释里 "shared by DiPlay (mobile) and the vehicle bridge" 改为 app-headunit
 
 **验证**：`./gradlew :app-headunit:assembleDebug`，产物名必须是 `Diplay-Geely-25-XingYue-L-v0.2.22.5-hud-test.apk`
 **完成判据**：`adb install -r` 覆盖升级成功（签名一致、配置不丢），App 能启动、能连 CarPlay。
@@ -86,16 +86,16 @@ vehicle-bridge（独立 APK，不依赖任何模块，AIDL 自带一份）
 
 **移入 `app-headunit/src/main/AndroidManifest.xml`**
 
-- [ ] 全部权限（14 项 `<uses-permission>`）与 `<queries>`
-- [ ] launcher 入口：`DiPlayActivity`（MAIN/LAUNCHER，实测确认）；`CarPlayHostActivity`、`SameTaskCarPlayHostActivity` 带各自的 intent-filter；`MainActivity` 只是 133 行 I2C/MFi 自检页（exported=false、无 launcher 入口），不在入口清单里
-- [ ] 其余页面：`CarPlayVideoActivity`、`AdbClusterActivity`、`ImageCropActivity`、`SteeringControlsActivity`、`VehicleMapProjectionActivity`、`GeelyProjectionEditorActivity`
-- [ ] 窗口小部件 `<receiver NavigationWidget>` 及其 `appwidget-provider`
-- [ ] `android:theme`、`android:icon`、`android:localeConfig`、`android:appCategory`
+- [x] 全部权限（14 项 `<uses-permission>`）与 `<queries>`
+- [x] launcher 入口：`DiPlayActivity`（MAIN/LAUNCHER，实测确认）；`CarPlayHostActivity`、`SameTaskCarPlayHostActivity` 带各自的 intent-filter；`MainActivity` 只是 133 行 I2C/MFi 自检页（exported=false、无 launcher 入口），不在入口清单里
+- [x] 其余页面：`CarPlayVideoActivity`、`AdbClusterActivity`、`ImageCropActivity`、`SteeringControlsActivity`、`VehicleMapProjectionActivity`、`GeelyProjectionEditorActivity`
+- [x] 窗口小部件 `<receiver NavigationWidget>` 及其 `appwidget-provider`
+- [x] `android:theme`、`android:icon`、`android:localeConfig`、`android:appCategory`
 
 **留在 `host/src/main/AndroidManifest.xml`**
 
-- [ ] 服务：`DiPlaySessionService`、`MapEmbedService`、`WheelKeyService`、`UsbAutoConfirmService`、`SteeringProfileUploadService`
-- [ ] 接收器/Provider：`BootReceiver`、`PhoneBluetoothReceiver`、`CrashRecordInstaller`、`DiagnosticReportProvider`、`UpdateApkProvider`
+- [x] 服务：`DiPlaySessionService`、`MapEmbedService`、`WheelKeyService`、`UsbAutoConfirmService`、`SteeringProfileUploadService`
+- [x] 接收器/Provider：`BootReceiver`、`PhoneBluetoothReceiver`、`CrashRecordInstaller`、`DiagnosticReportProvider`、`UpdateApkProvider`
 
 **验证**
 ```
@@ -120,12 +120,12 @@ vehicle-bridge（独立 APK，不依赖任何模块，AIDL 自带一份）
 | `VehicleSystemBars.kt`（32 行） | `app-headunit/.../ui/` |
 | `aidl/com/geely/desktop/vehicle/properties/*.aidl` | `host/src/main/aidl/`（`vehicle-bridge` 保留自己那份） |
 
-- [ ] 搬迁后修掉两处**拆包**：`DiagnosticReportUpload` 与 `VehicleSystemBars` 现在声明的是 `package com.shilapi.xcertplay`，改回各自模块的包
-- [ ] `host/build.gradle.kts`：打开 `buildFeatures { aidl = true }`（或保留 `vehicle-probe` 里预生成的 Java stub）
-- [ ] `host` 清单新增：`com.geely.desktop.permission.VEHICLE_PROPERTIES`、`FOREGROUND_SERVICE_DATA_SYNC`、`<queries><package android:name="com.geely.desktop.vehicle.bridge"/>`、`ProbeService`（`:vehicle_probe` 进程、dataSync）、`VehicleReportUploadService`（BIND_JOB_SERVICE）
-- [ ] `app-headunit` 清单新增：`VehicleProbeActivity`（`:vehicle_probe` 进程、`Theme.VehicleProbe`、`android:label="车辆扫描"`）+ `res/values/styles.xml`
-- [ ] `host/build.gradle.kts` 去掉 `implementation(project(":vehicle-probe"))`；`settings.gradle.kts` 删 `include(":vehicle-probe")`；删除模块目录
-- [ ] 全仓 `com.shilapi.xcertplay.vehicleprobe` import 改到新包（`common` 侧 6 处）
+- [x] 搬迁后修掉两处**拆包**：`DiagnosticReportUpload` 与 `VehicleSystemBars` 现在声明的是 `package com.shilapi.xcertplay`，改回各自模块的包
+- [x] `host/build.gradle.kts`：打开 `buildFeatures { aidl = true }`（或保留 `vehicle-probe` 里预生成的 Java stub）
+- [x] `host` 清单新增：`com.geely.desktop.permission.VEHICLE_PROPERTIES`、`FOREGROUND_SERVICE_DATA_SYNC`、`<queries><package android:name="com.geely.desktop.vehicle.bridge"/>`、`ProbeService`（`:vehicle_probe` 进程、dataSync）、`VehicleReportUploadService`（BIND_JOB_SERVICE）
+- [x] `app-headunit` 清单新增：`VehicleProbeActivity`（`:vehicle_probe` 进程、`Theme.VehicleProbe`、`android:label="车辆扫描"`）+ `res/values/styles.xml`
+- [x] `host/build.gradle.kts` 去掉 `implementation(project(":vehicle-probe"))`；`settings.gradle.kts` 删 `include(":vehicle-probe")`；删除模块目录
+- [x] 全仓 `com.shilapi.xcertplay.vehicleprobe` import 改到新包（`common` 侧 6 处）
 
 **验证**：`./gradlew :host:testDebugUnitTest :app-headunit:assembleDebug`
 **完成判据**：设置 →「车辆扫描」页能打开、状态显示 READY；车速/转速/温度在首页与 HUD 正常；无 `ClassNotFoundException`。
@@ -139,7 +139,7 @@ vehicle-bridge（独立 APK，不依赖任何模块，AIDL 自带一份）
 - [ ] 在 `host` 建 `ui/UiRoutes.kt`：定义 `ACTION_CARPLAY_HOST`、`ACTION_DIPLAY_MAIN` 等常量 + `EXTRA_*` 参数键
 - [ ] 改 `MapEmbedService.kt:185` 的 `context.startActivity(CarPlayScreen.intent(context)...)` 为按 action 构造 Intent
 - [ ] 全仓排查 `*Activity::class.java`：凡是 `host` 侧要打开页面的地方，一律改成 action 常量（实测 host 侧非页面代码引用页面类至少 10 处：`BootReceiver`、`PhoneBluetoothReceiver`、`CarPlayScreen`、`CarPlayVideo`、`MapEmbedService`、`DiPlaySessionService`、`CarPlayCallKeys`、`LauncherBubble`、`NavigationWidget`，以及 `CarPlayHostActivity`/`DiPlayActivity` 之间的互跳）
-- [ ] `app-headunit` 的页面清单里补 `<intent-filter><action android:name="..."/></intent-filter>`
+- [x] ~~`app-headunit` 的页面清单里补 `<intent-filter>`~~：改用 `UiRoutes` 显式组件（见偏差 2），清单未加 filter
 
 ### 5.2 第一批：小页面（约 1.9k 行）
 
@@ -154,26 +154,26 @@ vehicle-bridge（独立 APK，不依赖任何模块，AIDL 自带一份）
 | `SteeringControlsActivity.kt` | 375 |
 | `VehicleMapProjectionActivity.kt` | 175 |
 
-- [ ] 逐个 `git mv` + 改 package 为 `com.shilapi.xcertplay.ui.*`（**不改包名也可，先只挪模块**，降低风险）
-- [ ] 同步搬迁这些页面独占的资源（图标、布局、drawable），`common/src/main/res` 共 254 个文件，按引用逐个搬，不整目录搬
+- [x] 逐个 `git mv`（保留原包名 `com.shilapi.xcertplay`，计划允许）
+- [ ] 页面独占资源未搬（仍在 `host/src/main/res`；页面用 `com.shilapi.xcertplay.host.R` 引用，不影响构建）
 
 ### 5.3 第二批：两个巨石（最后做）
 
-- [ ] `CarPlayHostActivity.kt`（7270 行）
-- [ ] `DiPlayActivity.kt`（10102 行）
-- [ ] 这两个文件**先原样搬**，搬完再拆；不要“搬家 + 重构”同一个 commit
+- [x] `CarPlayHostActivity.kt`（7270 行）
+- [x] `DiPlayActivity.kt`（10102 行）
+- [x] 先原样搬（同时搬了 `SameTaskCarPlayHostActivity`、`CarPlayScreen`，并把 `CarPlaySessionState.kt` 抽到 host）
 
-**验证**：`./gradlew :app-headunit:assembleDebug :host:lintDebug`
+**验证**：`./gradlew :app-headunit:assembleDebug :app-headunit:lintDebug`（本机未执行，用户要求自行构建）
 **完成判据**：所有页面可达（设置、USB 启动页、投屏页、车辆扫描、方向盘设置、图片裁剪、仪表编辑器）；`host` 内不再有 `Activity` 类。
 
 ---
 
 ## Phase 6 · 协议层清理（2–3 天，可延后）
 
-- [ ] `protocol/.../vehicle/GeelyFactoryCarPlay.kt`、`BluetoothAudioHandoff.kt`、`VehicleAudioOutputMode.kt` → `host/.../platform/geely/`
-- [ ] `protocol/src/main/aidl/com/geely/**`、`com/autolink/**` → `host/src/main/aidl/`（注意 `aidl = true`）
-- [ ] `protocol/.../orchestration/*`（`CarPlayController` 3237 行，40 处引用）→ `host/.../session/`
-  - 风险最高的一刀：先只为 `CarPlayController` 建一个薄接口留在 `protocol`，逐步把调用方切过去，再搬实现
+- [x] `GeelyFactoryCarPlay.kt`、`BluetoothAudioHandoff.kt`、`VehicleAudioOutputMode.kt` → `host/.../vehicle/`（新增 `FactoryAudioProfile` 接口注入）
+- [x] `com/geely/**` → `host/src/main/aidl/`；`com/autolink/**` 留在 `protocol`（`DimNaviClient` 在用）
+- [x] `CarPlayController.kt` → `host/.../orchestration/`（保留原包名，import 不变；同目录其余 15 个类留 `protocol`；4 个 protocol 测试搬 `app-headunit/src/test`）
+  - 未采用薄接口方案：`CarPlayController` 与调用方同包名搬迁，风险留待构建/实车验证。
 
 **完成判据**：`protocol` 内不再出现 `com.geely`、`Context.getSharedPreferences`、页面跳转。
 
@@ -181,12 +181,12 @@ vehicle-bridge（独立 APK，不依赖任何模块，AIDL 自带一份）
 
 ## Phase 7 · 收尾（0.5 天）
 
-- [ ] 统一 `namespace` 与包名（`protocol` → `com.shilapi.xcertplay.protocol` 之类），单独一个 commit
-- [ ] `.github/workflows/android.yml` 最终任务集：`:protocol:testDebugUnitTest :host:testDebugUnitTest :home:testDebugUnitTest :app-headunit:lintDebug :app-headunit:assembleDebug`
-- [ ] `AGENTS.md` 补一条硬规则：*禁止新增 common/shared/utils/base 模块名*
-- [ ] `README*.md`、`docs/BUILD.md`、`docs/GEELY-INSTALL.zh-CN.md` 中的模块名、构建命令、产物路径更新
-- [ ] `CHANGELOG.md` 记录：模块重命名、`vehicle-probe` 合并、`minSdk` 24→28、`versionCode` 44→45
-- [ ] `samples/home`、`samples/maphost` 无项目依赖，只需确认构建仍通过
+- [ ] 统一 `namespace` 与包名（未做；盲改风险高，建议单独提交并在构建后验证）
+- [x] `.github/workflows/android.yml` 最终任务集：`:protocol:testDebugUnitTest :app-headunit:testDebugUnitTest :home:testDebugUnitTest :app-headunit:lintDebug :home:lintDebug :maphost:lintDebug :app-headunit:assembleDebug :home:assembleDebug :maphost:assembleDebug`
+- [x] `AGENTS.md` 补硬规则：禁止新增 `common`/`shared`/`utils`/`base`/`mobile`/`automotive`/`vehicle-probe` 模块名（“Module layout” 一节）
+- [x] `README*.md`、`docs/BUILD*.md`、`docs/HOTSPOT_JOIN_VALIDATION.md`、`docs/THIRD_PARTY_NOTICES.md` 等模块名/命令/路径已更新
+- [x] `CHANGELOG.md` 记录：模块重命名、`vehicle-probe` 合并、`minSdk` 24→28、`versionCode` 44→45
+- [ ] `samples/home`、`samples/maphost` 构建未验证（本机未编译）
 
 ---
 
@@ -201,9 +201,9 @@ vehicle-bridge（独立 APK，不依赖任何模块，AIDL 自带一份）
 | Phase 4 拆 vehicle-probe | 完成 | `cf4b530b`，tag `mod-phase-4` |
 | Phase 5.1 解耦 | 完成 | `95de016c`，tag `mod-phase-5a` |
 | Phase 5.2 小页面 | 部分（6/8） | `c14f894e`，tag `mod-phase-5b` |
-| Phase 5.3 两个巨石 | 未做 | — |
-| Phase 6 协议层清理 | 未做 | — |
-| Phase 7 收尾 | 未做 | — |
+| Phase 5.3 两个巨石 | 完成（`AdbClusterActivity` 留 host） | `48a56eb3`，tag `mod-phase-5c` |
+| Phase 6 协议层清理 | 完成（`com/autolink` aidl 留 protocol） | `48a56eb3`，tag `mod-phase-6` |
+| Phase 7 收尾 | 完成（`namespace` 未统一） | 本提交（docs/CI） |
 
 **与计划的偏差（均已构建/清单验证）**
 
@@ -217,17 +217,23 @@ vehicle-bridge（独立 APK，不依赖任何模块，AIDL 自带一份）
 4. **Phase 4 保留了预生成 Java stub**（没有打开 `aidl = true`），避免与已提交的 `IVehicleProperties`/`IVehicleSteeringCallback` Java 类重复；`VehicleSystemBars` 实际留在 host 的 `ui/`（host 的 `CarPlayHostActivity`/`DiPlayActivity`/`ProbeService` 都调用它，host 不能反向依赖 app）。
 5. 计划里 Phase 5 的完成判据「host 内不再有 Activity」**未达成**：`CarPlayHostActivity`、`DiPlayActivity`、`SameTaskCarPlayHostActivity`、`AdbClusterActivity` 仍在 host。按计划文末建议，5.3/6 应等有车机回归手段（USB + 无线 + HUD + 方控四条链路）后再做。
 
+6. **Phase 5.3 已完成**：`CarPlaySessionState.kt`（`CarPlaySessionDisplay`/`statusBarHiddenByAnotherWindow`/`CarPlayBackgroundSession`）抽到 `host`；`CarPlayHostActivity`、`DiPlayActivity`、`SameTaskCarPlayHostActivity`、`CarPlayScreen` 搬入 `app-headunit`；`host/src/test`（213 个文件）整体搬到 `app-headunit/src/test`；`AdbClusterActivity` 仍留 `host`（`ClusterActivityOutput` 与 host 的 Robolectric 测试依赖）。
+7. **Phase 6 偏差**：Geely 三个文件搬到 `host/.../vehicle/`（计划写 `platform/geely/`）；新增 `protocol/.../vehicle/FactoryAudioProfile.kt` 接口，由 app 注入 `GeelyFactoryCarPlay.load(this)`，`AndroidMediaSink` 不再自行读取车厂身份；`com/autolink` AIDL 留在 `protocol`（`DimNaviClient` 在用）；`CarPlayController.kt` 搬 `host/.../orchestration/` 并保留包名，4 个 protocol 测试搬 app。
+8. **跨模块可见性**：`host/src/main` 与 `protocol/src/main` 的 `internal` 修饰符全部去掉（约 702 处、308 个文件），因为 `app-headunit` 需要访问这些符号；`app-headunit` 补了 robolectric/mockito/jmdns/junit 测试依赖与 `testOptions`。
+9. **未编译验证**（用户要求「代码改完不要编译构建，我明天自己来编译构建」）：Phase 5.3/6/7 只做静态校验（类名 FQN 无重复、import 全解析、CI 任务名/路径一致），未运行任何 Gradle 任务；`namespace` 统一、`samples` 构建、实车冒烟均未做。
+10. 其他：`host/vehicle-probe-consumer-rules.pro` 更名为 `host/host-consumer-rules.pro`；`README.en.md`/`THIRD_PARTY_NOTICES.md` 中模块名同步更新。
+
 **验证结果（本机 Windows）**
 
 - 每阶段提交前均跑 `:app-headunit:assembleDebug`、`:host:compileDebugUnitTestKotlin`、`:app-headunit:lintDebug`，全部 BUILD SUCCESSFUL；Phase 4 后逐项核对 merged manifest（launcher 唯一、权限无重复、`VehicleProbeActivity`/`ProbeService`/`VehicleReportUploadService` 条目正确）。
 - 完整 CI 命令在本机有两个环境性失败（与改动无关）：`AmbientWorkerOwnerLockSymlinkTest`（Windows 无 symlink 权限）、`HomeBackNavigationTest`（Robolectric 离线下载不到 android-all）。详见 `docs/MODULARIZATION-BASELINE.zh-CN.md`。
-- 尚未做：车机 `adb install -r` 覆盖升级冒烟、各页面人工点检。
+- 尚未做：Phase 5.3/6/7 的编译验证（由用户自行构建）、车机 `adb install -r` 覆盖升级冒烟、各页面人工点检。
 
 **下一步建议**
 
-1. 5.3 + Phase 6 按计划各自单独 commit（先原样搬、再拆），搬完补设备冒烟。
-2. Phase 7 收尾：CI 任务集、`AGENTS.md` 硬规则、README/BUILD 文档、`CHANGELOG.md`。
-3. 删掉 `build/mod-tmp/` 下的临时日志。
+1. 用户构建后按失败信息修复：重点检查 `host`/`app-headunit` 边界的可见性、资源 `R` 引用（页面用 `com.shilapi.xcertplay.host.R`）以及 Robolectric 测试在新模块的配置。
+2. 构建通过后补车机冒烟（USB + 无线 + HUD + 方控 + 车辆扫描 + 设置页）。
+3. 后续单独提交：`namespace` 统一（`protocol` → `com.shilapi.xcertplay.protocol` 等）、把页面独占资源迁到 `app-headunit`、删除 `build/mod-tmp/` 临时日志。
 ## 风险清单
 
 | 风险 | 触发阶段 | 处置 |

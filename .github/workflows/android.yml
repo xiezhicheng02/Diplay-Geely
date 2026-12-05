@@ -23,7 +23,7 @@ jobs:
           packages: platform-tools platforms;android-37.0 build-tools;36.0.0 ndk;28.2.13676358
       - uses: gradle/actions/setup-gradle@v4
       - name: Unit tests, lint and source-only debug build
-        run: ./gradlew :protocol:testDebugUnitTest :host:testDebugUnitTest :home:testDebugUnitTest :app-headunit:lintDebug :home:lintDebug :maphost:lintDebug :app-headunit:assembleDebug :home:assembleDebug :maphost:assembleDebug --stacktrace
+        run: ./gradlew :protocol:testDebugUnitTest :app-headunit:testDebugUnitTest :home:testDebugUnitTest :app-headunit:lintDebug :home:lintDebug :maphost:lintDebug :app-headunit:assembleDebug :home:assembleDebug :maphost:assembleDebug --stacktrace
       - name: Test reports
         if: always()
         uses: actions/upload-artifact@v4
@@ -31,8 +31,8 @@ jobs:
           name: test-reports
           path: |
             protocol/build/reports/tests/
-            host/build/reports/tests/
-            host/build/reports/album-artwork-ui/
+            app-headunit/build/reports/tests/
+            app-headunit/build/reports/album-artwork-ui/
             app-headunit/build/reports/lint-results-debug.html
             samples/home/build/reports/tests/
             samples/home/build/reports/lint-results-debug.html

@@ -6,20 +6,19 @@ Run the commands from the repository root, where `gradlew` and `settings.gradle.
 ## Select the application
 
 This repository contains several Android applications.
-Select `mobile` to build the main DiPlay app.
+Select `app-headunit` to build the main DiPlay app.
 
 | Gradle module | Purpose | Debug APK |
 | --- | --- | --- |
-| `:mobile` | Main DiPlay app for Android head units | `mobile/build/outputs/apk/debug/mobile-debug.apk` |
+| `:app-headunit` | Main DiPlay app for Android head units | `app-headunit/build/outputs/apk/debug/Diplay-Geely-25-XingYue-L-v<version>-hud-test.apk` |
 | `:maphost` | Sample application that displays a map from DiPlay | `samples/maphost/build/outputs/apk/debug/maphost-debug.apk` |
 | `:home` | Optional DiPlay Home launcher | `samples/home/build/outputs/apk/debug/home-debug.apk` |
-| `:automotive` | Separate Android Automotive application inherited from xcertplay | `automotive/build/outputs/apk/debug/automotive-debug.apk` |
 
-The `:common` and `:shared` modules are libraries.
+The `:host` and `:protocol` modules are libraries.
 The applications use these libraries.
 
 If the installed app is **DiPlay map host**, you selected `:maphost` or its APK.
-Build `:mobile` and select `mobile-debug.apk` to install the main app.
+Build `:app-headunit` and install its debug APK to install the main app.
 A command such as `./gradlew assembleDebug` can build more than one application.
 Use the module name in each build command to select the required application.
 
@@ -64,13 +63,13 @@ On Windows, use `gradlew.bat` in place of `./gradlew` in the commands below.
 For a source build without runtime authentication assets:
 
 ```sh
-./gradlew :mobile:assembleDebug
+./gradlew :app-headunit:assembleDebug
 ```
 
 Check that this file exists:
 
 ```text
-mobile/build/outputs/apk/debug/mobile-debug.apk
+app-headunit/build/outputs/apk/debug/Diplay-Geely-25-XingYue-L-v<version>-hud-test.apk
 ```
 
 The debug application ID is `com.shihab.diplay.hudtest`.
@@ -86,20 +85,20 @@ Keep test private keys outside Git.
 
 1. Open **Run → Edit Configurations**.
 2. Select an **Android App** configuration, or create one.
-3. Set **Module** to `mobile`.
+3. Set **Module** to `app-headunit`.
 4. Select this configuration in the toolbar.
 5. Select the Android device.
 6. Click **Run** to install the main debug app.
 
-To build an APK without installation, run `:mobile:assembleDebug` in the Android Studio terminal.
-Select the APK from the `mobile` output directory.
+To build an APK without installation, run `:app-headunit:assembleDebug` in the Android Studio terminal.
+Select the APK from the `app-headunit` output directory.
 
 ## Check the source build
 
 Run the unit tests, lint checks, and main debug build:
 
 ```sh
-./gradlew :shared:testDebugUnitTest :common:testDebugUnitTest :mobile:lintDebug :mobile:assembleDebug
+./gradlew :protocol:testDebugUnitTest :app-headunit:testDebugUnitTest :app-headunit:lintDebug :app-headunit:assembleDebug
 ```
 
 Check that Gradle reports `BUILD SUCCESSFUL`.
@@ -125,11 +124,11 @@ The build rejects unexpected credential containers in APK assets.
 2. Run the standalone debug task.
 
 ```sh
-DIPLAY_AUTH_ASSETS_DIR=/absolute/path/to/runtime-assets ./gradlew :mobile:assembleStandaloneDebug
+DIPLAY_AUTH_ASSETS_DIR=/absolute/path/to/runtime-assets ./gradlew :app-headunit:assembleStandaloneDebug
 ```
 
 The task stops if either required file is absent or empty.
-Its APK output is `mobile/build/outputs/apk/debug/mobile-debug.apk`.
+Its APK output is `app-headunit/build/outputs/apk/debug/Diplay-Geely-25-XingYue-L-v<version>-hud-test.apk`.
 Check both files in the APK against your selected local inputs:
 
 - `assets/offline-mfi/identity.pk8`.
@@ -156,10 +155,10 @@ Keep the keystore and passwords outside Git.
 Run the release checks and build:
 
 ```sh
-./gradlew :shared:testDebugUnitTest :common:testDebugUnitTest :mobile:lintRelease :mobile:assembleRelease
+./gradlew :protocol:testDebugUnitTest :app-headunit:testDebugUnitTest :app-headunit:lintRelease :app-headunit:assembleRelease
 ```
 
-The output is `mobile/build/outputs/apk/release/mobile-release.apk`.
+The output is `app-headunit/build/outputs/apk/release/Diplay-Geely-25-XingYue-L-v<version>.apk`.
 The APK contains the runtime identity you supplied.
 Recipients can extract that identity from the APK.
 The APK excludes the Android signing key.
@@ -173,10 +172,10 @@ The retired `build-beta.py` helper is no longer part of the build procedure.
 
 | Symptom | Action |
 | --- | --- |
-| Installed app is DiPlay map host | Select `mobile` in Android Studio. Build and install the APK from the `mobile` output directory. |
+| Installed app is DiPlay map host | Select `app-headunit` in Android Studio. Build and install the APK from the `app-headunit` output directory. |
 | Gradle cannot find the Android SDK | Set `ANDROID_HOME` or the `sdk.dir` value in `local.properties`. |
 | A required SDK or NDK package is absent | Install the listed package with SDK Manager. |
 | Java or Gradle JDK version is incorrect | Set the terminal JDK and Android Studio Gradle JDK to Java 25. |
-| Source APK cannot start standalone CarPlay | Supply runtime authentication assets. Use `:mobile:assembleStandaloneDebug`. |
+| Source APK cannot start standalone CarPlay | Supply runtime authentication assets. Use `:app-headunit:assembleStandaloneDebug`. |
 | Standalone task reports missing authentication files | Check the external directory path and both required files. |
 | Android rejects an app update | Use the same application ID and signing key as the installed app. |

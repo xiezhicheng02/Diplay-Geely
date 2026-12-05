@@ -7,12 +7,16 @@ Instructions for coding agents that work on DiPlay.
 Run the CI command from `.github/workflows/android.yml` before you report a change as done:
 
 ```sh
-./gradlew :protocol:testDebugUnitTest :host:testDebugUnitTest :home:testDebugUnitTest \
+./gradlew :protocol:testDebugUnitTest :app-headunit:testDebugUnitTest :home:testDebugUnitTest \
   :app-headunit:lintDebug :home:lintDebug :maphost:lintDebug \
   :app-headunit:assembleDebug :home:assembleDebug :maphost:assembleDebug
 ```
 
 Set `ANDROID_HOME` or `local.properties` if Gradle cannot find the SDK.
+
+## Module layout
+
+The module graph is fixed: `protocol` (AirPlay/IAP2/MFi, transport, discovery, decoding) -> `host` (session orchestration, settings data layer, resident services, platform adapters) -> `app-headunit` (the single head-unit APK), plus the standalone `vehicle-bridge` APK and the `samples/` apps. Do not add or revive a module named `common`, `shared`, `utils`, `base`, `mobile`, `automotive` or `vehicle-probe`; put new code in the module that owns it, and keep `protocol` free of pages, settings persistence and factory policy.
 
 ## Adding or moving a setting
 
