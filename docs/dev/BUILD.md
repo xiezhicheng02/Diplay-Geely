@@ -1,0 +1,174 @@
+# Build DiPlay
+
+Use this procedure to build the DiPlay app for an Android head unit.
+Run the commands from the repository root, where `gradlew` and `settings.gradle.kts` are located.
+
+## Select the application
+
+This repository contains the main DiPlay Android application (`app-headunit`).
+
+| Gradle module | Purpose | Debug APK |
+| --- | --- | --- |
+| `:app-headunit` | Main DiPlay app for Android head units | `app-headunit/build/outputs/apk/debug/Diplay-Geely-25-XingYue-L-v<version>-hud-test.apk` |
+
+The `:host` and `:protocol` modules are libraries.
+The application uses these libraries.
+
+Build `:app-headunit` and install its debug APK to install the main app.
+
+## Prepare the build environment
+
+Install these tools:
+
+- JDK 25.
+- Android SDK Platform 37 (`platforms;android-37.0`).
+- Android SDK Build-Tools 36.0.0.
+- Android SDK Platform-Tools.
+- Android NDK 28.2.13676358.
+
+Use the Gradle wrapper included in this repository.
+The first build needs an internet connection to download dependencies.
+
+1. Open the repository root in Android Studio.
+2. Install the Android SDK packages with **Tools → SDK Manager**.
+3. Set **Gradle JDK** to JDK 25 in the Android Studio Gradle settings.
+4. Wait for Gradle sync to finish.
+
+For a terminal build, set `JAVA_HOME` to your JDK 25 directory.
+Set `ANDROID_HOME` to your Android SDK directory.
+You can also specify the SDK directory in the root `local.properties` file:
+
+```properties
+sdk.dir=/absolute/path/to/Android/sdk
+```
+
+Keep `local.properties` outside Git.
+Check the Java version before the build:
+
+```sh
+java -version
+```
+
+The output must identify Java 25.
+On Windows, use `gradlew.bat` in place of `./gradlew` in the commands below.
+
+## Build the main app
+
+For a source build without runtime authentication assets:
+
+```sh
+./gradlew :app-headunit:assembleDebug
+```
+
+Check that this file exists:
+
+```text
+app-headunit/build/outputs/apk/debug/Diplay-Geely-25-XingYue-L-v<version>-hud-test.apk
+```
+
+The debug application ID is `com.shihab.diplay.hudtest`.
+The release application ID is `com.shihab.diplay`.
+
+The source APK contains no accessory identity unless you supply runtime authentication assets.
+Standalone CarPlay needs these assets to connect to an iPhone.
+Use the car-test procedure below for that purpose.
+Tests generate synthetic identities at runtime.
+Keep test private keys outside Git.
+
+### Use Android Studio
+
+1. Open **Run → Edit Configurations**.
+2. Select an **Android App** configuration, or create one.
+3. Set **Module** to `app-headunit`.
+4. Select this configuration in the toolbar.
+5. Select the Android device.
+6. Click **Run** to install the main debug app.
+
+To build an APK without installation, run `:app-headunit:assembleDebug` in the Android Studio terminal.
+Select the APK from the `app-headunit` output directory.
+
+## Check the source build
+
+Run the unit tests, lint checks, and main debug build:
+
+```sh
+./gradlew :protocol:testDebugUnitTest :app-headunit:testDebugUnitTest :app-headunit:lintDebug :app-headunit:assembleDebug
+```
+
+Check that Gradle reports `BUILD SUCCESSFUL`.
+For the complete CI procedure, see [the Android workflow](../../.github/workflows/android.yml).
+
+## Build a standalone car-test APK
+
+Prepare an external directory with these runtime authentication files:
+
+```text
+runtime-assets/
+└── offline-mfi/
+    ├── identity.pk8
+    └── certificate.p7b
+```
+
+Use only the intended runtime files in this directory.
+Keep the directory and its private key outside Git.
+The build rejects unexpected credential containers in APK assets.
+
+1. Set `DIPLAY_AUTH_ASSETS_DIR` to the absolute directory path.
+2. Run the standalone debug task.
+
+```sh
+DIPLAY_AUTH_ASSETS_DIR=/absolute/path/to/runtime-assets ./gradlew :app-headunit:assembleStandaloneDebug
+```
+
+The task stops if either required file is absent or empty.
+Its APK output is `app-headunit/build/outputs/apk/debug/Diplay-Geely-25-XingYue-L-v<version>-hud-test.apk`.
+Check both files in the APK against your selected local inputs:
+
+- `assets/offline-mfi/identity.pk8`.
+- `assets/offline-mfi/certificate.p7b`.
+
+Use this APK for a standalone connection test.
+Update the existing test app with the same signing key to keep its settings.
+Different signing keys cannot update the same installed application.
+
+## Build a release APK
+
+Prepare the runtime assets as described in the car-test procedure.
+Set these environment variables locally:
+
+| Variable | Value |
+| --- | --- |
+| `DIPLAY_AUTH_ASSETS_DIR` | Absolute path to the runtime assets directory |
+| `ANDROID_KEYSTORE_PATH` | Path to your Android signing keystore |
+| `ANDROID_KEYSTORE_PASSWORD` | Keystore password |
+| `ANDROID_KEY_ALIAS` | Signing key alias |
+| `ANDROID_KEY_PASSWORD` | Signing key password |
+
+Keep the keystore and passwords outside Git.
+Run the release checks and build:
+
+```sh
+./gradlew :protocol:testDebugUnitTest :app-headunit:testDebugUnitTest :app-headunit:lintRelease :app-headunit:assembleRelease
+```
+
+The output is `app-headunit/build/outputs/apk/release/Diplay-Geely-25-XingYue-L-v<version>.apk`.
+The APK contains the runtime identity you supplied.
+Recipients can extract that identity from the APK.
+The APK excludes the Android signing key.
+See [the project notices](THIRD_PARTY_NOTICES.md) for the experimental identity used in public releases.
+
+The public source archive matches the release tag.
+It excludes runtime identities, signing keys, local configuration, and build output.
+The retired `build-beta.py` helper is no longer part of the build procedure.
+
+## Correct build problems
+
+| Symptom | Action |
+| --- | --- |
+| Installed app is DiPlay map host | Select `app-headunit` in Android Studio. Build and install the APK from the `app-headunit` output directory. |
+| Gradle cannot find the Android SDK | Set `ANDROID_HOME` or the `sdk.dir` value in `local.properties`. |
+| A required SDK or NDK package is absent | Install the listed package with SDK Manager. |
+| Java or Gradle JDK version is incorrect | Set the terminal JDK and Android Studio Gradle JDK to Java 25. |
+| Source APK cannot start standalone CarPlay | Supply runtime authentication assets. Use `:app-headunit:assembleStandaloneDebug`. |
+| Standalone task reports missing authentication files | Check the external directory path and both required files. |
+| Android rejects an app update | Use the same application ID and signing key as the installed app. |

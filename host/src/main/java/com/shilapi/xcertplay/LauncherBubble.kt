@@ -41,7 +41,7 @@ import kotlin.math.roundToInt
  * covers CarPlay itself. It needs "display over other apps" (SYSTEM_ALERT_WINDOW), which the
  * dashboard map card already declares. It is drawn by the app rather than added to the launcher, so
  * it also works on a head unit whose launcher hosts only its own cards and would never list an
- * installed app (see #650 and docs/LAUNCHER_INTEGRATION.md).
+ * installed app (see #650 and docs/dev/LAUNCHER_INTEGRATION.md).
  */
 object LauncherBubble {
     const val TAG = "DiPlay-Bubble"

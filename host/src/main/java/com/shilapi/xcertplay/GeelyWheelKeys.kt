@@ -28,7 +28,7 @@ import com.shilapi.xcertplay.network.GeelyHeadUnit
  *
  * The microphone key's long press is answered by the car's HiCar app, which registers for the same
  * code and cannot be intercepted from here; disable HiCar over ADB if Siri should answer instead
- * (see docs/COMPATIBILITY.md).
+ * (see docs/user/COMPATIBILITY.md).
  *
  * Silently does nothing off this head unit ([GeelyHeadUnit.detected]).
  */

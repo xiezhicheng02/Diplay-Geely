@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// UI copy and visual language adapted from DiAuto. See docs/THIRD_PARTY_NOTICES.md.
+// UI copy and visual language adapted from DiAuto. See docs/dev/THIRD_PARTY_NOTICES.md.
 package com.shilapi.xcertplay
 
 import com.shilapi.xcertplay.ui.UiRoutes
@@ -10110,7 +10110,7 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         private const val BYD_SETTINGS_TAG = "DiPlay-Settings"
 
         // BYD's own screens. An explicit component skips intent-filter matching, so the decoy cannot
-        // answer one. Source: docs/BYD_SETTINGS_ENTRY_POINTS.md.
+        // answer one. Source: measured on a BYD DiLink car; the note was removed in the 2026-11-20 docs cleanup (see git history).
         private val BYD_BLUETOOTH_MANAGER =
             ComponentName("com.byd.btsetting", "com.byd.btsetting.BluetoothManagerDialog")
         private val BYD_HOTSPOT =

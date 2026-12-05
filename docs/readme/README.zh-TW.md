@@ -28,16 +28,16 @@
 
 > **裝過其他 DiPlay / 車橋？請先解除安裝再裝。**本倉庫主應用與上游原版 DiPlay 等改編版共用套件名稱（`com.shihab.diplay`），簽章不同，未解除安裝舊版會提示「應用程式未安裝」；即使名稱不同、能並存的其他版本，也會搶佔 USB / 音訊 / 無線連線導致衝突。解除安裝方法：車機「設定 → 應用程式管理」找到舊版逐个解除安裝，或用 `adb uninstall com.shihab.diplay` / `adb uninstall com.geely.desktop.vehicle.bridge`（其他版本以實際名稱為準）。解除安裝會清除舊版設定，裝好後依上面步驟重新設定一次即可；本倉庫自己的版本之間可直接覆蓋升級（簽章一致）。
 
-📘 **詳細圖文教學（含可讀欄位與排障表）**：[吉利安裝說明（簡體中文）](../GEELY-INSTALL.zh-CN.md)。博越L 與星越L 的安裝步驟相同，差別在「車型屬性設定」中選擇的 profile 不同。
+📘 **詳細圖文教學（含可讀欄位與排障表）**：[吉利安裝說明（簡體中文）](../user/GEELY-INSTALL.zh-CN.md)。博越L 與星越L 的安裝步驟相同，差別在「車型屬性設定」中選擇的 profile 不同。
 
 ## 02 博越L 豎屏適配要點
 
 - **豎屏顯示**：CarPlay 以豎屏視窗顯示。**設定 → 顯示**可調解析度、影格率、圖示 / 文字大小與介面尺寸（介面尺寸只改 DiPlay 控制項，不改 CarPlay 畫面幾何）。
 - **旋轉**：博越L 為固定豎屏，不需要「隨螢幕旋轉」；該選項（`carplay_rotation`）是給可轉屏車機使用的正方形畫面方案，開啟後旋轉時重繪而不重新連線，下次連線生效。
-- **側欄**：豎屏下側欄預設位於螢幕底部，可在連線中選單顯示 / 隱藏，詳見[側欄說明](../SIDE_PANEL.md)。
-- **儀表 / HUD**：博越L 的儀表通道（DIM / 副屏）依實測機型識別（`FX11_LOW`）限定，相關開關預設關閉，需自行測試並自行對齊安全區域；詳見[相容性說明](../COMPATIBILITY.md)。
-- **無線熱點**：博越L（FX11）原廠熱點受 TBOX 權限隔離，無線優先使用車機自建熱點；熱點與連線細節見[安裝說明](../INSTALL.md)與[相容性](../COMPATIBILITY.md)。
-- **檢視區域**：需要自訂畫面安全區域時見[檢視區域](../VIEW_AREAS.md)。
+- **側欄**：豎屏下側欄預設位於螢幕底部，可在連線中選單顯示 / 隱藏，詳見[側欄說明](../user/SIDE_PANEL.md)。
+- **儀表 / HUD**：博越L 的儀表通道（DIM / 副屏）依實測機型識別（`FX11_LOW`）限定，相關開關預設關閉，需自行測試並自行對齊安全區域；詳見[相容性說明](../user/COMPATIBILITY.md)。
+- **無線熱點**：博越L（FX11）原廠熱點受 TBOX 權限隔離，無線優先使用車機自建熱點；熱點與連線細節見[安裝說明](../user/INSTALL.md)與[相容性](../user/COMPATIBILITY.md)。
+- **檢視區域**：需要自訂畫面安全區域時見[檢視區域](../user/VIEW_AREAS.md)。
 
 ## 03 下載與更新
 
@@ -80,8 +80,8 @@
 - 車廠音訊差異透過 `protocol` 的 `FactoryAudioProfile` 介面注入，由 `app-headunit` 提供實作；`protocol` 不感知車廠身分。
 - 協定層新增能力先加介面，再於 `host` 適配，最後才在頁面暴露開關。
 - 不要新增 `common` / `shared` / `utils` / `base` 之類的共用模組（模組化已移除）；新類型放哪一層必須在 PR 說明理由。
-- 模組化改造（`shared → protocol`、`common → host`、雙殼合併為 `app-headunit`、`vehicle-probe` 拆入 `host` / `app-headunit`）已於 2026-11-20 完成，執行記錄見[模組化計畫](../MODULARIZATION-PLAN.zh-CN.md)。
-- 車橋隔離（把車型差異繼續從 `host` 收進車橋）仍在推進，目標與遷移清單見[車橋隔離改造計畫](../VEHICLE-BRIDGE-ISOLATION.md)。
+- 模組化改造（`shared → protocol`、`common → host`、雙殼合併為 `app-headunit`、`vehicle-probe` 拆入 `host` / `app-headunit`）已於 2026-11-20 完成，執行記錄見[模組化計畫](../dev/MODULARIZATION-PLAN.zh-CN.md)。
+- 車橋隔離（把車型差異繼續從 `host` 收進車橋）仍在推進，目標與遷移清單見[車橋隔離改造計畫](../dev/VEHICLE-BRIDGE-ISOLATION.md)。
 
 ## 06 建置與版本
 
@@ -94,15 +94,15 @@
 
 - 版本號統一來自 [gradle.properties](../../gradle.properties) 的 `GEELY_VERSION_NAME`，主應用與車橋共用。
 - 產物：`Diplay-Geely-25-XingYue-L-v<版本>.apk`（debug 為 `…-hud-test.apk`）與 `Geely-25-XingYue-L-Vehicle-Bridge-v<版本>.apk`。
-- CarPlay 配件身分檔案（`offline-mfi/identity.pk8`、`certificate.p7b`）與 release 簽章金鑰**不在倉庫內**，需本機自備；一般原始碼 / CI 建置預設不配置身分。建置細節見 [BUILD.zh-TW.md](../BUILD.zh-TW.md)。
+- CarPlay 配件身分檔案（`offline-mfi/identity.pk8`、`certificate.p7b`）與 release 簽章金鑰**不在倉庫內**，需本機自備；一般原始碼 / CI 建置預設不配置身分。建置細節見 [BUILD.zh-TW.md](../dev/BUILD.zh-TW.md)。
 - 同步上游：`git fetch upstream && git merge upstream/main`。
 
 ## 07 文件
 
-- 吉利適配：[吉利安裝說明（簡體中文）](../GEELY-INSTALL.zh-CN.md) · [車橋隔離改造計畫](../VEHICLE-BRIDGE-ISOLATION.md) · [模組化計畫與執行記錄](../MODULARIZATION-PLAN.zh-CN.md)
-- 繁體中文文件：[安裝與連線](../INSTALL.zh-TW.md) · [設定與疑難排解](../SETTINGS.zh-TW.md) · [隱私權與診斷](../PRIVACY.zh-TW.md) · [從原始碼建置](../BUILD.zh-TW.md) · [驗證紀錄](../VALIDATION.zh-TW.md) · [翻譯維護](../LOCALIZATION.zh-TW.md)
-- 通用（繼承自上游，英文）：[安裝與連線](../INSTALL.md) · [相容性與疑難排解](../COMPATIBILITY.md) · [隱私權](../PRIVACY.md) · [驗證](../VALIDATION.md) · [第三方聲明](../THIRD_PARTY_NOTICES.md) · [安全性政策](../SECURITY.md)
-- 顯示相關：[側欄](../SIDE_PANEL.md) · [檢視區域](../VIEW_AREAS.md)
+- 吉利適配：[吉利安裝說明（簡體中文）](../user/GEELY-INSTALL.zh-CN.md) · [車橋隔離改造計畫](../dev/VEHICLE-BRIDGE-ISOLATION.md) · [模組化計畫與執行記錄](../dev/MODULARIZATION-PLAN.zh-CN.md)
+- 繁體中文文件：[安裝與連線](../user/INSTALL.zh-TW.md) · [設定與疑難排解](../user/SETTINGS.zh-TW.md) · [隱私權與診斷](../user/PRIVACY.zh-TW.md) · [從原始碼建置](../dev/BUILD.zh-TW.md) · 驗證紀錄 · [翻譯維護](../dev/LOCALIZATION.zh-TW.md)
+- 通用（繼承自上游，英文）：[安裝與連線](../user/INSTALL.md) · [相容性與疑難排解](../user/COMPATIBILITY.md) · [隱私權](../user/PRIVACY.md) · 驗證 · [第三方聲明](../dev/THIRD_PARTY_NOTICES.md) · [安全性政策](../dev/SECURITY.md)
+- 顯示相關：[側欄](../user/SIDE_PANEL.md) · [檢視區域](../user/VIEW_AREAS.md)
 - 其他語言 README：[English](README.en.md) · [简体中文](../../README.md)
 
 ## 08 來源與致謝
@@ -117,4 +117,4 @@
 
 本專案為非官方第三方專案，與吉利汽車、億咖通（ECARX）、蘋果（Apple）無關聯、未獲其官方認可或授權。CarPlay 是 Apple Inc. 的商標。向車機側載第三方應用程式可能影響車機穩定性、OTA 與整車保固，請自行評估。**請停車操作，行車安全第一**；應用程式顯示的資訊僅供參考，以車輛儀表與交通號誌為準。軟體依「現狀」提供，不附帶任何擔保。
 
-本專案仍非 Apple 認證產品，APK 內建從公開 Carlinkit 韌體提取的實驗性配件身分，詳見[第三方聲明](../THIRD_PARTY_NOTICES.md)。倉庫原始碼與公開原始碼包不含配件身分與 Android 簽章金鑰。
+本專案仍非 Apple 認證產品，APK 內建從公開 Carlinkit 韌體提取的實驗性配件身分，詳見[第三方聲明](../dev/THIRD_PARTY_NOTICES.md)。倉庫原始碼與公開原始碼包不含配件身分與 Android 簽章金鑰。

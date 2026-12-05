@@ -26,16 +26,16 @@ Bring wired and wireless CarPlay to the portrait head unit of the Geely Boyue L 
 
 > **Previously installed another DiPlay or bridge? Uninstall it first.** This app shares the package name `com.shihab.diplay` with the upstream DiPlay and other adaptations but uses a different signing key, so installing over them fails with "app not installed". Even different package names that can coexist may fight over USB / audio / wireless. Uninstall from the unit's app settings, or run `adb uninstall com.shihab.diplay` / `adb uninstall com.geely.desktop.vehicle.bridge`. Uninstalling clears old settings; reconfigure after installing. Versions from this repository upgrade in place (same key).
 
-📘 **Detailed illustrated guide (Simplified Chinese)**: [Geely install guide](../GEELY-INSTALL.zh-CN.md). Installation steps are the same as on the Xingyue L; only the model profile selected in step 2 differs.
+📘 **Detailed illustrated guide (Simplified Chinese)**: [Geely install guide](../user/GEELY-INSTALL.zh-CN.md). Installation steps are the same as on the Xingyue L; only the model profile selected in step 2 differs.
 
 ## 02 Portrait display notes
 
 - **Portrait rendering**: CarPlay is drawn in a portrait window. **Settings → Display** adjusts resolution, frame rate, icon / text size and interface size (interface size changes DiPlay controls, not CarPlay geometry).
 - **Rotation**: the Boyue L has a fixed portrait screen, so the "rotate with the screen" option (`carplay_rotation`) is not needed; it is a square-picture scheme for head units whose screen turns, redrawing instead of reconnecting, applied at the next connection.
-- **Side panel**: in portrait the side panel sits at the bottom of the screen; show or hide it from the in-session menu. See [side panel](../SIDE_PANEL.md).
-- **Cluster / HUD**: the Boyue L cluster route is gated to the measured model identifiers (`FX11_LOW`) and its switches are off by default — test and align the safe area on your own car. See [compatibility](../COMPATIBILITY.md).
-- **Wireless hotspot**: the Boyue L (FX11) factory hotspot is isolated by TBOX permissions; prefer the head unit's own hotspot. See [install](../INSTALL.md) and [compatibility](../COMPATIBILITY.md).
-- **View areas**: custom safe areas are described in [view areas](../VIEW_AREAS.md).
+- **Side panel**: in portrait the side panel sits at the bottom of the screen; show or hide it from the in-session menu. See [side panel](../user/SIDE_PANEL.md).
+- **Cluster / HUD**: the Boyue L cluster route is gated to the measured model identifiers (`FX11_LOW`) and its switches are off by default — test and align the safe area on your own car. See [compatibility](../user/COMPATIBILITY.md).
+- **Wireless hotspot**: the Boyue L (FX11) factory hotspot is isolated by TBOX permissions; prefer the head unit's own hotspot. See [install](../user/INSTALL.md) and [compatibility](../user/COMPATIBILITY.md).
+- **View areas**: custom safe areas are described in [view areas](../user/VIEW_AREAS.md).
 
 ## 03 Download and update
 
@@ -78,8 +78,8 @@ The project is split into four layers — protocol, Android integration, applica
 - Factory audio differences are injected through `protocol`'s `FactoryAudioProfile`; the implementation lives in `app-headunit`, so `protocol` never detects the brand.
 - New protocol capabilities: add the interface first, adapt in `host`, then expose a setting in the UI.
 - Do not add catch-all modules such as `common` / `shared` / `utils` / `base` (the modularisation removed them). Explain in the pull request why a new type belongs to a given layer.
-- The modularisation (`shared → protocol`, `common → host`, two app shells merged into `app-headunit`, `vehicle-probe` folded into `host` / `app-headunit`) was completed on 2026-11-20; see the [modularisation plan](../MODULARIZATION-PLAN.zh-CN.md).
-- Bridge isolation — moving the remaining model knowledge out of `host` into the bridge — is still in progress; see the [bridge isolation plan](../VEHICLE-BRIDGE-ISOLATION.md).
+- The modularisation (`shared → protocol`, `common → host`, two app shells merged into `app-headunit`, `vehicle-probe` folded into `host` / `app-headunit`) was completed on 2026-11-20; see the [modularisation plan](../dev/MODULARIZATION-PLAN.zh-CN.md).
+- Bridge isolation — moving the remaining model knowledge out of `host` into the bridge — is still in progress; see the [bridge isolation plan](../dev/VEHICLE-BRIDGE-ISOLATION.md).
 
 ## 06 Build and version
 
@@ -92,14 +92,14 @@ The project is split into four layers — protocol, Android integration, applica
 
 - The version comes from `GEELY_VERSION_NAME` in [gradle.properties](../../gradle.properties) and is shared by the app and the bridge.
 - Outputs: `Diplay-Geely-25-XingYue-L-v<version>.apk` (debug: `…-hud-test.apk`) and `Geely-25-XingYue-L-Vehicle-Bridge-v<version>.apk`.
-- The CarPlay accessory identity (`offline-mfi/identity.pk8`, `certificate.p7b`) and the release signing keys are **not** in the repository; supply them locally. Plain source / CI builds ship no identity. Details: [BUILD.md](../BUILD.md).
+- The CarPlay accessory identity (`offline-mfi/identity.pk8`, `certificate.p7b`) and the release signing keys are **not** in the repository; supply them locally. Plain source / CI builds ship no identity. Details: [BUILD.md](../dev/BUILD.md).
 - Sync upstream with `git fetch upstream && git merge upstream/main`.
 
 ## 07 Documentation
 
-- Geely adaptation: [Geely install guide (Simplified Chinese)](../GEELY-INSTALL.zh-CN.md) · [bridge isolation plan](../VEHICLE-BRIDGE-ISOLATION.md) · [modularisation plan and record](../MODULARIZATION-PLAN.zh-CN.md)
-- Inherited upstream docs (English): [install and connect](../INSTALL.md) · [compatibility and troubleshooting](../COMPATIBILITY.md) · [privacy](../PRIVACY.md) · [build from source](../BUILD.md) · [validation](../VALIDATION.md) · [third-party notices](../THIRD_PARTY_NOTICES.md) · [security policy](../SECURITY.md)
-- Display: [side panel](../SIDE_PANEL.md) · [view areas](../VIEW_AREAS.md) · [Traditional Chinese settings guide](../SETTINGS.zh-TW.md)
+- Geely adaptation: [Geely install guide (Simplified Chinese)](../user/GEELY-INSTALL.zh-CN.md) · [bridge isolation plan](../dev/VEHICLE-BRIDGE-ISOLATION.md) · [modularisation plan and record](../dev/MODULARIZATION-PLAN.zh-CN.md)
+- Inherited upstream docs (English): [install and connect](../user/INSTALL.md) · [compatibility and troubleshooting](../user/COMPATIBILITY.md) · [privacy](../user/PRIVACY.md) · [build from source](../dev/BUILD.md) · validation · [third-party notices](../dev/THIRD_PARTY_NOTICES.md) · [security policy](../dev/SECURITY.md)
+- Display: [side panel](../user/SIDE_PANEL.md) · [view areas](../user/VIEW_AREAS.md) · [Traditional Chinese settings guide](../user/SETTINGS.zh-TW.md)
 - Other languages: [简体中文](../../README.md) · [繁體中文](README.zh-TW.md)
 
 ## 08 Source and credits
@@ -114,4 +114,4 @@ Geely-specific additions: factory ECARX hotspot handling, Geely steering-wheel k
 
 This is an independent third-party project, not affiliated with, endorsed by or connected to Geely, ECARX or Apple. CarPlay is a trademark of Apple Inc. Sideloading third-party apps may affect head unit stability, OTA updates and the vehicle warranty — proceed at your own risk. **Operate only while parked**; information shown by the app is for reference only and the vehicle cluster and traffic signs always take precedence. The software is provided "as is", without warranty of any kind.
 
-This is not an Apple-certified product. The APK bundles an experimental accessory identity recovered from public Carlinkit firmware; see the [third-party notices](../THIRD_PARTY_NOTICES.md). Repository sources and public source archives exclude accessory identities and Android signing keys.
+This is not an Apple-certified product. The APK bundles an experimental accessory identity recovered from public Carlinkit firmware; see the [third-party notices](../dev/THIRD_PARTY_NOTICES.md). Repository sources and public source archives exclude accessory identities and Android signing keys.

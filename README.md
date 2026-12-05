@@ -28,16 +28,16 @@
 
 > **装过其他 DiPlay / 车桥？请先卸载再装。**本仓库主应用与上游原版 DiPlay 等改编版共用包名（`com.shihab.diplay`），签名不同，未卸载旧版会提示「应用未安装」；即使包名不同、能并存的其他版本，也会抢占 USB / 音频 / 无线连接导致冲突。卸载方法：车机「设置 → 应用管理」找到旧版逐个卸载，或用 `adb uninstall com.shihab.diplay` / `adb uninstall com.geely.desktop.vehicle.bridge`（其他版本以实际包名为准）。卸载会清除旧版配置，装好后按上面步骤重新配置一次即可；本仓库自己的版本之间可直接覆盖升级（签名一致）。
 
-📘 **详细图文教程（含可读字段与排障表）**：[吉利安装说明（简体中文）](docs/GEELY-INSTALL.zh-CN.md)。博越L 与星越L 的安装步骤相同，区别在「车型属性配置」中选择的 profile 不同。
+📘 **详细图文教程（含可读字段与排障表）**：[吉利安装说明（简体中文）](docs/user/GEELY-INSTALL.zh-CN.md)。博越L 与星越L 的安装步骤相同，区别在「车型属性配置」中选择的 profile 不同。
 
 ## 02 博越L 竖屏适配要点
 
 - **竖屏渲染**：CarPlay 以竖屏窗口显示。**设置 → 显示** 可调分辨率、帧率、图标 / 文字大小与界面尺寸（界面尺寸只改 DiPlay 控件，不改 CarPlay 画面几何）。
 - **旋转**：博越L 为固定竖屏，不需要「随屏幕旋转」；该选项（`carplay_rotation`）是给可转屏车机用的方形画面方案，开启后旋转时重绘而不重连，下次连接生效。
-- **侧栏**：竖屏下侧栏默认位于屏幕底部，可在会话菜单中显示 / 隐藏，详见 [侧栏说明](docs/SIDE_PANEL.md)。
-- **仪表 / HUD**：博越L 的仪表通道（DIM / 副屏）按实测机型标识（`FX11_LOW`）限定，相关开关默认关闭，需自行测试并自行对齐安全区域；详见 [兼容性说明](docs/COMPATIBILITY.md)。
-- **无线热点**：博越L（FX11）原厂热点受 TBOX 权限隔离，无线优先使用车机自建热点；热点与连接细节见 [安装说明](docs/INSTALL.md) 与 [兼容性](docs/COMPATIBILITY.md)。
-- **视图区域**：需要自定义画面安全区域时见 [视图区域](docs/VIEW_AREAS.md)。
+- **侧栏**：竖屏下侧栏默认位于屏幕底部，可在会话菜单中显示 / 隐藏，详见 [侧栏说明](docs/user/SIDE_PANEL.md)。
+- **仪表 / HUD**：博越L 的仪表通道（DIM / 副屏）按实测机型标识（`FX11_LOW`）限定，相关开关默认关闭，需自行测试并自行对齐安全区域；详见 [兼容性说明](docs/user/COMPATIBILITY.md)。
+- **无线热点**：博越L（FX11）原厂热点受 TBOX 权限隔离，无线优先使用车机自建热点；热点与连接细节见 [安装说明](docs/user/INSTALL.md) 与 [兼容性](docs/user/COMPATIBILITY.md)。
+- **视图区域**：需要自定义画面安全区域时见 [视图区域](docs/user/VIEW_AREAS.md)。
 
 ## 03 下载与更新
 
@@ -80,8 +80,8 @@
 - 车厂音频差异通过 `protocol` 的 `FactoryAudioProfile` 接口注入，由 `app-headunit` 提供实现；`protocol` 不感知车厂身份。
 - 协议层新增能力先加接口，再在 `host` 适配，最后才在页面暴露开关。
 - 不要新增 `common` / `shared` / `utils` / `base` 之类的兜底模块（模块化已把这些目录合并）；新类型放哪一层必须在 PR 说明理由。
-- 模块化改造（`shared → protocol`、`common → host`、双壳合并为 `app-headunit`、`vehicle-probe` 拆入 `host` / `app-headunit`）已于 2026-11-20 完成，执行记录见 [模块化计划](docs/MODULARIZATION-PLAN.zh-CN.md)。
-- 车桥隔离（把车型差异继续从 `host` 收进车桥）仍在推进，目标与迁移清单见 [车桥隔离改造计划](docs/VEHICLE-BRIDGE-ISOLATION.md)。
+- 模块化改造（`shared → protocol`、`common → host`、双壳合并为 `app-headunit`、`vehicle-probe` 拆入 `host` / `app-headunit`）已于 2026-11-20 完成，执行记录见 [模块化计划](docs/dev/MODULARIZATION-PLAN.zh-CN.md)。
+- 车桥隔离（把车型差异继续从 `host` 收进车桥）仍在推进，目标与迁移清单见 [车桥隔离改造计划](docs/dev/VEHICLE-BRIDGE-ISOLATION.md)。
 
 ## 06 构建与版本
 
@@ -94,14 +94,14 @@
 
 - 版本号统一来自 [gradle.properties](gradle.properties) 的 `GEELY_VERSION_NAME`，主应用与车桥共用。
 - 产物：`Diplay-Geely-25-XingYue-L-v<版本>.apk`（debug 为 `…-hud-test.apk`）与 `Geely-25-XingYue-L-Vehicle-Bridge-v<版本>.apk`。
-- CarPlay 配件身份文件（`offline-mfi/identity.pk8`、`certificate.p7b`）与 release 签名密钥**不在仓库内**，需要本地自备；普通源码 / CI 构建默认不配置身份。构建细节见 [BUILD.md](docs/BUILD.md)。
+- CarPlay 配件身份文件（`offline-mfi/identity.pk8`、`certificate.p7b`）与 release 签名密钥**不在仓库内**，需要本地自备；普通源码 / CI 构建默认不配置身份。构建细节见 [BUILD.md](docs/dev/BUILD.md)。
 - 同步上游：`git fetch upstream && git merge upstream/main`。
 
 ## 07 文档
 
-- 吉利适配：[吉利安装说明（简体中文）](docs/GEELY-INSTALL.zh-CN.md) · [车桥隔离改造计划](docs/VEHICLE-BRIDGE-ISOLATION.md) · [模块化计划与执行记录](docs/MODULARIZATION-PLAN.zh-CN.md)
-- 通用（继承自上游，英文）：[安装与连接](docs/INSTALL.md) · [兼容性与排障](docs/COMPATIBILITY.md) · [隐私说明](docs/PRIVACY.md) · [从源码构建](docs/BUILD.md) · [验证记录](docs/VALIDATION.md) · [第三方声明](docs/THIRD_PARTY_NOTICES.md) · [安全策略](docs/SECURITY.md)
-- 显示相关：[侧栏](docs/SIDE_PANEL.md) · [视图区域](docs/VIEW_AREAS.md) · [设置说明（繁体中文）](docs/SETTINGS.zh-TW.md)
+- 吉利适配：[吉利安装说明（简体中文）](docs/user/GEELY-INSTALL.zh-CN.md) · [车桥隔离改造计划](docs/dev/VEHICLE-BRIDGE-ISOLATION.md) · [模块化计划与执行记录](docs/dev/MODULARIZATION-PLAN.zh-CN.md)
+- 通用（继承自上游，英文）：[安装与连接](docs/user/INSTALL.md) · [兼容性与排障](docs/user/COMPATIBILITY.md) · [隐私说明](docs/user/PRIVACY.md) · [从源码构建](docs/dev/BUILD.md) · 验证记录 · [第三方声明](docs/dev/THIRD_PARTY_NOTICES.md) · [安全策略](docs/dev/SECURITY.md)
+- 显示相关：[侧栏](docs/user/SIDE_PANEL.md) · [视图区域](docs/user/VIEW_AREAS.md) · [设置说明（繁体中文）](docs/user/SETTINGS.zh-TW.md)
 - 其他语言 README：[English](docs/readme/README.en.md) · [繁體中文](docs/readme/README.zh-TW.md)
 
 ## 08 来源与致谢
@@ -116,4 +116,4 @@
 
 本项目为非官方第三方项目，与吉利汽车、亿咖通（ECARX）、苹果（Apple）无关联、未获其官方认可或授权。CarPlay 是 Apple Inc. 的商标。向车机侧载第三方应用可能影响车机稳定性、OTA 与整车质保，请自行评估。**请停车操作，行车安全第一**；应用显示的信息仅供参考，以车辆仪表与交通信号为准。软件按「现状」提供，不附带任何担保。
 
-本项目仍非 Apple 认证产品，APK 内置从公开 Carlinkit 固件提取的实验性配件身份，详见[第三方声明](docs/THIRD_PARTY_NOTICES.md)。仓库源码与公开源码包不含配件身份与 Android 签名密钥。
+本项目仍非 Apple 认证产品，APK 内置从公开 Carlinkit 固件提取的实验性配件身份，详见[第三方声明](docs/dev/THIRD_PARTY_NOTICES.md)。仓库源码与公开源码包不含配件身份与 Android 签名密钥。

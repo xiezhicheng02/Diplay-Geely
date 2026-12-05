@@ -31,7 +31,7 @@ import com.shilapi.xcertplay.host.R
  * inside its own screen. The app binds with [ACTION], sends [MSG_ATTACH] with its SurfaceView's
  * host token and size, and gets back a SurfaceControlViewHost.SurfacePackage to put into that
  * SurfaceView; the map then lives in the launcher's layout. Each attached view gets its own decoder.
- * Off until the driver allows it in DiPlay. Android 11+. See docs/LAUNCHER_INTEGRATION.md.
+ * Off until the driver allows it in DiPlay. Android 11+. See docs/dev/LAUNCHER_INTEGRATION.md.
  */
 class MapEmbedService : Service() {
     private val main = Handler(Looper.getMainLooper())
@@ -220,7 +220,7 @@ class MapEmbedService : Service() {
         private const val RELEASE_DELAY_MILLIS = 1_000L
 
         // Each embed holds a decoder surface and a view host. Any app can bind once the driver allows sharing,
-        // and an app can bind with many Messengers; a launcher uses one view (docs/LAUNCHER_INTEGRATION.md).
+        // and an app can bind with many Messengers; a launcher uses one view (docs/dev/LAUNCHER_INTEGRATION.md).
         private const val MAX_EMBEDS_PER_UID = 4
         private const val MAX_EMBEDS = 8
 
