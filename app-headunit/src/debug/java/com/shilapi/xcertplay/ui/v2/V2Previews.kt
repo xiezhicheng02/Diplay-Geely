@@ -3,6 +3,7 @@ package com.shilapi.xcertplay.ui.v2
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -59,7 +60,7 @@ private fun PreviewHomeDisconnectedDark() {
     val repo = remember { MockDiplayRepository() }
     PreviewFrame(night = true) {
         HomeContent(
-            state = repo.home.value,
+            state = repo.home.collectAsState().value,
             night = true,
             onToggleTheme = {},
             onWireless = {},
@@ -76,7 +77,7 @@ private fun PreviewHomeDisconnectedLight() {
     val repo = remember { MockDiplayRepository() }
     PreviewFrame(night = false) {
         HomeContent(
-            state = repo.home.value,
+            state = repo.home.collectAsState().value,
             night = false,
             onToggleTheme = {},
             onWireless = {},
@@ -117,7 +118,7 @@ private fun PreviewHomeLandscape() {
     val repo = remember { MockDiplayRepository() }
     PreviewFrame(night = true, widthDp = LANDSCAPE_WIDTH_DP, heightDp = LANDSCAPE_HEIGHT_DP) {
         HomeContent(
-            state = repo.home.value,
+            state = repo.home.collectAsState().value,
             night = true,
             onToggleTheme = {},
             onWireless = {},
@@ -137,7 +138,7 @@ private fun PreviewSettings(night: Boolean, tab: SettingsTab, widthDp: Int, heig
     val repo = remember { MockDiplayRepository().apply { openSettings(tab) } }
     PreviewFrame(night = night, widthDp = widthDp, heightDp = heightDp) {
         SettingsContent(
-            state = repo.settings.value,
+            state = repo.settings.collectAsState().value,
             onBack = {},
             onTab = {},
             onToggle = {},
