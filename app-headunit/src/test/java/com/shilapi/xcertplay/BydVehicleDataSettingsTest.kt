@@ -1,5 +1,6 @@
 package com.shilapi.xcertplay
 
+import com.shilapi.xcertplay.ui.settings.DiPlayActivity
 import android.content.Intent
 import android.content.pm.PackageInfo
 import android.os.Looper
@@ -39,6 +40,7 @@ import org.robolectric.android.controller.ActivityController
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.LooperMode
 
+import com.shilapi.xcertplay.ui.settings.SettingsCategory
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [32])
 @LooperMode(LooperMode.Mode.PAUSED)

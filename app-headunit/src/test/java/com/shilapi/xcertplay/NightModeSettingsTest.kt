@@ -1,5 +1,6 @@
 package com.shilapi.xcertplay
 
+import com.shilapi.xcertplay.ui.settings.DiPlayActivity
 import android.app.AlertDialog
 import android.app.TimePickerDialog
 import android.os.Looper
@@ -25,6 +26,7 @@ import org.robolectric.shadows.ShadowAlertDialog
 import org.robolectric.shadows.ShadowToast
 import org.robolectric.util.ReflectionHelpers
 
+import com.shilapi.xcertplay.ui.settings.SettingsCategory
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [28, 33], qualifiers = "en", manifest = Config.NONE)
 class NightModeSettingsTest {

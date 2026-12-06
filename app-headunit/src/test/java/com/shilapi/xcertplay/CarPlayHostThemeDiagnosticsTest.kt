@@ -1,5 +1,6 @@
 package com.shilapi.xcertplay
 
+import com.shilapi.xcertplay.ui.carplay.CarPlayHostActivity
 import android.content.res.Configuration
 import com.shilapi.xcertplay.airplay.AirPlaySession
 import java.io.File

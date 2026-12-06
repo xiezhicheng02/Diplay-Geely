@@ -178,6 +178,7 @@
     <string name="v2_advanced_diagnostics_desc">Collect logs and upload a report</string>
     <string name="v2_advanced_update">Online update</string>
     <string name="v2_advanced_update_desc">Check for and install a new build</string>
-    <string name="v2_advanced_crop">Screen crop</string>
-    <string name="v2_advanced_crop_desc">Trim what the CarPlay panel shows</string>
+    <string name="v2_advanced_icon">CarPlay icon</string>
+    <string name="v2_advanced_icon_desc">Pick a picture and crop it into the CarPlay icon</string>
+    <string name="v2_advanced_icon_saved">CarPlay icon updated</string>
     <string name="v2_advanced_soon">Coming soon</string></resources>

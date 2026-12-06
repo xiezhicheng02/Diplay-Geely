@@ -1,5 +1,6 @@
 package com.shilapi.xcertplay
 
+import com.shilapi.xcertplay.ui.settings.DiPlayActivity
 import android.content.Intent
 import android.view.View
 import android.view.ViewGroup

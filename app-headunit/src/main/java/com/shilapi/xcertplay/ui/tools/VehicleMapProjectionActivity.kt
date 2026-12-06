@@ -1,6 +1,5 @@
 // carlito | Generic map display selection and a visual/numeric viewport editor.
-package com.shilapi.xcertplay
-
+package com.shilapi.xcertplay.ui.tools
 import android.app.AlertDialog
 import android.content.Context
 import android.content.Intent
@@ -28,6 +27,9 @@ import com.shilapi.xcertplay.host.R
 import kotlin.math.min
 import kotlin.math.roundToInt
 
+import com.shilapi.xcertplay.AppLocale
+import com.shilapi.xcertplay.VehicleMapSettings
+import com.shilapi.xcertplay.GeelyHudProjection
 class VehicleMapProjectionActivity : ComponentActivity() {
     override fun attachBaseContext(newBase: Context) = super.attachBaseContext(AppLocale.wrap(newBase))
     private lateinit var inputs: List<EditText>

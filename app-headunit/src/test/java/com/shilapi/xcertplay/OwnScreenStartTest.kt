@@ -1,5 +1,7 @@
 package com.shilapi.xcertplay
 
+import com.shilapi.xcertplay.ui.carplay.CarPlayHostActivity
+import com.shilapi.xcertplay.ui.settings.DiPlayActivity
 import android.app.Activity
 import android.content.Intent
 import org.junit.Assert.assertEquals

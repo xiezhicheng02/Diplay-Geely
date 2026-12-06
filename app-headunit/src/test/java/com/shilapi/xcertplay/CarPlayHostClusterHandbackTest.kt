@@ -1,5 +1,6 @@
 package com.shilapi.xcertplay
 
+import com.shilapi.xcertplay.ui.carplay.CarPlayHostActivity
 import android.os.Looper
 import org.junit.After
 import org.junit.Assert.assertFalse

@@ -1,5 +1,4 @@
-package com.shilapi.xcertplay
-
+package com.shilapi.xcertplay.ui.carplay
 /**
  * The CarPlay screen declared as it was up to 0.2.11: singleTask without the `.carplay` task affinity, so it opens
  * in DiPlay's own task. [CarPlayScreen] opens it instead of [CarPlayHostActivity] when the driver turns on

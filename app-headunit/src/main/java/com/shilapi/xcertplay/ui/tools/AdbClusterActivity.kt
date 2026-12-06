@@ -1,5 +1,4 @@
-package com.shilapi.xcertplay
-
+package com.shilapi.xcertplay.ui.tools
 import android.app.Activity
 import android.os.Handler
 import android.os.Looper
@@ -16,6 +15,14 @@ import android.widget.TextView
 import com.shilapi.xcertplay.host.R
 import java.lang.ref.WeakReference
 
+import com.shilapi.xcertplay.ClusterVideoTexture
+import com.shilapi.xcertplay.ClusterTurnCardView
+import com.shilapi.xcertplay.SafeAreaEditorView
+import com.shilapi.xcertplay.AdbClusterRouter
+import com.shilapi.xcertplay.AirPlayPersistence
+import com.shilapi.xcertplay.LegacyClusterLayout
+import com.shilapi.xcertplay.ClusterMusicView
+import com.shilapi.xcertplay.ClusterSpeedometerView
 /** A separate task for stream 111. Routing is control traffic; video stays in the app process. */
 class AdbClusterActivity : Activity() {
     private var waiting: TextView? = null

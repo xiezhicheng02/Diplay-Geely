@@ -1,5 +1,6 @@
 package com.shilapi.xcertplay
 
+import com.shilapi.xcertplay.ui.settings.DiPlayActivity
 import android.os.Looper
 import android.view.View
 import android.view.ViewGroup
@@ -22,6 +23,7 @@ import org.robolectric.android.controller.ActivityController
 import org.robolectric.annotation.Config
 import org.robolectric.util.ReflectionHelpers
 
+import com.shilapi.xcertplay.ui.settings.SettingsCategory
 /** On DiLink 3 either DiLink 4 cluster route stops the dashboard map, and Platform 21 had no warning (#722). */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [29], qualifiers = "en", manifest = Config.NONE)

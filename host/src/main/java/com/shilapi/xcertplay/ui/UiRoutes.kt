@@ -15,16 +15,16 @@ import com.shilapi.xcertplay.AirPlayPersistence
  * Keep the class names in sync with the page declarations in `:app-headunit` and its manifest.
  */
 object UiRoutes {
-    const val DIPLAY_MAIN = "com.shilapi.xcertplay.DiPlayActivity"
-    const val CARPLAY_HOST = "com.shilapi.xcertplay.CarPlayHostActivity"
-    const val CARPLAY_SAME_TASK = "com.shilapi.xcertplay.SameTaskCarPlayHostActivity"
-    const val IMAGE_CROP = "com.shilapi.xcertplay.ImageCropActivity"
-    const val CARPLAY_VIDEO = "com.shilapi.xcertplay.CarPlayVideoActivity"
-    const val PROJECTION_EDITOR = "com.shilapi.xcertplay.GeelyProjectionEditorActivity"
-    const val VEHICLE_MAP = "com.shilapi.xcertplay.VehicleMapProjectionActivity"
-    const val STEERING_CONTROLS = "com.shilapi.xcertplay.SteeringControlsActivity"
-    const val ADB_CLUSTER = "com.shilapi.xcertplay.AdbClusterActivity"
-    const val BOARD_I2C_DIAGNOSTIC = "com.shilapi.xcertplay.BoardI2cDiagnosticActivity"
+    const val DIPLAY_MAIN = "com.shilapi.xcertplay.ui.settings.DiPlayActivity"
+    const val CARPLAY_HOST = "com.shilapi.xcertplay.ui.carplay.CarPlayHostActivity"
+    const val CARPLAY_SAME_TASK = "com.shilapi.xcertplay.ui.carplay.SameTaskCarPlayHostActivity"
+    const val IMAGE_CROP = "com.shilapi.xcertplay.ui.tools.ImageCropActivity"
+    const val CARPLAY_VIDEO = "com.shilapi.xcertplay.ui.carplay.CarPlayVideoActivity"
+    const val PROJECTION_EDITOR = "com.shilapi.xcertplay.ui.tools.GeelyProjectionEditorActivity"
+    const val VEHICLE_MAP = "com.shilapi.xcertplay.ui.tools.VehicleMapProjectionActivity"
+    const val STEERING_CONTROLS = "com.shilapi.xcertplay.ui.tools.SteeringControlsActivity"
+    const val ADB_CLUSTER = "com.shilapi.xcertplay.ui.tools.AdbClusterActivity"
+    const val BOARD_I2C_DIAGNOSTIC = "com.shilapi.xcertplay.ui.tools.BoardI2cDiagnosticActivity"
 
     /** An explicit component for one page; add flags at the call site that needs them. */
     fun page(context: Context, className: String): Intent =

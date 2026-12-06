@@ -1,5 +1,9 @@
 package com.shilapi.xcertplay
 
+import com.shilapi.xcertplay.ui.carplay.CarPlayHostActivity
+import com.shilapi.xcertplay.ui.carplay.SameTaskCarPlayHostActivity
+import com.shilapi.xcertplay.ui.carplay.CarPlayScreen
+import com.shilapi.xcertplay.ui.settings.DiPlayActivity
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
@@ -29,6 +33,9 @@ import org.robolectric.annotation.Config
 import org.robolectric.util.ReflectionHelpers
 import java.lang.ref.WeakReference
 
+import com.shilapi.xcertplay.ui.settings.SettingsInformationArchitecture
+import com.shilapi.xcertplay.ui.settings.SettingsCategory
+import com.shilapi.xcertplay.ui.settings.SettingsSection
 /**
  * "Keep CarPlay in the launcher card" (#463, #406, #1003): launchers that show DiPlay's task in a card or a
  * picture-in-picture window need CarPlay in that task, as up to 0.2.11, not in its own `.carplay` task.

@@ -1,6 +1,5 @@
 // carlito | Visual layout editing; vehicle controls and OEM implementations stay in GD.
-package com.shilapi.xcertplay
-
+package com.shilapi.xcertplay.ui.tools
 import android.app.AlertDialog
 import android.content.Context
 import android.content.res.ColorStateList
@@ -29,6 +28,14 @@ import androidx.core.view.WindowInsetsControllerCompat
 import com.shilapi.xcertplay.host.R
 import java.util.Locale
 
+import com.shilapi.xcertplay.GeelyProjectionLayout
+import com.shilapi.xcertplay.ProjectionField
+import com.shilapi.xcertplay.GeelyProjectionView
+import com.shilapi.xcertplay.ProjectionVehicleReader
+import com.shilapi.xcertplay.GeelyHudProjection
+import com.shilapi.xcertplay.AppLocale
+import com.shilapi.xcertplay.ProjectionVehicleFrame
+import com.shilapi.xcertplay.ProjectionElement
 /** Edits a local draft. Save applies it; Back leaves the saved layout intact. */
 class GeelyProjectionEditorActivity : ComponentActivity() {
     private var draft = GeelyProjectionLayout.defaults()

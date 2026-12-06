@@ -1,16 +1,21 @@
 package com.shilapi.xcertplay
 
+import com.shilapi.xcertplay.ui.carplay.CarPlayHostActivity
+import com.shilapi.xcertplay.ui.settings.DiPlayActivity
 import java.io.File
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
 /** Source scan for the "Settings layout" rules in AGENTS.md. */
 class SettingsLayoutSourceRulesTest {
-    private val sources = File("src/main/java/com/shilapi/xcertplay").listFiles { f -> f.extension == "kt" }!!
+    private val sources = File("src/main/java/com/shilapi/xcertplay/ui")
+        .walkTopDown()
+        .filter { it.isFile && it.extension == "kt" }
+        .toList()
 
     @Test fun blockGapsUseTheNamedConstant() {
         val literal = Regex("""(bottom|top)Margin = dp\((16|18|20)\)""")
-        assertEquals(emptyList<String>(), hits(File(sources.first().parentFile, "DiPlayActivity.kt"), literal))
+        assertEquals(emptyList<String>(), hits(sources.first { it.name == "DiPlayActivity.kt" }, literal))
     }
 
     @Test fun sizesAreNotPixelConstants() {

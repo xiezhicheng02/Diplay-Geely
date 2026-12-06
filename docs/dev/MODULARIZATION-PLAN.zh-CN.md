@@ -249,3 +249,25 @@ vehicle-bridge（独立 APK，不依赖任何模块，AIDL 自带一份）
 ## 建议的执行顺序与取舍
 
 若时间有限，**只做 Phase 0–4**（约 4 天）就能拿到 80% 的收益：目录语义清晰、`vehicle-probe` 消失、APK 归属明确、协议层不被污染。Phase 5 的页面搬迁是纯体力活，可以按周分批；Phase 6 的 `CarPlayController` 搬迁风险最高，建议等有完整回归手段（USB + 无线 + HUD + 方控四条链路）后再动。
+
+---
+
+## 包结构重排（2026-12-06）
+
+**动机**：`app-headunit` 的包根只剩 Activity（10 个页面 + `CarPlayScreen`），而页面实际属于 UI；新 Compose 壳在 `ui/v2`，两侧各有一套 Activity，难以看出归属。按「包根只放模块级/无 UI 代码，页面按功能域收进 `ui.<feature>`」重排。
+
+**新布局**（`app-headunit/src/main/java/com/shilapi/xcertplay/`）：
+
+| 包 | 内容 |
+|---|---|
+| `ui/carplay` | `CarPlayHostActivity`、`SameTaskCarPlayHostActivity`、`CarPlayVideoActivity`、`CarPlayScreen` |
+| `ui/settings` | `DiPlayActivity`（旧设置/诊断页，迁移完成后删除） |
+| `ui/tools` | `AdbClusterActivity`、`BoardI2cDiagnosticActivity`、`GeelyProjectionEditorActivity`、`ImageCropActivity`、`SteeringControlsActivity`、`VehicleMapProjectionActivity` |
+| `ui/v2` | 新 Compose 界面（Home/Settings/Advanced/向导/USB 覆盖层），不再随本次调整 |
+| `ui/vehicle` | 车辆探针页 `VehicleProbeActivity` |
+
+包根不再有任何 `.kt` 文件；host 侧的模块级代码仍在 `:host` 的同名包 `com.shilapi.xcertplay`。
+
+**连带更新**：`app-headunit/src/main/AndroidManifest.xml` 全部 Activity 的 `android:name` 改为新 FQN；`host/src/main/java/com/shilapi/xcertplay/ui/UiRoutes.kt` 的类名字符串常量同步；`host/AdbClusterRouter.kt`、`protocol/.../hud/BydClusterSong.kt` 注释里的组件名同步；约 89 个单测补 `import`（测试仍在 `com.shilapi.xcertplay` 包，验证页面类可跨包使用）。
+
+**约定**：host 不引用 app 类（只通过 `UiRoutes` 类名字符串寻址）；新增页面放 `ui/<域>/`，禁止再放包根。

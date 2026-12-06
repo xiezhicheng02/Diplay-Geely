@@ -1,5 +1,6 @@
 package com.shilapi.xcertplay
 
+import com.shilapi.xcertplay.ui.settings.DiPlayActivity
 import android.content.ActivityNotFoundException
 import android.content.pm.PackageManager
 import android.os.Looper

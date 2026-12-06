@@ -1,5 +1,6 @@
 package com.shilapi.xcertplay
 
+import com.shilapi.xcertplay.ui.carplay.CarPlayHostActivity
 import android.content.Context
 import android.media.AudioManager
 import android.content.res.Configuration

@@ -39,7 +39,7 @@ object AdbClusterRouter {
         require(Regex("[A-Za-z_][A-Za-z0-9_]*(?:\\.[A-Za-z_][A-Za-z0-9_]*)+").matches(pkg))
         require(runCatching { java.util.UUID.fromString(token).toString() == token }.getOrDefault(false))
         return "am start-activity --display $display -f 0x18000000 " +
-            "-n $pkg/com.shilapi.xcertplay.AdbClusterActivity --es cluster_launch_token $token"
+            "-n $pkg/com.shilapi.xcertplay.ui.tools.AdbClusterActivity --es cluster_launch_token $token"
     }
 
     fun accepted(output: String): Boolean =
@@ -49,7 +49,7 @@ object AdbClusterRouter {
     fun activityDisplay(dump: String, pkg: String, task: Int): Int? {
         var display: Int? = null
         val matches = mutableListOf<Int>()
-        val component = "$pkg/com.shilapi.xcertplay.AdbClusterActivity"
+        val component = "$pkg/com.shilapi.xcertplay.ui.tools.AdbClusterActivity"
         for (line in dump.lineSequence()) {
             val header = Regex("^Display #(\\d+) \\(activities from top to bottom\\):\\s*$").matchEntire(line)
             if (header != null) { display = header.groupValues[1].toInt(); continue }

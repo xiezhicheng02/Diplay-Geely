@@ -80,24 +80,24 @@
 
         <!-- tianwen | Generic instrument map viewport settings. -->
         <activity
-            android:name="com.shilapi.xcertplay.VehicleMapProjectionActivity"
+            android:name="com.shilapi.xcertplay.ui.tools.VehicleMapProjectionActivity"
             android:exported="false"
             android:resizeableActivity="true"
             android:theme="@style/Theme.Xcertplay" />
         <!-- tianwen | Local draft editor; not exposed to other applications. -->
         <activity
-            android:name="com.shilapi.xcertplay.GeelyProjectionEditorActivity"
+            android:name="com.shilapi.xcertplay.ui.tools.GeelyProjectionEditorActivity"
             android:exported="false"
             android:resizeableActivity="true"
             android:theme="@style/Theme.Xcertplay"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name="com.shilapi.xcertplay.SteeringControlsActivity"
+            android:name="com.shilapi.xcertplay.ui.tools.SteeringControlsActivity"
             android:exported="false"
             android:theme="@style/Theme.Xcertplay"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name="com.shilapi.xcertplay.DiPlayActivity"
+            android:name="com.shilapi.xcertplay.ui.settings.DiPlayActivity"
             android:configChanges="density|keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize|uiMode"
             android:exported="true"
             android:launchMode="singleTop"
@@ -121,7 +121,7 @@
         </activity>
 
         <activity
-            android:name="com.shilapi.xcertplay.CarPlayHostActivity"
+            android:name="com.shilapi.xcertplay.ui.carplay.CarPlayHostActivity"
             android:configChanges="density|keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize|uiMode"
             android:exported="true"
             android:launchMode="singleTask"
@@ -141,7 +141,7 @@
         <!-- The same CarPlay screen in DiPlay's own task, declared as it was up to 0.2.11, for launchers that show
              that task in a card or picture-in-picture window (#463). CarPlayScreen chooses between the two. -->
         <activity
-            android:name="com.shilapi.xcertplay.SameTaskCarPlayHostActivity"
+            android:name="com.shilapi.xcertplay.ui.carplay.SameTaskCarPlayHostActivity"
             android:configChanges="density|keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize|uiMode"
             android:exported="false"
             android:launchMode="singleTask"
@@ -151,7 +151,7 @@
             android:windowSoftInputMode="adjustResize" />
 
         <activity
-            android:name="com.shilapi.xcertplay.AdbClusterActivity"
+            android:name="com.shilapi.xcertplay.ui.tools.AdbClusterActivity"
             android:allowEmbedded="true"
             android:configChanges="density|keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize|uiMode"
             android:excludeFromRecents="true"
@@ -163,19 +163,19 @@
             android:theme="@style/Theme.AdbCluster"></activity>
 
         <activity
-            android:name="com.shilapi.xcertplay.CarPlayVideoActivity"
+            android:name="com.shilapi.xcertplay.ui.carplay.CarPlayVideoActivity"
             android:configChanges="density|keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize|uiMode"
             android:exported="false"
             android:theme="@style/Theme.Xcertplay" />
 
         <activity
-            android:name="com.shilapi.xcertplay.BoardI2cDiagnosticActivity"
+            android:name="com.shilapi.xcertplay.ui.tools.BoardI2cDiagnosticActivity"
             android:exported="false"
             android:resizeableActivity="true"
             android:theme="@style/Theme.Xcertplay" />
 
         <activity
-            android:name="com.shilapi.xcertplay.ImageCropActivity"
+            android:name="com.shilapi.xcertplay.ui.tools.ImageCropActivity"
             android:exported="false"
             android:resizeableActivity="true"
             android:screenOrientation="fullSensor"

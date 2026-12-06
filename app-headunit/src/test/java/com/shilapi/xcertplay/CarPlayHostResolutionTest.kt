@@ -1,5 +1,6 @@
 package com.shilapi.xcertplay
 
+import com.shilapi.xcertplay.ui.carplay.CarPlayHostActivity
 import android.media.MediaCodecInfo
 import android.media.MediaFormat
 import android.os.Handler
@@ -116,7 +117,7 @@ class CarPlayHostResolutionTest {
         set("uiScalePercent", uiPercent)
         AirPlayPersistence.saveDisplayScalePercent(activity, percent)
         AirPlayPersistence.saveUiScalePercent(activity, uiPercent)
-        val sizeClass = Class.forName("com.shilapi.xcertplay.CarPlayHostActivity\$DisplaySize")
+        val sizeClass = Class.forName("com.shilapi.xcertplay.ui.carplay.CarPlayHostActivity\$DisplaySize")
         val size = sizeClass.getDeclaredConstructor(Int::class.javaPrimitiveType, Int::class.javaPrimitiveType)
             .apply { isAccessible = true }.newInstance(width, height)
         return activity.javaClass.getDeclaredMethod("createAirPlayConfig", sizeClass)

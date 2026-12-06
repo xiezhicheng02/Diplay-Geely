@@ -1,5 +1,6 @@
 package com.shilapi.xcertplay.ui.v2
 
+import com.shilapi.xcertplay.ui.settings.DiPlayActivity
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Toast
@@ -26,12 +27,11 @@ import androidx.core.view.WindowInsetsControllerCompat
 import com.shilapi.xcertplay.AirPlayPersistence
 import com.shilapi.xcertplay.AppAppearance
 import com.shilapi.xcertplay.CarPlayBackgroundSession
-import com.shilapi.xcertplay.CarPlayScreen
+import com.shilapi.xcertplay.ui.carplay.CarPlayScreen
 import com.shilapi.xcertplay.OwnScreenStart
-import com.shilapi.xcertplay.GeelyProjectionEditorActivity
-import com.shilapi.xcertplay.ImageCropActivity
+import com.shilapi.xcertplay.ui.tools.GeelyProjectionEditorActivity
 import com.shilapi.xcertplay.R
-import com.shilapi.xcertplay.SteeringControlsActivity
+import com.shilapi.xcertplay.ui.tools.SteeringControlsActivity
 import com.shilapi.xcertplay.resolveAppNightNow
 import com.shilapi.xcertplay.ui.applyVehicleSystemBars
 import com.shilapi.xcertplay.ui.v2.components.V2ConfirmDialog
@@ -50,6 +50,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.activity.result.contract.ActivityResultContracts
+import com.shilapi.xcertplay.ui.UiRoutes
 import com.shilapi.xcertplay.ui.v2.design.LocalV2Size
 import com.shilapi.xcertplay.ui.v2.model.SettingsTab
 import com.shilapi.xcertplay.ui.v2.model.WizardOutcome
@@ -307,6 +309,20 @@ class HomeShellActivity : ComponentActivity() {
         Toast.makeText(this, id, Toast.LENGTH_SHORT).show()
     }
 
+    private val advancedIconPicker =
+        registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
+            if (uri != null) {
+                advancedIconCrop.launch(
+                    UiRoutes.imageCrop(this)
+                        .setData(uri)
+                        .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION),
+                )
+            }
+        }
+    private val advancedIconCrop =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            if (result.resultCode == RESULT_OK) toast(R.string.v2_advanced_icon_saved)
+        }
     /**
      * Advanced tools that already exist keep their own screen for now; the redesigned page only
      * routes to them. Tools that are not ported yet say so instead of opening the legacy screen.
@@ -315,7 +331,7 @@ class HomeShellActivity : ComponentActivity() {
         when (id) {
             "steering" -> startActivity(Intent(this, SteeringControlsActivity::class.java))
             "projection" -> startActivity(Intent(this, GeelyProjectionEditorActivity::class.java))
-            "crop" -> startActivity(Intent(this, ImageCropActivity::class.java))
+            "icon" -> advancedIconPicker.launch("image/*")
             else -> toast(R.string.v2_advanced_soon)
         }
     }

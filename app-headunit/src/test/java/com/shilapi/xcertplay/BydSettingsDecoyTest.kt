@@ -1,5 +1,6 @@
 package com.shilapi.xcertplay
 
+import com.shilapi.xcertplay.ui.settings.DiPlayActivity
 import android.content.ComponentName
 import android.content.IntentFilter
 import android.os.Build
@@ -21,6 +22,7 @@ import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.util.ReflectionHelpers
 
+import com.shilapi.xcertplay.ui.settings.SettingsSection
 /**
  * A head unit may answer a standard settings action with a screen that is not the screen.
  *

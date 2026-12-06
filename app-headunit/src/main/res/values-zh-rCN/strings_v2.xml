@@ -167,6 +167,7 @@
     <string name="v2_advanced_diagnostics_desc">收集日志并上传报告</string>
     <string name="v2_advanced_update">在线更新</string>
     <string name="v2_advanced_update_desc">检查并安装新版本</string>
-    <string name="v2_advanced_crop">屏幕裁剪</string>
-    <string name="v2_advanced_crop_desc">调整 CarPlay 面板的显示范围</string>
+    <string name="v2_advanced_icon">CarPlay 图标</string>
+    <string name="v2_advanced_icon_desc">选择图片并裁剪为 CarPlay 图标</string>
+    <string name="v2_advanced_icon_saved">已更新 CarPlay 图标</string>
     <string name="v2_advanced_soon">即将推出</string></resources>

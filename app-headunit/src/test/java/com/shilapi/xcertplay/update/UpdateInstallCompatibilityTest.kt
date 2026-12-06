@@ -5,7 +5,7 @@ import android.content.pm.ActivityInfo
 import android.content.pm.ResolveInfo
 import android.net.Uri
 import androidx.core.content.FileProvider
-import com.shilapi.xcertplay.DiPlayActivity
+import com.shilapi.xcertplay.ui.settings.DiPlayActivity
 import com.shilapi.xcertplay.FileProviderPathTestShadow
 import java.io.ByteArrayInputStream
 import java.io.File

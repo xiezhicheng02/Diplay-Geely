@@ -1,5 +1,6 @@
 package com.shilapi.xcertplay
 
+import com.shilapi.xcertplay.ui.carplay.CarPlayHostActivity
 import android.graphics.Matrix
 import android.os.Handler
 import android.os.Looper
@@ -44,7 +45,7 @@ import org.robolectric.shadows.ShadowLog
 class CarPlayHostDisplaySizeTest {
     private lateinit var activity: CarPlayHostActivity
     private lateinit var controllerConstruction: MockedConstruction<CarPlayController>
-    private val sizeClass = Class.forName("com.shilapi.xcertplay.CarPlayHostActivity\$DisplaySize")
+    private val sizeClass = Class.forName("com.shilapi.xcertplay.ui.carplay.CarPlayHostActivity\$DisplaySize")
 
     @Before fun setUp() {
         activity = Robolectric.buildActivity(CarPlayHostActivity::class.java).get()

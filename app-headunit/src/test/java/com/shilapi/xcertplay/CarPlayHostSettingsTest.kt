@@ -1,5 +1,6 @@
 package com.shilapi.xcertplay
 
+import com.shilapi.xcertplay.ui.carplay.CarPlayHostActivity
 import com.shilapi.xcertplay.ui.v2.HomeShellActivity
 
 import android.content.Intent
@@ -63,7 +64,7 @@ class CarPlayHostSettingsTest {
         (field("teardownExecutor") as ExecutorService).shutdownNow()
         setField("teardownExecutor", PausedExecutorService())
         setField("airPlayIdentity", AirPlayIdentity.generate())
-        val sizeClass = Class.forName("com.shilapi.xcertplay.CarPlayHostActivity\$DisplaySize")
+        val sizeClass = Class.forName("com.shilapi.xcertplay.ui.carplay.CarPlayHostActivity\$DisplaySize")
         val size = sizeClass.getDeclaredConstructor(Int::class.javaPrimitiveType, Int::class.javaPrimitiveType)
             .apply { isAccessible = true }.newInstance(1920, 990)
         setField("activeDisplaySize", size)
@@ -742,7 +743,7 @@ class CarPlayHostSettingsTest {
     }
 
     private fun displaySize(width: Int, height: Int): Any =
-        Class.forName("com.shilapi.xcertplay.CarPlayHostActivity\$DisplaySize")
+        Class.forName("com.shilapi.xcertplay.ui.carplay.CarPlayHostActivity\$DisplaySize")
             .getDeclaredConstructor(Int::class.javaPrimitiveType, Int::class.javaPrimitiveType)
             .apply { isAccessible = true }.newInstance(width, height)
 
@@ -1073,7 +1074,7 @@ class CarPlayHostSettingsTest {
     }
 
     private fun resizeWindow(width: Int, height: Int) {
-        val sizeClass = Class.forName("com.shilapi.xcertplay.CarPlayHostActivity\$DisplaySize")
+        val sizeClass = Class.forName("com.shilapi.xcertplay.ui.carplay.CarPlayHostActivity\$DisplaySize")
         val size = sizeClass.getDeclaredConstructor(Int::class.javaPrimitiveType, Int::class.javaPrimitiveType)
             .apply { isAccessible = true }.newInstance(width, height)
         setField("activeDisplaySize", size)

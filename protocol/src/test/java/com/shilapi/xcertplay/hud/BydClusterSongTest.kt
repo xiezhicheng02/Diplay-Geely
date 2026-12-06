@@ -10,9 +10,9 @@ import org.junit.Test
 class BydClusterSongTest {
     @Test
     fun theGateReturnsToCarPlayInItsOwnTaskOrOnTopOfDiPlays() {
-        val own = "com.shilapi.xcertplay.CarPlayHostActivity"
-        val shared = "com.shilapi.xcertplay.SameTaskCarPlayHostActivity"
-        val home = "com.shilapi.xcertplay.DiPlayActivity"
+        val own = "com.shilapi.xcertplay.ui.carplay.CarPlayHostActivity"
+        val shared = "com.shilapi.xcertplay.ui.carplay.SameTaskCarPlayHostActivity"
+        val home = "com.shilapi.xcertplay.ui.settings.DiPlayActivity"
 
         assertTrue(BydClusterSong.isCarPlayTask(own, own))
         // "Keep CarPlay in the launcher card" (#463): CarPlay on top of DiPlay's own task.

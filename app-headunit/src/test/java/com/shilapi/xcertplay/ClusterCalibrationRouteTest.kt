@@ -1,5 +1,6 @@
 package com.shilapi.xcertplay
 
+import com.shilapi.xcertplay.ui.tools.AdbClusterActivity
 import android.app.Activity
 import android.content.Context
 import com.shilapi.xcertplay.airplay.SafeAreaRect
@@ -17,6 +18,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.Implementation
 import org.robolectric.annotation.Implements
 
+import com.shilapi.xcertplay.ui.tools.ClusterActivityOutput
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [29], manifest = Config.NONE, shadows = [ClusterCalibrationRouteTest.Router::class])
 internal class ClusterCalibrationRouteTest {

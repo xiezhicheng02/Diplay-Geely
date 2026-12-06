@@ -1,5 +1,6 @@
 package com.shilapi.xcertplay
 
+import com.shilapi.xcertplay.ui.carplay.CarPlayHostActivity
 import android.graphics.drawable.ColorDrawable
 import android.os.Handler
 import android.view.View

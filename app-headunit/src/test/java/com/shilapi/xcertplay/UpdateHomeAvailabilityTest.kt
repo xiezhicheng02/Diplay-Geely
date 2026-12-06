@@ -1,5 +1,6 @@
 package com.shilapi.xcertplay
 
+import com.shilapi.xcertplay.ui.settings.DiPlayActivity
 import android.app.Application
 import android.view.View
 import android.view.ViewGroup
@@ -19,6 +20,7 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.util.ReflectionHelpers
 
+import com.shilapi.xcertplay.ui.settings.SettingsCategory
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [29], qualifiers = "en-w900dp-h600dp-land")
 class UpdateHomeAvailabilityTest {

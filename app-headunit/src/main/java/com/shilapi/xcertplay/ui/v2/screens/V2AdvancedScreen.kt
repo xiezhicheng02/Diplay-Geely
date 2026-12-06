@@ -55,7 +55,7 @@ private val vehicleTools = listOf(
 private val serviceTools = listOf(
     AdvancedItem("diagnostics", R.string.v2_advanced_diagnostics, R.string.v2_advanced_diagnostics_desc, V2Icon.Message),
     AdvancedItem("update", R.string.v2_advanced_update, R.string.v2_advanced_update_desc, V2Icon.Cloud),
-    AdvancedItem("crop", R.string.v2_advanced_crop, R.string.v2_advanced_crop_desc, V2Icon.Spark),
+    AdvancedItem("icon", R.string.v2_advanced_icon, R.string.v2_advanced_icon_desc, V2Icon.Spark),
 )
 
 /** Tools that the redesigned shell keeps out of the six everyday settings tabs. */

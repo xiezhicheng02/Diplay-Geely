@@ -1,10 +1,11 @@
-package com.shilapi.xcertplay
-
+package com.shilapi.xcertplay.ui.carplay
 import android.content.Context
 import android.content.Intent
 import android.util.Log
 import java.lang.ref.WeakReference
 
+import com.shilapi.xcertplay.AirPlayPersistence
+import com.shilapi.xcertplay.OwnScreenStart
 /**
  * Chooses which declaration of the CarPlay screen opens.
  *

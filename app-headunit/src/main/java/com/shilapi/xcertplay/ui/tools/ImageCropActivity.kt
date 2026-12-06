@@ -1,5 +1,4 @@
-package com.shilapi.xcertplay
-
+package com.shilapi.xcertplay.ui.tools
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
@@ -29,6 +28,9 @@ import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
 
+import com.shilapi.xcertplay.AppLocale
+import com.shilapi.xcertplay.InterfaceSize
+import com.shilapi.xcertplay.AirPlayPersistence
 /** Loads one local image and writes a user-positioned 1:1 PNG into the AirPlay icon slot. */
 class ImageCropActivity : Activity() {
     private val executor = Executors.newSingleThreadExecutor()
@@ -140,7 +142,8 @@ class ImageCropActivity : Activity() {
 
     override fun onDestroy() {
         executor.shutdownNow()
-        cropView.bitmap?.recycle()
+        // The activity finishes early when it is opened without an image, so the views may not exist.
+        if (::cropView.isInitialized) cropView.bitmap?.recycle()
         super.onDestroy()
     }
 

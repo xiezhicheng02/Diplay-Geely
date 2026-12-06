@@ -1,5 +1,6 @@
 package com.shilapi.xcertplay
 
+import com.shilapi.xcertplay.ui.settings.DiPlayActivity
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageInfo
 import android.view.Surface

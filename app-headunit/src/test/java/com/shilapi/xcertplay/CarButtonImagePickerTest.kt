@@ -1,5 +1,8 @@
 package com.shilapi.xcertplay
 
+import com.shilapi.xcertplay.ui.carplay.CarPlayHostActivity
+import com.shilapi.xcertplay.ui.settings.DiPlayActivity
+import com.shilapi.xcertplay.ui.tools.ImageCropActivity
 import android.content.ActivityNotFoundException
 import android.app.AlertDialog
 import android.content.Intent
@@ -37,6 +40,7 @@ import org.robolectric.shadows.ShadowToast
 import org.robolectric.shadows.ShadowAlertDialog
 import org.robolectric.util.ReflectionHelpers
 
+import com.shilapi.xcertplay.ui.settings.SettingsCategory
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [28, 33], qualifiers = "en", manifest = Config.NONE)
 class CarButtonImagePickerTest {
@@ -90,7 +94,7 @@ class CarButtonImagePickerTest {
         val uri = Uri.parse("content://test-images/icon")
         crop(activity, uri)
         assertEquals(uri, cropIntent!!.data)
-        assertEquals("com.shilapi.xcertplay.ImageCropActivity", cropIntent!!.component!!.className)
+        assertEquals("com.shilapi.xcertplay.ui.tools.ImageCropActivity", cropIntent!!.component!!.className)
         assertTrue(cropIntent!!.flags and Intent.FLAG_GRANT_READ_URI_PERMISSION != 0)
         assertTrue(externalActivity(activity))
         crop(activity, null)

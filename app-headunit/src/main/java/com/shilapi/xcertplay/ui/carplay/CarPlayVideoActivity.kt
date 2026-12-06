@@ -1,5 +1,4 @@
-package com.shilapi.xcertplay
-
+package com.shilapi.xcertplay.ui.carplay
 import android.app.Activity
 import android.content.res.ColorStateList
 import android.graphics.Color
@@ -43,6 +42,9 @@ import java.util.Locale
 import androidx.media3.ui.R as Media3R
 import kotlin.math.roundToInt
 
+import com.shilapi.xcertplay.CarPlayVideoPlayer
+import com.shilapi.xcertplay.IphoneResolvingDataSource
+import com.shilapi.xcertplay.CarPlayVideo
 /**
  * The car's own player for iOS 27 video in car (see [CarPlayVideo]). Full screen over CarPlay, which
  * stays connected underneath; a tap shows Back to CarPlay, play/pause, 10 s back and forward and the

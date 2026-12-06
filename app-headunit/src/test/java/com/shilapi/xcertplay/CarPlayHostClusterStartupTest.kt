@@ -1,5 +1,7 @@
 package com.shilapi.xcertplay
 
+import com.shilapi.xcertplay.ui.carplay.CarPlayHostActivity
+import com.shilapi.xcertplay.ui.tools.AdbClusterActivity
 import android.hardware.display.DisplayManager
 import android.os.Handler
 import android.os.Looper
@@ -26,6 +28,7 @@ import org.robolectric.annotation.LooperMode
 import org.robolectric.shadows.ShadowBuild
 import org.robolectric.shadows.ShadowDisplayManager
 
+import com.shilapi.xcertplay.ui.tools.ClusterActivityOutput
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [29])
 @LooperMode(LooperMode.Mode.PAUSED)

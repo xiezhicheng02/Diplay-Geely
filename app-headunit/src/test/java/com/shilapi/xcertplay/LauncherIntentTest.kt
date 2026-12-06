@@ -1,5 +1,7 @@
 package com.shilapi.xcertplay
 
+import com.shilapi.xcertplay.ui.carplay.CarPlayHostActivity
+import com.shilapi.xcertplay.ui.settings.DiPlayActivity
 import android.content.ContextWrapper
 import android.content.Intent
 import android.os.Bundle
@@ -21,6 +23,7 @@ import org.robolectric.annotation.LooperMode
 import org.robolectric.android.controller.ActivityController
 import org.robolectric.util.ReflectionHelpers
 
+import com.shilapi.xcertplay.ui.settings.SettingsCategory
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [28, 33], manifest = Config.NONE)
 @LooperMode(LooperMode.Mode.PAUSED)

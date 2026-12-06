@@ -1,5 +1,6 @@
 package com.shilapi.xcertplay
 
+import com.shilapi.xcertplay.ui.carplay.CarPlayHostActivity
 import android.content.Context
 import android.hardware.display.DisplayManager
 import android.view.Display
@@ -16,6 +17,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.shadows.ShadowBuild
 import org.robolectric.shadows.ShadowDisplayManager
 
+import com.shilapi.xcertplay.ui.tools.ClusterActivityOutput
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [29], manifest = Config.NONE)
 class AdbClusterSelectionTest {

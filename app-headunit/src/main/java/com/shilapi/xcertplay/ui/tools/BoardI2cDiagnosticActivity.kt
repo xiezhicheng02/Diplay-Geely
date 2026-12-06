@@ -1,5 +1,4 @@
-package com.shilapi.xcertplay
-
+package com.shilapi.xcertplay.ui.tools
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -29,6 +28,8 @@ import com.shilapi.xcertplay.ui.theme.XcertplayTheme
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 
+import com.shilapi.xcertplay.resolveAppNightNow
+import com.shilapi.xcertplay.AppAppearanceRuntime
 /**
  * Board-level I2C/MFi self-check for Linux single-board builds that attach an Apple authentication
  * coprocessor to `/dev/i2c-N` (or drive it through a CH341 USB-to-I2C adapter).

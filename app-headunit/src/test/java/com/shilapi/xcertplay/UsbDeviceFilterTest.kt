@@ -1,5 +1,6 @@
 package com.shilapi.xcertplay
 
+import com.shilapi.xcertplay.ui.carplay.CarPlayHostActivity
 import android.content.ComponentName
 import android.content.pm.PackageManager
 import android.hardware.usb.UsbDevice

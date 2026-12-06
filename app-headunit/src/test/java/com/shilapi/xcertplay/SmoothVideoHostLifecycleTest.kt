@@ -1,5 +1,6 @@
 package com.shilapi.xcertplay
 
+import com.shilapi.xcertplay.ui.carplay.CarPlayHostActivity
 import android.graphics.SurfaceTexture
 import android.media.MediaCrypto
 import android.media.MediaFormat
@@ -49,7 +50,7 @@ class SmoothVideoHostLifecycleTest {
     private lateinit var activity: CarPlayHostActivity
     private lateinit var controllerConstruction: MockedConstruction<CarPlayController>
     private val display = CarPlaySessionDisplay(1920, 990, Surface.ROTATION_0, true, true, 1920, 990)
-    private val sizeClass = Class.forName("com.shilapi.xcertplay.CarPlayHostActivity\$DisplaySize")
+    private val sizeClass = Class.forName("com.shilapi.xcertplay.ui.carplay.CarPlayHostActivity\$DisplaySize")
     private val ownedSinks = mutableListOf<AndroidMediaSink>()
     private val surfaces = mutableListOf<Pair<SurfaceTexture, Surface>>()
     private val blockedCodecs = mutableListOf<BlockingCodec>()

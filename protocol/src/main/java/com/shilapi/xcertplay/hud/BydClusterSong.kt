@@ -328,7 +328,7 @@ object BydClusterSong {
     }
 
     /**
-     * CarPlay runs in its own task (root com.shilapi.xcertplay.CarPlayHostActivity, affinity .carplay). With "Keep
+     * CarPlay runs in its own task (root com.shilapi.xcertplay.ui.carplay.CarPlayHostActivity, affinity .carplay). With "Keep
      * CarPlay in the launcher card" it runs on top of DiPlay's own task instead, as SameTaskCarPlayHostActivity.
      */
     fun isCarPlayTask(baseActivity: String?, topActivity: String?): Boolean =

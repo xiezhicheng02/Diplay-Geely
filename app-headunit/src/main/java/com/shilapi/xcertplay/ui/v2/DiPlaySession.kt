@@ -1,10 +1,11 @@
 package com.shilapi.xcertplay.ui.v2
 
+import com.shilapi.xcertplay.ui.settings.DiPlayActivity
 import android.app.Activity
 import android.content.Intent
 import com.shilapi.xcertplay.AirPlayPersistence
 import com.shilapi.xcertplay.CarPlayBackgroundSession
-import com.shilapi.xcertplay.CarPlayScreen
+import com.shilapi.xcertplay.ui.carplay.CarPlayScreen
 import com.shilapi.xcertplay.DiPlayBootstrap
 import com.shilapi.xcertplay.OwnScreenStart
 import com.shilapi.xcertplay.orchestration.WirelessHotspotMode
@@ -12,7 +13,7 @@ import com.shilapi.xcertplay.orchestration.WirelessHotspotMode
 /**
  * Phase C bridge between the Compose shell and the real CarPlay session.
  *
- * The guards mirror [com.shilapi.xcertplay.DiPlayActivity.connect]: load the CarPlay
+ * The guards mirror [com.shilapi.xcertplay.ui.settings.DiPlayActivity.connect]: load the CarPlay
  * authentication bundle, refuse a manual hotspot without credentials, then remember the transport
  * and open the CarPlay screen. Prompts that still belong to the legacy pages (the BYD hotspot
  * dialog, the phone picker, the notification request) move here in later slices.

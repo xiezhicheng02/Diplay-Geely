@@ -1,5 +1,6 @@
 package com.shilapi.xcertplay
 
+import com.shilapi.xcertplay.ui.carplay.CarPlayHostActivity
 import com.shilapi.xcertplay.airplay.AirPlayDisplayConfig
 import java.util.concurrent.ExecutorService
 import org.junit.Assert.*

@@ -1,5 +1,6 @@
 package com.shilapi.xcertplay
 
+import com.shilapi.xcertplay.ui.tools.AdbClusterActivity
 import org.junit.Assert.*
 import org.junit.Test
 
@@ -32,7 +33,7 @@ class AdbClusterRouterTest {
     }
     @Test fun verifiesOnlyExactTaskInsidePerDisplayHistory() {
         val pkg = "com.shihab.diplay.hudtest"
-        val record = "    * Hist #0: ActivityRecord{abc u0 $pkg/com.shilapi.xcertplay.AdbClusterActivity t12}"
+        val record = "    * Hist #0: ActivityRecord{abc u0 $pkg/com.shilapi.xcertplay.ui.tools.AdbClusterActivity t12}"
         val dump = "Display #7 (activities from top to bottom):\n$record\nResumedActivity: $record"
         assertEquals(7, AdbClusterRouter.activityDisplay(dump, pkg, 12))
         assertNull(AdbClusterRouter.activityDisplay(dump, pkg, 13))

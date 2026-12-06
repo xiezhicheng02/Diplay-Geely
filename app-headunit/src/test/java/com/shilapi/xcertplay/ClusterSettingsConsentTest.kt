@@ -1,5 +1,7 @@
 package com.shilapi.xcertplay
 
+import com.shilapi.xcertplay.ui.carplay.CarPlayHostActivity
+import com.shilapi.xcertplay.ui.settings.DiPlayActivity
 import android.app.AlertDialog
 import android.os.Looper
 import android.view.Surface
@@ -25,6 +27,8 @@ import org.robolectric.annotation.LooperMode
 import org.robolectric.shadows.ShadowAlertDialog
 import org.robolectric.util.ReflectionHelpers
 
+import com.shilapi.xcertplay.ui.tools.ClusterActivityOutput
+import com.shilapi.xcertplay.ui.settings.SettingsCategory
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [28, 33], qualifiers = "en-w600dp-h700dp", manifest = Config.NONE)
 @LooperMode(LooperMode.Mode.PAUSED)
