@@ -486,7 +486,7 @@ fun V2PrimaryButton(
     ) {
         V2Text(
             text = text,
-            size = size.w(13f, 1.2f, 17f),
+            size = size.h(13f, 1.85f, 17f),
             color = if (enabled) Color.White else colors.text3,
             weight = FontWeight.SemiBold,
         )
@@ -497,6 +497,7 @@ fun V2PrimaryButton(
 fun V2GhostButton(
     text: String,
     modifier: Modifier = Modifier,
+    enabled: Boolean = true,
     onClick: () -> Unit,
 ) {
     val colors = LocalV2Colors.current
@@ -506,9 +507,11 @@ fun V2GhostButton(
     Box(
         modifier = modifier
             .height(height)
+            .widthIn(min = size.h(64f, 8.5f, 100f))
             .graphicsLayer {
                 scaleX = press.scale
                 scaleY = press.scale
+                alpha = if (enabled) 1f else 0.45f
             }
             .clip(RoundedCornerShape(height * 0.32f))
             .background(colors.control)
@@ -516,16 +519,18 @@ fun V2GhostButton(
             .clickable(
                 interactionSource = press.source,
                 indication = ripple(color = colors.text),
+                enabled = enabled,
                 onClick = onClick,
             ),
         contentAlignment = Alignment.Center,
     ) {
         V2Text(
             text,
-            size = size.w(13f, 1.2f, 17f),
+            size = size.h(13f, 1.85f, 17f),
             color = colors.text,
             weight = FontWeight.Medium,
             maxLines = 1,
+            modifier = Modifier.padding(horizontal = size.h(12f, 1.6f, 18f)),
         )
     }
 }

@@ -12,6 +12,7 @@ import androidx.compose.ui.unit.dp
 enum class V2Icon {
     Spark, Wifi, Usb, Power, Sliders, Sun, Moon, Chevron, Check, Close,
     Bluetooth, Hotspot, Link, Phone, Map, Music, Message, Clock, Back, Alert, Cloud,
+    PlayPause, SkipNext, SkipPrevious, Mic,
 }
 
 /** Stroke icons ported 1:1 from the prototype (24dp viewport, 1.65 stroke, round caps). */
@@ -197,6 +198,40 @@ object V2Icons {
         vector("cloud", P("M7.4 17.4h9a3.6 3.6 0 0 0 .4-7.2 5.2 5.2 0 0 0-10-1.2 4 4 0 0 0 .6 8.4Z"))
     }
 
+    val PlayPause: ImageVector by lazy {
+        vector(
+            "play_pause",
+            P("M8.4 5.4v13.2"),
+            P("M11.2 6.2 18.8 12l-7.6 5.8Z"),
+        )
+    }
+
+    val SkipNext: ImageVector by lazy {
+        vector(
+            "skip_next",
+            P("M6.2 6.2 13.4 12l-7.2 5.8Z"),
+            P("M16.8 5.4v13.2"),
+        )
+    }
+
+    val SkipPrevious: ImageVector by lazy {
+        vector(
+            "skip_previous",
+            P("M17.8 6.2 10.6 12l7.2 5.8Z"),
+            P("M7.2 5.4v13.2"),
+        )
+    }
+
+    val Mic: ImageVector by lazy {
+        vector(
+            "mic",
+            P("M12 3.4a3.1 3.1 0 0 1 3.1 3.1v5.2a3.1 3.1 0 0 1-6.2 0V6.5A3.1 3.1 0 0 1 12 3.4Z"),
+            P("M6.2 11.4a5.8 5.8 0 0 0 11.6 0"),
+            P("M12 17.2v3.2"),
+            P("M9.2 20.4h5.6"),
+        )
+    }
+
     fun of(icon: V2Icon): ImageVector = when (icon) {
         V2Icon.Spark -> Spark
         V2Icon.Wifi -> Wifi
@@ -219,5 +254,9 @@ object V2Icons {
         V2Icon.Back -> Back
         V2Icon.Alert -> Alert
         V2Icon.Cloud -> Cloud
+        V2Icon.PlayPause -> PlayPause
+        V2Icon.SkipNext -> SkipNext
+        V2Icon.SkipPrevious -> SkipPrevious
+        V2Icon.Mic -> Mic
     }
 }

@@ -170,4 +170,8 @@
     <string name="v2_advanced_icon">CarPlay 图标</string>
     <string name="v2_advanced_icon_desc">选择图片并裁剪为 CarPlay 图标</string>
     <string name="v2_advanced_icon_saved">已更新 CarPlay 图标</string>
-    <string name="v2_advanced_soon">即将推出</string></resources>
+    <string name="v2_advanced_soon">即将推出</string>    <string name="v2_steering_title">方向盘按键</string>
+    <string name="v2_steering_desc">把方向盘按键映射为 CarPlay 操作。</string>
+    <string name="v2_steering_group_car">车辆信息</string>
+    <string name="v2_steering_group_keys">按键映射</string>
+</resources>

@@ -51,9 +51,11 @@ import com.shilapi.xcertplay.ui.v2.model.WizardStep
 import com.shilapi.xcertplay.ui.v2.screens.AdvancedContent
 import com.shilapi.xcertplay.ui.v2.screens.HomeContent
 import com.shilapi.xcertplay.ui.v2.screens.SettingsContent
+import com.shilapi.xcertplay.ui.v2.screens.SteeringKeysContent
 import com.shilapi.xcertplay.ui.v2.screens.UsbOverlay
 import com.shilapi.xcertplay.ui.v2.screens.WizardOverlay
 import com.shilapi.xcertplay.ui.v2.vm.DiplayViewModel
+import com.shilapi.xcertplay.ui.v2.vm.SteeringKeysViewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 
@@ -69,6 +71,7 @@ import kotlinx.coroutines.isActive
 class HomeShellActivity : ComponentActivity() {
 
     private val viewModel: DiplayViewModel by viewModels { DiplayViewModel.factory(application) }
+    private val steeringViewModel: SteeringKeysViewModel by viewModels()
 
     /**
      * A "page" extra asks for one screen, the way the legacy activity did: CarPlay sends
@@ -87,6 +90,7 @@ class HomeShellActivity : ComponentActivity() {
             val home by viewModel.home.collectAsState()
             val settings by viewModel.settings.collectAsState()
             val wizard by viewModel.wizard.collectAsState()
+            val steering by steeringViewModel.state.collectAsState()
 
             var screen by rememberSaveable { mutableStateOf(V2Screen.HOME) }
             var confirmDisconnect by rememberSaveable { mutableStateOf(false) }
@@ -144,6 +148,11 @@ class HomeShellActivity : ComponentActivity() {
                 when {
                     wizard.visible -> cancelWizardAttempt()
                     home.connecting -> viewModel.disconnect()
+                    screen == V2Screen.STEERING -> {
+                        steeringViewModel.cancelLearning()
+                        screen = V2Screen.ADVANCED
+                    }
+
                     screen == V2Screen.ADVANCED -> screen = V2Screen.SETTINGS
                     screen == V2Screen.SETTINGS -> screen = V2Screen.HOME
                 }
@@ -202,7 +211,27 @@ class HomeShellActivity : ComponentActivity() {
 
                             V2Screen.ADVANCED -> AdvancedContent(
                                 onBack = { screen = V2Screen.SETTINGS },
-                                onItem = { id -> openAdvancedTool(id) },
+                                onItem = { id ->
+                                    if (id == "steering") screen = V2Screen.STEERING
+                                    else openAdvancedTool(id)
+                                },
+                            )
+
+                            V2Screen.STEERING -> SteeringKeysContent(
+                                state = steering,
+                                onBack = {
+                                    steeringViewModel.cancelLearning()
+                                    screen = V2Screen.ADVANCED
+                                },
+                                onCarModel = steeringViewModel::setCarModel,
+                                onHeadUnit = steeringViewModel::setHeadUnitModel,
+                                onIdentify = { operation ->
+                                    steeringViewModel.identify(this@HomeShellActivity, operation)
+                                },
+                                onCancelLearning = steeringViewModel::cancelLearning,
+                                onSave = steeringViewModel::save,
+                                onRestore = steeringViewModel::restoreDefaults,
+                                onRequestAccess = steeringViewModel::requestAccess,
                             )
                         }
 
@@ -269,6 +298,12 @@ class HomeShellActivity : ComponentActivity() {
         super.onResume()
         // The CarPlay screen runs in its own task; when it closes the session state is the truth.
         viewModel.syncSession(CarPlayBackgroundSession.active)
+        steeringViewModel.onResume()
+    }
+
+    override fun onStop() {
+        steeringViewModel.cancelLearning()
+        super.onStop()
     }
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {
@@ -334,7 +369,6 @@ class HomeShellActivity : ComponentActivity() {
      */
     private fun openAdvancedTool(id: String) {
         when (id) {
-            "steering" -> startActivity(Intent(this, SteeringControlsActivity::class.java))
             "projection" -> startActivity(Intent(this, GeelyProjectionEditorActivity::class.java))
             "icon" -> advancedIconPicker.launch("image/*")
             else -> toast(R.string.v2_advanced_soon)
@@ -393,6 +427,6 @@ private fun ConfirmOverlay(
     )
 }
 
-private enum class V2Screen { HOME, SETTINGS, ADVANCED }
+private enum class V2Screen { HOME, SETTINGS, ADVANCED, STEERING }
 
 private val Int.dp get() = androidx.compose.ui.unit.Dp(this.toFloat())

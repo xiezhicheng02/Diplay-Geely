@@ -181,4 +181,8 @@
     <string name="v2_advanced_icon">CarPlay icon</string>
     <string name="v2_advanced_icon_desc">Pick a picture and crop it into the CarPlay icon</string>
     <string name="v2_advanced_icon_saved">CarPlay icon updated</string>
-    <string name="v2_advanced_soon">Coming soon</string></resources>
+    <string name="v2_advanced_soon">Coming soon</string>    <string name="v2_steering_title">Steering buttons</string>
+    <string name="v2_steering_desc">Match the wheel buttons to CarPlay actions.</string>
+    <string name="v2_steering_group_car">Vehicle</string>
+    <string name="v2_steering_group_keys">Button mapping</string>
+</resources>
