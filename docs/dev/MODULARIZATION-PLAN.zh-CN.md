@@ -87,7 +87,7 @@ vehicle-bridge（独立 APK，不依赖任何模块，AIDL 自带一份）
 **移入 `app-headunit/src/main/AndroidManifest.xml`**
 
 - [x] 全部权限（14 项 `<uses-permission>`）与 `<queries>`
-- [x] launcher 入口：`DiPlayActivity`（MAIN/LAUNCHER，实测确认）；`CarPlayHostActivity`、`SameTaskCarPlayHostActivity` 带各自的 intent-filter；`MainActivity` 只是 133 行 I2C/MFi 自检页（exported=false、无 launcher 入口），不在入口清单里
+- [x] launcher 入口：`DiPlayActivity`（MAIN/LAUNCHER，实测确认）；`CarPlayHostActivity`、`SameTaskCarPlayHostActivity` 带各自的 intent-filter；`MainActivity`（现名 `BoardI2cDiagnosticActivity`）只是 133 行 I2C/MFi 自检页（exported=false、无 launcher 入口），不在入口清单里
 - [x] 其余页面：`CarPlayVideoActivity`、`AdbClusterActivity`、`ImageCropActivity`、`SteeringControlsActivity`、`VehicleMapProjectionActivity`、`GeelyProjectionEditorActivity`
 - [x] 窗口小部件 `<receiver NavigationWidget>` 及其 `appwidget-provider`
 - [x] `android:theme`、`android:icon`、`android:localeConfig`、`android:appCategory`
@@ -149,7 +149,7 @@ vehicle-bridge（独立 APK，不依赖任何模块，AIDL 自带一份）
 | `CarPlayVideoActivity.kt` | 329 |
 | `GeelyProjectionEditorActivity.kt` | 221 |
 | `ImageCropActivity.kt` | 373 |
-| `MainActivity.kt` | 133 |
+| `MainActivity.kt`（现名 `BoardI2cDiagnosticActivity.kt`） | 133 |
 | `SameTaskCarPlayHostActivity.kt` | 7 |
 | `SteeringControlsActivity.kt` | 375 |
 | `VehicleMapProjectionActivity.kt` | 175 |
@@ -209,7 +209,7 @@ vehicle-bridge（独立 APK，不依赖任何模块，AIDL 自带一份）
 
 1. **`automotive` 没有并入，而是整体删除**（用户决定：只保留唯一 head-unit APK）。因此 Phase 2 里「`androidx.app.automotive` 依赖、`uses-feature`、`tools:overrideLibrary`、`automotive_app_desc.xml`、`meta-data com.android.automotive`」全部不适用；`minSdk` 24→28 按用户要求**全项目统一 28**（含 `protocol` 的 NDK `APP_PLATFORM=android-28`），`versionCode=45`。
 2. **Phase 5.1 用显式组件而不是 action + `<intent-filter>`**：在 `host` 新建 `ui/UiRoutes.kt`，用 `Intent().setClassName(context.packageName, "com.shilapi.xcertplay.XxxActivity")` 打开页面；页面仍 `exported=false`，清单未加 filter。比 action 方案少改清单，且以后页面再换模块只改常量。`CarPlayVideo` 与 `CarPlayVideoActivity` 之间新增 `CarPlayVideoPlayer` 接口解耦。
-3. **Phase 5.2 只搬了 6 个页面**（`CarPlayVideoActivity`、`MainActivity`、`ImageCropActivity`、`GeelyProjectionEditorActivity`、`VehicleMapProjectionActivity`、`SteeringControlsActivity`），保留原包名 `com.shilapi.xcertplay`（计划允许）。
+3. **Phase 5.2 只搬了 6 个页面**（`CarPlayVideoActivity`、`MainActivity`（现名 `BoardI2cDiagnosticActivity`）、`ImageCropActivity`、`GeelyProjectionEditorActivity`、`VehicleMapProjectionActivity`、`SteeringControlsActivity`），保留原包名 `com.shilapi.xcertplay`（计划允许）。
    - `AdbClusterActivity` 留在 `host`：`ClusterActivityOutput` bridge 对象与它同文件、被 `CarPlayHostActivity`/`DiPlayActivity` 直接使用；host 的 Robolectric 测试（`ClusterActivityOutputTest`、`ClusterCalibrationRouteTest`、`CarPlayHostClusterStartupTest`）会 `buildActivity(AdbClusterActivity::class.java)`，搬走必须连带搬测试并给 app 配 Robolectric，收益低。
    - `SameTaskCarPlayHostActivity` 只有 7 行且继承 `CarPlayHostActivity`，与 5.3 一起搬。
    - 页面独占资源未搬（仍在 `host/src/main/res`），只影响资源归属，不影响构建。

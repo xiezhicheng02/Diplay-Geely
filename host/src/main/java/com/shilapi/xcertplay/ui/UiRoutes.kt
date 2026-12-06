@@ -24,7 +24,7 @@ object UiRoutes {
     const val VEHICLE_MAP = "com.shilapi.xcertplay.VehicleMapProjectionActivity"
     const val STEERING_CONTROLS = "com.shilapi.xcertplay.SteeringControlsActivity"
     const val ADB_CLUSTER = "com.shilapi.xcertplay.AdbClusterActivity"
-    const val MAIN_SCREEN = "com.shilapi.xcertplay.MainActivity"
+    const val BOARD_I2C_DIAGNOSTIC = "com.shilapi.xcertplay.BoardI2cDiagnosticActivity"
 
     /** An explicit component for one page; add flags at the call site that needs them. */
     fun page(context: Context, className: String): Intent =
@@ -51,7 +51,7 @@ object UiRoutes {
 
     fun adbCluster(context: Context): Intent = page(context, ADB_CLUSTER)
 
-    fun mainScreen(context: Context): Intent = page(context, MAIN_SCREEN)
+    fun boardI2cDiagnostic(context: Context): Intent = page(context, BOARD_I2C_DIAGNOSTIC)
 
     fun carPlayVideo(context: Context): Intent = page(context, CARPLAY_VIDEO).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
 }

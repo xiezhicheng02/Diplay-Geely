@@ -29,7 +29,16 @@ import com.shilapi.xcertplay.ui.theme.XcertplayTheme
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 
-class MainActivity : ComponentActivity() {
+/**
+ * Board-level I2C/MFi self-check for Linux single-board builds that attach an Apple authentication
+ * coprocessor to `/dev/i2c-N` (or drive it through a CH341 USB-to-I2C adapter).
+ *
+ * It is not part of the head-unit UI flow: there is no launcher entry, it is not exported, and it
+ * only makes sense on builds that grant the app access to an I2C device node. Car head units do not
+ * have that node, so a normal build never reaches this screen. Keep it for the DIY/board bring-up
+ * path and open it with an explicit component (see `UiRoutes.boardI2cDiagnostic`).
+ */
+class BoardI2cDiagnosticActivity : ComponentActivity() {
     private val executor: ExecutorService = Executors.newSingleThreadExecutor()
     private var status by mutableStateOf<DiagnosticStatus>(DiagnosticStatus.Idle)
     private var appNight by mutableStateOf(true)
