@@ -6310,8 +6310,13 @@ open class CarPlayHostActivity : ComponentActivity() {
 
     private fun showDiPlayHome(page: String = "home") {
         releaseCarPlayTouches()
-        OwnScreenStart.start(this, Intent(this, DiPlayActivity::class.java)
-            .putExtra("page", page).addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT), ::appendLog)
+        // The Compose shell is the launcher; it takes the same "page" extras the legacy activity did.
+        val launcher = packageManager.getLaunchIntentForPackage(packageName)
+            ?.putExtra("page", page)
+            ?.addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
+            ?: Intent(this, com.shilapi.xcertplay.ui.v2.HomeShellActivity::class.java)
+                .putExtra("page", page)
+        OwnScreenStart.start(this, launcher, ::appendLog)
     }
 
     /** Keep a timed-out sink visible to surface teardown until its codecs have actually been released. */

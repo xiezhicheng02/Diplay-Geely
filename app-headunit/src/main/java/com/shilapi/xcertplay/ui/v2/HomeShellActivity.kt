@@ -1,10 +1,13 @@
 package com.shilapi.xcertplay.ui.v2
 
+import android.content.Intent
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.viewModels
+import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -22,6 +25,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import com.shilapi.xcertplay.AirPlayPersistence
 import com.shilapi.xcertplay.AppAppearance
+import com.shilapi.xcertplay.CarPlayBackgroundSession
 import com.shilapi.xcertplay.R
 import com.shilapi.xcertplay.resolveAppNightNow
 import com.shilapi.xcertplay.ui.applyVehicleSystemBars
@@ -41,6 +45,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import com.shilapi.xcertplay.ui.v2.design.LocalV2Size
+import com.shilapi.xcertplay.ui.v2.model.SettingsTab
 
 /**
  * Primary DiPlay interface: the Compose redesign, launched from the home screen.
@@ -55,8 +60,16 @@ class HomeShellActivity : ComponentActivity() {
 
     private val viewModel: DiplayViewModel by viewModels { DiplayViewModel.factory(application) }
 
+    /**
+     * A "page" extra asks for one screen, the way the legacy activity did: CarPlay sends
+     * `settings`, and the connection cards send `connection`. The shell only knows the settings and
+     * home screens; other legs (setup, recovery) stay in the legacy activity until they move over.
+     */
+    private val requestedPage = mutableStateOf<String?>(null)
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        requestedPage.value = intent?.getStringExtra("page")
         var night = this@HomeShellActivity.resolveAppNightNow()
         applyImmersiveMode(night)
         setContent {
@@ -68,6 +81,21 @@ class HomeShellActivity : ComponentActivity() {
             var screen by rememberSaveable { mutableStateOf(V2Screen.HOME) }
             var confirmDisconnect by rememberSaveable { mutableStateOf(false) }
             var confirmReset by rememberSaveable { mutableStateOf(false) }
+
+            val pendingPage by requestedPage
+            LaunchedEffect(pendingPage) {
+                when (pendingPage) {
+                    "settings" -> {
+                        viewModel.openSettings()
+                        screen = V2Screen.SETTINGS
+                    }
+                    "connection", "network" -> {
+                        viewModel.openSettings(SettingsTab.NETWORK)
+                        screen = V2Screen.SETTINGS
+                    }
+                }
+                if (pendingPage != null) requestedPage.value = null
+            }
 
             val configuration = LocalConfiguration.current
             LaunchedEffect(nightState) { applyImmersiveMode(nightState) }
@@ -100,8 +128,13 @@ class HomeShellActivity : ComponentActivity() {
                                         if (nightState) AppAppearance.DARK else AppAppearance.LIGHT,
                                     )
                                 },
-                                onWireless = viewModel::connectWireless,
-                                onUsb = viewModel::connectUsb,
+                                onWireless = {
+                                    launchSession(wireless = true) {
+                                        viewModel.openSettings()
+                                        screen = V2Screen.SETTINGS
+                                    }
+                                },
+                                onUsb = { launchSession(wireless = false) {} },
                                 onDisconnect = { confirmDisconnect = true },
                                 onSettings = {
                                     viewModel.openSettings()
@@ -135,12 +168,11 @@ class HomeShellActivity : ComponentActivity() {
                                 onNetwork = viewModel::selectNetwork,
                                 onNext = viewModel::advanceWizard,
                                 onFinish = {
-                                    viewModel.finishWizard()
                                     viewModel.cancelWizard()
                                 },
                                 onEnterCarPlay = {
-                                    viewModel.finishWizard()
                                     viewModel.cancelWizard()
+                                    launchSession(wireless = true) {}
                                 },
                             )
                         }
@@ -153,7 +185,9 @@ class HomeShellActivity : ComponentActivity() {
                                 danger = true,
                                 onConfirm = {
                                     confirmDisconnect = false
-                                    viewModel.disconnect()
+                                    DiPlaySession.stop(this@HomeShellActivity) {
+                                        viewModel.disconnect()
+                                    }
                                 },
                                 onCancel = { confirmDisconnect = false },
                             )
@@ -178,9 +212,36 @@ class HomeShellActivity : ComponentActivity() {
         }
     }
 
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        requestedPage.value = intent.getStringExtra("page")
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // The CarPlay screen runs in its own task; when it closes the session state is the truth.
+        viewModel.syncSession(CarPlayBackgroundSession.active)
+    }
+
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)
         if (hasFocus) applyImmersiveMode(this@HomeShellActivity.resolveAppNightNow())
+    }
+
+    private fun launchSession(wireless: Boolean, onHotspotDetails: () -> Unit) {
+        when (DiPlaySession.start(this, wireless)) {
+            is DiPlaySession.Outcome.Started -> Unit
+            DiPlaySession.Outcome.Authentication -> toast(R.string.v2_toast_session_auth)
+            DiPlaySession.Outcome.HotspotDetails -> {
+                toast(R.string.v2_toast_session_hotspot)
+                onHotspotDetails()
+            }
+        }
+    }
+
+    private fun toast(@StringRes id: Int) {
+        Toast.makeText(this, id, Toast.LENGTH_SHORT).show()
     }
 
     private fun applyThemeSegment(value: String, night: Boolean, onNight: (Boolean) -> Unit) {

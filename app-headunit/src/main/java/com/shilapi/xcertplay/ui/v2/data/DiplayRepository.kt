@@ -38,6 +38,9 @@ interface DiplayRepository {
     fun disconnect()
     fun completeConnection(kind: ConnectionKind)
 
+    /** Mirrors the live CarPlay session so the shell does not invent a connected state. */
+    fun syncSession(active: Boolean)
+
     fun openSettings(tab: SettingsTab)
     fun selectTab(tab: SettingsTab)
     fun toggle(rowId: String)
@@ -151,6 +154,30 @@ class MockDiplayRepository(
                 phoneName = "",
                 connectedSinceMillis = 0L,
             )
+        }
+    }
+
+    override fun syncSession(active: Boolean) {
+        mutableHome.update {
+            when {
+                active && it.phase == ConnectionPhase.CONNECTED -> it
+                active -> it.copy(
+                    phase = ConnectionPhase.CONNECTED,
+                    phoneName = it.phoneName.ifBlank { it.lastPhone },
+                    connectedSinceMillis = if (it.connectedSinceMillis == 0L) {
+                        System.currentTimeMillis()
+                    } else {
+                        it.connectedSinceMillis
+                    },
+                )
+                it.phase == ConnectionPhase.CONNECTED -> it.copy(
+                    phase = ConnectionPhase.DISCONNECTED,
+                    kind = ConnectionKind.NONE,
+                    phoneName = "",
+                    connectedSinceMillis = 0L,
+                )
+                else -> it
+            }
         }
     }
 

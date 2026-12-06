@@ -60,6 +60,8 @@ class DiplayViewModel(
         }
     }
 
+    fun syncSession(active: Boolean) = repository.syncSession(active)
+
     fun disconnect() = repository.disconnect()
 
     fun selectDevice(name: String) = repository.selectDevice(name)

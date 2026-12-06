@@ -35,9 +35,11 @@ object UiRoutes {
         page(context, if (AirPlayPersistence.loadCarPlaySameTask(context)) CARPLAY_SAME_TASK else CARPLAY_HOST)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
 
-    /** DiPlay's settings screen, in a new task. */
+    /** DiPlay's home screen, in a new task. The launcher intent follows whichever UI ships. */
     fun diPlay(context: Context): Intent =
-        page(context, DIPLAY_MAIN).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        (context.packageManager.getLaunchIntentForPackage(context.packageName)
+            ?: page(context, DIPLAY_MAIN))
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
 
     fun imageCrop(context: Context): Intent = page(context, IMAGE_CROP)
 

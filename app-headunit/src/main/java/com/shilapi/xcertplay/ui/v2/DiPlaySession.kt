@@ -1,0 +1,69 @@
+package com.shilapi.xcertplay.ui.v2
+
+import android.app.Activity
+import android.content.Intent
+import com.shilapi.xcertplay.AirPlayPersistence
+import com.shilapi.xcertplay.CarPlayBackgroundSession
+import com.shilapi.xcertplay.CarPlayScreen
+import com.shilapi.xcertplay.DiPlayBootstrap
+import com.shilapi.xcertplay.OwnScreenStart
+import com.shilapi.xcertplay.orchestration.WirelessHotspotMode
+
+/**
+ * Phase C bridge between the Compose shell and the real CarPlay session.
+ *
+ * The guards mirror [com.shilapi.xcertplay.DiPlayActivity.connect]: load the CarPlay
+ * authentication bundle, refuse a manual hotspot without credentials, then remember the transport
+ * and open the CarPlay screen. Prompts that still belong to the legacy pages (the BYD hotspot
+ * dialog, the phone picker, the notification request) move here in later slices.
+ */
+object DiPlaySession {
+
+    /** Why a connect attempt could not open the CarPlay screen. */
+    sealed interface Outcome {
+        data class Started(val wireless: Boolean) : Outcome
+        data object Authentication : Outcome
+        data object HotspotDetails : Outcome
+    }
+
+    fun start(activity: Activity, wireless: Boolean): Outcome {
+        val authentication = runCatching {
+            DiPlayBootstrap.ensure(activity, AirPlayPersistence.loadMfiTarget(activity))
+        }.exceptionOrNull()
+        if (authentication != null) return Outcome.Authentication
+
+        if (wireless && AirPlayPersistence.loadWirelessHotspotMode(activity) == WirelessHotspotMode.MANUAL) {
+            val ssid = AirPlayPersistence.loadManualHotspotSsid(activity)
+            val passphrase = AirPlayPersistence.loadManualHotspotPassphrase(activity)
+            if (ssid.isBlank() || passphrase.isBlank()) return Outcome.HotspotDetails
+        }
+
+        AirPlayPersistence.saveWirelessEnabled(activity, wireless)
+        open(activity)
+        return Outcome.Started(wireless)
+    }
+
+    /** Stops the session in the background; [onStopped] runs on the main thread. */
+    fun stop(activity: Activity, onStopped: () -> Unit) {
+        if (!CarPlayBackgroundSession.hasSession()) {
+            onStopped()
+            return
+        }
+        CarPlayBackgroundSession.stop { activity.runOnUiThread(onStopped) }
+    }
+
+    private fun open(activity: Activity) {
+        val launch = {
+            OwnScreenStart.start(
+                activity,
+                CarPlayScreen.intent(activity).addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT),
+            )
+            Unit
+        }
+        if (CarPlayBackgroundSession.hasSession()) {
+            CarPlayBackgroundSession.stop { activity.runOnUiThread(launch) }
+        } else {
+            launch()
+        }
+    }
+}

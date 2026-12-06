@@ -158,4 +158,6 @@
     <string name="v2_dialog_reset_title">Factory reset?</string>
     <string name="v2_dialog_reset_body">Preferences, paired phones and hotspot settings are cleared. The connection ends immediately.</string>
     <string name="v2_dialog_reset_confirm">Reset</string>
+    <string name="v2_toast_session_auth">CarPlay authentication is not ready; finish the setup in the legacy settings first.</string>
+    <string name="v2_toast_session_hotspot">Fill in the hotspot name and password under Network first.</string>
 </resources>
