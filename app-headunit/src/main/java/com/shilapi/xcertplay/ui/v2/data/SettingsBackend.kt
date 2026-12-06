@@ -2,6 +2,9 @@ package com.shilapi.xcertplay.ui.v2.data
 
 import android.content.Context
 import com.shilapi.xcertplay.AirPlayPersistence
+import com.shilapi.xcertplay.AppLocale
+import com.shilapi.xcertplay.DefaultConnectionMode
+import com.shilapi.xcertplay.DiPlayPreferences
 import com.shilapi.xcertplay.network.WifiP2pChannels
 import com.shilapi.xcertplay.orchestration.ManualHotspotBand
 import com.shilapi.xcertplay.ui.v2.model.SettingRow
@@ -26,6 +29,11 @@ class SettingsBackend(context: Context) {
         ID_BAND -> row.copy(segmentValue = bandKey(AirPlayPersistence.loadManualHotspotBand(context)))
         ID_P2P_CHANNEL -> row.copy(segmentValue = p2pChannelKey())
         ID_HUD -> row.copy(checked = AirPlayPersistence.loadGeelyHudEnabled(context))
+        ID_DASH_NAV -> row.copy(checked = AirPlayPersistence.loadClusterMapEnabled(context))
+        ID_DEFAULT_LINK -> row.copy(segmentValue = (if (defaultMode() == DefaultConnectionMode.USB) "usb" else "wireless"))
+        ID_AUTO_RECONNECT -> row.copy(checked = DiPlayPreferences.autoConnect(context))
+        ID_AUTO_CARPLAY -> row.copy(checked = DiPlayPreferences.connectOnPhoneBluetooth(context))
+        ID_LANG -> row.copy(segmentValue = languageKey())
         else -> row
     }
 
@@ -37,6 +45,18 @@ class SettingsBackend(context: Context) {
         }
         ID_HUD -> {
             AirPlayPersistence.saveGeelyHudEnabled(context, checked)
+            true
+        }
+        ID_DASH_NAV -> {
+            AirPlayPersistence.saveClusterMapEnabled(context, checked)
+            true
+        }
+        ID_AUTO_RECONNECT -> {
+            DiPlayPreferences.saveAutoConnect(context, checked)
+            true
+        }
+        ID_AUTO_CARPLAY -> {
+            DiPlayPreferences.saveConnectOnPhoneBluetooth(context, checked)
             true
         }
         else -> false
@@ -60,6 +80,18 @@ class SettingsBackend(context: Context) {
                 true
             }
         }
+        ID_DEFAULT_LINK -> {
+            DiPlayPreferences.saveDefaultConnectionMode(
+                context,
+                if (value == "usb") DefaultConnectionMode.USB else DefaultConnectionMode.WIRELESS,
+            )
+            true
+        }
+        ID_LANG -> {
+            val language = if (value == "en") AppLocale.ENGLISH else AppLocale.SIMPLIFIED_CHINESE
+            AppLocale.save(context, language)
+            true
+        }
         else -> false
     }
 
@@ -79,6 +111,19 @@ class SettingsBackend(context: Context) {
     private fun bandKey(band: ManualHotspotBand): String =
         if (band == ManualHotspotBand.GHZ_2_4) BAND_2_4 else BAND_5
 
+    private fun defaultMode(): DefaultConnectionMode = DiPlayPreferences.defaultConnectionMode(context)
+
+    /** "zh" or "en": the prototype's language segment; every other language maps to Chinese copy. */
+    private fun languageKey(): String {
+        val preference = AppLocale.preference(context)
+        if (preference != AppLocale.SYSTEM) {
+            return if (preference == AppLocale.ENGLISH) "en" else "zh"
+        }
+        // Following the system: report the language the resources are actually in.
+        val systemLanguage = context.resources.configuration.locales[0].language
+        return if (systemLanguage == "en") "en" else "zh"
+    }
+
     private fun p2pChannelKey(): String {
         val channel = AirPlayPersistence.loadWifiP2pPreferredChannel(context)
         return if (channel == 1 || channel == 6 || channel == 11) channel.toString() else DEFAULT_P2P_CHANNEL
@@ -93,6 +138,11 @@ class SettingsBackend(context: Context) {
         const val ID_BAND = "band"
         const val ID_P2P_CHANNEL = "p2pChannel"
         const val ID_HUD = "hud"
+        const val ID_DASH_NAV = "dashNav"
+        const val ID_DEFAULT_LINK = "defaultLink"
+        const val ID_AUTO_RECONNECT = "autoReconnect"
+        const val ID_AUTO_CARPLAY = "autoCarplay"
+        const val ID_LANG = "lang"
 
         const val BAND_2_4 = "2.4"
         const val BAND_5 = "5"

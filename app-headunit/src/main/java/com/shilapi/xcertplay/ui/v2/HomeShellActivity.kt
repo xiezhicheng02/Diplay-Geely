@@ -149,6 +149,8 @@ class HomeShellActivity : ComponentActivity() {
                                 onSegment = { rowId, value ->
                                     if (rowId == "theme") applyThemeSegment(value, nightState) { nightState = it }
                                     viewModel.onSegment(rowId, value)
+                                    // The language resource configuration only changes after recreation.
+                                    if (rowId == "lang") recreate()
                                 },
                                 onProgress = viewModel::onProgress,
                                 onAction = { row ->
