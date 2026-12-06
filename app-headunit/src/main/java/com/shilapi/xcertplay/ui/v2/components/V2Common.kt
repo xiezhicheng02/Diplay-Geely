@@ -6,6 +6,8 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -32,6 +34,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
+import androidx.compose.material3.ripple
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -46,6 +49,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
@@ -89,6 +93,17 @@ fun V2Panel(
             .border(1.dp, borderColor, RoundedCornerShape(radius)),
         content = content,
     )
+}
+
+/** Press feedback shared by the custom controls (scale + ripple). */
+private class V2PressState(val source: MutableInteractionSource, val scale: Float)
+
+@Composable
+private fun rememberV2Press(): V2PressState {
+    val source = remember { MutableInteractionSource() }
+    val pressed by source.collectIsPressedAsState()
+    val scale by animateFloatAsState(if (pressed) 0.97f else 1f, label = "v2Press")
+    return V2PressState(source, scale)
 }
 
 @Composable
@@ -217,14 +232,23 @@ fun V2IconButton(
 ) {
     val colors = LocalV2Colors.current
     val size = LocalV2Size.current
+    val press = rememberV2Press()
     val button = if (size.portraitLarge) size.h(42f, 4.6f, 54f) else size.w(38f, 2.8f, 46f)
     Box(
         modifier = modifier
             .size(button)
+            .graphicsLayer {
+                scaleX = press.scale
+                scaleY = press.scale
+            }
             .clip(RoundedCornerShape(button * 0.34f))
-            .background(colors.surface2)
-            .border(1.dp, colors.stroke, RoundedCornerShape(button * 0.34f))
-            .clickable(onClick = onClick),
+            .background(colors.control)
+            .border(1.dp, colors.controlStroke, RoundedCornerShape(button * 0.34f))
+            .clickable(
+                interactionSource = press.source,
+                indication = ripple(color = colors.text),
+                onClick = onClick,
+            ),
         contentAlignment = Alignment.Center,
     ) {
         Icon(
@@ -319,6 +343,7 @@ fun V2EntryTile(
 ) {
     val colors = LocalV2Colors.current
     val size = LocalV2Size.current
+    val press = rememberV2Press()
     val large = size.portraitLarge && !horizontal
     val iconCircle = when {
         large -> size.w(88f, 9.2f, 132f)
@@ -336,7 +361,16 @@ fun V2EntryTile(
                 if (fillHeight) Modifier.fillMaxHeight()
                 else Modifier.height(if (horizontal) size.h(64f, 11f, 132f) else size.h(64f, 15.5f, 140f)),
             )
-            .clickable(enabled = enabled, onClick = onClick),
+            .graphicsLayer {
+                scaleX = press.scale
+                scaleY = press.scale
+            }
+            .clickable(
+                interactionSource = press.source,
+                indication = ripple(color = colors.text),
+                enabled = enabled,
+                onClick = onClick,
+            ),
         color = if (enabled) colors.surface else colors.surface.copy(alpha = colors.surface.alpha * 0.5f),
         radius = radius,
     ) {
@@ -425,19 +459,29 @@ fun V2PrimaryButton(
 ) {
     val colors = LocalV2Colors.current
     val size = LocalV2Size.current
+    val press = rememberV2Press()
     val height = size.h(44f, 6.4f, 64f)
     Box(
         modifier = modifier
             .height(height)
+            .graphicsLayer {
+                scaleX = press.scale
+                scaleY = press.scale
+            }
             .clip(RoundedCornerShape(height * 0.32f))
             .background(
                 if (enabled) {
-                    Brush.linearGradient(listOf(colors.accent, colors.accent2))
+                    Brush.verticalGradient(listOf(colors.accent, colors.accent2))
                 } else {
-                    Brush.linearGradient(listOf(colors.surface3, colors.surface3))
+                    Brush.verticalGradient(listOf(colors.control, colors.control))
                 },
             )
-            .clickable(enabled = enabled, onClick = onClick),
+            .clickable(
+                interactionSource = press.source,
+                indication = ripple(color = colors.text),
+                enabled = enabled,
+                onClick = onClick,
+            ),
         contentAlignment = Alignment.Center,
     ) {
         V2Text(
@@ -457,17 +501,32 @@ fun V2GhostButton(
 ) {
     val colors = LocalV2Colors.current
     val size = LocalV2Size.current
+    val press = rememberV2Press()
     val height = size.h(44f, 6.4f, 64f)
     Box(
         modifier = modifier
             .height(height)
+            .graphicsLayer {
+                scaleX = press.scale
+                scaleY = press.scale
+            }
             .clip(RoundedCornerShape(height * 0.32f))
-            .background(colors.surface2)
-            .border(1.dp, colors.strokeStrong, RoundedCornerShape(height * 0.32f))
-            .clickable(onClick = onClick),
+            .background(colors.control)
+            .border(1.5.dp, colors.controlStroke, RoundedCornerShape(height * 0.32f))
+            .clickable(
+                interactionSource = press.source,
+                indication = ripple(color = colors.text),
+                onClick = onClick,
+            ),
         contentAlignment = Alignment.Center,
     ) {
-        V2Text(text, size = size.w(13f, 1.2f, 17f), weight = FontWeight.Medium, maxLines = 1)
+        V2Text(
+            text,
+            size = size.w(13f, 1.2f, 17f),
+            color = colors.text,
+            weight = FontWeight.Medium,
+            maxLines = 1,
+        )
     }
 }
 
@@ -484,10 +543,10 @@ fun V2Switch(checked: Boolean, onToggle: () -> Unit, modifier: Modifier = Modifi
         modifier = modifier
             .size(trackW, trackH)
             .clip(CircleShape)
-            .background(if (checked) colors.accent else colors.surface3)
+            .background(if (checked) colors.accent else colors.control)
             .border(
                 1.dp,
-                if (checked) Color.Transparent else colors.strokeStrong,
+                if (checked) Color.Transparent else colors.controlStroke,
                 CircleShape,
             )
             .clickable(onClick = onToggle),
@@ -499,7 +558,7 @@ fun V2Switch(checked: Boolean, onToggle: () -> Unit, modifier: Modifier = Modifi
                 .size(thumb)
                 .offset(x = (trackW - thumb - trackW * 0.23f) * offset)
                 .clip(CircleShape)
-                .background(if (checked) Color.White else colors.text3.copy(alpha = 0.7f)),
+                .background(if (checked) Color.White else colors.text3.copy(alpha = 0.85f)),
         )
     }
 }
@@ -517,8 +576,8 @@ fun V2Segmented(
     Row(
         modifier = modifier
             .clip(RoundedCornerShape(size.w(7f, 0.7f, 10f)))
-            .background(colors.surface3)
-            .border(1.dp, colors.stroke, RoundedCornerShape(size.w(7f, 0.7f, 10f)))
+            .background(colors.control)
+            .border(1.dp, colors.controlStroke, RoundedCornerShape(size.w(7f, 0.7f, 10f)))
             .padding(size.w(2.5f, 0.25f, 3.5f)),
         horizontalArrangement = Arrangement.spacedBy(size.w(2f, 0.2f, 3f)),
     ) {
@@ -530,7 +589,7 @@ fun V2Segmented(
                     .background(if (active) colors.panel else Color.Transparent)
                     .border(
                         1.dp,
-                        if (active) colors.stroke else Color.Transparent,
+                        if (active) colors.controlStroke else Color.Transparent,
                         RoundedCornerShape(size.w(5f, 0.5f, 7f)),
                     )
                     .clickable { onSelect(option.value) }
@@ -581,7 +640,7 @@ fun V2Slider(progress: Float, onProgress: (Float) -> Unit, modifier: Modifier = 
                 .height(trackHeight)
                 .align(Alignment.CenterStart)
                 .clip(CircleShape)
-                .background(colors.surface3),
+                .background(colors.control),
         )
         Box(
             Modifier
@@ -823,8 +882,13 @@ fun V2ModalDialog(
                     scaleX = 0.96f + 0.04f * entrance.value
                     scaleY = scaleX
                     alpha = entrance.value
-                },
-            color = colors.background,
+                }
+                .shadow(
+                    elevation = size.w(22f, 2.6f, 34f),
+                    shape = RoundedCornerShape(size.w(20f, 2.4f, 34f)),
+                    clip = false,
+                ),
+            color = colors.surface3,
             radius = size.w(20f, 2.4f, 34f),
             borderColor = colors.strokeStrong,
         ) {

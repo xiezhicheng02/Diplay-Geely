@@ -8,16 +8,22 @@ import androidx.compose.ui.unit.dp
 // Nested inside V2Colors so the helpers below can stay private to the design package.
 
 /**
- * Design tokens for the redesigned DiPlay shell, ported from the prototype CSS variables.
+ * Design tokens for the redesigned DiPlay shell.
  *
- * The prototype defines two palettes (night and day). Keep every color here so screens never
- * hard-code hex values; surface roles follow the prototype (background < surface < panel).
+ * Each theme keeps four surface steps so the hierarchy stays readable in both modes:
+ * background (page) < surface (cards) < surface2 (secondary fills, controls) < surface3
+ * (dialogs and floating layers). Text comes in three levels; the accent, danger and cyan
+ * roles are tuned per theme so their labels keep at least a 4.5:1 contrast (see
+ * docs/dev/THEME.md for the measured values).
  */
 data class V2Colors(
     val background: Color,
     val surface: Color,
     val surface2: Color,
     val surface3: Color,
+    /** Fill of controls that sit on a dialog / floating layer. */
+    val control: Color,
+    val controlStroke: Color,
     val stroke: Color,
     val strokeStrong: Color,
     val panel: Color,
@@ -38,57 +44,66 @@ data class V2Colors(
     val heroGlow: Color,
 )
 
-/** Night palette: deep neutral background with a soft blue accent. */
+/**
+ * Night palette "曜夜": near-black canvas, navy cards that clearly sit above the background,
+ * and a deeper blue accent (#2E6BE0) whose white labels reach 4.7:1.
+ */
 val V2ColorsNight = V2Colors(
-    background = Color(0xFF07090D),
-    surface = Color(0x0BFFFFFF),
-    surface2 = Color(0x13FFFFFF),
-    surface3 = Color(0x1CFFFFFF),
-    stroke = Color(0x16FFFFFF),
-    strokeStrong = Color(0x29FFFFFF),
-    panel = Color(0xFF0E1219),
-    panel2 = Color(0xFF141922),
-    text = Color(0xFFF3F6FA),
-    text2 = Color(0xFF9FABBA),
-    text3 = Color(0xFF67717F),
-    accent = Color(0xFF5AA9FF),
-    accent2 = Color(0xFF3D7DFF),
-    accentSoft = Color(0x215AA9FF),
-    ok = Color(0xFF3DDC97),
-    okSoft = Color(0x213DDC97),
-    danger = Color(0xFFFF7070),
-    dangerSoft = Color(0x1FFF7070),
-    cyan = Color(0xFF4FE0D0),
-    cyanSoft = Color(0x1F4FE0D0),
-    scrim = Color(0xA804060A),
-    heroGlow = Color(0x2E5AA9FF),
+    background = Color(0xFF070A13),
+    surface = Color(0xFF16233A),
+    surface2 = Color(0xFF203150),
+    surface3 = Color(0xFF2B3F63),
+    control = Color(0xFF3A4F7A),
+    controlStroke = Color(0xFF57709F),
+    stroke = Color(0xFF2C3C58),
+    strokeStrong = Color(0xFF5A72A0),
+    panel = Color(0xFF16233A),
+    panel2 = Color(0xFF203150),
+    text = Color(0xFFF2F6FE),
+    text2 = Color(0xFFBEC9DD),
+    text3 = Color(0xFF95A4BF),
+    accent = Color(0xFF2F6BE6),
+    accent2 = Color(0xFF2358C9),
+    accentSoft = Color(0x3D2F6BE6),
+    ok = Color(0xFF2ED08E),
+    okSoft = Color(0x302ED08E),
+    danger = Color(0xFFDA3A40),
+    dangerSoft = Color(0x38DA3A40),
+    cyan = Color(0xFF3FD3DB),
+    cyanSoft = Color(0x2E3FD3DB),
+    scrim = Color(0xC000020A),
+    heroGlow = Color(0x4A2F6BE6),
 )
 
-/** Day palette: light gray canvas with white cards and a stronger blue accent. */
+/**
+ * Day palette "晴昼": cool light-gray canvas with pure white cards and a deeper blue accent
+ * (#1756D6) so white labels reach 6.3:1 on a bright screen.
+ */
 val V2ColorsDay = V2Colors(
-    background = Color(0xFFEDF0F5),
+    background = Color(0xFFEAF0F9),
     surface = Color(0xFFFFFFFF),
-    surface2 = Color(0xFFF7F9FC),
-    surface3 = Color(0xFFEFF3F9),
-    stroke = Color(0x160D1828),
-    strokeStrong = Color(0x290D1828),
+    surface2 = Color(0xFFF1F6FC),
+    surface3 = Color(0xFFFFFFFF),
+    control = Color(0xFFEDF3FB),
+    controlStroke = Color(0xFFC2D3E9),
+    stroke = Color(0xFFD6E1F0),
+    strokeStrong = Color(0xFFA9BCD6),
     panel = Color(0xFFFFFFFF),
-    panel2 = Color(0xFFF5F8FC),
-    text = Color(0xFF0D1622),
-    text2 = Color(0xFF59677A),
-    text3 = Color(0xFF8A96A8),
-    accent = Color(0xFF0A6CFF),
-    accent2 = Color(0xFF0049C6),
-    accentSoft = Color(0x170A6CFF),
-    ok = Color(0xFF0FA968),
-    okSoft = Color(0x170FA968),
-    danger = Color(0xFFE04242),
-    dangerSoft = Color(0x17E04242),
-    cyan = Color(0xFF0E9C97),
-    cyanSoft = Color(0x170E9C97),
-    scrim = Color(0xA8DFE5EE),
-    heroGlow = Color(0x140A6CFF),
+    panel2 = Color(0xFFF1F6FC),
+    text = Color(0xFF0B1322),
+    text2 = Color(0xFF404F6B),
+    text3 = Color(0xFF62738E),
+    accent = Color(0xFF1B57D6),
+    accent2 = Color(0xFF1747B4),
+    accentSoft = Color(0x211B57D6),
+    ok = Color(0xFF0B7F55),
+    okSoft = Color(0x1A0B7F55),
+    danger = Color(0xFFC21E26),
+    dangerSoft = Color(0x1AC21E26),
+    cyan = Color(0xFF0B8088),
+    cyanSoft = Color(0x1A0B8088),
+    scrim = Color(0x8C0A111E),
+    heroGlow = Color(0x241B57D6),
 )
 
 fun v2Colors(night: Boolean): V2Colors = if (night) V2ColorsNight else V2ColorsDay
-

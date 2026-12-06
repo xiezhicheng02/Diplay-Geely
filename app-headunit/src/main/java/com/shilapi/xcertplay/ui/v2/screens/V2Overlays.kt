@@ -242,7 +242,7 @@ private fun StepChips(step: WizardStep) {
                         when {
                             active -> colors.accentSoft
                             done -> colors.okSoft
-                            else -> colors.surface2
+                            else -> colors.control
                         },
                     )
                     .padding(horizontal = size.w(8f, 0.8f, 12f), vertical = size.w(3f, 0.35f, 5f)),
@@ -280,10 +280,10 @@ private fun DeviceRow(device: BluetoothDevice, selected: Boolean, onClick: () ->
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(size.w(12f, 1.2f, 18f)))
-            .background(if (selected) colors.surface2 else colors.surface)
+            .background(if (selected) colors.accentSoft else colors.control)
             .border(
                 1.dp,
-                if (selected) colors.accent.copy(alpha = 0.45f) else colors.stroke,
+                if (selected) colors.accent else colors.controlStroke,
                 RoundedCornerShape(size.w(12f, 1.2f, 18f)),
             )
             .clickable(onClick = onClick)
@@ -418,7 +418,7 @@ private fun StageRow(label: String, done: Boolean, active: Boolean) {
                     when {
                         done -> colors.okSoft
                         active -> colors.accentSoft
-                        else -> colors.surface2
+                        else -> colors.control
                     },
                 ),
             contentAlignment = Alignment.Center,
@@ -457,7 +457,7 @@ private fun ProgressBar(fraction: Float) {
             .fillMaxWidth()
             .height(size.w(5f, 0.5f, 7f))
             .clip(CircleShape)
-            .background(colors.surface3),
+            .background(colors.control),
     ) {
         Box(
             Modifier
@@ -530,7 +530,7 @@ private fun InfoChip(text: String) {
     Box(
         Modifier
             .clip(CircleShape)
-            .background(colors.surface2)
+            .background(colors.control)
             .padding(horizontal = size.w(8f, 0.8f, 12f), vertical = size.w(4f, 0.45f, 6f)),
     ) {
         V2Text(text, size = size.w(9.5f, 0.9f, 12f), color = colors.text2)
@@ -571,7 +571,7 @@ fun UsbOverlay(onCancel: () -> Unit) {
                     .height(size.w(4f, 0.4f, 6f))
                     .clip(CircleShape),
                 color = colors.accent,
-                trackColor = colors.surface3,
+                trackColor = colors.control,
             )
             Spacer(Modifier.height(size.h(10f, 1.4f, 18f)))
             V2Text(
