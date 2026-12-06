@@ -1,6 +1,7 @@
 package com.shilapi.xcertplay.ui.v2.data
 
 import com.shilapi.xcertplay.R
+import com.shilapi.xcertplay.ui.v2.design.V2Icon
 import com.shilapi.xcertplay.ui.v2.model.BluetoothDevice
 import com.shilapi.xcertplay.ui.v2.model.CarInfo
 import com.shilapi.xcertplay.ui.v2.model.ConnectionKind
@@ -8,6 +9,7 @@ import com.shilapi.xcertplay.ui.v2.model.ConnectionPhase
 import com.shilapi.xcertplay.ui.v2.model.HomeUiState
 import com.shilapi.xcertplay.ui.v2.model.NetworkChoice
 import com.shilapi.xcertplay.ui.v2.model.RowKind
+import com.shilapi.xcertplay.ui.v2.model.SegmentOption
 import com.shilapi.xcertplay.ui.v2.model.SettingRow
 import com.shilapi.xcertplay.ui.v2.model.SettingsGroup
 import com.shilapi.xcertplay.ui.v2.model.SettingsTab
@@ -15,18 +17,17 @@ import com.shilapi.xcertplay.ui.v2.model.SettingsUiState
 import com.shilapi.xcertplay.ui.v2.model.WizardOutcome
 import com.shilapi.xcertplay.ui.v2.model.WizardStep
 import com.shilapi.xcertplay.ui.v2.model.WizardUiState
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 
 /**
- * The data contract behind the redesigned shell.
+ * Everything the redesigned shell needs to read and change.
  *
- * Phase A ships [MockDiplayRepository]; phase C replaces it with a repository backed by the
- * existing connection, hotspot and settings services. Kept in one interface so ViewModels do not
- * change when the implementation does.
+ * Phase A ships a [MockDiplayRepository] backed by in-memory state so the UI can be built and
+ * reviewed without touching the CarPlay session. Phase C will provide an implementation that
+ * bridges the existing [com.shilapi.xcertplay.orchestration.CarPlayController] and settings stores.
  */
 interface DiplayRepository {
     val home: StateFlow<HomeUiState>
@@ -35,253 +36,489 @@ interface DiplayRepository {
 
     fun connect(kind: ConnectionKind)
     fun disconnect()
+    fun completeConnection(kind: ConnectionKind)
+
     fun openSettings(tab: SettingsTab)
-    fun updateRow(id: String, checked: Boolean = false, progress: Float = -1f)
+    fun selectTab(tab: SettingsTab)
+    fun toggle(rowId: String)
+    fun selectSegment(rowId: String, value: String)
+    fun setProgress(rowId: String, progress: Float)
+    fun resetAll()
 
     fun startWirelessWizard()
-    fun selectWizardDevice(name: String)
-    fun selectWizardNetwork(choice: NetworkChoice)
+    fun selectDevice(name: String)
+    fun selectNetwork(choice: NetworkChoice)
     fun advanceWizard()
-    fun updateWizardProgress(progress: Float, labelIndex: Int)
+    fun setWizardStage(stage: Int)
+    fun completeWizard()
     fun cancelWizard()
-
-    suspend fun simulateVehicleData() = Unit
 }
 
 /**
- * In-memory implementation used until the real services are wired in.
- *
- * Every behaviour here is intentionally deterministic: no Bluetooth or Wi-Fi calls, only state
- * transitions, so UI review does not depend on the car.
+ * Mock implementation with the prototype's defaults. Every row is modelled after
+ * `build/proto/portrait.js`; values that will be read from real preferences in Phase C are kept in
+ * [mutableSettings] so the UI interactions feel alive.
  */
-class MockDiplayRepository(
-    private val versionName: String = "0.2.22.5",
-) : DiplayRepository {
+class MockDiplayRepository(private val versionName: String = "1.2.0") : DiplayRepository {
 
-    private val homeState = MutableStateFlow(
+    private val mutableHome = MutableStateFlow(
         HomeUiState(
-            phase = ConnectionPhase.DISCONNECTED,
-            kind = ConnectionKind.NONE,
-            hotspotName = "DiPlay-5G",
-            versionName = versionName,
-            hotspotActive = true,
-            autoReconnect = true,
-            lastUsedLabel = R.string.v2_entry_wireless,
-            car = CarInfo(available = true, speedKmh = 0, rpm = 800, acOn = true, windowsClosed = true),
+            lastPhone = "iPhone 15 Pro",
+            lastConnectedClock = "08:42",
+            car = CarInfo(),
         ),
     )
-    private val settingsState = MutableStateFlow(SettingsUiState(SettingsTab.DISPLAY, displayGroups()))
-    private val wizardState = MutableStateFlow(WizardUiState())
+    private val mutableSettings = MutableStateFlow(SettingsUiState())
+    private val mutableWizard = MutableStateFlow(
+        WizardUiState(
+            devices = listOf(
+                BluetoothDevice(
+                    name = "iPhone 15 Pro",
+                    metaRes = R.string.v2_bt_meta_ios,
+                    statusRes = R.string.v2_bt_signal_strong,
+                    last = true,
+                ),
+                BluetoothDevice(
+                    name = "iPhone 13",
+                    metaRes = R.string.v2_bt_meta_paired,
+                    statusRes = R.string.v2_bt_signal_medium,
+                ),
+                BluetoothDevice(
+                    name = "HUAWEI Mate 60",
+                    metaRes = R.string.v2_bt_meta_new,
+                    statusRes = R.string.v2_bt_signal_weak,
+                ),
+            ),
+        ),
+    )
 
-    override val home: StateFlow<HomeUiState> = homeState.asStateFlow()
-    override val settings: StateFlow<SettingsUiState> = settingsState.asStateFlow()
-    override val wizard: StateFlow<WizardUiState> = wizardState.asStateFlow()
+    override val home: StateFlow<HomeUiState> = mutableHome.asStateFlow()
+    override val settings: StateFlow<SettingsUiState> = mutableSettings.asStateFlow()
+    override val wizard: StateFlow<WizardUiState> = mutableWizard.asStateFlow()
+
+    init {
+        mutableSettings.value = mutableSettings.value.copy(
+            tab = SettingsTab.DISPLAY,
+            groups = displayGroups(),
+            standaloneRows = emptyList(),
+        )
+    }
+
+    // ---------------------------------------------------------------------------------------
+    // Home
+    // ---------------------------------------------------------------------------------------
 
     override fun connect(kind: ConnectionKind) {
-        homeState.update { it.copy(phase = ConnectionPhase.CONNECTING, kind = kind) }
+        mutableHome.update {
+            it.copy(
+                phase = ConnectionPhase.CONNECTING,
+                kind = kind,
+                phoneName = wizard.value.selectedDevice ?: it.lastPhone,
+            )
+        }
+    }
+
+    override fun completeConnection(kind: ConnectionKind) {
+        mutableHome.update {
+            it.copy(
+                phase = ConnectionPhase.CONNECTED,
+                kind = kind,
+                phoneName = it.phoneName.ifBlank { it.lastPhone },
+                connectedSinceMillis = System.currentTimeMillis(),
+            )
+        }
     }
 
     override fun disconnect() {
-        homeState.update {
+        mutableHome.update {
             it.copy(
                 phase = ConnectionPhase.DISCONNECTED,
                 kind = ConnectionKind.NONE,
                 phoneName = "",
-                connectedSinceMillis = null,
-                lastUsedLabel = if (it.kind == ConnectionKind.USB) {
-                    R.string.v2_entry_usb
-                } else {
-                    R.string.v2_entry_wireless
-                },
+                connectedSinceMillis = 0L,
             )
         }
     }
+
+    // ---------------------------------------------------------------------------------------
+    // Settings
+    // ---------------------------------------------------------------------------------------
 
     override fun openSettings(tab: SettingsTab) {
-        settingsState.value = settingsState.value.copy(tab = tab, groups = groupsFor(tab))
+        selectTab(tab)
     }
 
-    override fun updateRow(id: String, checked: Boolean, progress: Float) {
-        val current = settingsState.value
-        val updated = current.groups.map { group ->
-            group.copy(
-                rows = group.rows.map { row ->
-                    when {
-                        row.id != id -> row
-                        progress >= 0f -> row.copy(progress = progress, value = percent(progress))
-                        else -> row.copy(checked = checked)
-                    }
+    override fun selectTab(tab: SettingsTab) {
+        val groups = when (tab) {
+            SettingsTab.DISPLAY -> displayGroups()
+            SettingsTab.NETWORK -> networkGroups()
+            SettingsTab.BLUETOOTH -> bluetoothGroups()
+            SettingsTab.CONNECTION -> connectionGroups()
+            SettingsTab.SOUND -> soundGroups()
+            SettingsTab.SYSTEM -> systemGroups()
+        }
+        mutableSettings.update { it.copy(tab = tab, groups = groups, standaloneRows = emptyList()) }
+    }
+
+    override fun toggle(rowId: String) {
+        updateRow(rowId) { row -> row.copy(checked = !row.checked) }
+    }
+
+    override fun selectSegment(rowId: String, value: String) {
+        updateRow(rowId) { row -> row.copy(segmentValue = value) }
+    }
+
+    override fun setProgress(rowId: String, progress: Float) {
+        updateRow(rowId) { row -> row.copy(progress = progress.coerceIn(0f, 1f)) }
+    }
+
+    override fun resetAll() {
+        mutableHome.value = HomeUiState(
+            lastPhone = "iPhone 15 Pro",
+            lastConnectedClock = "08:42",
+            car = CarInfo(),
+        )
+        mutableSettings.value = SettingsUiState(tab = SettingsTab.DISPLAY, groups = displayGroups())
+        mutableWizard.update { it.copy(visible = false, step = WizardStep.DEVICE, outcome = WizardOutcome.NONE, progress = 0) }
+    }
+
+    private fun updateRow(rowId: String, transform: (SettingRow) -> SettingRow) {
+        mutableSettings.update { state ->
+            state.copy(
+                groups = state.groups.map { group ->
+                    group.copy(rows = group.rows.map { if (it.id == rowId) transform(it) else it })
                 },
+                standaloneRows = state.standaloneRows.map { if (it.id == rowId) transform(it) else it },
             )
         }
-        settingsState.value = current.copy(groups = updated)
     }
+
+    // ---------------------------------------------------------------------------------------
+    // Wizard
+    // ---------------------------------------------------------------------------------------
 
     override fun startWirelessWizard() {
-        wizardState.value = WizardUiState(
-            visible = true,
-            step = WizardStep.CHOOSE_DEVICE,
-            devices = listOf(
-                BluetoothDevice("iPhone 15 Pro", "iPhone 15 Pro · iOS 18", lastConnected = true),
-                BluetoothDevice("iPhone 13", "iPhone 13 · iOS 18"),
-                BluetoothDevice("iPhone 14 Pro", "iPhone 14 Pro · iOS 17"),
-            ),
-        )
+        if (mutableHome.value.connected) return
+        mutableWizard.update {
+            it.copy(
+                visible = true,
+                step = WizardStep.DEVICE,
+                selectedDevice = null,
+                network = null,
+                progress = 0,
+                outcome = WizardOutcome.NONE,
+            )
+        }
     }
 
-    override fun selectWizardDevice(name: String) {
-        wizardState.update { it.copy(selectedDevice = name) }
+    override fun selectDevice(name: String) {
+        mutableWizard.update { it.copy(selectedDevice = name) }
     }
 
-    override fun selectWizardNetwork(choice: NetworkChoice) {
-        wizardState.update { it.copy(network = choice) }
+    override fun selectNetwork(choice: NetworkChoice) {
+        mutableWizard.update { it.copy(network = choice) }
     }
 
     override fun advanceWizard() {
-        val state = wizardState.value
-        wizardState.value = when (state.step) {
-            WizardStep.CHOOSE_DEVICE -> {
-                if (state.selectedDevice == null) return
-                state.copy(step = WizardStep.CHOOSE_NETWORK)
-            }
-            WizardStep.CHOOSE_NETWORK -> state.copy(step = WizardStep.CONNECTING, progress = 0f, progressLabelIndex = 0)
-            WizardStep.CONNECTING -> state
-        }
-    }
-
-    override fun updateWizardProgress(progress: Float, labelIndex: Int) {
-        wizardState.update {
-            if (it.step == WizardStep.CONNECTING) {
-                it.copy(progress = progress, progressLabelIndex = labelIndex)
-            } else {
-                it
+        mutableWizard.update {
+            when (it.step) {
+                WizardStep.DEVICE -> if (it.selectedDevice == null) it else it.copy(step = WizardStep.NETWORK)
+                WizardStep.NETWORK -> if (it.network == null) it else it.copy(step = WizardStep.CONNECT, progress = 0)
+                WizardStep.CONNECT -> it
             }
         }
     }
 
-    override fun cancelWizard() {
-        wizardState.value = WizardUiState()
+    override fun setWizardStage(stage: Int) {
+        mutableWizard.update { it.copy(progress = stage.coerceIn(0, 3)) }
     }
 
-    suspend fun completeWizard() {
-        wizardState.update { it.copy(outcome = WizardOutcome.CONNECTED) }
-        val device = wizardState.value.selectedDevice.orEmpty()
-        homeState.update {
+    override fun completeWizard() {
+        val device = mutableWizard.value.selectedDevice ?: return
+        mutableHome.update {
             it.copy(
                 phase = ConnectionPhase.CONNECTED,
                 kind = ConnectionKind.WIRELESS,
                 phoneName = device,
-                bluetoothConnected = true,
-                signal = 4,
-                battery = 82,
                 connectedSinceMillis = System.currentTimeMillis(),
-                lastUsedLabel = R.string.v2_entry_wireless,
             )
         }
+        mutableWizard.update { it.copy(outcome = WizardOutcome.CONNECTED) }
     }
 
-    private fun percent(progress: Float): String = "${(progress * 100).toInt()}%"
-
-    private fun groupsFor(tab: SettingsTab): List<SettingsGroup> = when (tab) {
-        SettingsTab.DISPLAY -> displayGroups()
-        SettingsTab.NETWORK -> networkGroups()
-        SettingsTab.BLUETOOTH -> bluetoothGroups()
-        SettingsTab.CONNECTION -> connectionGroups()
-        SettingsTab.SOUND -> soundGroups()
-        SettingsTab.SYSTEM -> systemGroups()
+    override fun cancelWizard() {
+        val state = mutableWizard.value
+        if (state.connecting) return
+        mutableWizard.update { it.copy(visible = false, progress = 0, outcome = WizardOutcome.NONE) }
     }
+
+    // ---------------------------------------------------------------------------------------
+    // Settings content (mirrors build/proto/portrait.js)
+    // ---------------------------------------------------------------------------------------
+
+    private fun switchRow(id: String, title: Int, description: Int, checked: Boolean) =
+        SettingRow(
+            id = id,
+            titleRes = title,
+            descriptionRes = description,
+            kind = RowKind.SWITCH,
+            checked = checked,
+        )
+
+    private fun valueRow(id: String, title: Int, value: String, description: Int = 0) =
+        SettingRow(
+            id = id,
+            titleRes = title,
+            descriptionRes = description,
+            kind = RowKind.VALUE,
+            value = value,
+            chevron = true,
+        )
+
+    private fun resValueRow(id: String, title: Int, valueRes: Int, description: Int = 0) =
+        SettingRow(
+            id = id,
+            titleRes = title,
+            descriptionRes = description,
+            kind = RowKind.VALUE,
+            valueRes = valueRes,
+            chevron = true,
+        )
+
+    private fun sliderRow(id: String, title: Int, progress: Float) =
+        SettingRow(id = id, titleRes = title, kind = RowKind.SLIDER, progress = progress)
+
+    private fun segmentRow(
+        id: String,
+        title: Int,
+        selected: String,
+        options: List<SegmentOption>,
+        description: Int = 0,
+    ) = SettingRow(
+        id = id,
+        titleRes = title,
+        descriptionRes = description,
+        kind = RowKind.SEGMENT,
+        segmentValue = selected,
+        options = options,
+    )
 
     private fun displayGroups(): List<SettingsGroup> = listOf(
         SettingsGroup(
-            titleRes = R.string.v2_section_appearance,
+            titleRes = R.string.v2_group_screen,
+            descriptionRes = R.string.v2_group_screen_desc,
+            icon = V2Icon.Sun,
+            
+            chipOk = true,
             rows = listOf(
-                SettingRow("brightness", R.string.v2_row_brightness, RowKind.SLIDER, min = 0, max = 100, progress = 0.68f, value = "68%"),
-                SettingRow("contrast", R.string.v2_row_contrast, RowKind.SLIDER, min = 0, max = 100, progress = 0.5f, value = "50%"),
-                SettingRow("saturation", R.string.v2_row_saturation, RowKind.SLIDER, min = 0, max = 100, progress = 0.6f, value = "60%"),
-                SettingRow("theme", R.string.v2_row_theme, RowKind.SEGMENT, valueRes = R.string.v2_theme_dark),
-                SettingRow("dayNight", R.string.v2_row_day_night, RowKind.VALUE, valueRes = R.string.v2_night_auto),
-                SettingRow("rotation", R.string.v2_row_rotation, RowKind.VALUE, valueRes = R.string.v2_value_auto),
-                SettingRow("dock", R.string.v2_row_dock, RowKind.SWITCH, checked = false),
+                segmentRow(
+                    id = "theme",
+                    title = R.string.v2_setting_theme,
+                    selected = "dark",
+                    options = listOf(
+                        SegmentOption("auto", R.string.v2_value_follow_stock),
+                        SegmentOption("light", R.string.v2_value_day),
+                        SegmentOption("dark", R.string.v2_value_night),
+                    ),
+                ),
+                sliderRow("nightBright", R.string.v2_setting_night_bright, 0.38f),
+                sliderRow("dayBright", R.string.v2_setting_day_bright, 0.92f),
+                sliderRow("contrast", R.string.v2_setting_contrast, 0.60f),
+                segmentRow(
+                    id = "temp",
+                    title = R.string.v2_setting_temp,
+                    selected = "std",
+                    options = listOf(
+                        SegmentOption("warm", R.string.v2_value_warm),
+                        SegmentOption("std", R.string.v2_value_standard),
+                        SegmentOption("cool", R.string.v2_value_cool),
+                    ),
+                ),
+                segmentRow(
+                    id = "orientation",
+                    title = R.string.v2_setting_orientation,
+                    selected = "auto",
+                    options = listOf(
+                        SegmentOption("auto", R.string.v2_value_auto),
+                        SegmentOption("landscape", R.string.v2_value_landscape),
+                        SegmentOption("portrait", R.string.v2_value_portrait),
+                    ),
+                ),
+                segmentRow(
+                    id = "sleep",
+                    title = R.string.v2_setting_sleep,
+                    selected = "5",
+                    options = listOf(
+                        SegmentOption("never", R.string.v2_value_never),
+                        SegmentOption("1", R.string.v2_value_1min),
+                        SegmentOption("5", R.string.v2_value_5min),
+                        SegmentOption("10", R.string.v2_value_10min),
+                    ),
+                ),
+                switchRow("hud", R.string.v2_setting_hud, R.string.v2_setting_hud_desc, true),
+                switchRow("dashNav", R.string.v2_setting_dash_nav, R.string.v2_setting_dash_nav_desc, true),
+                switchRow("dashMusic", R.string.v2_setting_dash_music, R.string.v2_setting_dash_music_desc, false),
+                switchRow("showCar", R.string.v2_setting_show_car, R.string.v2_setting_show_car_desc, true),
             ),
         ),
     )
 
-    private fun networkGroups(): List<SettingsGroup> = listOf(
-        SettingsGroup(
-            titleRes = R.string.v2_section_network,
-            rows = listOf(
-                SettingRow("wifiChannel", R.string.v2_row_wifi_channel, RowKind.VALUE, valueRes = R.string.v2_value_auto),
-                SettingRow("wifiDirect", R.string.v2_row_wifi_direct, RowKind.SWITCH, checked = true),
+    private fun networkGroups(): List<SettingsGroup> {
+        val hotspotOn = row("wifi")?.checked ?: true
+        return listOf(
+            SettingsGroup(
+                titleRes = R.string.v2_group_hotspot,
+                descriptionRes = R.string.v2_group_hotspot_desc,
+                icon = V2Icon.Hotspot,
+                chipRes = if (hotspotOn) R.string.v2_chip_running else R.string.v2_chip_off,
+                chipOk = hotspotOn,
+                rows = listOf(
+                    switchRow("wifi", R.string.v2_setting_wifi, R.string.v2_setting_wifi_desc, hotspotOn),
+                    valueRow("ssid", R.string.v2_setting_ssid, "Diplay-5G-A1B2"),
+                    valueRow("hotspotPwd", R.string.v2_setting_hotspot_pwd, "••••••••"),
+                    segmentRow(
+                        id = "band",
+                        title = R.string.v2_setting_band,
+                        selected = "5",
+                        options = listOf(
+                            SegmentOption("2.4", R.string.v2_value_band_24),
+                            SegmentOption("5", R.string.v2_value_band_5),
+                        ),
+                    ),
+                    resValueRow(
+                        id = "hotspotClients",
+                        title = R.string.v2_setting_clients,
+                        valueRes = if (mutableHome.value.connected) R.string.v2_value_one else R.string.v2_value_zero,
+                    ),
+                    valueRow("gateway", R.string.v2_setting_gateway, "192.168.4.1"),
+                ),
             ),
-        ),
-        SettingsGroup(
-            titleRes = R.string.v2_section_hotspot,
-            rows = listOf(
-                SettingRow("hotspotName", R.string.v2_row_hotspot_name, RowKind.VALUE, value = "DiPlay-5G"),
-                SettingRow("hotspotPassword", R.string.v2_row_hotspot_password, RowKind.VALUE, value = "••••••••"),
-                SettingRow("hotspotBand", R.string.v2_row_hotspot_band, RowKind.VALUE, value = "5 GHz"),
+            SettingsGroup(
+                titleRes = R.string.v2_group_direct,
+                descriptionRes = R.string.v2_group_direct_desc,
+                icon = V2Icon.Wifi,
+                chipRes = R.string.v2_chip_running,
+                chipOk = true,
+                rows = listOf(
+                    switchRow("p2p", R.string.v2_setting_p2p, R.string.v2_setting_p2p_desc, true),
+                    valueRow("p2pName", R.string.v2_setting_p2p_name, "Diplay-Direct-A1B2"),
+                    valueRow("p2pPwd", R.string.v2_setting_p2p_pwd, "••••••••"),
+                    segmentRow(
+                        id = "p2pChannel",
+                        title = R.string.v2_setting_channel,
+                        selected = "6",
+                        options = listOf(
+                            SegmentOption("1", R.string.v2_value_channel_1),
+                            SegmentOption("6", R.string.v2_value_channel_6),
+                            SegmentOption("11", R.string.v2_value_channel_11),
+                        ),
+                    ),
+                    resValueRow(
+                        id = "p2pClients",
+                        title = R.string.v2_setting_clients,
+                        valueRes = if (mutableHome.value.connected) R.string.v2_value_one else R.string.v2_value_zero,
+                    ),
+                    resValueRow(
+                        id = "coexist",
+                        title = R.string.v2_setting_coexist,
+                        valueRes = R.string.v2_value_allowed,
+                    ),
+                ),
             ),
-        ),
-    )
+        )
+    }
 
     private fun bluetoothGroups(): List<SettingsGroup> = listOf(
         SettingsGroup(
-            titleRes = R.string.v2_section_devices,
+            titleRes = R.string.v2_group_bt,
+            descriptionRes = R.string.v2_group_bt_desc,
+            icon = V2Icon.Bluetooth,
+            chipRes = R.string.v2_chip_connected,
+            chipOk = true,
             rows = listOf(
-                SettingRow("btEnabled", R.string.v2_row_bt_enabled, RowKind.SWITCH, checked = true),
-                SettingRow("btDevice", R.string.v2_row_bt_device, RowKind.VALUE, value = "iPhone 15 Pro"),
-                SettingRow("btAuto", R.string.v2_row_bt_auto, RowKind.SWITCH, checked = true),
+                switchRow("bt", R.string.v2_setting_bt, R.string.v2_setting_bt_desc, true),
+                valueRow("btName", R.string.v2_setting_bt_name, "Diplay-A1B2"),
+                resValueRow("btPaired", R.string.v2_setting_paired, R.string.v2_value_paired_count),
+                switchRow("autoConnect", R.string.v2_setting_auto_connect, R.string.v2_setting_auto_connect_desc, true),
             ),
         ),
     )
 
-    private fun connectionGroups(): List<SettingsGroup> = listOf(
-        SettingsGroup(
-            titleRes = R.string.v2_section_connection,
-            rows = listOf(
-                SettingRow("connectMode", R.string.v2_row_connect_mode, RowKind.VALUE, valueRes = R.string.v2_entry_wireless),
-                SettingRow("usbPermission", R.string.v2_row_usb_permission, RowKind.VALUE, valueRes = R.string.v2_value_allowed),
+    private fun connectionGroups(): List<SettingsGroup> {
+        val connected = mutableHome.value.connected
+        return listOf(
+            SettingsGroup(
+                titleRes = R.string.v2_group_link,
+                descriptionRes = R.string.v2_group_link_desc,
+                icon = V2Icon.Link,
+                rows = listOf(
+                    segmentRow(
+                        id = "defaultLink",
+                        title = R.string.v2_setting_default_link,
+                        selected = "wireless",
+                        options = listOf(
+                            SegmentOption("wireless", R.string.v2_value_wireless),
+                            SegmentOption("usb", R.string.v2_value_usb),
+                        ),
+                    ),
+                    switchRow("autoReconnect", R.string.v2_setting_auto_reconnect, R.string.v2_setting_auto_reconnect_desc, true),
+                    switchRow("autoCarplay", R.string.v2_setting_auto_carplay, R.string.v2_setting_auto_carplay_desc, true),
+                    switchRow("backHome", R.string.v2_setting_back_home, R.string.v2_setting_back_home_desc, true),
+                    SettingRow(
+                        id = "session",
+                        titleRes = R.string.v2_setting_session,
+                        kind = RowKind.VALUE,
+                        valueRes = if (connected) R.string.v2_value_session_live else R.string.v2_value_none,
+                    ),
+                ),
             ),
-        ),
-        SettingsGroup(
-            titleRes = R.string.v2_section_startup,
-            rows = listOf(
-                SettingRow("startWithCar", R.string.v2_row_start_with_car, RowKind.SWITCH, checked = true),
-                SettingRow("connectOnOpen", R.string.v2_row_connect_on_open, RowKind.SWITCH, checked = false),
-            ),
-        ),
-    )
+        )
+    }
 
     private fun soundGroups(): List<SettingsGroup> = listOf(
         SettingsGroup(
-            titleRes = R.string.v2_section_audio,
+            titleRes = R.string.v2_group_volume,
+            descriptionRes = R.string.v2_group_volume_desc,
+            icon = V2Icon.Music,
             rows = listOf(
-                SettingRow("mediaVolume", R.string.v2_row_media_volume, RowKind.SLIDER, progress = 0.7f, value = "70%"),
-                SettingRow("navVolume", R.string.v2_row_nav_volume, RowKind.SLIDER, progress = 0.45f, value = "45%"),
-                SettingRow("audioBuffer", R.string.v2_row_audio_buffer, RowKind.VALUE, valueRes = R.string.v2_value_standard),
-                SettingRow("audioChannel", R.string.v2_row_audio_channel, RowKind.VALUE, valueRes = R.string.v2_value_auto),
+                sliderRow("volume", R.string.v2_setting_volume, 0.62f),
+                switchRow("uiSound", R.string.v2_setting_ui_sound, R.string.v2_setting_ui_sound_desc, true),
+                switchRow("bootSound", R.string.v2_setting_boot_sound, R.string.v2_setting_boot_sound_desc, false),
+                switchRow("keySound", R.string.v2_setting_key_sound, R.string.v2_setting_key_sound_desc, false),
             ),
         ),
     )
 
     private fun systemGroups(): List<SettingsGroup> = listOf(
         SettingsGroup(
-            titleRes = R.string.v2_section_about,
+            titleRes = R.string.v2_group_system,
+            descriptionRes = R.string.v2_group_system_desc,
+            icon = V2Icon.Sliders,
             rows = listOf(
-                SettingRow("version", R.string.v2_row_version, RowKind.VALUE, value = versionName),
-                SettingRow("update", R.string.v2_row_update, RowKind.ACTION),
-                SettingRow("language", R.string.v2_row_language, RowKind.VALUE, valueRes = R.string.v2_value_system_language),
-                SettingRow("diagnostics", R.string.v2_row_diagnostics, RowKind.ACTION),
-                SettingRow("reset", R.string.v2_row_reset, RowKind.DANGER, danger = true),
+                segmentRow(
+                    id = "lang",
+                    title = R.string.v2_setting_lang,
+                    selected = "zh",
+                    options = listOf(
+                        SegmentOption("zh", R.string.v2_value_lang_zh),
+                        SegmentOption("en", R.string.v2_value_lang_en),
+                    ),
+                ),
+                switchRow("h24", R.string.v2_setting_24h, R.string.v2_setting_24h_desc, true),
+                valueRow("deviceName", R.string.v2_setting_device_name, "Diplay 12.3\""),
+                valueRow("firmware", R.string.v2_setting_firmware, "v$versionName (build 308)"),
+                resValueRow("storage", R.string.v2_setting_storage, R.string.v2_value_storage),
+                SettingRow(
+                    id = "reset",
+                    titleRes = R.string.v2_setting_reset,
+                    descriptionRes = R.string.v2_setting_reset_desc,
+                    kind = RowKind.DANGER,
+                    actionRes = R.string.v2_action_reset,
+                ),
             ),
         ),
     )
 
-    @Suppress("unused")
-    private suspend fun tickVehicle() {
-        homeState.update {
-            it.copy(car = it.car.copy(speedKmh = (it.car.speedKmh + 3) % 120))
-        }
-        delay(1_000)
-    }
+    private fun row(id: String): SettingRow? =
+        mutableSettings.value.groups.flatMap { it.rows }.firstOrNull { it.id == id }
 }

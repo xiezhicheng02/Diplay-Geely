@@ -7,12 +7,10 @@ import androidx.lifecycle.viewModelScope
 import com.shilapi.xcertplay.ui.v2.data.DiplayRepository
 import com.shilapi.xcertplay.ui.v2.data.MockDiplayRepository
 import com.shilapi.xcertplay.ui.v2.model.ConnectionKind
-import com.shilapi.xcertplay.ui.v2.model.ConnectionPhase
 import com.shilapi.xcertplay.ui.v2.model.HomeUiState
 import com.shilapi.xcertplay.ui.v2.model.NetworkChoice
 import com.shilapi.xcertplay.ui.v2.model.SettingsTab
 import com.shilapi.xcertplay.ui.v2.model.SettingsUiState
-import com.shilapi.xcertplay.ui.v2.model.WizardStep
 import com.shilapi.xcertplay.ui.v2.model.WizardUiState
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -20,86 +18,97 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 
 /**
- * ViewModel for the redesigned shell.
+ * Shell view model for the redesigned UI.
  *
- * The prototype only needs one shell with three screens, so one ViewModel keeps the repository
- * instance shared. If the screens grow independent state (e.g. a saved wizard draft), split it
- * into Home/Settings/Wizard ViewModels backed by the same repository.
+ * Phase A talks to [MockDiplayRepository]; the composables only ever observe these state flows, so
+ * swapping in the real bridge is a single constructor change (Phase C).
  */
-class DiplayViewModel(private val repository: DiplayRepository) : ViewModel() {
+class DiplayViewModel(
+    private val repository: DiplayRepository,
+) : ViewModel() {
 
     val home: StateFlow<HomeUiState> = repository.home
     val settings: StateFlow<SettingsUiState> = repository.settings
     val wizard: StateFlow<WizardUiState> = repository.wizard
 
+    private var usbJob: Job? = null
     private var wizardJob: Job? = null
 
-    fun openSettings() = repository.openSettings(SettingsTab.DISPLAY)
+    fun openSettings(tab: SettingsTab = SettingsTab.DISPLAY) = repository.openSettings(tab)
 
-    fun selectTab(tab: SettingsTab) = repository.openSettings(tab)
+    fun selectTab(tab: SettingsTab) = repository.selectTab(tab)
 
-    fun onSettingRow(id: String, checked: Boolean = false, progress: Float = -1f) {
-        repository.updateRow(id, checked, progress)
+    fun onToggle(rowId: String) = repository.toggle(rowId)
+
+    fun onSegment(rowId: String, value: String) = repository.selectSegment(rowId, value)
+
+    fun onProgress(rowId: String, progress: Float) = repository.setProgress(rowId, progress)
+
+    fun resetAll() = repository.resetAll()
+
+    fun connectWireless() {
+        repository.startWirelessWizard()
     }
 
-    fun connectWireless() = repository.startWirelessWizard()
-
     fun connectUsb() {
+        if (usbJob?.isActive == true) return
         repository.connect(ConnectionKind.USB)
-        viewModelScope.launch {
-            delay(1_400)
-            if (repository.home.value.phase == ConnectionPhase.CONNECTING) {
-                repository.disconnect()
-            }
+        usbJob = viewModelScope.launch {
+            delay(USB_BOOT_MILLIS)
+            repository.completeConnection(ConnectionKind.USB)
         }
     }
 
     fun disconnect() = repository.disconnect()
 
-    fun onWizardDevice(name: String) = repository.selectWizardDevice(name)
+    fun selectDevice(name: String) = repository.selectDevice(name)
 
-    fun onWizardNetwork(choice: NetworkChoice) = repository.selectWizardNetwork(choice)
+    fun selectNetwork(choice: NetworkChoice) = repository.selectNetwork(choice)
 
-    fun onWizardAdvance() {
+    fun advanceWizard() {
+        val before = repository.wizard.value
         repository.advanceWizard()
-        if (repository.wizard.value.step == WizardStep.CONNECTING) {
-            startConnecting()
+        val after = repository.wizard.value
+        if (before.step == com.shilapi.xcertplay.ui.v2.model.WizardStep.NETWORK &&
+            after.step == com.shilapi.xcertplay.ui.v2.model.WizardStep.CONNECT
+        ) {
+            startWizardProgress()
         }
     }
 
-    private fun startConnecting() {
+    fun cancelWizard() {
+        repository.cancelWizard()
         wizardJob?.cancel()
+    }
+
+    /** Accept the successful pairing; the next home frame shows the connected state. */
+    fun finishWizard() {
+        repository.completeWizard()
+    }
+
+    private fun startWizardProgress() {
+        wizardJob?.cancel()
+        repository.setWizardStage(0)
         wizardJob = viewModelScope.launch {
-            listOf(0.15f, 0.45f, 0.72f, 0.9f, 1f).forEach { progress ->
-                delay(650)
-                if (repository.wizard.value.step != WizardStep.CONNECTING) return@launch
-                val label = when {
-                    progress <= 0.33f -> 0
-                    progress <= 0.66f -> 1
-                    else -> 2
-                }
-                repository.updateWizardProgress(progress, label)
-            }
-            (repository as? MockDiplayRepository)?.completeWizard()
+            delay(700)
+            repository.setWizardStage(1)
+            delay(900)
+            repository.setWizardStage(2)
+            delay(800)
+            repository.setWizardStage(3)
+            repository.completeWizard()
         }
-    }
-
-    fun closeWizard() {
-        wizardJob?.cancel()
-        repository.cancelWizard()
-    }
-
-    fun dismissWizardSuccess() {
-        wizardJob?.cancel()
-        repository.cancelWizard()
     }
 
     override fun onCleared() {
+        usbJob?.cancel()
         wizardJob?.cancel()
         super.onCleared()
     }
 
     companion object {
+        private const val USB_BOOT_MILLIS = 2_600L
+
         fun factory(application: Application): ViewModelProvider.Factory =
             object : ViewModelProvider.Factory {
                 @Suppress("UNCHECKED_CAST")
@@ -109,7 +118,9 @@ class DiplayViewModel(private val repository: DiplayRepository) : ViewModel() {
                             .getPackageInfo(application.packageName, 0)
                             .versionName
                     }.getOrNull().orEmpty()
-                    return DiplayViewModel(MockDiplayRepository(versionName)) as T
+                    return DiplayViewModel(
+                        MockDiplayRepository(if (versionName.isBlank()) "1.2.0" else versionName),
+                    ) as T
                 }
             }
     }

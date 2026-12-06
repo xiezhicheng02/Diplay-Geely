@@ -1,405 +1,821 @@
 package com.shilapi.xcertplay.ui.v2.components
 
-import androidx.compose.foundation.BorderStroke
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Slider
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Switch
-import androidx.compose.material3.SwitchDefaults
+import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.shilapi.xcertplay.R
 import com.shilapi.xcertplay.ui.v2.design.LocalV2Colors
-import com.shilapi.xcertplay.ui.v2.design.LocalV2Dimens
+import com.shilapi.xcertplay.ui.v2.design.LocalV2Size
+import com.shilapi.xcertplay.ui.v2.design.V2Icon
 import com.shilapi.xcertplay.ui.v2.design.V2Icons
+import com.shilapi.xcertplay.ui.v2.design.V2Size
 import com.shilapi.xcertplay.ui.v2.model.RowKind
+import com.shilapi.xcertplay.ui.v2.model.SegmentOption
 import com.shilapi.xcertplay.ui.v2.model.SettingRow
 import com.shilapi.xcertplay.ui.v2.model.SettingsGroup
+import kotlin.math.roundToInt
 
-/** Rounded DiPlay panel: the basic card of the redesigned shell. */
+// Inter font metrics used by the prototype are approximated with the platform font.
+private val V2FontWeight = FontWeight.Normal
+
+@Composable
+fun rememberV2Tokens(): Pair<com.shilapi.xcertplay.ui.v2.design.V2Colors, V2Size> =
+    LocalV2Colors.current to LocalV2Size.current
+
+/** Card surface with the prototype's radius, tint and hairline border. */
 @Composable
 fun V2Panel(
     modifier: Modifier = Modifier,
     color: Color = LocalV2Colors.current.surface,
-    radius: Dp? = null,
-    border: Boolean = true,
-    content: @Composable ColumnScope.() -> Unit,
+    radius: Dp = LocalV2Size.current.w(14f, 1.9f, 24f),
+    borderColor: Color = LocalV2Colors.current.stroke,
+    content: @Composable BoxScope.() -> Unit,
 ) {
-    val dimens = LocalV2Dimens.current
-    val colors = LocalV2Colors.current
-    Surface(
-        modifier = modifier,
-        shape = RoundedCornerShape(radius ?: dimens.cardRadius),
-        color = color,
-        border = if (border) BorderStroke(1.dp, colors.stroke) else null,
-        tonalElevation = 0.dp,
-        content = { Column(content = content) },
+    Box(
+        modifier = modifier
+            .clip(RoundedCornerShape(radius))
+            .background(color)
+            .border(1.dp, borderColor, RoundedCornerShape(radius)),
+        content = content,
     )
 }
 
-/** Circular icon badge with the prototype's tinted 13% fill. */
 @Composable
-fun V2IconBadge(
-    icon: ImageVector,
-    tint: Color,
-    size: Dp? = null,
-    iconSize: Dp? = null,
+fun V2Text(
+    text: String,
+    size: Dp,
+    color: Color = LocalV2Colors.current.text,
+    weight: FontWeight = V2FontWeight,
+    maxLines: Int = 1,
+    letterSpacing: TextUnit = 0.sp,
+    modifier: Modifier = Modifier,
 ) {
-    val dimens = LocalV2Dimens.current
-    Box(
-        modifier = Modifier
-            .size(size ?: dimens.iconCircle)
-            .background(tint.copy(alpha = 0.14f), CircleShape),
-        contentAlignment = Alignment.Center,
-    ) {
-        Icon(
-            imageVector = icon,
-            contentDescription = null,
-            tint = tint,
-            modifier = Modifier.size(iconSize ?: dimens.iconSize),
-        )
-    }
+    Text(
+        modifier = modifier,
+        text = text,
+        color = color,
+        fontSize = size.value.sp,
+        lineHeight = (size.value * 1.25f).sp,
+        fontWeight = weight,
+        maxLines = maxLines,
+        overflow = TextOverflow.Ellipsis,
+        letterSpacing = letterSpacing,
+    )
 }
 
 @Composable
-fun V2Brand(mark: String = "D") {
+fun V2WideText(
+    text: String,
+    size: Dp,
+    color: Color = LocalV2Colors.current.text,
+    weight: FontWeight = V2FontWeight,
+    maxLines: Int = 2,
+) {
+    Text(
+        text = text,
+        color = color,
+        fontSize = size.value.sp,
+        lineHeight = (size.value * 1.4f).sp,
+        fontWeight = weight,
+        maxLines = maxLines,
+        overflow = TextOverflow.Ellipsis,
+    )
+}
+
+/** The prototype brand block: gradient "D" mark, product name and the head-unit subtitle. */
+@Composable
+fun V2Brand(modifier: Modifier = Modifier) {
     val colors = LocalV2Colors.current
-    val dimens = LocalV2Dimens.current
-    Row(verticalAlignment = Alignment.CenterVertically) {
+    val size = LocalV2Size.current
+    val mark = size.w(24f, 2.6f, 34f)
+    val gap = size.w(9f, 0.9f, 12f)
+    Row(modifier = modifier, verticalAlignment = Alignment.CenterVertically) {
         Box(
             modifier = Modifier
-                .size(dimens.brandMark)
+                .size(mark)
+                .clip(RoundedCornerShape(mark * 0.28f))
                 .background(
-                    Brush.linearGradient(listOf(colors.accent, colors.accent2)),
-                    RoundedCornerShape(9.dp),
+                    Brush.linearGradient(
+                        listOf(Color(0xFF7CC4FF), colors.accent, colors.accent2),
+                    ),
                 ),
             contentAlignment = Alignment.Center,
         ) {
-            Text(mark, color = Color.White, fontSize = (dimens.brandName.value * 0.85f).sp, fontWeight = FontWeight.Bold)
-        }
-        Spacer(Modifier.width(8.dp))
-        Column {
-            Text(
-                text = stringResource(R.string.v2_brand_name),
-                color = colors.text,
-                fontSize = dimens.brandName.value.sp,
-                fontWeight = FontWeight.SemiBold,
+            V2Text(
+                text = "D",
+                size = mark * 0.55f,
+                color = Color.White,
+                weight = FontWeight.Bold,
             )
-            Text(
-                text = stringResource(R.string.v2_brand_sub),
-                color = colors.text3,
-                fontSize = dimens.brandSub.value.sp,
+        }
+        Spacer(Modifier.width(gap))
+        Column {
+            V2Text(
+                text = stringRes(com.shilapi.xcertplay.R.string.v2_brand_name),
+                size = if (size.portraitLarge) size.w(19f, 2.2f, 28f) else size.w(13f, 1.35f, 17f),
+                weight = FontWeight.SemiBold,
+                letterSpacing = 0.4.sp,
+            )
+            Spacer(Modifier.height(size.h(1.5f, 0.18f, 3f)))
+            V2Text(
+                text = stringRes(com.shilapi.xcertplay.R.string.v2_brand_sub),
+                size = size.w(9.5f, 1.05f, 12f),
+                color = colors.text2,
             )
         }
     }
 }
 
-/** Slim status pill used by the top bar. */
 @Composable
 fun V2StatusPill(text: String, connected: Boolean, modifier: Modifier = Modifier) {
     val colors = LocalV2Colors.current
-    val dimens = LocalV2Dimens.current
-    val tint = if (connected) colors.ok else colors.text2
+    val size = LocalV2Size.current
+    val fg = if (connected) colors.ok else colors.text2
     Row(
         modifier = modifier
-            .background(tint.copy(alpha = 0.12f), CircleShape)
-            .padding(horizontal = 10.dp, vertical = 5.dp),
+            .clip(CircleShape)
+            .background(if (connected) colors.okSoft else colors.surface2)
+            .border(1.dp, if (connected) colors.ok.copy(alpha = 0.24f) else colors.stroke, CircleShape)
+            .padding(
+                horizontal = if (size.portraitLarge) size.w(8f, 1.6f, 16f) else size.w(10f, 1.05f, 14f),
+                vertical = if (size.portraitLarge) size.w(5f, 0.9f, 8f) else size.w(5f, 0.55f, 8f),
+            ),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Box(Modifier.size(6.dp).background(tint, CircleShape))
-        Spacer(Modifier.width(6.dp))
-        Text(text, color = tint, fontSize = dimens.fontTiny.value.sp, fontWeight = FontWeight.Medium)
+        Box(
+            Modifier
+                .size(size.w(6f, 0.55f, 8f))
+                .clip(CircleShape)
+                .background(fg),
+        )
+        Spacer(Modifier.width(size.w(6f, 0.5f, 8f)))
+        V2Text(text, size = if (size.portraitLarge) size.w(13f, 1.5f, 20f) else size.w(10.5f, 1.0f, 13f), color = fg)
     }
 }
 
 @Composable
-fun V2SectionHeader(title: String, modifier: Modifier = Modifier, action: (@Composable () -> Unit)? = null) {
+fun V2IconButton(
+    icon: V2Icon,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    tint: Color = LocalV2Colors.current.text,
+) {
     val colors = LocalV2Colors.current
-    val dimens = LocalV2Dimens.current
+    val size = LocalV2Size.current
+    val button = if (size.portraitLarge) size.h(42f, 4.6f, 54f) else size.w(38f, 2.8f, 46f)
+    Box(
+        modifier = modifier
+            .size(button)
+            .clip(RoundedCornerShape(button * 0.34f))
+            .background(colors.surface2)
+            .border(1.dp, colors.stroke, RoundedCornerShape(button * 0.34f))
+            .clickable(onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(
+            imageVector = V2Icons.of(icon),
+            contentDescription = null,
+            tint = tint,
+            modifier = Modifier.size(button * if (size.portraitLarge) 0.42f else 0.47f),
+        )
+    }
+}
+
+@Composable
+fun V2IconBadge(
+    icon: V2Icon,
+    tint: Color,
+    modifier: Modifier = Modifier,
+    sizeOverride: Dp? = null,
+    iconOverride: Dp? = null,
+) {
+    val size = LocalV2Size.current
+    val circle = sizeOverride ?: size.w(34f, 3.4f, 48f)
+    val iconSize = iconOverride ?: (circle * 0.46f)
+    Box(
+        modifier = modifier
+            .size(circle)
+            .clip(RoundedCornerShape(circle * 0.32f))
+            .background(tint.copy(alpha = 0.13f)),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(
+            imageVector = V2Icons.of(icon),
+            contentDescription = null,
+            tint = tint,
+            modifier = Modifier.size(iconSize),
+        )
+    }
+}
+
+@Composable
+fun V2Stat(modifier: Modifier = Modifier, label: String, value: String) {
+    val colors = LocalV2Colors.current
+    val size = LocalV2Size.current
+    Column(modifier = modifier) {
+        V2Text(label, size = if (size.portraitLarge) size.w(12f, 1.4f, 20f) else size.w(10.5f, 0.95f, 13f), color = colors.text3)
+        Spacer(Modifier.height(size.w(4f, 0.45f, 7f)))
+        V2Text(value, size = if (size.portraitLarge) size.w(16f, 2.1f, 30f) else size.w(14f, 1.35f, 20f), weight = FontWeight.Medium)
+    }
+}
+
+@Composable
+fun V2SectionHeader(
+    title: String,
+    modifier: Modifier = Modifier,
+    trailing: (@Composable () -> Unit)? = null,
+) {
+    val colors = LocalV2Colors.current
+    val size = LocalV2Size.current
     Row(modifier = modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        Text(
-            text = title,
-            color = colors.text3,
-            fontSize = dimens.fontSmall.value.sp,
-            fontWeight = FontWeight.SemiBold,
-        )
-        Spacer(Modifier.weight(1f))
-        action?.invoke()
+        V2Text(title, size = size.w(13f, 1.25f, 18f), weight = FontWeight.Medium)
+        Spacer(Modifier.width(size.w(8f, 0.8f, 10f)))
+        if (trailing != null) trailing() else Spacer(Modifier.weight(1f))
     }
 }
 
-/** A stat cell inside the hero card: label above, value below. */
+/** A tinted dot used by section headers ("CAN 实时", chip labels, …). */
 @Composable
-fun V2StatCell(label: String, value: String, modifier: Modifier = Modifier) {
-    val colors = LocalV2Colors.current
-    val dimens = LocalV2Dimens.current
-    Column(modifier) {
-        Text(label, color = colors.text3, fontSize = dimens.fontTiny.value.sp)
-        Spacer(Modifier.height(2.dp))
-        Text(
-            value,
-            color = colors.text,
-            fontSize = dimens.fontBody.value.sp,
-            fontWeight = FontWeight.SemiBold,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-        )
-    }
+fun V2Dot(color: Color, sizeDp: Dp = LocalV2Size.current.w(5f, 0.45f, 7f)) {
+    Box(
+        Modifier
+            .size(sizeDp)
+            .clip(CircleShape)
+            .background(color),
+    )
 }
 
-/** 2x2 home entry card: icon, title, subtitle and optional badge. */
+/**
+ * A home entry tile. The prototype uses a vertical composition for the 2x2 portrait grid and a
+ * horizontal, shorter tile for the four-across landscape row; [horizontal] selects that variant.
+ */
 @Composable
-fun V2EntryCard(
-    icon: ImageVector,
+fun V2EntryTile(
+    icon: V2Icon,
     title: String,
     subtitle: String,
     tint: Color,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     badge: String? = null,
+    horizontal: Boolean = false,
+    fillHeight: Boolean = false,
     onClick: () -> Unit,
 ) {
     val colors = LocalV2Colors.current
-    val dimens = LocalV2Dimens.current
-    V2Panel(modifier = modifier.height(dimens.entryHeight)) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .clickable(enabled = enabled, onClick = onClick)
-                .padding(horizontal = dimens.cardPadding, vertical = 10.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            V2IconBadge(icon = icon, tint = if (enabled) tint else colors.text3)
-            Spacer(Modifier.width(10.dp))
-            Column(Modifier.weight(1f)) {
+    val size = LocalV2Size.current
+    val large = size.portraitLarge && !horizontal
+    val iconCircle = when {
+        large -> size.w(88f, 9.2f, 132f)
+        horizontal -> size.w(38f, 2.6f, 50f)
+        else -> size.w(46f, 4.2f, 66f)
+    }
+    val radius = when {
+        large -> size.w(24f, 2.6f, 34f)
+        horizontal -> size.w(14f, 1.4f, 18f)
+        else -> size.w(18f, 1.9f, 24f)
+    }
+    V2Panel(
+        modifier = modifier
+            .then(
+                if (fillHeight) Modifier.fillMaxHeight()
+                else Modifier.height(if (horizontal) size.h(64f, 11f, 132f) else size.h(64f, 15.5f, 140f)),
+            )
+            .clickable(enabled = enabled, onClick = onClick),
+        color = if (enabled) colors.surface else colors.surface.copy(alpha = colors.surface.alpha * 0.5f),
+        radius = radius,
+    ) {
+        if (large) {
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(vertical = size.h(26f, 3.4f, 38f), horizontal = size.w(24f, 2.8f, 38f)),
+                verticalArrangement = Arrangement.spacedBy(size.h(16f, 2.0f, 24f), Alignment.CenterVertically),
+            ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        title,
-                        color = if (enabled) colors.text else colors.text3,
-                        fontSize = dimens.fontBody.value.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                    if (badge != null) {
-                        Spacer(Modifier.width(6.dp))
-                        Text(
-                            badge,
-                            color = colors.accent,
-                            fontSize = dimens.fontTiny.value.sp,
-                            modifier = Modifier
-                                .background(colors.accentSoft, CircleShape)
-                                .padding(horizontal = 6.dp, vertical = 1.dp),
-                        )
-                    }
+                    V2IconBadge(icon, tint, sizeOverride = iconCircle, iconOverride = iconCircle * 0.46f)
+                    Spacer(Modifier.weight(1f))
+                    if (badge != null) V2SmallBadge(badge, tint)
                 }
-                Spacer(Modifier.height(2.dp))
-                Text(
-                    subtitle,
-                    color = colors.text3,
-                    fontSize = dimens.fontTiny.value.sp,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
+                V2Text(title, size = size.w(26f, 3.2f, 46f), weight = FontWeight.SemiBold, maxLines = 2)
+                V2WideText(subtitle, size = size.w(14f, 1.75f, 26f), color = colors.text3, maxLines = 3)
+            }
+        } else if (horizontal) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(size.w(12f, 1.5f, 22f)),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                V2IconBadge(icon, tint, sizeOverride = iconCircle, iconOverride = iconCircle * 0.48f)
+                Spacer(Modifier.width(size.w(10f, 1.0f, 14f)))
+                Column(Modifier.weight(1f)) {
+                    V2Text(title, size = size.w(14f, 1.35f, 19f), weight = FontWeight.Medium)
+                    Spacer(Modifier.height(size.w(3f, 0.3f, 4f)))
+                    V2Text(subtitle, size = size.w(10.5f, 1.0f, 13f), color = colors.text3)
+                }
+                if (badge != null) {
+                    Spacer(Modifier.width(size.w(8f, 0.7f, 10f)))
+                    V2SmallBadge(badge, tint)
+                }
+            }
+        } else {
+            Column(
+                Modifier
+                    .fillMaxWidth()
+                    .padding(size.w(12f, 1.5f, 22f)),
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    V2IconBadge(icon, tint, sizeOverride = iconCircle, iconOverride = iconCircle * 0.46f)
+                    Spacer(Modifier.weight(1f))
+                    if (badge != null) V2SmallBadge(badge, tint)
+                }
+                Spacer(Modifier.height(size.w(12f, 1.2f, 18f)))
+                V2Text(title, size = size.w(16f, 1.5f, 24f), weight = FontWeight.SemiBold)
+                Spacer(Modifier.height(size.w(3f, 0.4f, 6f)))
+                V2WideText(subtitle, size = size.w(10.5f, 0.95f, 13f), color = colors.text3)
+            }
+        }
+    }
+}
+
+
+@Composable
+fun V2SmallBadge(text: String, tint: Color) {
+    val colors = LocalV2Colors.current
+    val size = LocalV2Size.current
+    Box(
+        Modifier
+            .clip(RoundedCornerShape(size.w(5f, 0.5f, 7f)))
+            .background(tint.copy(alpha = 0.14f))
+            .padding(horizontal = size.w(7f, 0.65f, 10f), vertical = size.w(3f, 0.3f, 5f)),
+    ) {
+        V2Text(text, size = size.w(9f, 0.8f, 11f), color = tint)
+    }
+}
+
+@Composable
+fun V2PrimaryButton(
+    text: String,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    onClick: () -> Unit,
+) {
+    val colors = LocalV2Colors.current
+    val size = LocalV2Size.current
+    val height = size.h(44f, 6.4f, 64f)
+    Box(
+        modifier = modifier
+            .height(height)
+            .clip(RoundedCornerShape(height * 0.32f))
+            .background(
+                if (enabled) {
+                    Brush.linearGradient(listOf(colors.accent, colors.accent2))
+                } else {
+                    Brush.linearGradient(listOf(colors.surface3, colors.surface3))
+                },
+            )
+            .clickable(enabled = enabled, onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        V2Text(
+            text = text,
+            size = size.w(13f, 1.2f, 17f),
+            color = if (enabled) Color.White else colors.text3,
+            weight = FontWeight.SemiBold,
+        )
+    }
+}
+
+@Composable
+fun V2GhostButton(
+    text: String,
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit,
+) {
+    val colors = LocalV2Colors.current
+    val size = LocalV2Size.current
+    val height = size.h(44f, 6.4f, 64f)
+    Box(
+        modifier = modifier
+            .height(height)
+            .clip(RoundedCornerShape(height * 0.32f))
+            .background(colors.surface2)
+            .border(1.dp, colors.strokeStrong, RoundedCornerShape(height * 0.32f))
+            .clickable(onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        V2Text(text, size = size.w(13f, 1.2f, 17f), weight = FontWeight.Medium)
+    }
+}
+
+/** Pill switch matching the prototype (track 40x23, thumb inset 3). */
+@Composable
+fun V2Switch(checked: Boolean, onToggle: () -> Unit, modifier: Modifier = Modifier) {
+    val colors = LocalV2Colors.current
+    val size = LocalV2Size.current
+    val trackW = size.w(40f, 3.4f, 54f)
+    val trackH = trackW * 0.58f
+    val thumb = trackH - trackW * 0.115f * 2
+    val offset by animateFloatAsState(if (checked) 1f else 0f, label = "switch")
+    Box(
+        modifier = modifier
+            .size(trackW, trackH)
+            .clip(CircleShape)
+            .background(if (checked) colors.accent else colors.surface3)
+            .border(
+                1.dp,
+                if (checked) Color.Transparent else colors.strokeStrong,
+                CircleShape,
+            )
+            .clickable(onClick = onToggle),
+        contentAlignment = Alignment.CenterStart,
+    ) {
+        Box(
+            Modifier
+                .padding(horizontal = trackW * 0.115f)
+                .size(thumb)
+                .offset(x = (trackW - thumb - trackW * 0.23f) * offset)
+                .clip(CircleShape)
+                .background(if (checked) Color.White else colors.text3.copy(alpha = 0.7f)),
+        )
+    }
+}
+
+
+@Composable
+fun V2Segmented(
+    options: List<SegmentOption>,
+    selected: String,
+    onSelect: (String) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val colors = LocalV2Colors.current
+    val size = LocalV2Size.current
+    Row(
+        modifier = modifier
+            .clip(RoundedCornerShape(size.w(7f, 0.7f, 10f)))
+            .background(colors.surface3)
+            .border(1.dp, colors.stroke, RoundedCornerShape(size.w(7f, 0.7f, 10f)))
+            .padding(size.w(2.5f, 0.25f, 3.5f)),
+        horizontalArrangement = Arrangement.spacedBy(size.w(2f, 0.2f, 3f)),
+    ) {
+        options.forEach { option ->
+            val active = option.value == selected
+            Box(
+                modifier = Modifier
+                    .clip(RoundedCornerShape(size.w(5f, 0.5f, 7f)))
+                    .background(if (active) colors.panel else Color.Transparent)
+                    .border(
+                        1.dp,
+                        if (active) colors.stroke else Color.Transparent,
+                        RoundedCornerShape(size.w(5f, 0.5f, 7f)),
+                    )
+                    .clickable { onSelect(option.value) }
+                    .padding(
+                        horizontal = size.w(10f, 0.9f, 14f),
+                        vertical = size.w(5.5f, 0.5f, 8f),
+                    ),
+            ) {
+                V2Text(
+                    stringRes(option.labelRes),
+                    size = size.w(11f, 1.02f, 14f),
+                    color = if (active) colors.text else colors.text2,
+                    weight = if (active) FontWeight.Medium else FontWeight.Normal,
                 )
             }
         }
     }
 }
 
-/** Primary filled action button. */
 @Composable
-fun V2PrimaryButton(text: String, modifier: Modifier = Modifier, enabled: Boolean = true, onClick: () -> Unit) {
+fun V2Slider(progress: Float, onProgress: (Float) -> Unit, modifier: Modifier = Modifier) {
     val colors = LocalV2Colors.current
-    val dimens = LocalV2Dimens.current
-    Surface(
-        modifier = modifier,
-        shape = RoundedCornerShape(999.dp),
-        color = if (enabled) colors.accent else colors.surface3,
-        border = null,
-        onClick = onClick,
-        enabled = enabled,
-    ) {
-        Box(contentAlignment = Alignment.Center) {
-            Text(
-                text,
-                color = if (enabled) Color.White else colors.text3,
-                fontSize = dimens.fontBody.value.sp,
-                fontWeight = FontWeight.SemiBold,
-                modifier = Modifier.padding(horizontal = 18.dp, vertical = 11.dp),
-                textAlign = TextAlign.Center,
-            )
-        }
-    }
-}
-
-/** Secondary ghost button used in sheets and wizards. */
-@Composable
-fun V2GhostButton(text: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
-    val colors = LocalV2Colors.current
-    val dimens = LocalV2Dimens.current
-    Surface(
-        modifier = modifier,
-        shape = RoundedCornerShape(999.dp),
-        color = colors.surface,
-        border = BorderStroke(1.dp, colors.stroke),
-        onClick = onClick,
-    ) {
-        Box(contentAlignment = Alignment.Center) {
-            Text(
-                text,
-                color = colors.text2,
-                fontSize = dimens.fontBody.value.sp,
-                fontWeight = FontWeight.Medium,
-                modifier = Modifier.padding(horizontal = 18.dp, vertical = 11.dp),
-            )
-        }
-    }
-}
-
-/** One settings group card: header label plus rows. */
-@Composable
-fun V2SettingsGroupCard(group: SettingsGroup, onRow: (String, Boolean, Float) -> Unit) {
-    val dimens = LocalV2Dimens.current
-    Column {
-        V2SectionHeader(stringResource(group.titleRes))
-        Spacer(Modifier.height(6.dp))
-        V2Panel {
-            group.rows.forEachIndexed { index, row ->
-                SettingRowView(row, onRow)
-                if (index != group.rows.lastIndex) {
-                    androidx.compose.material3.HorizontalDivider(color = LocalV2Colors.current.stroke)
+    val size = LocalV2Size.current
+    val density = LocalDensity.current
+    val thumb = size.w(13f, 1.2f, 17f)
+    val thumbPx = with(density) { thumb.toPx() }
+    var widthPx by remember { mutableStateOf(0f) }
+    Box(
+        modifier = modifier
+            .height(size.w(18f, 1.6f, 22f))
+            .onSizeChanged { widthPx = it.width.toFloat() }
+            .pointerInput(Unit) {
+                detectTapGestures { offset ->
+                    if (widthPx > 0f) onProgress((offset.x / widthPx).coerceIn(0f, 1f))
                 }
             }
-        }
-        Spacer(Modifier.height(dimens.sectionGap))
+            .pointerInput(Unit) {
+                detectHorizontalDragGestures { change, _ ->
+                    change.consume()
+                    if (widthPx > 0f) onProgress((change.position.x / widthPx).coerceIn(0f, 1f))
+                }
+            },
+    ) {
+        val trackHeight = size.w(4f, 0.35f, 5f)
+        Box(
+            Modifier
+                .fillMaxWidth()
+                .height(trackHeight)
+                .align(Alignment.CenterStart)
+                .clip(CircleShape)
+                .background(colors.surface3),
+        )
+        Box(
+            Modifier
+                .fillMaxWidth(progress.coerceIn(0f, 1f))
+                .height(trackHeight)
+                .align(Alignment.CenterStart)
+                .clip(CircleShape)
+                .background(colors.accent),
+        )
+        val x = ((widthPx - thumbPx) * progress.coerceIn(0f, 1f)).roundToInt().coerceAtLeast(0)
+        Box(
+            Modifier
+                .offset { IntOffset(x, 0) }
+                .size(thumb)
+                .align(Alignment.CenterStart)
+                .clip(CircleShape)
+                .background(colors.accent),
+        )
     }
 }
 
+/** A settings row. Rows that open a sub-screen show the chevron affordance. */
 @Composable
-private fun SettingRowView(row: SettingRow, onRow: (String, Boolean, Float) -> Unit) {
+fun V2SettingRowView(
+    row: SettingRow,
+    onToggle: () -> Unit,
+    onSegment: (String) -> Unit,
+    onProgress: (Float) -> Unit,
+    onAction: () -> Unit,
+) {
     val colors = LocalV2Colors.current
-    val dimens = LocalV2Dimens.current
-    val valueText = row.valueRes?.let { stringResource(it) } ?: row.value
-    Column(
+    val size = LocalV2Size.current
+    val showChevron = row.chevron && row.kind == RowKind.VALUE
+    Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable(enabled = row.kind != RowKind.SLIDER) { onRow(row.id, !row.checked, -1f) }
-            .padding(horizontal = dimens.cardPadding, vertical = 12.dp),
+            .clickable(
+                enabled = row.kind == RowKind.VALUE || row.kind == RowKind.DANGER,
+                onClick = { if (row.kind == RowKind.DANGER) onAction() },
+            )
+            .padding(
+                horizontal = size.w(14f, 1.9f, 26f),
+                vertical = size.w(13f, 2.0f, 22f),
+            ),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    text = stringResource(row.titleRes),
-                    color = if (row.danger) colors.danger else colors.text,
-                    fontSize = dimens.fontRow.value.sp,
-                    fontWeight = FontWeight.Medium,
+        Column(Modifier.weight(1f)) {
+            V2Text(stringRes(row.titleRes), size = size.w(13f, 1.35f, 19f), weight = FontWeight.Medium)
+            if (row.descriptionRes != 0) {
+                Spacer(Modifier.height(size.w(2f, 0.25f, 4f)))
+                V2WideText(
+                    stringRes(row.descriptionRes),
+                    size = size.w(10f, 1.02f, 13.5f),
+                    color = colors.text3,
+                    maxLines = 3,
                 )
-                row.chip?.let {
-                    Spacer(Modifier.width(6.dp))
-                    Text(
-                        it,
-                        color = colors.accent,
-                        fontSize = dimens.fontTiny.value.sp,
-                        modifier = Modifier
-                            .background(colors.accentSoft, CircleShape)
-                            .padding(horizontal = 6.dp, vertical = 1.dp),
-                    )
-                }
-            }
-            when (row.kind) {
-                RowKind.SWITCH -> Switch(
-                    checked = row.checked,
-                    onCheckedChange = { onRow(row.id, it, -1f) },
-                    colors = SwitchDefaults.colors(checkedTrackColor = colors.accent),
-                )
-                RowKind.VALUE, RowKind.ACTION, RowKind.DANGER -> Row(verticalAlignment = Alignment.CenterVertically) {
-                    if (valueText.isNotEmpty()) {
-                        Text(
-                            valueText,
-                            color = colors.text3,
-                            fontSize = dimens.fontSmall.value.sp,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                        Spacer(Modifier.width(4.dp))
-                    }
-                    Icon(
-                        imageVector = V2Icons.ChevronRight,
-                        contentDescription = null,
-                        tint = colors.text3,
-                        modifier = Modifier.size(18.dp),
-                    )
-                }
-                RowKind.SEGMENT -> Row {
-                    listOf(
-                        stringResource(R.string.v2_theme_light),
-                        stringResource(R.string.v2_theme_dark),
-                    ).forEachIndexed { index, option ->
-                        val selected = (valueText == option)
-                        Text(
-                            option,
-                            color = if (selected) Color.White else colors.text2,
-                            fontSize = dimens.fontSmall.value.sp,
-                            modifier = Modifier
-                                .padding(start = 4.dp)
-                                .background(
-                                    if (selected) colors.accent else colors.surface2,
-                                    CircleShape,
-                                )
-                                .padding(horizontal = 10.dp, vertical = 4.dp),
-                        )
-                    }
-                }
-                RowKind.SLIDER -> {
-                    Slider(
-                        value = row.progress,
-                        onValueChange = { onRow(row.id, false, it) },
-                        modifier = Modifier
-                            .weight(1.5f)
-                            .height(28.dp),
-                        colors = androidx.compose.material3.SliderDefaults.colors(
-                            thumbColor = colors.accent,
-                            activeTrackColor = colors.accent,
-                            inactiveTrackColor = colors.surface3,
-                        ),
-                    )
-                }
             }
         }
-        if (row.kind == RowKind.SLIDER) {
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                Text("0", color = colors.text3, fontSize = dimens.fontTiny.value.sp)
-                Text(valueText, color = colors.text3, fontSize = dimens.fontTiny.value.sp)
-                Text("100", color = colors.text3, fontSize = dimens.fontTiny.value.sp)
+        Spacer(Modifier.width(size.w(10f, 0.9f, 14f)))
+        when (row.kind) {
+            RowKind.SWITCH -> V2Switch(row.checked, onToggle)
+            RowKind.SEGMENT -> V2Segmented(row.options, row.segmentValue, onSegment)
+            RowKind.SLIDER -> Row(verticalAlignment = Alignment.CenterVertically) {
+                V2Slider(
+                    row.progress,
+                    onProgress,
+                    Modifier.widthIn(min = size.w(84f, 9f, 150f), max = size.w(84f, 11f, 300f)),
+                )
+                Spacer(Modifier.width(size.w(6f, 0.5f, 8f)))
+                V2Text(
+                    "${(row.progress * 100).toInt()}%",
+                    size = size.w(10.5f, 1.0f, 13f),
+                    color = colors.text2,
+                )
+            }
+            RowKind.VALUE -> {
+                V2Text(
+                    text = row.value.ifBlank { if (row.valueRes != 0) stringRes(row.valueRes) else "" },
+                    size = size.w(11.5f, 1.05f, 15f),
+                    color = if (row.valueRes != 0) colors.text2 else colors.text2,
+                )
+                if (showChevron) {
+                    Spacer(Modifier.width(size.w(5f, 0.45f, 7f)))
+                    Icon(
+                        imageVector = V2Icons.of(V2Icon.Chevron),
+                        contentDescription = null,
+                        tint = colors.text3,
+                        modifier = Modifier.size(size.w(12f, 1.1f, 15f)),
+                    )
+                }
+            }
+            RowKind.DANGER -> {
+                Box(
+                    Modifier
+                        .clip(RoundedCornerShape(size.w(7f, 0.7f, 10f)))
+                        .background(colors.dangerSoft)
+                        .border(1.dp, colors.danger.copy(alpha = 0.32f), RoundedCornerShape(size.w(7f, 0.7f, 10f)))
+                        .clickable(onClick = onAction)
+                        .padding(horizontal = size.w(10f, 1.0f, 14f), vertical = size.w(5f, 0.55f, 8f)),
+                ) {
+                    V2Text(
+                        stringRes(row.actionRes),
+                        size = size.w(11f, 1.05f, 14f),
+                        color = colors.danger,
+                        weight = FontWeight.Medium,
+                    )
+                }
             }
         }
     }
 }
+
+/** A titled settings group (icon + title + optional status chip). */
+@Composable
+fun V2SettingsGroupCard(
+    group: SettingsGroup,
+    onToggle: (String) -> Unit,
+    onSegment: (String, String) -> Unit,
+    onProgress: (String, Float) -> Unit,
+    onAction: (SettingRow) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val colors = LocalV2Colors.current
+    val size = LocalV2Size.current
+    V2Panel(modifier = modifier.fillMaxWidth()) {
+        Column(Modifier.fillMaxWidth()) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(
+                        horizontal = size.w(14f, 1.9f, 26f),
+                        vertical = size.w(11f, 1.35f, 18f),
+                    ),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                V2IconBadge(
+                    group.icon,
+                    colors.accent,
+                    sizeOverride = size.w(30f, 2.6f, 40f),
+                    iconOverride = size.w(16f, 1.4f, 21f),
+                )
+                Spacer(Modifier.width(size.w(8f, 0.8f, 12f)))
+                Column(Modifier.weight(1f)) {
+                    V2Text(stringRes(group.titleRes), size = size.w(13f, 1.3f, 18f), weight = FontWeight.SemiBold)
+                    Spacer(Modifier.height(size.w(2f, 0.25f, 4f)))
+                    V2WideText(
+                        stringRes(group.descriptionRes),
+                        size = size.w(10f, 0.98f, 13f),
+                        color = colors.text3,
+                        maxLines = 3,
+                    )
+                }
+                if (group.chipRes != 0) {
+                    V2SmallBadge(
+                        stringRes(group.chipRes),
+                        if (group.chipOk) colors.ok else colors.text3,
+                    )
+                }
+            }
+            group.rows.forEachIndexed { index, row ->
+                if (index > 0) {
+                    Box(
+                        Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = size.w(14f, 1.9f, 26f))
+                            .height(1.dp)
+                            .background(colors.stroke),
+                    )
+                }
+                V2SettingRowView(
+                    row = row,
+                    onToggle = { onToggle(row.id) },
+                    onSegment = { onSegment(row.id, it) },
+                    onProgress = { onProgress(row.id, it) },
+                    onAction = { onAction(row) },
+                )
+            }
+        }
+    }
+}
+
+/** Bottom-sheet handle bar. */
+@Composable
+fun V2SheetHandle(modifier: Modifier = Modifier) {
+    val colors = LocalV2Colors.current
+    val size = LocalV2Size.current
+    Box(
+        modifier = modifier
+            .width(size.w(42f, 4.6f, 64f))
+            .height(size.w(4f, 0.4f, 5f))
+            .clip(CircleShape)
+            .background(colors.strokeStrong),
+    )
+}
+
+/** Confirmation dialog used for disconnect / factory reset. */
+@Composable
+fun V2ConfirmDialog(
+    title: String,
+    body: String,
+    confirmText: String,
+    onConfirm: () -> Unit,
+    onCancel: () -> Unit,
+    modifier: Modifier = Modifier,
+    danger: Boolean = false,
+) {
+    val colors = LocalV2Colors.current
+    val size = LocalV2Size.current
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(size.w(16f, 2f, 24f)))
+            .background(colors.scrim),
+    ) {
+        Column(
+            Modifier
+                .padding(size.w(16f, 2f, 26f))
+                .fillMaxWidth(),
+        ) {
+            Text(title, color = colors.text, fontSize = size.w(16f, 1.6f, 22f).value.sp, fontWeight = FontWeight.SemiBold)
+            Spacer(Modifier.height(size.w(6f, 0.6f, 9f)))
+            Text(body, color = colors.text2, fontSize = size.w(11.5f, 1.05f, 14f).value.sp, maxLines = 3)
+            Spacer(Modifier.height(size.w(14f, 1.4f, 20f)))
+            Row(horizontalArrangement = Arrangement.spacedBy(size.w(10f, 1.0f, 14f))) {
+                V2GhostButton(
+                    text = stringRes(com.shilapi.xcertplay.R.string.v2_action_cancel),
+                    modifier = Modifier.weight(1f),
+                    onClick = onCancel,
+                )
+                Box(Modifier.weight(1f)) {
+                    if (danger) {
+                        OutlinedButton(
+                            onClick = onConfirm,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(size.w(44f, 6.4f, 64f)),
+                        ) {
+                            Text(confirmText, color = colors.danger)
+                        }
+                    } else {
+                        V2PrimaryButton(
+                            text = confirmText,
+                            modifier = Modifier.fillMaxWidth(),
+                            onClick = onConfirm,
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun stringRes(id: Int): String =
+    androidx.compose.ui.res.stringResource(id = id)

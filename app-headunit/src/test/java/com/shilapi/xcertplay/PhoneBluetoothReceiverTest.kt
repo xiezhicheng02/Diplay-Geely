@@ -49,7 +49,7 @@ class PhoneBluetoothReceiverTest {
         receiver.onReceive(context, event(selected))
         receiver.onReceive(context, event(selected))
         assertEquals(1, launches.size)
-        assertEquals(DiPlayActivity::class.java.name, launches.single().component?.className)
+        assertEquals(context.packageManager.getLaunchIntentForPackage(context.packageName)?.component?.className, launches.single().component?.className)
         assertEquals(PhoneBluetoothReceiver.launchToken, launches.single().getStringExtra(PhoneBluetoothReceiver.EXTRA_AUTO_CONNECT))
         assertTrue(PhoneWakeDiagnostics.report(app).contains("result=startActivity-returned"))
     }

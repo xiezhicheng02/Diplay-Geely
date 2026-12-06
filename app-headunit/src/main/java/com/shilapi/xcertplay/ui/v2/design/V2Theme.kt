@@ -1,67 +1,67 @@
 package com.shilapi.xcertplay.ui.v2.design
 
-import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.getValue
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.Dp
+
+val LocalV2Colors = staticCompositionLocalOf { V2ColorsNight }
+
+/** Resolved geometry for the current window, provided by [V2Theme]. */
+val LocalV2Size = staticCompositionLocalOf<V2Size> {
+    error("V2Size is only available inside V2Theme")
+}
 
 /**
- * Wraps the redesigned shell in its tokens and a matching Material 3 color scheme.
+ * Applies the prototype's dark/light palette and hands the responsive geometry to descendants.
  *
- * Material 3 still provides text fields, sheets and ripples; the DiPlay palette drives those
- * defaults so stray Material widgets never look foreign.
+ * [widthDp]/[heightDp] normally come from `LocalConfiguration`; passing them in explicitly keeps
+ * previews and the emulator consistent with the design's container-query maths (see [V2Size]).
  */
 @Composable
 fun V2Theme(
     night: Boolean,
-    widthDp: Float,
-    heightDp: Float,
+    widthDp: Dp,
+    heightDp: Dp,
     content: @Composable () -> Unit,
 ) {
-    val colors = v2Colors(night)
-    val animationSpec = tween<Color>(durationMillis = 260)
-    val background by animateColorAsState(colors.background, animationSpec, label = "v2-background")
-    val accent by animateColorAsState(colors.accent, animationSpec, label = "v2-accent")
-    val panel by animateColorAsState(colors.panel, animationSpec, label = "v2-panel")
-    val onPanel by animateColorAsState(colors.text, animationSpec, label = "v2-on-panel")
-
+    val colors = if (night) V2ColorsNight else V2ColorsDay
     val scheme = if (night) {
         darkColorScheme(
-            primary = accent,
-            onPrimary = Color(0xFF04121F),
-            primaryContainer = colors.accentSoft,
-            onPrimaryContainer = colors.text,
-            background = background,
+            primary = colors.accent,
+            onPrimary = Color.White,
+            secondary = colors.ok,
+            background = colors.background,
             onBackground = colors.text,
-            surface = panel,
-            onSurface = onPanel,
+            surface = colors.panel,
+            onSurface = colors.text,
             surfaceVariant = colors.surface2,
             onSurfaceVariant = colors.text2,
             outline = colors.strokeStrong,
             error = colors.danger,
-            onError = Color(0xFF1B0606),
+            onError = Color.White,
         )
     } else {
         lightColorScheme(
-            primary = accent,
+            primary = colors.accent,
             onPrimary = Color.White,
-            primaryContainer = colors.accentSoft,
-            onPrimaryContainer = colors.text,
-            background = background,
+            secondary = colors.ok,
+            background = colors.background,
             onBackground = colors.text,
-            surface = panel,
-            onSurface = onPanel,
+            surface = colors.panel,
+            onSurface = colors.text,
             surfaceVariant = colors.surface2,
             onSurfaceVariant = colors.text2,
             outline = colors.strokeStrong,
@@ -69,27 +69,33 @@ fun V2Theme(
             onError = Color.White,
         )
     }
-
-    CompositionLocalProvider(
-        LocalV2Colors provides colors,
-        LocalV2Dimens provides V2Dimens(widthDp.dp, heightDp.dp),
-    ) {
-        MaterialTheme(colorScheme = scheme, content = content)
+    val size = V2Size(widthDp, heightDp)
+    CompositionLocalProvider(LocalV2Colors provides colors, LocalV2Size provides size) {
+        MaterialTheme(colorScheme = scheme) { content() }
     }
 }
 
-/** Full-screen DiPlay canvas: flat base color plus the prototype's soft radial glow. */
+/**
+ * Full-screen background that mirrors the prototype's `body::before` radial glow: a soft accent
+ * wash from the top-centre fading into the base colour.
+ */
 @Composable
-fun V2Canvas(night: Boolean, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
-    val colors = v2Colors(night)
+fun V2Canvas(modifier: Modifier = Modifier, content: @Composable BoxScope.() -> Unit) {
+    val colors = LocalV2Colors.current
+    val glow = colors.heroGlow
     Box(
-        modifier = modifier.fillMaxSize().background(
-            Brush.radialGradient(
-                colors = listOf(colors.heroGlow, Color.Transparent),
-                radius = 1400f,
-            ),
-        ).background(colors.background),
-    ) {
-        content()
-    }
+        modifier = modifier
+            .fillMaxSize()
+            .background(colors.background)
+            .drawBehind {
+                drawRect(
+                    brush = Brush.radialGradient(
+                        colors = listOf(glow, Color.Transparent),
+                        center = Offset(size.width * 0.5f, size.height * 0.16f),
+                        radius = size.maxDimension * 0.62f,
+                    ),
+                )
+            },
+        content = content,
+    )
 }

@@ -8,12 +8,12 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -21,39 +21,51 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableLongStateOf
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
+import androidx.compose.runtime.produceState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.shilapi.xcertplay.R
 import com.shilapi.xcertplay.ui.v2.components.V2Brand
-import com.shilapi.xcertplay.ui.v2.components.V2EntryCard
-import com.shilapi.xcertplay.ui.v2.components.V2GhostButton
+import com.shilapi.xcertplay.ui.v2.components.V2Dot
+import com.shilapi.xcertplay.ui.v2.components.V2EntryTile
 import com.shilapi.xcertplay.ui.v2.components.V2IconBadge
+import com.shilapi.xcertplay.ui.v2.components.V2IconButton
 import com.shilapi.xcertplay.ui.v2.components.V2Panel
-import com.shilapi.xcertplay.ui.v2.components.V2PrimaryButton
-import com.shilapi.xcertplay.ui.v2.components.V2StatCell
+import com.shilapi.xcertplay.ui.v2.components.V2Stat
 import com.shilapi.xcertplay.ui.v2.components.V2StatusPill
+import com.shilapi.xcertplay.ui.v2.components.V2Text
+import com.shilapi.xcertplay.ui.v2.components.V2WideText
 import com.shilapi.xcertplay.ui.v2.design.LocalV2Colors
-import com.shilapi.xcertplay.ui.v2.design.LocalV2Dimens
+import com.shilapi.xcertplay.ui.v2.design.LocalV2Size
+import com.shilapi.xcertplay.ui.v2.design.V2Icon
 import com.shilapi.xcertplay.ui.v2.design.V2Icons
 import com.shilapi.xcertplay.ui.v2.model.ConnectionKind
 import com.shilapi.xcertplay.ui.v2.model.HomeUiState
-import java.util.concurrent.TimeUnit
+import kotlinx.coroutines.delay
+import java.text.SimpleDateFormat
+import java.util.Calendar
+import java.util.Date
+import java.util.Locale
 
-/** Home screen of the redesigned shell: status bar, hero, vehicle card and the 2x2 entries. */
+/**
+ * The redesigned home screen, ported from `build/proto/portrait.js` (`render()`):
+ * status bar, hero connection card, vehicle card, entry grid and footer.
+ *
+ * Layout follows the prototype container queries: a 2x2 tile grid on portrait screens, a single
+ * row of four short tiles on wide landscape screens. Everything is scrollable when the window is
+ * shorter than the content.
+ */
 @Composable
 fun HomeContent(
     state: HomeUiState,
@@ -65,88 +77,79 @@ fun HomeContent(
     onSettings: () -> Unit,
 ) {
     val colors = LocalV2Colors.current
-    val dimens = LocalV2Dimens.current
-    var confirmDisconnect by rememberSaveable { mutableStateOf(false) }
-
-    Column(Modifier.fillMaxSize().padding(horizontal = dimens.gutter)) {
-        HomeTopBar(state = state, night = night, onToggleTheme = onToggleTheme)
+    val size = LocalV2Size.current
+    val gutter = size.w(14f, 2.4f, 30f)
+    val showFooter = size.portraitLarge || size.landscapeWide
+    Column(Modifier.fillMaxSize()) {
+        HomeStatusBar(state, night, onToggleTheme)
         Column(
             modifier = Modifier
                 .weight(1f)
-                .verticalScroll(rememberScrollState())
-                .padding(top = dimens.sectionGap, bottom = dimens.sectionGap),
-            verticalArrangement = Arrangement.spacedBy(dimens.sectionGap),
+                .fillMaxWidth()
+                .then(if (size.portraitLarge) Modifier else Modifier.verticalScroll(rememberScrollState()))
+                .padding(horizontal = if (size.portraitLarge) size.w(22f, 2.8f, 42f) else gutter)
+                .padding(top = if (size.portraitLarge) size.h(18f, 2.2f, 26f) else size.h(8f, 1.2f, 16f)),
+            verticalArrangement = Arrangement.spacedBy(if (size.portraitLarge) size.h(16f, 2.2f, 24f) else size.h(10f, 1.6f, 18f)),
         ) {
-            HeroCard(state = state)
-            CarCard(state = state)
+            HeroCard(state)
+            VehicleCard(state)
             EntryGrid(
+                modifier = if (size.portraitLarge) Modifier.weight(1f) else Modifier,
                 state = state,
                 onWireless = onWireless,
                 onUsb = onUsb,
-                onDisconnect = { confirmDisconnect = true },
+                onDisconnect = onDisconnect,
                 onSettings = onSettings,
             )
+            if (!showFooter) Spacer(Modifier.height(size.h(4f, 0.8f, 10f)))
         }
-        HomeFooter(state = state)
-    }
-
-    if (confirmDisconnect) {
-        ConfirmDisconnectDialog(
-            onDismiss = { confirmDisconnect = false },
-            onConfirm = {
-                confirmDisconnect = false
-                onDisconnect()
-            },
-        )
+        if (showFooter) {
+            Footer(state, modifier = Modifier.padding(horizontal = gutter))
+        }
     }
 }
 
 @Composable
-private fun HomeTopBar(state: HomeUiState, night: Boolean, onToggleTheme: () -> Unit) {
+private fun HomeStatusBar(state: HomeUiState, night: Boolean, onToggleTheme: () -> Unit) {
     val colors = LocalV2Colors.current
-    val dimens = LocalV2Dimens.current
-    val pillText = when {
-        state.connected -> if (state.kind == ConnectionKind.USB) {
-            stringResource(R.string.v2_status_usb)
-        } else {
-            stringResource(R.string.v2_status_wireless)
-        }
-        state.connecting -> stringResource(R.string.v2_usb_connecting)
-        else -> stringResource(R.string.v2_status_waiting)
-    }
+    val size = LocalV2Size.current
+    val gutter = size.w(14f, 2.4f, 30f)
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .height(dimens.statusBarHeight),
+            .height(if (size.portraitLarge) size.h(66f, 7.4f, 92f) else size.h(46f, 7.2f, 62f))
+            .padding(horizontal = if (size.portraitLarge) size.w(22f, 2.8f, 40f) else gutter)
+            .padding(top = size.h(6f, 1.0f, 12f), bottom = size.h(2f, 0.4f, 6f)),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         V2Brand()
         Spacer(Modifier.weight(1f))
-        V2StatusPill(text = pillText, connected = state.connected)
-        Spacer(Modifier.width(10.dp))
-        Box(
-            modifier = Modifier
-                .size(dimens.iconCircle)
-                .background(colors.surface, CircleShape)
-                .clickable(onClick = onToggleTheme),
-            contentAlignment = Alignment.Center,
-        ) {
-            Icon(
-                imageVector = if (night) V2Icons.Sun else V2Icons.Moon,
-                contentDescription = stringResource(
-                    if (night) R.string.v2_toggle_theme_day else R.string.v2_toggle_theme_night,
-                ),
-                tint = colors.text2,
-                modifier = Modifier.size(dimens.iconSize),
-            )
-        }
-        Spacer(Modifier.width(10.dp))
+        val connected = state.connected
+        V2StatusPill(
+            text = when {
+                connected && state.kind == ConnectionKind.USB -> "CarPlay · USB"
+                connected -> "CarPlay · 无线"
+                state.connecting -> "正在连接"
+                else -> "等待连接"
+            },
+            connected = connected,
+        )
+        Spacer(Modifier.width(size.w(8f, 0.8f, 12f)))
+        V2IconButton(
+            icon = if (night) V2Icon.Sun else V2Icon.Moon,
+            onClick = onToggleTheme,
+        )
+        Spacer(Modifier.width(size.w(8f, 0.8f, 12f)))
         Column(horizontalAlignment = Alignment.End) {
-            Text(
-                text = currentClock(),
-                color = colors.text,
-                fontSize = dimens.fontBody.value.sp,
-                fontWeight = FontWeight.SemiBold,
+            V2Text(
+                clockText(),
+                size = if (size.portraitLarge) size.w(19f, 2.2f, 30f) else size.w(13f, 1.3f, 18f),
+                weight = FontWeight.SemiBold,
+            )
+            V2Text(
+                clockDateText(),
+                size = if (size.portraitLarge) size.w(11f, 1.25f, 16f) else size.w(9.5f, 0.95f, 12f),
+                color = colors.text3,
             )
         }
     }
@@ -155,144 +158,180 @@ private fun HomeTopBar(state: HomeUiState, night: Boolean, onToggleTheme: () -> 
 @Composable
 private fun HeroCard(state: HomeUiState) {
     val colors = LocalV2Colors.current
-    val dimens = LocalV2Dimens.current
-    PanelWithGlow {
-        if (state.connected) {
+    val size = LocalV2Size.current
+    val accent = if (state.connected) colors.ok else colors.accent
+    val elapsed by produceState(
+        initialValue = elapsedLabel(state.connectedSinceMillis),
+        key1 = state.connectedSinceMillis,
+        key2 = state.connected,
+    ) {
+        while (state.connected) {
+            value = elapsedLabel(state.connectedSinceMillis)
+            delay(1_000)
+        }
+    }
+    V2Panel(color = colors.panel) {
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .padding(
+                    vertical = if (size.portraitLarge) size.h(26f, 3.6f, 40f) else size.w(16f, 2.4f, 30f),
+                    horizontal = if (size.portraitLarge) size.w(26f, 3.0f, 42f) else size.w(16f, 2.4f, 30f),
+                ),
+        ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    stringResource(R.string.v2_hero_connected_label),
-                    color = colors.accent,
-                    fontSize = dimens.fontTiny.value.sp,
-                    fontWeight = FontWeight.SemiBold,
+                V2IconBadge(
+                    icon = V2Icon.Spark,
+                    tint = accent,
+                    sizeOverride = if (size.portraitLarge) size.w(60f, 6.6f, 88f) else size.w(44f, 5f, 78f),
+                    iconOverride = if (size.portraitLarge) size.w(30f, 3.3f, 44f) else size.w(22f, 2.4f, 40f),
                 )
-                Spacer(Modifier.width(8.dp))
-                Text(
-                    stringResource(R.string.v2_hero_connected_status),
-                    color = colors.ok,
-                    fontSize = dimens.fontTiny.value.sp,
-                    modifier = Modifier
-                        .background(colors.okSoft, CircleShape)
-                        .padding(horizontal = 8.dp, vertical = 2.dp),
-                )
-            }
-            Spacer(Modifier.height(6.dp))
-            Text(
-                text = state.phoneName.ifBlank { stringResource(R.string.v2_value_unknown) },
-                color = colors.text,
-                fontSize = dimens.heroTitle.value.sp,
-                fontWeight = FontWeight.Bold,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-            Spacer(Modifier.height(4.dp))
-            val kindLabel = if (state.kind == ConnectionKind.USB) {
-                stringResource(R.string.v2_entry_usb)
-            } else {
-                stringResource(R.string.v2_entry_wireless)
-            }
-            Text(
-                stringResource(R.string.v2_hero_connected_meta, kindLabel, elapsed(state.connectedSinceMillis)),
-                color = colors.text2,
-                fontSize = dimens.fontSmall.value.sp,
-            )
-            Spacer(Modifier.height(dimens.sectionGap))
-            Row(horizontalArrangement = Arrangement.spacedBy(dimens.entryGap)) {
-                V2StatCell(stringResource(R.string.v2_stat_hotspot), state.hotspotName.ifBlank { "—" }, Modifier.weight(1f))
-                V2StatCell(
-                    stringResource(R.string.v2_stat_bluetooth),
-                    stringResource(if (state.bluetoothConnected) R.string.v2_value_on else R.string.v2_value_off),
-                    Modifier.weight(1f),
-                )
-                V2StatCell(stringResource(R.string.v2_stat_phone), state.phoneName.ifBlank { "—" }, Modifier.weight(1f))
-                V2StatCell(stringResource(R.string.v2_stat_battery), "${state.battery}%", Modifier.weight(1f))
-            }
-        } else {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                V2IconBadge(icon = V2Icons.Spark, tint = colors.accent)
-                Spacer(Modifier.width(12.dp))
-                Column(Modifier.weight(1f)) {
-                    Text(
-                        text = stringResource(R.string.v2_hero_disconnected_title),
-                        color = colors.text,
-                        fontSize = dimens.heroTitle.value.sp,
-                        fontWeight = FontWeight.Bold,
-                    )
-                    Spacer(Modifier.height(4.dp))
-                    Text(
-                        text = stringResource(R.string.v2_hero_disconnected_sub),
-                        color = colors.text2,
-                        fontSize = dimens.fontSmall.value.sp,
+                Spacer(Modifier.width(size.w(12f, 1.2f, 18f)))
+                Column {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        V2Dot(
+                            color = if (state.connected) colors.ok else colors.text3,
+                            sizeDp = if (size.portraitLarge) size.w(6f, 0.55f, 8f) else size.w(5f, 0.45f, 7f),
+                        )
+                        Spacer(Modifier.width(size.w(6f, 0.5f, 8f)))
+                        V2Text(
+                            if (state.connected) "CARPLAY · 已连接" else "尚未连接设备",
+                            size = if (size.portraitLarge) size.w(12f, 1.45f, 20f) else size.w(10.5f, 0.95f, 13f),
+                            color = if (state.connected) colors.ok else colors.text3,
+                            weight = FontWeight.Medium,
+                            letterSpacing = 1.2.sp,
+                        )
+                    }
+                    Spacer(Modifier.height(size.w(4f, 0.4f, 7f)))
+                    V2Text(
+                        if (state.connected && state.phoneName.isNotBlank()) state.phoneName else "未连接设备",
+                        size = if (size.portraitLarge) size.w(34f, 4.4f, 60f) else size.w(24f, 3.4f, 46f),
+                        weight = FontWeight.Bold,
+                        maxLines = 1,
                     )
                 }
             }
-            Spacer(Modifier.height(dimens.sectionGap))
-            Row(horizontalArrangement = Arrangement.spacedBy(dimens.entryGap)) {
-                V2StatCell(stringResource(R.string.v2_stat_hotspot), state.hotspotName.ifBlank { "—" }, Modifier.weight(1f))
-                V2StatCell(
-                    stringResource(R.string.v2_stat_last_connection),
-                    state.lastUsedLabel?.let { stringResource(it) } ?: stringResource(R.string.v2_value_unknown),
-                    Modifier.weight(1f),
+            Spacer(Modifier.height(size.w(8f, 0.9f, 14f)))
+            Text(
+                text = if (state.connected) {
+                    buildAnnotatedString {
+                        append(connectionLabel(state.kind))
+                        append(" · 已连接 ")
+                        withStyle(SpanStyle(fontWeight = FontWeight.Medium, color = colors.text)) {
+                            append(elapsed)
+                        }
+                    }
+                } else {
+                    buildAnnotatedString {
+                        append("从下方选择一种方式开始连接 · 上次使用 ")
+                        withStyle(SpanStyle(fontWeight = FontWeight.SemiBold, color = colors.text)) {
+                            append(state.lastPhone)
+                        }
+                    }
+                },
+                color = colors.text2,
+                fontSize = (if (size.portraitLarge) size.w(14f, 1.85f, 26f) else size.w(10.5f, 1.05f, 14f)).value.sp,
+                maxLines = 2,
+            )
+            Spacer(Modifier.height(size.w(14f, 1.6f, 24f)))
+            val stats = if (state.connected) {
+                listOf(
+                    "热点名称" to state.hotspotSsid,
+                    "蓝牙" to "已连接",
+                    "连接手机" to state.phoneName.ifBlank { state.lastPhone },
+                    "信号 · 电量" to "${signalBars(state.signal)} · ${state.battery}%",
                 )
+            } else {
+                listOf(
+                    "热点名称" to "${state.hotspotSsid} · ${state.hotspotBand}",
+                    "蓝牙" to "已配对",
+                    "连接手机" to "未连接",
+                    "上次连接" to "${state.lastPhone} · ${lastConnectedLabel(state)}",
+                )
+            }
+            if (size.portrait) {
+                Column(verticalArrangement = Arrangement.spacedBy(size.w(10f, 1.1f, 16f))) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(size.w(10f, 1.1f, 16f))) {
+                        V2Stat(Modifier.weight(1f), stats[0].first, stats[0].second)
+                        V2Stat(Modifier.weight(1f), stats[1].first, stats[1].second)
+                    }
+                    Row(horizontalArrangement = Arrangement.spacedBy(size.w(10f, 1.1f, 16f))) {
+                        V2Stat(Modifier.weight(1f), stats[2].first, stats[2].second)
+                        V2Stat(Modifier.weight(1f), stats[3].first, stats[3].second)
+                    }
+                }
+            } else {
+                Row(horizontalArrangement = Arrangement.spacedBy(size.w(10f, 1.1f, 16f))) {
+                    stats.forEach { (label, value) ->
+                        V2Stat(Modifier.weight(1f), label, value)
+                    }
+                }
             }
         }
     }
 }
 
 @Composable
-private fun CarCard(state: HomeUiState) {
+private fun VehicleCard(state: HomeUiState) {
     val colors = LocalV2Colors.current
-    val dimens = LocalV2Dimens.current
-    V2Panel {
-        Column(Modifier.padding(dimens.cardPadding)) {
+    val size = LocalV2Size.current
+    V2Panel(color = colors.surface) {
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .padding(
+                    vertical = if (size.portraitLarge) size.h(20f, 2.8f, 30f) else size.w(14f, 1.9f, 24f),
+                    horizontal = if (size.portraitLarge) size.w(22f, 2.6f, 36f) else size.w(14f, 1.9f, 24f),
+                ),
+        ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    stringResource(R.string.v2_car_title),
-                    color = colors.text,
-                    fontSize = dimens.fontRow.value.sp,
-                    fontWeight = FontWeight.SemiBold,
+                V2Text(
+                    "车辆信息",
+                    size = if (size.portraitLarge) size.w(14f, 1.7f, 26f) else size.w(13f, 1.25f, 18f),
+                    weight = FontWeight.Medium,
                 )
+                Spacer(Modifier.width(size.w(8f, 0.8f, 10f)))
+                Box(
+                    Modifier
+                        .size(size.w(5f, 0.45f, 7f))
+                        .clip(CircleShape)
+                        .background(colors.ok),
+                )
+                Spacer(Modifier.width(size.w(5f, 0.45f, 7f)))
+                V2Text("CAN 实时", size = if (size.portraitLarge) size.w(11f, 1.35f, 19f) else size.w(9f, 0.85f, 12f), color = colors.text3)
                 Spacer(Modifier.weight(1f))
-                Text(
-                    stringResource(R.string.v2_car_more),
-                    color = colors.text3,
-                    fontSize = dimens.fontSmall.value.sp,
-                )
-                Icon(
-                    imageVector = V2Icons.ChevronRight,
-                    contentDescription = null,
-                    tint = colors.text3,
-                    modifier = Modifier.size(16.dp),
-                )
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    V2Text("更多", size = size.w(10f, 0.95f, 13f), color = colors.text2)
+                    Spacer(Modifier.width(size.w(3f, 0.3f, 4f)))
+                    Icon(V2Icons.of(V2Icon.Chevron), contentDescription = null, tint = colors.text3, modifier = Modifier.size(size.w(11f, 0.95f, 14f)))
+                }
             }
-            Spacer(Modifier.height(10.dp))
-            if (!state.car.available) {
-                Text(
-                    stringResource(R.string.v2_car_hidden),
-                    color = colors.text3,
-                    fontSize = dimens.fontSmall.value.sp,
-                )
+            Spacer(Modifier.height(size.w(12f, 1.3f, 18f)))
+            val car = state.car
+            if (car == null || !car.available) {
+                V2Text("车辆信息未连接", size = size.w(10.5f, 1.0f, 13f), color = colors.text3)
             } else {
-                Row(horizontalArrangement = Arrangement.spacedBy(dimens.entryGap)) {
-                    V2StatCell(
-                        stringResource(R.string.v2_car_speed),
-                        "${state.car.speedKmh} ${stringResource(R.string.v2_car_kmh)}",
-                        Modifier.weight(1f),
-                    )
-                    V2StatCell(
-                        stringResource(R.string.v2_car_rpm),
-                        "${state.car.rpm} ${stringResource(R.string.v2_car_rpm_unit)}",
-                        Modifier.weight(1f),
-                    )
-                    V2StatCell(
-                        stringResource(R.string.v2_car_ac),
-                        stringResource(if (state.car.acOn) R.string.v2_value_on else R.string.v2_car_ac_off),
-                        Modifier.weight(1f),
-                    )
-                    V2StatCell(
-                        stringResource(R.string.v2_car_window),
-                        stringResource(if (state.car.windowsClosed) R.string.v2_car_window_closed else R.string.v2_value_off),
-                        Modifier.weight(1f),
-                    )
+                val stats = listOf(
+                    "车速" to "${car.speedKmh} km/h",
+                    "转速" to "${car.rpm} rpm",
+                    "空调" to if (car.acOn) "开 · ${car.acTemp}°C" else "关",
+                    "车窗" to if (car.windowsOpen == 0) "全部关闭" else "${car.windowsOpen} 扇开启",
+                )
+                if (size.portrait) {
+                    Column(verticalArrangement = Arrangement.spacedBy(size.w(10f, 1.1f, 16f))) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(size.w(10f, 1.1f, 16f))) {
+                            V2Stat(Modifier.weight(1f), stats[0].first, stats[0].second)
+                            V2Stat(Modifier.weight(1f), stats[1].first, stats[1].second)
+                        }
+                        Row(horizontalArrangement = Arrangement.spacedBy(size.w(10f, 1.1f, 16f))) {
+                            V2Stat(Modifier.weight(1f), stats[2].first, stats[2].second)
+                            V2Stat(Modifier.weight(1f), stats[3].first, stats[3].second)
+                        }
+                    }
+                } else {
+                    Row(horizontalArrangement = Arrangement.spacedBy(size.w(10f, 1.1f, 16f))) {
+                        stats.forEach { (label, value) -> V2Stat(Modifier.weight(1f), label, value) }
+                    }
                 }
             }
         }
@@ -301,6 +340,7 @@ private fun CarCard(state: HomeUiState) {
 
 @Composable
 private fun EntryGrid(
+    modifier: Modifier = Modifier,
     state: HomeUiState,
     onWireless: () -> Unit,
     onUsb: () -> Unit,
@@ -308,161 +348,220 @@ private fun EntryGrid(
     onSettings: () -> Unit,
 ) {
     val colors = LocalV2Colors.current
-    val dimens = LocalV2Dimens.current
-    Column(verticalArrangement = Arrangement.spacedBy(dimens.entryGap)) {
-        Row(horizontalArrangement = Arrangement.spacedBy(dimens.entryGap)) {
-            V2EntryCard(
-                icon = V2Icons.Wifi,
-                title = stringResource(R.string.v2_entry_wireless),
-                subtitle = stringResource(R.string.v2_entry_wireless_sub),
+    val size = LocalV2Size.current
+    val gap = size.w(10f, 1.5f, 16f)
+    val wirelessSub = if (state.connected) {
+        "已连接 · ${state.phoneName}"
+    } else {
+        "上次：${state.lastPhone} · ${lastConnectedLabel(state)}"
+    }
+    if (size.portraitLarge) {
+        Column(modifier, verticalArrangement = Arrangement.spacedBy(gap)) {
+            Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(gap)) {
+                V2EntryTile(
+                    icon = V2Icon.Wifi,
+                    title = "无线连接",
+                    subtitle = wirelessSub,
+                    tint = colors.accent,
+                    modifier = Modifier.weight(1f),
+                    fillHeight = true,
+                    badge = if (state.connected) "已连接" else "上次连接",
+                    onClick = onWireless,
+                )
+                V2EntryTile(
+                    icon = V2Icon.Usb,
+                    title = "有线 USB 连接",
+                    subtitle = "插入数据线，自动启动 CarPlay",
+                    tint = colors.cyan,
+                    modifier = Modifier.weight(1f),
+                    fillHeight = true,
+                    onClick = onUsb,
+                )
+            }
+            Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(gap)) {
+                V2EntryTile(
+                    icon = V2Icon.Power,
+                    title = "断开连接",
+                    subtitle = if (state.connected) "断开 ${state.phoneName} 的投屏会话" else "当前没有连接中的设备",
+                    tint = colors.danger,
+                    modifier = Modifier.weight(1f),
+                    fillHeight = true,
+                    enabled = state.connected,
+                    onClick = onDisconnect,
+                )
+                V2EntryTile(
+                    icon = V2Icon.Sliders,
+                    title = "设置",
+                    subtitle = "显示 · 网络 · 蓝牙 · 声音 · 系统",
+                    tint = colors.accent,
+                    modifier = Modifier.weight(1f),
+                    fillHeight = true,
+                    onClick = onSettings,
+                )
+            }
+        }
+    } else if (size.landscapeWide) {
+        Row(modifier.fillMaxHeight(), horizontalArrangement = Arrangement.spacedBy(gap)) {
+            V2EntryTile(
+                icon = V2Icon.Wifi,
+                title = "无线连接",
+                subtitle = wirelessSub,
                 tint = colors.accent,
-                modifier = Modifier.weight(1f),
-                enabled = !state.connected,
+                modifier = Modifier.weight(1f).fillMaxHeight(),
+                horizontal = true,
+                badge = if (state.connected) "已连接" else "上次连接",
                 onClick = onWireless,
             )
-            V2EntryCard(
-                icon = V2Icons.Usb,
-                title = stringResource(R.string.v2_entry_usb),
-                subtitle = stringResource(R.string.v2_entry_usb_sub),
+            V2EntryTile(
+                icon = V2Icon.Usb,
+                title = "有线 USB 连接",
+                subtitle = "插入数据线，自动启动 CarPlay",
                 tint = colors.cyan,
-                modifier = Modifier.weight(1f),
-                enabled = !state.connected,
+                modifier = Modifier.weight(1f).fillMaxHeight(),
+                horizontal = true,
                 onClick = onUsb,
             )
-        }
-        Row(horizontalArrangement = Arrangement.spacedBy(dimens.entryGap)) {
-            V2EntryCard(
-                icon = V2Icons.Power,
-                title = stringResource(R.string.v2_entry_disconnect),
-                subtitle = stringResource(R.string.v2_entry_disconnect_sub),
+            V2EntryTile(
+                icon = V2Icon.Power,
+                title = "断开连接",
+                subtitle = if (state.connected) "断开 ${state.phoneName} 的投屏会话" else "当前没有连接中的设备",
                 tint = colors.danger,
-                modifier = Modifier.weight(1f),
-                enabled = state.connected || state.connecting,
+                modifier = Modifier.weight(1f).fillMaxHeight(),
+                horizontal = true,
+                enabled = state.connected,
                 onClick = onDisconnect,
             )
-            V2EntryCard(
-                icon = V2Icons.Sliders,
-                title = stringResource(R.string.v2_entry_settings),
-                subtitle = stringResource(R.string.v2_entry_settings_sub),
+            V2EntryTile(
+                icon = V2Icon.Sliders,
+                title = "设置",
+                subtitle = "显示 · 网络 · 蓝牙 · 声音 · 系统",
                 tint = colors.accent,
-                modifier = Modifier.weight(1f),
+                modifier = Modifier.weight(1f).fillMaxHeight(),
+                horizontal = true,
                 onClick = onSettings,
             )
         }
-    }
-}
-
-@Composable
-private fun HomeFooter(state: HomeUiState) {
-    val colors = LocalV2Colors.current
-    val dimens = LocalV2Dimens.current
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(dimens.footerHeight),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(14.dp),
-    ) {
-        FooterDot(
-            label = stringResource(R.string.v2_footer_version, state.versionName),
-            color = colors.text3,
-        )
-        FooterDot(
-            label = "${stringResource(R.string.v2_footer_hotspot)} · " +
-                stringResource(if (state.hotspotActive) R.string.v2_value_on else R.string.v2_value_off),
-            color = if (state.hotspotActive) colors.ok else colors.text3,
-        )
-        FooterDot(
-            label = "${stringResource(R.string.v2_footer_autoreconnect)} · " +
-                stringResource(if (state.autoReconnect) R.string.v2_value_on else R.string.v2_value_off),
-            color = colors.text3,
-        )
-    }
-}
-
-@Composable
-private fun FooterDot(label: String, color: Color) {
-    val dimens = LocalV2Dimens.current
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Box(Modifier.size(4.dp).background(color, CircleShape))
-        Spacer(Modifier.width(5.dp))
-        Text(label, color = color, fontSize = dimens.fontTiny.value.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
-    }
-}
-
-@Composable
-private fun PanelWithGlow(content: @Composable () -> Unit) {
-    val colors = LocalV2Colors.current
-    val dimens = LocalV2Dimens.current
-    V2Panel(color = colors.panel) {
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .background(
-                    Brush.linearGradient(listOf(colors.heroGlow, Color.Transparent)),
-                    RoundedCornerShape(dimens.cardRadius),
+    } else {
+        Column(modifier, verticalArrangement = Arrangement.spacedBy(gap)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(gap)) {
+                V2EntryTile(
+                    icon = V2Icon.Wifi,
+                    title = "无线连接",
+                    subtitle = wirelessSub,
+                    tint = colors.accent,
+                    modifier = Modifier.weight(1f),
+                    badge = if (state.connected) "已连接" else "上次连接",
+                    onClick = onWireless,
                 )
-                .padding(dimens.heroPadding),
-        ) {
-            Column { content() }
-        }
-    }
-}
-
-@Composable
-private fun ConfirmDisconnectDialog(onDismiss: () -> Unit, onConfirm: () -> Unit) {
-    val colors = LocalV2Colors.current
-    val dimens = LocalV2Dimens.current
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(colors.scrim)
-            .clickable(onClick = onDismiss),
-        contentAlignment = Alignment.Center,
-    ) {
-        V2Panel(modifier = Modifier.widthIn(max = 380.dp).clickable(enabled = false) {}) {
-            Column(Modifier.padding(dimens.cardPadding)) {
-                Text(
-                    stringResource(R.string.v2_disconnect_title),
-                    color = colors.text,
-                    fontSize = dimens.fontTitle.value.sp,
-                    fontWeight = FontWeight.SemiBold,
+                V2EntryTile(
+                    icon = V2Icon.Usb,
+                    title = "有线 USB 连接",
+                    subtitle = "插入数据线，自动启动 CarPlay",
+                    tint = colors.cyan,
+                    modifier = Modifier.weight(1f),
+                    onClick = onUsb,
                 )
-                Spacer(Modifier.height(8.dp))
-                Text(
-                    stringResource(R.string.v2_disconnect_message),
-                    color = colors.text2,
-                    fontSize = dimens.fontSmall.value.sp,
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(gap)) {
+                V2EntryTile(
+                    icon = V2Icon.Power,
+                    title = "断开连接",
+                    subtitle = if (state.connected) "断开 ${state.phoneName} 的投屏会话" else "当前没有连接中的设备",
+                    tint = colors.danger,
+                    modifier = Modifier.weight(1f),
+                    enabled = state.connected,
+                    onClick = onDisconnect,
                 )
-                Spacer(Modifier.height(16.dp))
-                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    V2GhostButton(stringResource(R.string.v2_cancel), Modifier.weight(1f), onClick = onDismiss)
-                    V2PrimaryButton(
-                        stringResource(R.string.v2_disconnect_confirm),
-                        Modifier.weight(1f),
-                        onClick = onConfirm,
-                    )
-                }
+                V2EntryTile(
+                    icon = V2Icon.Sliders,
+                    title = "设置",
+                    subtitle = "显示 · 网络 · 蓝牙 · 声音 · 系统",
+                    tint = colors.accent,
+                    modifier = Modifier.weight(1f),
+                    onClick = onSettings,
+                )
             }
         }
     }
 }
 
-private fun currentClock(): String {
-    val now = java.util.Calendar.getInstance()
-    val hour = now.get(java.util.Calendar.HOUR_OF_DAY).toString().padStart(2, '0')
-    val minute = now.get(java.util.Calendar.MINUTE).toString().padStart(2, '0')
-    return "$hour:$minute"
+@Composable
+private fun Footer(state: HomeUiState, modifier: Modifier = Modifier) {
+    val colors = LocalV2Colors.current
+    val size = LocalV2Size.current
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .height(if (size.portraitLarge) size.h(30f, 3.8f, 42f) else size.h(22f, 3.0f, 32f))
+            .padding(vertical = size.h(6f, 1.0f, 12f)),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        V2Text("DiplayOS 1.2.0", size = if (size.portraitLarge) size.w(11f, 1.35f, 19f) else size.w(9f, 0.85f, 12f), color = colors.text3)
+        FooterDot(size)
+        V2Text("热点 ${state.hotspotSsid} · ${state.hotspotBand}", size = if (size.portraitLarge) size.w(11f, 1.35f, 19f) else size.w(9f, 0.85f, 12f), color = colors.text3)
+        FooterDot(size)
+        V2Text(
+            if (state.autoReconnect) "自动重连已开启" else "自动重连已关闭",
+            size = size.w(9f, 0.85f, 12f),
+            color = colors.text3,
+        )
+        Spacer(Modifier.weight(1f))
+    }
 }
 
-private fun elapsed(since: Long?): String {
-    if (since == null) return "00:00"
-    val millis = (System.currentTimeMillis() - since).coerceAtLeast(0)
-    val hours = TimeUnit.MILLISECONDS.toHours(millis)
-    val minutes = TimeUnit.MILLISECONDS.toMinutes(millis) % 60
+@Composable
+private fun FooterDot(size: com.shilapi.xcertplay.ui.v2.design.V2Size) {
+    V2Text("·", size = size.w(9f, 0.85f, 12f), color = LocalV2Colors.current.text3)
+}
+
+// ---------------------------------------------------------------------------------------------
+
+private fun connectionLabel(kind: ConnectionKind): String = when (kind) {
+    ConnectionKind.USB -> "USB 连接"
+    else -> "无线连接"
+}
+
+private fun lastConnectedLabel(state: HomeUiState): String =
+    if (state.lastConnectedToday) "今天 ${state.lastConnectedClock}" else state.lastConnectedClock
+
+private fun elapsedLabel(sinceMillis: Long): String {
+    if (sinceMillis <= 0L) return "00:00"
+    val seconds = ((System.currentTimeMillis() - sinceMillis) / 1000).coerceAtLeast(0)
+    val minutes = seconds / 60
+    val hours = minutes / 60
     return if (hours > 0) {
-        String.format(java.util.Locale.US, "%02d:%02d", hours, minutes)
+        String.format(Locale.US, "%d:%02d:%02d", hours, minutes % 60, seconds % 60)
     } else {
-        String.format(java.util.Locale.US, "00:%02d", minutes)
+        String.format(Locale.US, "%02d:%02d", minutes, seconds % 60)
     }
+}
+
+private fun signalBars(bars: Int): String = when (bars) {
+    4 -> "▂▄▆█"
+    3 -> "▂▄▆░"
+    2 -> "▂▄░░"
+    else -> "▂░░░"
+}
+
+private fun clockText(): String {
+    val calendar = Calendar.getInstance()
+    return if (calendar.get(Calendar.HOUR_OF_DAY) in 0..23) {
+        SimpleDateFormat("HH:mm", Locale.getDefault()).format(Date())
+    } else {
+        SimpleDateFormat("hh:mm a", Locale.getDefault()).format(Date())
+    }
+}
+
+private fun clockDateText(): String {
+    val calendar = Calendar.getInstance()
+    val week = when (calendar.get(Calendar.DAY_OF_WEEK)) {
+        Calendar.MONDAY -> "周一"
+        Calendar.TUESDAY -> "周二"
+        Calendar.WEDNESDAY -> "周三"
+        Calendar.THURSDAY -> "周四"
+        Calendar.FRIDAY -> "周五"
+        Calendar.SATURDAY -> "周六"
+        else -> "周日"
+    }
+    return week + " " + SimpleDateFormat("MM/dd", Locale.getDefault()).format(Date())
 }
