@@ -144,7 +144,8 @@
     <string name="v2_action_cancel">Cancel</string>
 
     <!-- Bluetooth scan rows -->
-    <string name="v2_bt_meta_ios">iOS 18 · Paired</string>
+        <string name="v2_bt_meta_bonded">Paired</string>
+<string name="v2_bt_meta_ios">iOS 18 · Paired</string>
     <string name="v2_bt_meta_paired">Paired · 2 weeks ago</string>
     <string name="v2_bt_meta_new">Not paired</string>
     <string name="v2_bt_signal_strong">Strong</string>

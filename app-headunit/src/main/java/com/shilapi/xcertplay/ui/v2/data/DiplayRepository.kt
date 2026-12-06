@@ -65,6 +65,7 @@ interface DiplayRepository {
 class MockDiplayRepository(
     private val versionName: String = "1.2.0",
     private val backend: SettingsBackend? = null,
+    private val wizardBackend: WizardBackend? = null,
 ) : DiplayRepository {
 
     private val mutableHome = MutableStateFlow(
@@ -86,28 +87,7 @@ class MockDiplayRepository(
             }
         }
     }
-    private val mutableWizard = MutableStateFlow(
-        WizardUiState(
-            devices = listOf(
-                BluetoothDevice(
-                    name = "iPhone 15 Pro",
-                    metaRes = R.string.v2_bt_meta_ios,
-                    statusRes = R.string.v2_bt_signal_strong,
-                    last = true,
-                ),
-                BluetoothDevice(
-                    name = "iPhone 13",
-                    metaRes = R.string.v2_bt_meta_paired,
-                    statusRes = R.string.v2_bt_signal_medium,
-                ),
-                BluetoothDevice(
-                    name = "HUAWEI Mate 60",
-                    metaRes = R.string.v2_bt_meta_new,
-                    statusRes = R.string.v2_bt_signal_weak,
-                ),
-            ),
-        ),
-    )
+    private val mutableWizard = MutableStateFlow(WizardUiState(devices = wizardDevices()))
 
     override val home: StateFlow<HomeUiState> = mutableHome.asStateFlow()
     override val settings: StateFlow<SettingsUiState> = mutableSettings.asStateFlow()
@@ -249,6 +229,7 @@ class MockDiplayRepository(
             it.copy(
                 visible = true,
                 step = WizardStep.DEVICE,
+                devices = wizardDevices(),
                 selectedDevice = null,
                 network = null,
                 progress = 0,
@@ -259,6 +240,7 @@ class MockDiplayRepository(
 
     override fun selectDevice(name: String) {
         mutableWizard.update { it.copy(selectedDevice = name) }
+        wizardBackend?.savePhoneByName(name)
     }
 
     override fun selectNetwork(choice: NetworkChoice) {
@@ -266,12 +248,17 @@ class MockDiplayRepository(
     }
 
     override fun advanceWizard() {
+        val before = mutableWizard.value
         mutableWizard.update {
             when (it.step) {
                 WizardStep.DEVICE -> if (it.selectedDevice == null) it else it.copy(step = WizardStep.NETWORK)
                 WizardStep.NETWORK -> if (it.network == null) it else it.copy(step = WizardStep.CONNECT, progress = 0)
                 WizardStep.CONNECT -> it
             }
+        }
+        val after = mutableWizard.value
+        if (before.step == WizardStep.NETWORK && after.step == WizardStep.CONNECT) {
+            after.network?.let { wizardBackend?.saveNetwork(it) }
         }
     }
 
@@ -289,14 +276,53 @@ class MockDiplayRepository(
                 connectedSinceMillis = System.currentTimeMillis(),
             )
         }
-        mutableWizard.update { it.copy(outcome = WizardOutcome.CONNECTED) }
+        mutableWizard.update { it.copy(outcome = WizardOutcome.CONNECTED, progress = 3) }
     }
 
     override fun cancelWizard() {
-        val state = mutableWizard.value
-        if (state.connecting) return
         mutableWizard.update { it.copy(visible = false, progress = 0, outcome = WizardOutcome.NONE) }
     }
+
+    // ---------------------------------------------------------------------------------------
+    // Wizard device list
+    // ---------------------------------------------------------------------------------------
+
+    /**
+     * Phones this head unit is already bonded to, the last used phone first. The emulator has no
+     * Bluetooth bonds, so the prototype list stays as the demo fallback until we design an empty
+     * state for the pairing list.
+     */
+    private fun wizardDevices(): List<BluetoothDevice> {
+        val bonded = wizardBackend?.bondedPhones().orEmpty()
+        if (bonded.isEmpty()) return mockWizardDevices()
+        return bonded.mapIndexed { index, phone ->
+            BluetoothDevice(
+                name = phone.name,
+                metaRes = R.string.v2_bt_meta_bonded,
+                statusRes = R.string.v2_bt_signal_strong,
+                last = index == 0,
+            )
+        }
+    }
+
+    private fun mockWizardDevices(): List<BluetoothDevice> = listOf(
+        BluetoothDevice(
+            name = "iPhone 15 Pro",
+            metaRes = R.string.v2_bt_meta_ios,
+            statusRes = R.string.v2_bt_signal_strong,
+            last = true,
+        ),
+        BluetoothDevice(
+            name = "iPhone 13",
+            metaRes = R.string.v2_bt_meta_paired,
+            statusRes = R.string.v2_bt_signal_medium,
+        ),
+        BluetoothDevice(
+            name = "HUAWEI Mate 60",
+            metaRes = R.string.v2_bt_meta_new,
+            statusRes = R.string.v2_bt_signal_weak,
+        ),
+    )
 
     // ---------------------------------------------------------------------------------------
     // Settings content (mirrors build/proto/portrait.js)

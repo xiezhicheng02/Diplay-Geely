@@ -134,7 +134,8 @@
     <string name="v2_action_reset">重置</string>
     <string name="v2_action_cancel">取消</string>
 
-    <string name="v2_bt_meta_ios">iOS 18 · 已配对</string>
+        <string name="v2_bt_meta_bonded">已配对</string>
+<string name="v2_bt_meta_ios">iOS 18 · 已配对</string>
     <string name="v2_bt_meta_paired">已配对 · 2 周前</string>
     <string name="v2_bt_meta_new">未配对</string>
     <string name="v2_bt_signal_strong">强</string>

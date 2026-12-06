@@ -7,6 +7,7 @@ import androidx.lifecycle.viewModelScope
 import com.shilapi.xcertplay.ui.v2.data.DiplayRepository
 import com.shilapi.xcertplay.ui.v2.data.MockDiplayRepository
 import com.shilapi.xcertplay.ui.v2.data.SettingsBackend
+import com.shilapi.xcertplay.ui.v2.data.WizardBackend
 import com.shilapi.xcertplay.ui.v2.model.ConnectionKind
 import com.shilapi.xcertplay.ui.v2.model.HomeUiState
 import com.shilapi.xcertplay.ui.v2.model.NetworkChoice
@@ -97,11 +98,12 @@ class DiplayViewModel(
             repository.setWizardStage(1)
             delay(900)
             repository.setWizardStage(2)
-            delay(800)
-            repository.setWizardStage(3)
-            repository.completeWizard()
+            // Stage 3 and the success page wait for the real CarPlay session instead of a timer.
         }
     }
+
+    /** The real session is up; turn the wizard into its success page. */
+    fun completeWizardFromSession() = repository.completeWizard()
 
     override fun onCleared() {
         usbJob?.cancel()
@@ -123,6 +125,7 @@ class DiplayViewModel(
                     }.getOrNull().orEmpty()
                     return DiplayViewModel(
                         MockDiplayRepository(
+                            wizardBackend = WizardBackend(application.applicationContext),
                     versionName = if (versionName.isBlank()) "1.2.0" else versionName,
                     backend = SettingsBackend(application.applicationContext),
                 ),

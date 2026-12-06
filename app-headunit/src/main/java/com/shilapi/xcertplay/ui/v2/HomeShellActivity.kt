@@ -26,6 +26,8 @@ import androidx.core.view.WindowInsetsControllerCompat
 import com.shilapi.xcertplay.AirPlayPersistence
 import com.shilapi.xcertplay.AppAppearance
 import com.shilapi.xcertplay.CarPlayBackgroundSession
+import com.shilapi.xcertplay.CarPlayScreen
+import com.shilapi.xcertplay.OwnScreenStart
 import com.shilapi.xcertplay.R
 import com.shilapi.xcertplay.resolveAppNightNow
 import com.shilapi.xcertplay.ui.applyVehicleSystemBars
@@ -46,6 +48,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import com.shilapi.xcertplay.ui.v2.design.LocalV2Size
 import com.shilapi.xcertplay.ui.v2.model.SettingsTab
+import com.shilapi.xcertplay.ui.v2.model.WizardOutcome
+import com.shilapi.xcertplay.ui.v2.model.WizardStep
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
 
 /**
  * Primary DiPlay interface: the Compose redesign, launched from the home screen.
@@ -97,6 +103,33 @@ class HomeShellActivity : ComponentActivity() {
                 if (pendingPage != null) requestedPage.value = null
             }
 
+            // The wizard's last step starts the real CarPlay session; the session decides success.
+            LaunchedEffect(wizard.visible, wizard.step) {
+                if (wizard.visible &&
+                    wizard.step == WizardStep.CONNECT &&
+                    wizard.outcome == WizardOutcome.NONE
+                ) {
+                    // Both wizard transports (car hotspot and Wi-Fi Direct) are wireless sessions.
+                    launchSession(wireless = true) {
+                        // The manual hotspot has no credentials yet: close the wizard and send the
+                        // driver to the Network page that owns those fields.
+                        viewModel.cancelWizard()
+                        viewModel.openSettings(SettingsTab.NETWORK)
+                        screen = V2Screen.SETTINGS
+                    }
+                }
+            }
+            LaunchedEffect(wizard.connecting) {
+                if (!wizard.connecting) return@LaunchedEffect
+                while (isActive) {
+                    if (CarPlayBackgroundSession.active) {
+                        viewModel.completeWizardFromSession()
+                        break
+                    }
+                    delay(400)
+                }
+            }
+
             val configuration = LocalConfiguration.current
             LaunchedEffect(nightState) { applyImmersiveMode(nightState) }
 
@@ -104,7 +137,7 @@ class HomeShellActivity : ComponentActivity() {
                 enabled = screen != V2Screen.HOME || wizard.visible || home.connecting,
             ) {
                 when {
-                    wizard.visible -> viewModel.cancelWizard()
+                    wizard.visible -> cancelWizardAttempt()
                     home.connecting -> viewModel.disconnect()
                     screen == V2Screen.SETTINGS -> screen = V2Screen.HOME
                 }
@@ -128,12 +161,8 @@ class HomeShellActivity : ComponentActivity() {
                                         if (nightState) AppAppearance.DARK else AppAppearance.LIGHT,
                                     )
                                 },
-                                onWireless = {
-                                    launchSession(wireless = true) {
-                                        viewModel.openSettings()
-                                        screen = V2Screen.SETTINGS
-                                    }
-                                },
+                                // The wireless card opens the pairing wizard; its last step starts CarPlay.
+                                onWireless = { viewModel.connectWireless() },
                                 onUsb = { launchSession(wireless = false) {} },
                                 onDisconnect = { confirmDisconnect = true },
                                 onSettings = {
@@ -165,17 +194,15 @@ class HomeShellActivity : ComponentActivity() {
                         if (wizard.visible) {
                             WizardOverlay(
                                 state = wizard,
-                                onCancel = viewModel::cancelWizard,
+                                onCancel = { cancelWizardAttempt() },
                                 onDevice = viewModel::selectDevice,
                                 onNetwork = viewModel::selectNetwork,
                                 onNext = viewModel::advanceWizard,
                                 onFinish = {
+                                    // Returning home keeps the running session in the background.
                                     viewModel.cancelWizard()
                                 },
-                                onEnterCarPlay = {
-                                    viewModel.cancelWizard()
-                                    launchSession(wireless = true) {}
-                                },
+                                onEnterCarPlay = { enterCarPlay() },
                             )
                         }
 
@@ -229,6 +256,28 @@ class HomeShellActivity : ComponentActivity() {
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)
         if (hasFocus) applyImmersiveMode(this@HomeShellActivity.resolveAppNightNow())
+    }
+
+    /** Closing the wizard mid-attempt must not leave a CarPlay session running behind it. */
+    private fun cancelWizardAttempt() {
+        if (viewModel.wizard.value.connecting) {
+            DiPlaySession.stop(this) { viewModel.cancelWizard() }
+        } else {
+            viewModel.cancelWizard()
+        }
+    }
+
+    /** Bring the already running CarPlay screen back to the front, or start it when it stopped. */
+    private fun enterCarPlay() {
+        viewModel.cancelWizard()
+        if (CarPlayBackgroundSession.active) {
+            OwnScreenStart.start(
+                this,
+                CarPlayScreen.intent(this).addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT),
+            )
+        } else {
+            launchSession(wireless = true) {}
+        }
     }
 
     private fun launchSession(wireless: Boolean, onHotspotDetails: () -> Unit) {
