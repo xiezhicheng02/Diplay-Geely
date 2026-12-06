@@ -397,7 +397,7 @@ class MockDiplayRepository(private val versionName: String = "1.2.0") : DiplayRe
                 titleRes = R.string.v2_group_direct,
                 descriptionRes = R.string.v2_group_direct_desc,
                 icon = V2Icon.Wifi,
-                chipRes = R.string.v2_chip_running,
+                chipRes = R.string.v2_chip_available,
                 chipOk = true,
                 rows = listOf(
                     switchRow("p2p", R.string.v2_setting_p2p, R.string.v2_setting_p2p_desc, true),

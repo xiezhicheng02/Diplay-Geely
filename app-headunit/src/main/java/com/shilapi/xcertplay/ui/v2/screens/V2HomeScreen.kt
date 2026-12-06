@@ -443,44 +443,44 @@ private fun EntryGrid(
         }
     } else {
         Column(modifier, verticalArrangement = Arrangement.spacedBy(gap)) {
-            Row(horizontalArrangement = Arrangement.spacedBy(gap)) {
-                V2EntryTile(
-                    icon = V2Icon.Wifi,
-                    title = "无线连接",
-                    subtitle = wirelessSub,
-                    tint = colors.accent,
-                    modifier = Modifier.weight(1f),
-                    badge = if (state.connected) "已连接" else "上次连接",
-                    onClick = onWireless,
-                )
-                V2EntryTile(
-                    icon = V2Icon.Usb,
-                    title = "有线 USB 连接",
-                    subtitle = "插入数据线，自动启动 CarPlay",
-                    tint = colors.cyan,
-                    modifier = Modifier.weight(1f),
-                    onClick = onUsb,
-                )
-            }
-            Row(horizontalArrangement = Arrangement.spacedBy(gap)) {
-                V2EntryTile(
-                    icon = V2Icon.Power,
-                    title = "断开连接",
-                    subtitle = if (state.connected) "断开 ${state.phoneName} 的投屏会话" else "当前没有连接中的设备",
-                    tint = colors.danger,
-                    modifier = Modifier.weight(1f),
-                    enabled = state.connected,
-                    onClick = onDisconnect,
-                )
-                V2EntryTile(
-                    icon = V2Icon.Sliders,
-                    title = "设置",
-                    subtitle = "显示 · 网络 · 蓝牙 · 声音 · 系统",
-                    tint = colors.accent,
-                    modifier = Modifier.weight(1f),
-                    onClick = onSettings,
-                )
-            }
+            V2EntryTile(
+                icon = V2Icon.Wifi,
+                title = "无线连接",
+                subtitle = wirelessSub,
+                tint = colors.accent,
+                modifier = Modifier.fillMaxWidth(),
+                horizontal = true,
+                badge = if (state.connected) "已连接" else "上次连接",
+                onClick = onWireless,
+            )
+            V2EntryTile(
+                icon = V2Icon.Usb,
+                title = "有线 USB 连接",
+                subtitle = "插入数据线，自动启动 CarPlay",
+                tint = colors.cyan,
+                modifier = Modifier.fillMaxWidth(),
+                horizontal = true,
+                onClick = onUsb,
+            )
+            V2EntryTile(
+                icon = V2Icon.Power,
+                title = "断开连接",
+                subtitle = if (state.connected) "断开 ${state.phoneName} 的投屏会话" else "当前没有连接中的设备",
+                tint = colors.danger,
+                modifier = Modifier.fillMaxWidth(),
+                horizontal = true,
+                enabled = state.connected,
+                onClick = onDisconnect,
+            )
+            V2EntryTile(
+                icon = V2Icon.Sliders,
+                title = "设置",
+                subtitle = "显示 · 网络 · 蓝牙 · 声音 · 系统",
+                tint = colors.accent,
+                modifier = Modifier.fillMaxWidth(),
+                horizontal = true,
+                onClick = onSettings,
+            )
         }
     }
 }
@@ -492,8 +492,8 @@ private fun Footer(state: HomeUiState, modifier: Modifier = Modifier) {
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .height(if (size.portraitLarge) size.h(30f, 3.8f, 42f) else size.h(22f, 3.0f, 32f))
-            .padding(vertical = size.h(6f, 1.0f, 12f)),
+            .padding(vertical = size.h(6f, 1.0f, 12f))
+            .padding(bottom = if (size.landscapeWide) size.h(4f, 0.6f, 8f) else 0.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         V2Text("DiplayOS 1.2.0", size = if (size.portraitLarge) size.w(11f, 1.35f, 19f) else size.w(9f, 0.85f, 12f), color = colors.text3)

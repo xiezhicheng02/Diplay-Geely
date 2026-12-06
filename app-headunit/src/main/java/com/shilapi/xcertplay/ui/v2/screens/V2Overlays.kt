@@ -238,8 +238,9 @@ private fun WizardBody(
 private fun StepChips(step: WizardStep) {
     val colors = LocalV2Colors.current
     val size = LocalV2Size.current
+    val labels = listOf("选择手机", "网络方式", "连接")
     Row(horizontalArrangement = Arrangement.spacedBy(size.w(5f, 0.5f, 8f))) {
-        listOf("选择手机", "网络方式", "连接").forEachIndexed { index, label ->
+        labels.forEachIndexed { index, label ->
             val indexStep = when (index) {
                 0 -> WizardStep.DEVICE
                 1 -> WizardStep.NETWORK
@@ -247,8 +248,13 @@ private fun StepChips(step: WizardStep) {
             }
             val active = indexStep == step
             val done = index < step.ordinal
-            Box(
-                Modifier
+            val fg = when {
+                active -> colors.accent
+                done -> colors.ok
+                else -> colors.text3
+            }
+            Row(
+                modifier = Modifier
                     .clip(CircleShape)
                     .background(
                         when {
@@ -257,22 +263,33 @@ private fun StepChips(step: WizardStep) {
                             else -> colors.surface2
                         },
                     )
-                    .padding(horizontal = size.w(8f, 0.8f, 12f), vertical = size.w(4f, 0.45f, 6f)),
+                    .padding(horizontal = size.w(8f, 0.8f, 12f), vertical = size.w(3f, 0.35f, 5f)),
+                verticalAlignment = Alignment.CenterVertically,
             ) {
-                V2Text(
-                    label,
-                    size = size.w(9.5f, 0.9f, 12f),
-                    color = when {
-                        active -> colors.accent
-                        done -> colors.ok
-                        else -> colors.text3
-                    },
-                )
+                Box(
+                    Modifier
+                        .size(size.w(16f, 1.5f, 20f))
+                        .clip(CircleShape)
+                        .background(fg.copy(alpha = 0.18f)),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    if (done) {
+                        Icon(
+                            imageVector = V2Icons.of(V2Icon.Check),
+                            contentDescription = null,
+                            tint = fg,
+                            modifier = Modifier.size(size.w(10f, 0.95f, 13f)),
+                        )
+                    } else {
+                        V2Text("${index + 1}", size = size.w(9.5f, 0.9f, 12f), color = fg, weight = FontWeight.Medium)
+                    }
+                }
+                Spacer(Modifier.width(size.w(5f, 0.5f, 7f)))
+                V2Text(label, size = size.w(9.5f, 0.9f, 12f), color = fg)
             }
         }
     }
 }
-
 @Composable
 private fun DeviceRow(device: BluetoothDevice, selected: Boolean, onClick: () -> Unit) {
     val colors = LocalV2Colors.current

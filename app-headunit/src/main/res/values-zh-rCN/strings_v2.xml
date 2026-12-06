@@ -37,6 +37,7 @@
     <string name="v2_chip_hdmi">HDMI 1 · 1080p</string>
     <string name="v2_chip_running">运行中</string>
     <string name="v2_chip_off">已关闭</string>
+    <string name="v2_chip_available">可用</string>
     <string name="v2_chip_connected">已连接</string>
 
     <string name="v2_setting_theme">主题</string>
