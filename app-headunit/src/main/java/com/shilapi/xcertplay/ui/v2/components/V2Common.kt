@@ -153,20 +153,24 @@ fun V2Brand(modifier: Modifier = Modifier) {
             )
         }
         Spacer(Modifier.width(gap))
-        Column {
-            V2Text(
-                text = stringRes(com.shilapi.xcertplay.R.string.v2_brand_name),
-                size = if (size.portraitLarge) size.w(19f, 2.2f, 28f) else size.w(13f, 1.35f, 17f),
-                weight = FontWeight.SemiBold,
-                letterSpacing = 0.4.sp,
-            )
-            Spacer(Modifier.height(size.h(1.5f, 0.18f, 3f)))
-            V2Text(
-                text = stringRes(com.shilapi.xcertplay.R.string.v2_brand_sub),
-                size = size.w(9.5f, 1.05f, 12f),
-                color = colors.text2,
-            )
-        }
+        V2Text(
+            text = stringRes(com.shilapi.xcertplay.R.string.v2_brand_name),
+            size = if (size.portraitLarge) size.w(19f, 2.2f, 28f) else size.w(13f, 1.35f, 17f),
+            weight = FontWeight.SemiBold,
+            letterSpacing = 0.4.sp,
+        )
+        Box(
+            Modifier
+                .padding(start = size.w(10f, 1.0f, 14f), end = size.w(8f, 0.8f, 11f))
+                .width(1.dp)
+                .height(size.h(10f, 1.6f, 20f))
+                .background(colors.stroke),
+        )
+        V2Text(
+            text = stringRes(com.shilapi.xcertplay.R.string.v2_brand_sub),
+            size = size.w(10.5f, 1.05f, 13f),
+            color = colors.text2,
+        )
     }
 }
 
