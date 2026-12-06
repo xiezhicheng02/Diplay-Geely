@@ -6,6 +6,7 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.shilapi.xcertplay.ui.v2.data.DiplayRepository
 import com.shilapi.xcertplay.ui.v2.data.MockDiplayRepository
+import com.shilapi.xcertplay.ui.v2.data.SettingsBackend
 import com.shilapi.xcertplay.ui.v2.model.ConnectionKind
 import com.shilapi.xcertplay.ui.v2.model.HomeUiState
 import com.shilapi.xcertplay.ui.v2.model.NetworkChoice
@@ -119,7 +120,10 @@ class DiplayViewModel(
                             .versionName
                     }.getOrNull().orEmpty()
                     return DiplayViewModel(
-                        MockDiplayRepository(if (versionName.isBlank()) "1.2.0" else versionName),
+                        MockDiplayRepository(
+                    versionName = if (versionName.isBlank()) "1.2.0" else versionName,
+                    backend = SettingsBackend(application.applicationContext),
+                ),
                     ) as T
                 }
             }

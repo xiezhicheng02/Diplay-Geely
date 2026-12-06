@@ -59,7 +59,10 @@ interface DiplayRepository {
  * `build/proto/portrait.js`; values that will be read from real preferences in Phase C are kept in
  * [mutableSettings] so the UI interactions feel alive.
  */
-class MockDiplayRepository(private val versionName: String = "1.2.0") : DiplayRepository {
+class MockDiplayRepository(
+    private val versionName: String = "1.2.0",
+    private val backend: SettingsBackend? = null,
+) : DiplayRepository {
 
     private val mutableHome = MutableStateFlow(
         HomeUiState(
@@ -69,6 +72,17 @@ class MockDiplayRepository(private val versionName: String = "1.2.0") : DiplayRe
         ),
     )
     private val mutableSettings = MutableStateFlow(SettingsUiState())
+
+    init {
+        backend?.let { store ->
+            mutableHome.update {
+                it.copy(
+                    hotspotSsid = store.hotspotSsid().ifBlank { it.hotspotSsid },
+                    hotspotBand = store.hotspotBandLabel(),
+                )
+            }
+        }
+    }
     private val mutableWizard = MutableStateFlow(
         WizardUiState(
             devices = listOf(
@@ -157,14 +171,19 @@ class MockDiplayRepository(private val versionName: String = "1.2.0") : DiplayRe
             SettingsTab.SOUND -> soundGroups()
             SettingsTab.SYSTEM -> systemGroups()
         }
-        mutableSettings.update { it.copy(tab = tab, groups = groups, standaloneRows = emptyList()) }
+        val visibleGroups = backend?.let { store ->
+            groups.map { group -> group.copy(rows = group.rows.map(store::overlay)) }
+        } ?: groups
+        mutableSettings.update { it.copy(tab = tab, groups = visibleGroups, standaloneRows = emptyList()) }
     }
 
     override fun toggle(rowId: String) {
+        row(rowId)?.let { backend?.setChecked(rowId, !it.checked) }
         updateRow(rowId) { row -> row.copy(checked = !row.checked) }
     }
 
     override fun selectSegment(rowId: String, value: String) {
+        backend?.setSegment(rowId, value)
         updateRow(rowId) { row -> row.copy(segmentValue = value) }
     }
 
@@ -364,7 +383,7 @@ class MockDiplayRepository(private val versionName: String = "1.2.0") : DiplayRe
     )
 
     private fun networkGroups(): List<SettingsGroup> {
-        val hotspotOn = row("wifi")?.checked ?: true
+        val hotspotOn = backend?.wifiEnabled() ?: row("wifi")?.checked ?: true
         return listOf(
             SettingsGroup(
                 titleRes = R.string.v2_group_hotspot,
