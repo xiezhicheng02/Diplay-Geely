@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <!-- Entry to the Compose redesign preview (phase A); shown from Settings > Advanced. -->
-    <string name="v2_entry_preview">Preview the new interface</string>
-</resources>

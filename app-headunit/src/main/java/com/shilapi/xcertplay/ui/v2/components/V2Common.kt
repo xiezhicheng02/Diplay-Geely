@@ -382,7 +382,9 @@ private fun SettingRowView(row: SettingRow, onRow: (String, Boolean, Float) -> U
                     Slider(
                         value = row.progress,
                         onValueChange = { onRow(row.id, false, it) },
-                        modifier = Modifier.height(28.dp),
+                        modifier = Modifier
+                            .weight(1.5f)
+                            .height(28.dp),
                         colors = androidx.compose.material3.SliderDefaults.colors(
                             thumbColor = colors.accent,
                             activeTrackColor = colors.accent,

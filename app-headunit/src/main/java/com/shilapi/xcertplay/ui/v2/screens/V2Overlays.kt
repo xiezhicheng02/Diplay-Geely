@@ -85,14 +85,27 @@ fun WizardOverlay(
                     WizardBody(state = state, onDevice = onDevice, onNetwork = onNetwork)
                 }
                 Spacer(Modifier.height(16.dp))
-                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    V2GhostButton(stringResource(R.string.v2_cancel), Modifier.weight(1f), onClick = onClose)
-                    if (state.outcome != WizardOutcome.CONNECTED && state.step != WizardStep.CONNECTING) {
-                        V2PrimaryButton(
-                            text = stringResource(R.string.v2_wizard_next),
-                            modifier = Modifier.weight(1f),
-                            onClick = onAdvance,
-                        )
+                if (state.outcome == WizardOutcome.CONNECTED) {
+                    V2PrimaryButton(
+                        text = stringResource(R.string.v2_wizard_done),
+                        modifier = Modifier.fillMaxWidth(),
+                        onClick = onClose,
+                    )
+                } else {
+                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        V2GhostButton(stringResource(R.string.v2_cancel), Modifier.weight(1f), onClick = onClose)
+                        if (state.step != WizardStep.CONNECTING) {
+                            V2PrimaryButton(
+                                text = stringResource(R.string.v2_wizard_next),
+                                modifier = Modifier.weight(1f),
+                                enabled = when (state.step) {
+                                    WizardStep.CHOOSE_DEVICE -> state.selectedDevice != null
+                                    WizardStep.CHOOSE_NETWORK -> state.network != null
+                                    else -> true
+                                },
+                                onClick = onAdvance,
+                            )
+                        }
                     }
                 }
             }
@@ -109,13 +122,6 @@ private fun WizardBody(
     val colors = LocalV2Colors.current
     val dimens = LocalV2Dimens.current
     Row(verticalAlignment = Alignment.CenterVertically) {
-        Text(
-            text = (state.step.ordinal + 1).toString(),
-            color = colors.accent,
-            fontSize = dimens.fontSmall.value.sp,
-            fontWeight = FontWeight.Bold,
-        )
-        Spacer(Modifier.width(6.dp))
         Text(
             text = stringResource(R.string.v2_wizard_step, state.step.ordinal + 1, 3),
             color = colors.text3,

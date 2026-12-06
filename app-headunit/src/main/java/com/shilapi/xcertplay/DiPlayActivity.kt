@@ -3933,14 +3933,6 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                         false
                     ) {
                         startActivity(UiRoutes.steeringControls(this).putExtra("developer", true))
-                    }, matchButton(10, 56)
-                )
-                card.addView(
-                    button(
-                        getString(R.string.v2_entry_preview),
-                        false
-                    ) {
-                        startActivity(Intent(this@DiPlayActivity, com.shilapi.xcertplay.ui.v2.HomeShellActivity::class.java))
                     }, matchButton(0, 56)
                 )
             }

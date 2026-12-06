@@ -5,7 +5,9 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <!-- Independent system-log discovery uses the existing local connection to request access. -->
-    <uses-permission android:name="android.permission.READ_LOGS" tools:ignore="ProtectedPermissions" />
+    <uses-permission
+        android:name="android.permission.READ_LOGS"
+        tools:ignore="ProtectedPermissions" />
     <!-- Optional, user-authorized startup of the car's own hotspot. -->
     <uses-permission android:name="android.permission.WRITE_SETTINGS" />
 
@@ -19,11 +21,15 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <!-- Optional: diagnostic reports in the visible Downloads/DiPlay folder on Android 9.
          Android 10+ needs no permission for this, so it is never requested there. -->
-    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28" />
     <!-- Optional: the dashboard map as a card over the home screen. -->
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <!-- Optional, owner-enabled Usage Access for the verified DiLink 5.1 cluster profile. -->
-    <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" tools:ignore="ProtectedPermissions" />
+    <uses-permission
+        android:name="android.permission.PACKAGE_USAGE_STATS"
+        tools:ignore="ProtectedPermissions" />
     <uses-permission android:name="com.geely.desktop.permission.VEHICLE_PROPERTIES" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
     <!-- carlito | The separately installed GD vehicle bridge APK. -->
@@ -34,9 +40,12 @@
         <package android:name="com.autolink.carplay.app" />
         <package android:name="com.geely.service.oneosapi" />
         <package android:name="com.byd.carsettings" />
+
         <intent>
             <action android:name="android.intent.action.VIEW" />
-            <data android:scheme="content" android:mimeType="application/vnd.android.package-archive" />
+            <data
+                android:mimeType="application/vnd.android.package-archive"
+                android:scheme="content" />
         </intent>
         <intent>
             <action android:name="android.intent.action.MAIN" />
@@ -50,14 +59,14 @@
 
     <application
         android:allowBackup="false"
-        android:fullBackupContent="@xml/backup_rules"
         android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
         android:icon="@drawable/ic_carplay"
         android:label="@string/app_name"
         android:localeConfig="@xml/locales_config"
+        android:resizeableActivity="true"
         android:roundIcon="@drawable/ic_carplay"
         android:supportsRtl="true"
-        android:resizeableActivity="true"
         android:theme="@style/Theme.Xcertplay">
 
         <meta-data
@@ -70,19 +79,40 @@
             android:value="1" />
 
         <!-- tianwen | Generic instrument map viewport settings. -->
-        <activity android:name="com.shilapi.xcertplay.VehicleMapProjectionActivity" android:exported="false"
-            android:resizeableActivity="true" android:theme="@style/Theme.Xcertplay" />
-        <!-- tianwen | Local draft editor; not exposed to other applications. -->
-        <activity android:name="com.shilapi.xcertplay.GeelyProjectionEditorActivity"
-            android:exported="false" android:resizeableActivity="true"
-            android:theme="@style/Theme.Xcertplay" android:windowSoftInputMode="adjustResize" />
-        <activity android:name="com.shilapi.xcertplay.SteeringControlsActivity"
-            android:exported="false" android:theme="@style/Theme.Xcertplay"
-            android:windowSoftInputMode="adjustResize" />
-        <activity android:name="com.shilapi.xcertplay.DiPlayActivity"
-            android:exported="true" android:launchMode="singleTop"
+        <activity
+            android:name="com.shilapi.xcertplay.VehicleMapProjectionActivity"
+            android:exported="false"
             android:resizeableActivity="true"
+            android:theme="@style/Theme.Xcertplay" />
+        <!-- tianwen | Local draft editor; not exposed to other applications. -->
+        <activity
+            android:name="com.shilapi.xcertplay.GeelyProjectionEditorActivity"
+            android:exported="false"
+            android:resizeableActivity="true"
+            android:theme="@style/Theme.Xcertplay"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name="com.shilapi.xcertplay.SteeringControlsActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Xcertplay"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name="com.shilapi.xcertplay.DiPlayActivity"
             android:configChanges="density|keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize|uiMode"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:resizeableActivity="true"
+            android:theme="@style/Theme.Xcertplay" />
+
+        <!-- Primary interface: the Compose redesign. The legacy DiPlayActivity above stays declared so the
+             settings, connection and diagnostics flows that are not ported yet remain reachable while the
+             redesign is being wired up (phase B/C). -->
+        <activity
+            android:name="com.shilapi.xcertplay.ui.v2.HomeShellActivity"
+            android:configChanges="density|keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize|uiMode"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:resizeableActivity="true"
             android:theme="@style/Theme.Xcertplay">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -90,20 +120,14 @@
             </intent-filter>
         </activity>
 
-        <!-- Compose redesign preview (phase A); opened from Settings > Advanced. -->
-        <activity android:name="com.shilapi.xcertplay.ui.v2.HomeShellActivity"
-            android:exported="false" android:resizeableActivity="true"
-            android:configChanges="density|keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize|uiMode"
-            android:theme="@style/Theme.Xcertplay" />
-
         <activity
             android:name="com.shilapi.xcertplay.CarPlayHostActivity"
-            android:taskAffinity="${applicationId}.carplay"
             android:configChanges="density|keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize|uiMode"
             android:exported="true"
             android:launchMode="singleTask"
             android:resizeableActivity="true"
             android:screenOrientation="fullSensor"
+            android:taskAffinity="${applicationId}.carplay"
             android:theme="@style/Theme.Xcertplay"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
@@ -128,16 +152,15 @@
 
         <activity
             android:name="com.shilapi.xcertplay.AdbClusterActivity"
-            android:label="@string/adb_cluster_activity_label"
-            android:icon="@drawable/ic_dp_navigation"
-            android:taskAffinity="${applicationId}.cluster"
-            android:excludeFromRecents="true"
-            android:resizeableActivity="true"
             android:allowEmbedded="true"
-            android:exported="true"
             android:configChanges="density|keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize|uiMode"
-            android:theme="@style/Theme.AdbCluster">
-        </activity>
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:icon="@drawable/ic_dp_navigation"
+            android:label="@string/adb_cluster_activity_label"
+            android:resizeableActivity="true"
+            android:taskAffinity="${applicationId}.cluster"
+            android:theme="@style/Theme.AdbCluster"></activity>
 
         <activity
             android:name="com.shilapi.xcertplay.CarPlayVideoActivity"
@@ -191,17 +214,23 @@
 
         <activity
             android:name="com.shilapi.xcertplay.ui.vehicle.VehicleProbeActivity"
-            android:exported="false" android:process=":vehicle_probe"
-            android:label="车辆扫描" android:theme="@style/Theme.VehicleProbe"
-            android:resizeableActivity="true">
+            android:exported="false"
+            android:label="车辆扫描"
+            android:process=":vehicle_probe"
+            android:resizeableActivity="true"
+            android:theme="@style/Theme.VehicleProbe">
             <intent-filter>
                 <action android:name="com.shilapi.xcertplay.action.VEHICLE_PROBE" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
 
-        <service android:name="com.shilapi.xcertplay.shared.MyCarAppService" tools:node="remove" />
-        <meta-data android:name="androidx.car.app.minCarApiLevel" tools:node="remove" />
+        <service
+            android:name="com.shilapi.xcertplay.shared.MyCarAppService"
+            tools:node="remove" />
+        <meta-data
+            android:name="androidx.car.app.minCarApiLevel"
+            tools:node="remove" />
     </application>
 
 </manifest>
