@@ -1,7 +1,23 @@
+import java.io.StringReader
+import java.util.Properties
+
 // GD vehicle bridge: the separately installed read-only vehicle property provider for DiPlay.
 plugins {
     alias(libs.plugins.android.application)
 }
+
+// Machine-local inputs live in the untracked local.properties file next to settings.gradle.kts.
+// Environment variables still win (CI); then the user-level Gradle properties; then this file.
+// fileContents keeps the file a tracked configuration-cache input, so editing it invalidates the cache.
+fun localProperty(name: String) = providers
+    .fileContents(rootProject.layout.projectDirectory.file("local.properties"))
+    .asText
+    .orElse(providers.provider { "" })
+    .map { text ->
+        Properties()
+            .apply { StringReader(text).use { load(it) } }
+            .getProperty(name)
+    }
 
 // Same versionName as the DiPlay app, from gradle.properties, so the pair stays in sync.
 val bridgeVersionName = providers.gradleProperty("GEELY_VERSION_NAME").get()
@@ -21,23 +37,28 @@ android {
         versionName = bridgeVersionName
     }
 
-    // The release key comes from env or ~/.gradle/gradle.properties, so no credential lives here.
+    // The release key comes from env, ~/.gradle/gradle.properties or local.properties (all local),
+    // so no credential lives in this file.
     signingConfigs {
         create("release") {
-            // Env var wins (CI); fall back to ~/.gradle/gradle.properties diplay.release.* (IDEA local).
+            // Env vars win (CI); then the user-level Gradle properties; then local.properties.
             storeFile = file(
                 providers.environmentVariable("ANDROID_KEYSTORE_PATH")
                     .orElse(providers.gradleProperty("diplay.release.storeFile"))
+                    .orElse(localProperty("diplay.release.storeFile"))
                     .getOrElse("missing-release-keystore.jks"),
             )
             storePassword = providers.environmentVariable("ANDROID_KEYSTORE_PASSWORD")
                 .orElse(providers.gradleProperty("diplay.release.storePassword"))
+                .orElse(localProperty("diplay.release.storePassword"))
                 .getOrElse("")
             keyAlias = providers.environmentVariable("ANDROID_KEY_ALIAS")
                 .orElse(providers.gradleProperty("diplay.release.keyAlias"))
+                .orElse(localProperty("diplay.release.keyAlias"))
                 .getOrElse("")
             keyPassword = providers.environmentVariable("ANDROID_KEY_PASSWORD")
                 .orElse(providers.gradleProperty("diplay.release.keyPassword"))
+                .orElse(localProperty("diplay.release.keyPassword"))
                 .getOrElse("")
         }
     }

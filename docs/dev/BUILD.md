@@ -43,6 +43,8 @@ sdk.dir=/absolute/path/to/Android/sdk
 ```
 
 Keep `local.properties` outside Git.
+Besides `sdk.dir`, it can hold the machine-local DiPlay inputs described under
+[Build a release APK](#build-a-release-apk), so a terminal and Android Studio share one file.
 Check the Java version before the build:
 
 ```sh
@@ -145,6 +147,27 @@ Set these environment variables locally:
 | `ANDROID_KEY_PASSWORD` | Signing key password |
 
 Keep the keystore and passwords outside Git.
+Instead of environment variables, you can put the same inputs in either local file.
+The build reads each value from the first source that has it:
+
+1. Environment variables (CI).
+2. Gradle properties in `~/.gradle/gradle.properties` (machine-wide, shared by all projects).
+3. The untracked `local.properties` in this repository (recommended for a single checkout).
+4. The default value in the build script.
+
+`local.properties` keys use the same names as the Gradle properties:
+
+```properties
+diplay.authAssetsDir=C:/path/to/runtime-assets
+diplay.release.storeFile=C:/path/to/diplay.keystore
+diplay.release.storePassword=change-me
+diplay.release.keyAlias=diplay
+diplay.release.keyPassword=change-me
+```
+
+Use forward slashes on Windows.
+`local.properties` is ignored by Git, so a clone never receives these values.
+Editing it invalidates the Gradle configuration cache, so the next build picks up a rotated key.
 Run the release checks and build:
 
 ```sh
