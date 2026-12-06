@@ -581,6 +581,13 @@ class MockDiplayRepository(
                 valueRow("firmware", R.string.v2_setting_firmware, "v$versionName (build 308)"),
                 resValueRow("storage", R.string.v2_setting_storage, R.string.v2_value_storage),
                 SettingRow(
+                    id = "advanced",
+                    titleRes = R.string.v2_setting_advanced,
+                    descriptionRes = R.string.v2_setting_advanced_desc,
+                    kind = RowKind.ACTION,
+                    chevron = true,
+                ),
+                SettingRow(
                     id = "reset",
                     titleRes = R.string.v2_setting_reset,
                     descriptionRes = R.string.v2_setting_reset_desc,

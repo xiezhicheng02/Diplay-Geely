@@ -607,13 +607,15 @@ fun V2SettingRowView(
 ) {
     val colors = LocalV2Colors.current
     val size = LocalV2Size.current
-    val showChevron = row.chevron && row.kind == RowKind.VALUE
+    val showChevron = row.chevron && (row.kind == RowKind.VALUE || row.kind == RowKind.ACTION)
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .clickable(
-                enabled = row.kind == RowKind.VALUE || row.kind == RowKind.DANGER,
-                onClick = { if (row.kind == RowKind.DANGER) onAction() },
+                enabled = row.kind == RowKind.VALUE || row.kind == RowKind.ACTION || row.kind == RowKind.DANGER,
+                onClick = {
+                    if (row.kind == RowKind.ACTION || row.kind == RowKind.DANGER) onAction()
+                },
             )
             .padding(
                 horizontal = size.w(14f, 1.9f, 26f),
@@ -650,7 +652,7 @@ fun V2SettingRowView(
                     color = colors.text2,
                 )
             }
-            RowKind.VALUE -> {
+            RowKind.VALUE, RowKind.ACTION -> {
                 V2Text(
                     text = row.value.ifBlank { if (row.valueRes != 0) stringRes(row.valueRes) else "" },
                     size = size.w(11.5f, 1.05f, 15f),

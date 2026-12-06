@@ -19,6 +19,7 @@ import com.shilapi.xcertplay.ui.v2.model.ConnectionPhase
 import com.shilapi.xcertplay.ui.v2.model.NetworkChoice
 import com.shilapi.xcertplay.ui.v2.model.SettingsTab
 import com.shilapi.xcertplay.ui.v2.model.WizardStep
+import com.shilapi.xcertplay.ui.v2.screens.AdvancedContent
 import com.shilapi.xcertplay.ui.v2.screens.HomeContent
 import com.shilapi.xcertplay.ui.v2.screens.SettingsContent
 import com.shilapi.xcertplay.ui.v2.screens.UsbOverlay
@@ -272,3 +273,25 @@ private fun PreviewConfirmReset() {
         }
     }
 }
+// ---------------------------------------------------------------------------------------------
+// Advanced
+// ---------------------------------------------------------------------------------------------
+
+@Composable
+private fun PreviewAdvanced(night: Boolean, widthDp: Int, heightDp: Int) {
+    PreviewFrame(night = night, widthDp = widthDp, heightDp = heightDp) {
+        AdvancedContent(onBack = {}, onItem = {})
+    }
+}
+
+@Preview(name = "Advanced · portrait · dark", widthDp = PORTRAIT_WIDTH_DP, heightDp = PORTRAIT_HEIGHT_DP, showBackground = true)
+@Composable
+private fun PreviewAdvancedPortraitDark() = PreviewAdvanced(true, PORTRAIT_WIDTH_DP, PORTRAIT_HEIGHT_DP)
+
+@Preview(name = "Advanced · portrait · light", widthDp = PORTRAIT_WIDTH_DP, heightDp = PORTRAIT_HEIGHT_DP, showBackground = true)
+@Composable
+private fun PreviewAdvancedPortraitLight() = PreviewAdvanced(false, PORTRAIT_WIDTH_DP, PORTRAIT_HEIGHT_DP)
+
+@Preview(name = "Advanced · landscape · dark", widthDp = LANDSCAPE_WIDTH_DP, heightDp = LANDSCAPE_HEIGHT_DP, showBackground = true)
+@Composable
+private fun PreviewAdvancedLandscape() = PreviewAdvanced(true, LANDSCAPE_WIDTH_DP, LANDSCAPE_HEIGHT_DP)

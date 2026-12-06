@@ -150,4 +150,23 @@
     <string name="v2_dialog_reset_confirm">确认重置</string>
     <string name="v2_toast_session_auth">CarPlay 认证未就绪，请先在旧版设置中完成初始化。</string>
     <string name="v2_toast_session_hotspot">请先在「网络」里填写热点名称与密码。</string>
-</resources>
+    <!-- Advanced page -->
+    <string name="v2_setting_advanced">高级</string>
+    <string name="v2_setting_advanced_desc">诊断、投影与方控工具</string>
+    <string name="v2_advanced_title">高级</string>
+    <string name="v2_advanced_desc">改变车机行为的工具</string>
+    <string name="v2_advanced_group_vehicle">车辆与画面</string>
+    <string name="v2_advanced_group_service">维护</string>
+    <string name="v2_advanced_steering">方向盘按键</string>
+    <string name="v2_advanced_steering_desc">把方向盘按键映射为 CarPlay 操作</string>
+    <string name="v2_advanced_hud">HUD 抬头调参</string>
+    <string name="v2_advanced_hud_desc">调节并预览抬头显示</string>
+    <string name="v2_advanced_projection">仪表投影编辑器</string>
+    <string name="v2_advanced_projection_desc">设置 CarPlay 面板在仪表上的位置</string>
+    <string name="v2_advanced_diagnostics">诊断报告</string>
+    <string name="v2_advanced_diagnostics_desc">收集日志并上传报告</string>
+    <string name="v2_advanced_update">在线更新</string>
+    <string name="v2_advanced_update_desc">检查并安装新版本</string>
+    <string name="v2_advanced_crop">屏幕裁剪</string>
+    <string name="v2_advanced_crop_desc">调整 CarPlay 面板的显示范围</string>
+    <string name="v2_advanced_soon">即将推出</string></resources>

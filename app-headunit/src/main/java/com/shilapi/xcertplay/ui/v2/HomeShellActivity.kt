@@ -28,12 +28,16 @@ import com.shilapi.xcertplay.AppAppearance
 import com.shilapi.xcertplay.CarPlayBackgroundSession
 import com.shilapi.xcertplay.CarPlayScreen
 import com.shilapi.xcertplay.OwnScreenStart
+import com.shilapi.xcertplay.GeelyProjectionEditorActivity
+import com.shilapi.xcertplay.ImageCropActivity
 import com.shilapi.xcertplay.R
+import com.shilapi.xcertplay.SteeringControlsActivity
 import com.shilapi.xcertplay.resolveAppNightNow
 import com.shilapi.xcertplay.ui.applyVehicleSystemBars
 import com.shilapi.xcertplay.ui.v2.components.V2ConfirmDialog
 import com.shilapi.xcertplay.ui.v2.design.V2Canvas
 import com.shilapi.xcertplay.ui.v2.design.V2Theme
+import com.shilapi.xcertplay.ui.v2.screens.AdvancedContent
 import com.shilapi.xcertplay.ui.v2.screens.HomeContent
 import com.shilapi.xcertplay.ui.v2.screens.SettingsContent
 import com.shilapi.xcertplay.ui.v2.screens.UsbOverlay
@@ -139,6 +143,7 @@ class HomeShellActivity : ComponentActivity() {
                 when {
                     wizard.visible -> cancelWizardAttempt()
                     home.connecting -> viewModel.disconnect()
+                    screen == V2Screen.ADVANCED -> screen = V2Screen.SETTINGS
                     screen == V2Screen.SETTINGS -> screen = V2Screen.HOME
                 }
             }
@@ -183,8 +188,15 @@ class HomeShellActivity : ComponentActivity() {
                                 },
                                 onProgress = viewModel::onProgress,
                                 onAction = { row ->
-                                    if (row.id == "reset") confirmReset = true
+                                    when (row.id) {
+                                        "advanced" -> screen = V2Screen.ADVANCED
+                                        "reset" -> confirmReset = true
+                                    }
                                 },
+                            )
+                            V2Screen.ADVANCED -> AdvancedContent(
+                                onBack = { screen = V2Screen.SETTINGS },
+                                onItem = { id -> openAdvancedTool(id) },
                             )
                         }
 
@@ -295,6 +307,19 @@ class HomeShellActivity : ComponentActivity() {
         Toast.makeText(this, id, Toast.LENGTH_SHORT).show()
     }
 
+    /**
+     * Advanced tools that already exist keep their own screen for now; the redesigned page only
+     * routes to them. Tools that are not ported yet say so instead of opening the legacy screen.
+     */
+    private fun openAdvancedTool(id: String) {
+        when (id) {
+            "steering" -> startActivity(Intent(this, SteeringControlsActivity::class.java))
+            "projection" -> startActivity(Intent(this, GeelyProjectionEditorActivity::class.java))
+            "crop" -> startActivity(Intent(this, ImageCropActivity::class.java))
+            else -> toast(R.string.v2_advanced_soon)
+        }
+    }
+
     private fun applyThemeSegment(value: String, night: Boolean, onNight: (Boolean) -> Unit) {
         when (value) {
             "light" -> {
@@ -359,6 +384,6 @@ private fun ConfirmOverlay(
     }
 }
 
-private enum class V2Screen { HOME, SETTINGS }
+private enum class V2Screen { HOME, SETTINGS, ADVANCED }
 
 private val Int.dp get() = androidx.compose.ui.unit.Dp(this.toFloat())

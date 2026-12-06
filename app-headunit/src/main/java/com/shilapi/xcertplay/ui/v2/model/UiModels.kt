@@ -47,14 +47,14 @@ data class HomeUiState(
 // Settings
 // ---------------------------------------------------------------------------------------------
 
-enum class RowKind { SWITCH, SEGMENT, SLIDER, VALUE, DANGER }
+enum class RowKind { SWITCH, SEGMENT, SLIDER, VALUE, ACTION, DANGER }
 
 data class SegmentOption(val value: String, @StringRes val labelRes: Int)
 
 /**
  * One settings row. [value] is used for literal values such as device names; [valueRes] wins when
  * set so localised values (`2 台`, `允许`, …) stay translatable. Rows with [chevron] open a detail
- * screen in the original app; in the redesign they show the same affordance and are inert for now.
+ * screen; [RowKind.ACTION] rows are clickable and dispatch through the screen's action handler.
  */
 data class SettingRow(
     val id: String,

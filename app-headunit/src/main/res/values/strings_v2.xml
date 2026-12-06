@@ -161,4 +161,23 @@
     <string name="v2_dialog_reset_confirm">Reset</string>
     <string name="v2_toast_session_auth">CarPlay authentication is not ready; finish the setup in the legacy settings first.</string>
     <string name="v2_toast_session_hotspot">Fill in the hotspot name and password under Network first.</string>
-</resources>
+    <!-- Advanced page -->
+    <string name="v2_setting_advanced">Advanced</string>
+    <string name="v2_setting_advanced_desc">Diagnostics, projection and controller tools</string>
+    <string name="v2_advanced_title">Advanced</string>
+    <string name="v2_advanced_desc">Tools that change how the head unit behaves</string>
+    <string name="v2_advanced_group_vehicle">Vehicle and screen</string>
+    <string name="v2_advanced_group_service">Service</string>
+    <string name="v2_advanced_steering">Steering wheel keys</string>
+    <string name="v2_advanced_steering_desc">Map the wheel keys to CarPlay actions</string>
+    <string name="v2_advanced_hud">HUD tuning</string>
+    <string name="v2_advanced_hud_desc">Tune and preview the head-up display</string>
+    <string name="v2_advanced_projection">Dashboard projection editor</string>
+    <string name="v2_advanced_projection_desc">Place the CarPlay panel on the cluster</string>
+    <string name="v2_advanced_diagnostics">Diagnostic report</string>
+    <string name="v2_advanced_diagnostics_desc">Collect logs and upload a report</string>
+    <string name="v2_advanced_update">Online update</string>
+    <string name="v2_advanced_update_desc">Check for and install a new build</string>
+    <string name="v2_advanced_crop">Screen crop</string>
+    <string name="v2_advanced_crop_desc">Trim what the CarPlay panel shows</string>
+    <string name="v2_advanced_soon">Coming soon</string></resources>
