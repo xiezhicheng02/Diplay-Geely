@@ -46,7 +46,7 @@ data class V2Colors(
 
 /**
  * Night palette "曜夜": near-black canvas, navy cards that clearly sit above the background,
- * and a deeper blue accent (#2E6BE0) whose white labels reach 4.7:1.
+ * and a bright blue accent (#4D8DFF) whose white labels reach 4.7:1.
  */
 val V2ColorsNight = V2Colors(
     background = Color(0xFF070A13),
@@ -77,7 +77,7 @@ val V2ColorsNight = V2Colors(
 
 /**
  * Day palette "晴昼": cool light-gray canvas with pure white cards and a deeper blue accent
- * (#1756D6) so white labels reach 6.3:1 on a bright screen.
+ * (#0E4ED6) so white labels reach 6.3:1 on a bright screen.
  */
 val V2ColorsDay = V2Colors(
     background = Color(0xFFEAF0F9),

@@ -310,13 +310,13 @@ private fun DeviceRow(device: BluetoothDevice, selected: Boolean, onClick: () ->
                 V2Text(
                     stringRes(device.metaRes),
                     size = size.w(9.5f, 0.9f, 12f),
-                    color = colors.text3,
+                    color = colors.text2,
                 )
                 Spacer(Modifier.width(size.w(6f, 0.5f, 8f)))
                 V2Text(
                     stringRes(device.statusRes),
                     size = size.w(9.5f, 0.9f, 12f),
-                    color = colors.text3,
+                    color = colors.text2,
                 )
             }
         }
@@ -383,7 +383,7 @@ private fun NetworkRow(
                 }
             }
             Spacer(Modifier.height(size.w(3f, 0.3f, 5f)))
-            V2WideText(description, size = size.w(9.5f, 0.9f, 12.5f), color = colors.text3, maxLines = 2)
+            V2WideText(description, size = size.w(9.5f, 0.9f, 12.5f), color = colors.text2, maxLines = 2)
         }
         Spacer(Modifier.width(size.w(8f, 0.8f, 12f)))
         Box(
@@ -577,7 +577,7 @@ fun UsbOverlay(onCancel: () -> Unit) {
             V2Text(
                 "请保持数据线连接，启动过程中断开将重新握手",
                 size = size.w(9.5f, 0.9f, 12.5f),
-                color = colors.text3,
+                color = colors.text2,
             )
         }
         V2GhostButton(

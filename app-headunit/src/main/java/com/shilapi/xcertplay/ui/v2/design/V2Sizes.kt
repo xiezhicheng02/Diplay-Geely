@@ -27,6 +27,18 @@ class V2Size internal constructor(val width: Dp, val height: Dp) {
     /** Landscape car screens wide enough for the four-across entry row. */
     val landscapeWide: Boolean get() = !portrait && aspect >= 1.2f
 
+    /**
+     * Car screens are viewed from a distance while driving, so the whole layout is drawn a bit
+     * larger than the phone/tablet reference. The factor is applied to every size helper.
+     */
+    private val readability: Float
+        get() = when {
+            portraitLarge -> 1.16f
+            landscapeWide -> 1.08f
+            aspect <= 1.05f -> 1.06f
+            else -> 1.0f
+        }
+
     private val refWidth = if (portrait) 1440f else 1920f
     private val refHeight = if (portrait) 1920f else 1080f
     private val xScale = width.value / refWidth
@@ -34,17 +46,17 @@ class V2Size internal constructor(val width: Dp, val height: Dp) {
 
     /** clamp(minPx, cqw * width, maxPx) in the prototype, returned as dp. */
     fun w(minPx: Float, cqw: Float, maxPx: Float): Dp =
-        (cqw * width.value / 100f).coerceIn(minPx * xScale, maxPx * xScale).dp
+        ((cqw * width.value / 100f).coerceIn(minPx * xScale, maxPx * xScale) * readability).dp
 
     /** clamp(minPx, cqh * height, maxPx) in the prototype, returned as dp. */
     fun h(minPx: Float, cqh: Float, maxPx: Float): Dp =
-        (cqh * height.value / 100f).coerceIn(minPx * yScale, maxPx * yScale).dp
+        ((cqh * height.value / 100f).coerceIn(minPx * yScale, maxPx * yScale) * readability).dp
 
     /** A plain CSS px value scaled to this screen (no clamp). */
-    fun px(value: Float): Dp = (value * xScale).dp
+    fun px(value: Float): Dp = (value * xScale * readability).dp
 
     /** Same as [px] but for values authored against the artboard height. */
-    fun py(value: Float): Dp = (value * yScale).dp
+    fun py(value: Float): Dp = (value * yScale * readability).dp
 
     /** Font size helper: clamp() expressed in sp (1dp == 1sp at fontScale 1). */
     fun font(minPx: Float, cqw: Float, maxPx: Float) = w(minPx, cqw, maxPx).value.sp

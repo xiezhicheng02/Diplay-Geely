@@ -216,7 +216,7 @@ private fun SettingsPanel(
                 V2WideText(
                     androidx.compose.ui.res.stringResource(id = state.tab.descriptionRes),
                     size = size.w(11f, 1.1f, 15f),
-                    color = colors.text3,
+                    color = colors.text2,
                     maxLines = 2,
                 )
             }

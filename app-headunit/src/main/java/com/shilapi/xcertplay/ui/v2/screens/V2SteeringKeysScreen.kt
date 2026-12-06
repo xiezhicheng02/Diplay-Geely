@@ -178,7 +178,7 @@ fun SteeringKeysContent(
             V2WideText(
                 stringResource(state.cloudStateRes),
                 size = size.w(11.5f, 1.35f, 15f),
-                color = colors.text3,
+                color = colors.text2,
                 maxLines = 2,
             )
             Spacer(Modifier.height(size.h(16f, 2f, 24f)))
@@ -277,7 +277,7 @@ private fun SteeringField(
                             V2Text(
                                 hint,
                                 size = size.w(15f, 1.6f, 19f),
-                                color = colors.text3,
+                                color = colors.text2,
                             )
                         }
                         inner()

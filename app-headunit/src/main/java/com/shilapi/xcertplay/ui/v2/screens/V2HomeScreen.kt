@@ -151,7 +151,7 @@ private fun HomeStatusBar(state: HomeUiState, night: Boolean, onToggleTheme: () 
             V2Text(
                 clockDateText(),
                 size = if (size.portraitLarge) size.w(11f, 1.25f, 16f) else size.w(9.5f, 0.95f, 12f),
-                color = colors.text3,
+                color = colors.text2,
             )
         }
     }
@@ -300,18 +300,18 @@ private fun VehicleCard(state: HomeUiState) {
                         .background(colors.ok),
                 )
                 Spacer(Modifier.width(size.w(5f, 0.45f, 7f)))
-                V2Text("CAN 实时", size = if (size.portraitLarge) size.w(11f, 1.35f, 19f) else size.w(9f, 0.85f, 12f), color = colors.text3)
+                V2Text("CAN 实时", size = if (size.portraitLarge) size.w(11f, 1.35f, 19f) else size.w(9f, 0.85f, 12f), color = colors.text2)
                 Spacer(Modifier.weight(1f))
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     V2Text("更多", size = size.w(10f, 0.95f, 13f), color = colors.text2)
                     Spacer(Modifier.width(size.w(3f, 0.3f, 4f)))
-                    Icon(V2Icons.of(V2Icon.Chevron), contentDescription = null, tint = colors.text3, modifier = Modifier.size(size.w(11f, 0.95f, 14f)))
+                    Icon(V2Icons.of(V2Icon.Chevron), contentDescription = null, tint = colors.text2, modifier = Modifier.size(size.w(11f, 0.95f, 14f)))
                 }
             }
             Spacer(Modifier.height(size.w(12f, 1.3f, 18f)))
             val car = state.car
             if (car == null || !car.available) {
-                V2Text("车辆信息未连接", size = size.w(10.5f, 1.0f, 13f), color = colors.text3)
+                V2Text("车辆信息未连接", size = size.w(10.5f, 1.0f, 13f), color = colors.text2)
             } else {
                 val stats = listOf(
                     "车速" to "${car.speedKmh} km/h",
@@ -498,14 +498,14 @@ private fun Footer(state: HomeUiState, modifier: Modifier = Modifier) {
             .padding(bottom = if (size.landscapeWide) size.h(4f, 0.6f, 8f) else 0.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        V2Text("DiplayOS 1.2.0", size = if (size.portraitLarge) size.w(11f, 1.35f, 19f) else size.w(9f, 0.85f, 12f), color = colors.text3)
+        V2Text("DiplayOS 1.2.0", size = if (size.portraitLarge) size.w(11f, 1.35f, 19f) else size.w(9f, 0.85f, 12f), color = colors.text2)
         FooterDot(size)
-        V2Text("热点 ${state.hotspotSsid} · ${state.hotspotBand}", size = if (size.portraitLarge) size.w(11f, 1.35f, 19f) else size.w(9f, 0.85f, 12f), color = colors.text3)
+        V2Text("热点 ${state.hotspotSsid} · ${state.hotspotBand}", size = if (size.portraitLarge) size.w(11f, 1.35f, 19f) else size.w(9f, 0.85f, 12f), color = colors.text2)
         FooterDot(size)
         V2Text(
             if (state.autoReconnect) "自动重连已开启" else "自动重连已关闭",
             size = size.w(9f, 0.85f, 12f),
-            color = colors.text3,
+            color = colors.text2,
         )
         Spacer(Modifier.weight(1f))
     }

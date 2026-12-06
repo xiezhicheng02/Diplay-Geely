@@ -270,12 +270,12 @@ fun V2IconBadge(
 ) {
     val size = LocalV2Size.current
     val circle = sizeOverride ?: size.w(34f, 3.4f, 48f)
-    val iconSize = iconOverride ?: (circle * 0.46f)
+    val iconSize = iconOverride ?: (circle * 0.52f)
     Box(
         modifier = modifier
             .size(circle)
             .clip(RoundedCornerShape(circle * 0.32f))
-            .background(tint.copy(alpha = 0.13f)),
+            .background(tint.copy(alpha = 0.22f)),
         contentAlignment = Alignment.Center,
     ) {
         Icon(
@@ -346,7 +346,7 @@ fun V2EntryTile(
     val press = rememberV2Press()
     val large = size.portraitLarge && !horizontal
     val iconCircle = when {
-        large -> size.w(88f, 9.2f, 132f)
+        large -> size.w(72f, 7.6f, 112f)
         horizontal -> size.w(38f, 2.6f, 50f)
         else -> size.w(46f, 4.2f, 66f)
     }
@@ -384,7 +384,7 @@ fun V2EntryTile(
                 ) {
                     V2IconBadge(icon, tint, sizeOverride = iconCircle, iconOverride = iconCircle * 0.46f)
                     V2Text(title, size = size.w(26f, 3.2f, 46f), weight = FontWeight.SemiBold, maxLines = 2)
-                    V2WideText(subtitle, size = size.w(14f, 1.75f, 26f), color = colors.text3, maxLines = 3)
+                    V2WideText(subtitle, size = size.w(14f, 1.75f, 26f), color = colors.text2, maxLines = 3)
                 }
                 if (badge != null) {
                     Box(
@@ -418,18 +418,20 @@ fun V2EntryTile(
         } else {
             Column(
                 Modifier
-                    .fillMaxWidth()
+                    .fillMaxSize()
                     .padding(size.w(12f, 1.5f, 22f)),
+                verticalArrangement = Arrangement.SpaceBetween,
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     V2IconBadge(icon, tint, sizeOverride = iconCircle, iconOverride = iconCircle * 0.46f)
                     Spacer(Modifier.weight(1f))
                     if (badge != null) V2SmallBadge(badge, tint)
                 }
-                Spacer(Modifier.height(size.w(12f, 1.2f, 18f)))
-                V2Text(title, size = size.w(16f, 1.5f, 24f), weight = FontWeight.SemiBold)
-                Spacer(Modifier.height(size.w(3f, 0.4f, 6f)))
-                V2WideText(subtitle, size = size.w(10.5f, 0.95f, 13f), color = colors.text3)
+                Column {
+                    V2Text(title, size = size.w(16f, 1.5f, 24f), weight = FontWeight.SemiBold)
+                    Spacer(Modifier.height(size.w(3f, 0.4f, 6f)))
+                    V2WideText(subtitle, size = size.w(10.5f, 0.95f, 13f), color = colors.text2)
+                }
             }
         }
     }
@@ -467,15 +469,10 @@ fun V2PrimaryButton(
             .graphicsLayer {
                 scaleX = press.scale
                 scaleY = press.scale
+                alpha = if (enabled) 1f else 0.45f
             }
             .clip(RoundedCornerShape(height * 0.32f))
-            .background(
-                if (enabled) {
-                    Brush.verticalGradient(listOf(colors.accent, colors.accent2))
-                } else {
-                    Brush.verticalGradient(listOf(colors.control, colors.control))
-                },
-            )
+            .background(Brush.verticalGradient(listOf(colors.accent, colors.accent2)))
             .clickable(
                 interactionSource = press.source,
                 indication = ripple(color = colors.text),
@@ -701,7 +698,7 @@ fun V2SettingRowView(
                 V2WideText(
                     stringRes(row.descriptionRes),
                     size = size.w(10.5f, 1.1f, 14f),
-                    color = colors.text3,
+                    color = colors.text2,
                     maxLines = 3,
                 )
             }
@@ -727,7 +724,7 @@ fun V2SettingRowView(
                 V2Text(
                     text = row.value.ifBlank { if (row.valueRes != 0) stringRes(row.valueRes) else "" },
                     size = size.w(11.5f, 1.05f, 15f),
-                    color = if (row.valueRes != 0) colors.text2 else colors.text2,
+                    color = colors.text,
                     maxLines = 1,
                     modifier = Modifier.widthIn(max = size.w(120f, 26f, 380f)),
                 )
@@ -736,7 +733,7 @@ fun V2SettingRowView(
                     Icon(
                         imageVector = V2Icons.of(V2Icon.Chevron),
                         contentDescription = null,
-                        tint = colors.text3,
+                        tint = colors.text2,
                         modifier = Modifier.size(size.w(12f, 1.1f, 15f)),
                     )
                 }
@@ -798,7 +795,7 @@ fun V2SettingsGroupCard(
                     V2WideText(
                         stringRes(group.descriptionRes),
                         size = size.w(10f, 0.98f, 13f),
-                        color = colors.text3,
+                        color = colors.text2,
                         maxLines = 3,
                     )
                 }

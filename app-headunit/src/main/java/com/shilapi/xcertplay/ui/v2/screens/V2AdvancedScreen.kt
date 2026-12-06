@@ -86,7 +86,7 @@ fun AdvancedContent(
                 V2WideText(
                     stringResource(R.string.v2_advanced_desc),
                     size = size.w(11f, 1.15f, 15f),
-                    color = colors.text3,
+                    color = colors.text2,
                     maxLines = 2,
                 )
             }
@@ -169,7 +169,7 @@ private fun AdvancedRow(
             V2WideText(
                 stringResource(item.descriptionRes),
                 size = size.w(10.5f, 1.1f, 14f),
-                color = colors.text3,
+                color = colors.text2,
                 maxLines = 2,
             )
         }
@@ -177,7 +177,7 @@ private fun AdvancedRow(
         Icon(
             imageVector = V2Icons.of(V2Icon.Chevron),
             contentDescription = null,
-            tint = colors.text3,
+            tint = colors.text2,
             modifier = Modifier.size(size.w(12f, 1.1f, 15f)),
         )
     }
