@@ -3926,14 +3926,24 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                     SteeringProfiles.unlockDeveloper(this); render()
                 }
             }, matchButton(12, 56))
-            if (SteeringProfiles.developerUnlocked(this)) card.addView(
-                button(
-                    getString(R.string.steering_diagnostics),
-                    false
-                ) {
-                    startActivity(UiRoutes.steeringControls(this).putExtra("developer", true))
-                }, matchButton(10, 56)
-            )
+            if (SteeringProfiles.developerUnlocked(this)) {
+                card.addView(
+                    button(
+                        getString(R.string.steering_diagnostics),
+                        false
+                    ) {
+                        startActivity(UiRoutes.steeringControls(this).putExtra("developer", true))
+                    }, matchButton(10, 56)
+                )
+                card.addView(
+                    button(
+                        getString(R.string.v2_entry_preview),
+                        false
+                    ) {
+                        startActivity(Intent(this@DiPlayActivity, com.shilapi.xcertplay.ui.v2.HomeShellActivity::class.java))
+                    }, matchButton(0, 56)
+                )
+            }
             card.addView(updateRow())
             toggle(
                 card, getString(R.string.settings_background_update_checks),

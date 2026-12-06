@@ -1,0 +1,168 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <!--
+      Strings for the Compose redesign (phase A preview). Only English and Simplified Chinese ship
+      while the old screens are still the default; once the redesign replaces them, these strings
+      join the normal translation set enforced by lint.
+    -->
+    <!-- Redesigned (Compose) UI, English fallback. -->
+    <string name="v2_brand_name">Diplay</string>
+    <string name="v2_brand_sub">Head-unit display</string>
+    <string name="v2_status_waiting">Waiting</string>
+    <string name="v2_status_wireless">CarPlay · Wireless</string>
+    <string name="v2_status_usb">CarPlay · USB</string>
+    <string name="v2_toggle_theme">Toggle theme</string>
+    <string name="v2_toggle_theme_day">Switch to day</string>
+    <string name="v2_toggle_theme_night">Switch to night</string>
+
+    <string name="v2_hero_disconnected_title">No device connected</string>
+    <string name="v2_hero_disconnected_sub">Pick a way to connect below</string>
+    <string name="v2_hero_last_used">Last used %1$s</string>
+    <string name="v2_hero_connected_label">CARPLAY</string>
+    <string name="v2_hero_connected_status">Connected</string>
+    <string name="v2_hero_connected_meta">%1$s · Connected %2$s</string>
+    <string name="v2_stat_hotspot">Hotspot</string>
+    <string name="v2_stat_bluetooth">Bluetooth</string>
+    <string name="v2_stat_phone">Phone</string>
+    <string name="v2_stat_signal">Signal</string>
+    <string name="v2_stat_battery">Battery</string>
+    <string name="v2_stat_last_connection">Last connection</string>
+    <string name="v2_value_unknown">Unknown</string>
+    <string name="v2_value_not_connected">Not connected</string>
+    <string name="v2_value_on">On</string>
+    <string name="v2_value_off">Off</string>
+
+    <string name="v2_car_title">Vehicle</string>
+    <string name="v2_car_more">More</string>
+    <string name="v2_car_speed">Speed</string>
+    <string name="v2_car_rpm">RPM</string>
+    <string name="v2_car_ac">A/C</string>
+    <string name="v2_car_window">Windows</string>
+    <string name="v2_car_ac_off">Off</string>
+    <string name="v2_car_window_closed">Closed</string>
+    <string name="v2_car_kmh">km/h</string>
+    <string name="v2_car_rpm_unit">rpm</string>
+    <string name="v2_car_hidden">Vehicle data unavailable</string>
+
+    <string name="v2_entry_wireless">Wireless</string>
+    <string name="v2_entry_wireless_sub">Over Bluetooth and Wi-Fi</string>
+    <string name="v2_entry_usb">USB cable</string>
+    <string name="v2_entry_usb_sub">Use a data cable</string>
+    <string name="v2_entry_disconnect">Disconnect</string>
+    <string name="v2_entry_disconnect_sub">End the current session</string>
+    <string name="v2_entry_settings">Settings</string>
+    <string name="v2_entry_settings_sub">Display, network and sound</string>
+
+    <string name="v2_footer_version">Version %1$s</string>
+    <string name="v2_footer_hotspot">Hotspot</string>
+    <string name="v2_footer_autoreconnect">Auto reconnect</string>
+
+    <string name="v2_settings_title">Settings</string>
+    <string name="v2_tab_display">Display</string>
+    <string name="v2_tab_network">Network</string>
+    <string name="v2_tab_bluetooth">Bluetooth</string>
+    <string name="v2_tab_connection">Connection</string>
+    <string name="v2_tab_sound">Sound</string>
+    <string name="v2_tab_system">System</string>
+    <string name="v2_tab_display_desc">Brightness, contrast and picture</string>
+    <string name="v2_tab_network_desc">Wi-Fi and hotspot</string>
+    <string name="v2_tab_bluetooth_desc">Devices and auto connect</string>
+    <string name="v2_tab_connection_desc">Connection and startup</string>
+    <string name="v2_tab_sound_desc">Volume and audio channels</string>
+    <string name="v2_tab_system_desc">Version, updates and reset</string>
+
+    <string name="v2_section_appearance">Picture</string>
+    <string name="v2_section_network">Wi-Fi</string>
+    <string name="v2_section_hotspot">Hotspot</string>
+    <string name="v2_section_devices">Devices</string>
+    <string name="v2_section_connection">Connection</string>
+    <string name="v2_section_startup">Startup</string>
+    <string name="v2_section_audio">Audio</string>
+    <string name="v2_section_about">About</string>
+
+    <string name="v2_row_brightness">Brightness</string>
+    <string name="v2_row_contrast">Contrast</string>
+    <string name="v2_row_saturation">Saturation</string>
+    <string name="v2_row_theme">Theme</string>
+    <string name="v2_row_day_night">Day / night</string>
+    <string name="v2_row_rotation">Screen rotation</string>
+    <string name="v2_row_dock">Bottom dock</string>
+    <string name="v2_row_wifi_channel">Wi-Fi channel</string>
+    <string name="v2_row_wifi_direct">Wireless direct</string>
+    <string name="v2_row_hotspot_name">Hotspot name</string>
+    <string name="v2_row_hotspot_password">Hotspot password</string>
+    <string name="v2_row_hotspot_band">Hotspot band</string>
+    <string name="v2_row_bt_enabled">Bluetooth</string>
+    <string name="v2_row_bt_device">Paired device</string>
+    <string name="v2_row_bt_auto">Auto connect</string>
+    <string name="v2_row_connect_mode">Connection mode</string>
+    <string name="v2_row_usb_permission">USB permission</string>
+    <string name="v2_row_start_with_car">Start with the car</string>
+    <string name="v2_row_connect_on_open">Connect when opened</string>
+    <string name="v2_row_media_volume">Media volume</string>
+    <string name="v2_row_nav_volume">Navigation volume</string>
+    <string name="v2_row_audio_buffer">Audio buffer</string>
+    <string name="v2_row_audio_channel">Audio channel</string>
+    <string name="v2_row_version">Version</string>
+    <string name="v2_row_update">Updates</string>
+    <string name="v2_row_language">Language</string>
+    <string name="v2_row_diagnostics">Diagnostics</string>
+    <string name="v2_row_reset">Factory reset</string>
+
+    <string name="v2_theme_light">Day</string>
+    <string name="v2_theme_dark">Night</string>
+    <string name="v2_night_auto">Follow head unit</string>
+    <string name="v2_night_day">Always day</string>
+    <string name="v2_night_schedule">Scheduled</string>
+    <string name="v2_value_auto">Auto</string>
+    <string name="v2_value_allowed">Allowed</string>
+    <string name="v2_value_standard">Standard</string>
+    <string name="v2_value_system_language">Follow system</string>
+    <string name="v2_value_default">Default</string>
+    <string name="v2_value_on_short">On</string>
+    <string name="v2_value_off_short">Off</string>
+    <string name="v2_action_back">Back</string>
+    <string name="v2_action_update">Check</string>
+    <string name="v2_action_reset">Reset</string>
+    <string name="v2_action_export">Export</string>
+    <string name="v2_action_change">Change</string>
+    <string name="v2_chip_new">New</string>
+    <string name="v2_chip_beta">Beta</string>
+
+    <string name="v2_wizard_title">Connect CarPlay</string>
+    <string name="v2_wizard_step">Step %1$d of %2$d</string>
+    <string name="v2_wizard_step_choose_device">Choose your iPhone</string>
+    <string name="v2_wizard_step_choose_network">Choose a network</string>
+    <string name="v2_wizard_step_connect">Connecting</string>
+    <string name="v2_wizard_desc_device">Select the phone to connect from the list</string>
+    <string name="v2_wizard_desc_network">Wireless CarPlay needs a stable network path</string>
+    <string name="v2_wizard_desc_connect">Keep the iPhone unlocked and inside the car</string>
+    <string name="v2_wizard_network_hotspot">Car hotspot</string>
+    <string name="v2_wizard_network_hotspot_desc">Recommended, uses the car hotspot</string>
+    <string name="v2_wizard_network_direct">Wi-Fi direct</string>
+    <string name="v2_wizard_network_direct_desc">Phone and head unit link directly</string>
+    <string name="v2_wizard_device_last">Last connected</string>
+    <string name="v2_wizard_connecting">Connecting %1$s</string>
+    <string name="v2_wizard_progress_bt">Pairing and identity check</string>
+    <string name="v2_wizard_progress_network">Opening the network path</string>
+    <string name="v2_wizard_progress_session">Starting the CarPlay session</string>
+    <string name="v2_wizard_success">Connected</string>
+    <string name="v2_wizard_success_desc">CarPlay is ready to use</string>
+    <string name="v2_wizard_done">Done</string>
+    <string name="v2_wizard_next">Next</string>
+    <string name="v2_wizard_retry">Retry</string>
+
+    <string name="v2_usb_title">Starting CarPlay</string>
+    <string name="v2_usb_desc">Keep the iPhone connected with the cable</string>
+    <string name="v2_usb_hint">If nothing happens, unplug the cable and try again</string>
+    <string name="v2_usb_connecting">Establishing the link…</string>
+
+    <string name="v2_disconnect_title">Disconnect</string>
+    <string name="v2_disconnect_message">End the current CarPlay session?</string>
+    <string name="v2_disconnect_confirm">Disconnect</string>
+    <string name="v2_reset_title">Factory reset</string>
+    <string name="v2_reset_message">This clears all settings and pairings. Continue?</string>
+    <string name="v2_reset_confirm">Reset</string>
+    <string name="v2_cancel">Cancel</string>
+    <string name="v2_confirm">Confirm</string>
+    <string name="v2_error_generic">Something went wrong, please try again</string>
+</resources>
