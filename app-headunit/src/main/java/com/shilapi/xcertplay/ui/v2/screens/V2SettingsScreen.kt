@@ -171,12 +171,12 @@ private fun SettingsNavItem(
             imageVector = V2Icons.of(tab.icon),
             contentDescription = null,
             tint = fg,
-            modifier = Modifier.size(size.w(16f, 1.5f, 21f)),
+            modifier = Modifier.size(size.w(17f, 1.6f, 22f)),
         )
         Spacer(Modifier.width(size.w(8f, 0.7f, 11f)))
         V2Text(
             androidx.compose.ui.res.stringResource(id = tab.titleRes),
-            size = size.w(12f, 1.15f, 16f),
+            size = size.w(13f, 1.3f, 18f),
             color = fg,
             weight = if (active) FontWeight.Medium else FontWeight.Normal,
         )

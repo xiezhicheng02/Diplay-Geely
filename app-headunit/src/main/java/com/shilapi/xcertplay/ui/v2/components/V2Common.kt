@@ -330,19 +330,26 @@ fun V2EntryTile(
         radius = radius,
     ) {
         if (large) {
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(vertical = size.h(26f, 3.4f, 38f), horizontal = size.w(24f, 2.8f, 38f)),
-                verticalArrangement = Arrangement.spacedBy(size.h(16f, 2.0f, 24f), Alignment.CenterVertically),
-            ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.fillMaxSize()) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(vertical = size.h(26f, 3.4f, 38f), horizontal = size.w(24f, 2.8f, 38f)),
+                    verticalArrangement = Arrangement.spacedBy(size.h(16f, 2.0f, 24f), Alignment.CenterVertically),
+                ) {
                     V2IconBadge(icon, tint, sizeOverride = iconCircle, iconOverride = iconCircle * 0.46f)
-                    Spacer(Modifier.weight(1f))
-                    if (badge != null) V2SmallBadge(badge, tint)
+                    V2Text(title, size = size.w(26f, 3.2f, 46f), weight = FontWeight.SemiBold, maxLines = 2)
+                    V2WideText(subtitle, size = size.w(14f, 1.75f, 26f), color = colors.text3, maxLines = 3)
                 }
-                V2Text(title, size = size.w(26f, 3.2f, 46f), weight = FontWeight.SemiBold, maxLines = 2)
-                V2WideText(subtitle, size = size.w(14f, 1.75f, 26f), color = colors.text3, maxLines = 3)
+                if (badge != null) {
+                    Box(
+                        Modifier
+                            .align(Alignment.TopEnd)
+                            .padding(top = size.h(20f, 2.8f, 30f), end = size.w(20f, 2.6f, 30f)),
+                    ) {
+                        V2SmallBadge(badge, tint)
+                    }
+                }
             }
         } else if (horizontal) {
             Row(
