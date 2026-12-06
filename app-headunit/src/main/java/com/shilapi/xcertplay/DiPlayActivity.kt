@@ -2,9 +2,8 @@
 // UI copy and visual language adapted from DiAuto. See docs/dev/THIRD_PARTY_NOTICES.md.
 package com.shilapi.xcertplay
 
-import com.shilapi.xcertplay.ui.UiRoutes
-import android.annotation.SuppressLint
 import android.Manifest
+import android.annotation.SuppressLint
 import android.app.AlertDialog
 import android.app.Dialog
 import android.app.TimePickerDialog
@@ -71,6 +70,8 @@ import com.shilapi.xcertplay.backup.SettingsBackupEndpoint
 import com.shilapi.xcertplay.backup.SettingsBackupServer
 import com.shilapi.xcertplay.backup.SettingsQrCode
 import com.shilapi.xcertplay.compat.closeCompat
+import com.shilapi.xcertplay.diagnostics.DiagnosticReportTooLargeException
+import com.shilapi.xcertplay.diagnostics.DiagnosticReportUpload
 import com.shilapi.xcertplay.host.R
 import com.shilapi.xcertplay.hud.BydAdbAccess
 import com.shilapi.xcertplay.hud.BydFieldSource
@@ -106,6 +107,11 @@ import com.shilapi.xcertplay.setup.DiLinkGeneration
 import com.shilapi.xcertplay.setup.SetupGuide
 import com.shilapi.xcertplay.telecom.PhoneAudioRoute
 import com.shilapi.xcertplay.transport.EvChargingConnectors
+import com.shilapi.xcertplay.ui.ACTION_VEHICLE_PROBE
+import com.shilapi.xcertplay.ui.EXTRA_HIDE_BOTTOM_BAR
+import com.shilapi.xcertplay.ui.EXTRA_HIDE_TOP_BAR
+import com.shilapi.xcertplay.ui.UiRoutes
+import com.shilapi.xcertplay.ui.applyVehicleSystemBars
 import com.shilapi.xcertplay.update.BackgroundUpdateScheduler
 import com.shilapi.xcertplay.update.UpdateApkExport
 import com.shilapi.xcertplay.update.UpdateAvailability
@@ -119,12 +125,6 @@ import java.io.IOException
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
-import com.shilapi.xcertplay.diagnostics.DiagnosticReportTooLargeException
-import com.shilapi.xcertplay.diagnostics.DiagnosticReportUpload
-import com.shilapi.xcertplay.ui.ACTION_VEHICLE_PROBE
-import com.shilapi.xcertplay.ui.EXTRA_HIDE_BOTTOM_BAR
-import com.shilapi.xcertplay.ui.EXTRA_HIDE_TOP_BAR
-import com.shilapi.xcertplay.ui.applyVehicleSystemBars
 import kotlin.math.roundToInt
 
 internal enum class SettingsCategory {
@@ -498,11 +498,9 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         GeelyClusterProjection.releaseStale(applicationContext)
         PhoneAudioRoute.attach(applicationContext)
         WindowCompat.setDecorFitsSystemWindows(window, false)
-        if (Build.VERSION.SDK_INT >= 28) {
-            window.attributes = window.attributes.apply {
-                layoutInDisplayCutoutMode =
-                    android.view.WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
-            }
+        window.attributes = window.attributes.apply {
+            layoutInDisplayCutoutMode =
+                android.view.WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
         }
         applyWindowAppearance()
         setupError = runCatching {
@@ -2403,7 +2401,7 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
             card.addView(
                 button(
                     getString(R.string.settings_diagnostic_upload_endpoint) + VALUE_SEPARATOR +
-                        uploadEndpoint.ifBlank { getString(R.string.settings_diagnostic_upload_endpoint_unset) },
+                            uploadEndpoint.ifBlank { getString(R.string.settings_diagnostic_upload_endpoint_unset) },
                     false,
                 ) { editDiagnosticUploadEndpoint() },
                 matchButton(10, 60)
