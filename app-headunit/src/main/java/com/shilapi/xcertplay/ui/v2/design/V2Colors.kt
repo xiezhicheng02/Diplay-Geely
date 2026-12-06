@@ -18,6 +18,15 @@ import androidx.compose.ui.unit.dp
  */
 data class V2Colors(
     val background: Color,
+    /** Bottom stop of the page gradient. */
+    val backgroundAlt: Color,
+    /** Frosted-glass card fill (semi transparent). */
+    val glass: Color,
+    val glass2: Color,
+    /** 1px luminous hairline around glass cards. */
+    val hairline: Color,
+    /** Ambient glow used behind the hero card and the canvas. */
+    val glow: Color,
     val surface: Color,
     val surface2: Color,
     val surface3: Color,
@@ -49,7 +58,12 @@ data class V2Colors(
  * and a bright blue accent (#4D8DFF) whose white labels reach 4.7:1.
  */
 val V2ColorsNight = V2Colors(
-    background = Color(0xFF070A13),
+    background = Color(0xFF090C10),
+    backgroundAlt = Color(0xFF0C1219),
+    glass = Color(0xB3141923),
+    glass2 = Color(0xB30E141C),
+    hairline = Color(0x33D7E8FF),
+    glow = Color(0x5A33D2DA),
     surface = Color(0xFF16233A),
     surface2 = Color(0xFF203150),
     surface3 = Color(0xFF2B3F63),
@@ -80,7 +94,12 @@ val V2ColorsNight = V2Colors(
  * (#0E4ED6) so white labels reach 6.3:1 on a bright screen.
  */
 val V2ColorsDay = V2Colors(
-    background = Color(0xFFEAF0F9),
+    background = Color(0xFFE7EDF6),
+    backgroundAlt = Color(0xFFF3F7FD),
+    glass = Color(0xF2FFFFFF),
+    glass2 = Color(0xF0EAF1FA),
+    hairline = Color(0x66223B5E),
+    glow = Color(0x2633D2DA),
     surface = Color(0xFFFFFFFF),
     surface2 = Color(0xFFF1F6FC),
     surface3 = Color(0xFFFFFFFF),

@@ -172,7 +172,7 @@ private fun HeroCard(state: HomeUiState) {
             delay(1_000)
         }
     }
-    V2Panel(color = colors.panel) {
+    V2Panel(glow = colors.cyan.copy(alpha = 0.42f)) {
         Column(
             Modifier
                 .fillMaxWidth()
@@ -254,12 +254,12 @@ private fun HeroCard(state: HomeUiState) {
             if (size.aspect <= 1f) {
                 Column(verticalArrangement = Arrangement.spacedBy(size.w(10f, 1.1f, 16f))) {
                     Row(horizontalArrangement = Arrangement.spacedBy(size.w(10f, 1.1f, 16f))) {
-                        V2Stat(Modifier.weight(1f), stats[0].first, stats[0].second)
-                        V2Stat(Modifier.weight(1f), stats[1].first, stats[1].second)
+                        V2Stat(Modifier.weight(1f), stats[0].first, stats[0].second, mono = true)
+                        V2Stat(Modifier.weight(1f), stats[1].first, stats[1].second, mono = true)
                     }
                     Row(horizontalArrangement = Arrangement.spacedBy(size.w(10f, 1.1f, 16f))) {
-                        V2Stat(Modifier.weight(1f), stats[2].first, stats[2].second)
-                        V2Stat(Modifier.weight(1f), stats[3].first, stats[3].second)
+                        V2Stat(Modifier.weight(1f), stats[2].first, stats[2].second, mono = true)
+                        V2Stat(Modifier.weight(1f), stats[3].first, stats[3].second, mono = true)
                     }
                 }
             } else {
@@ -277,7 +277,7 @@ private fun HeroCard(state: HomeUiState) {
 private fun VehicleCard(state: HomeUiState) {
     val colors = LocalV2Colors.current
     val size = LocalV2Size.current
-    V2Panel(color = colors.surface) {
+    V2Panel {
         Column(
             Modifier
                 .fillMaxWidth()
@@ -322,12 +322,12 @@ private fun VehicleCard(state: HomeUiState) {
                 if (size.portrait) {
                     Column(verticalArrangement = Arrangement.spacedBy(size.w(10f, 1.1f, 16f))) {
                         Row(horizontalArrangement = Arrangement.spacedBy(size.w(10f, 1.1f, 16f))) {
-                            V2Stat(Modifier.weight(1f), stats[0].first, stats[0].second)
-                            V2Stat(Modifier.weight(1f), stats[1].first, stats[1].second)
+                            V2Stat(Modifier.weight(1f), stats[0].first, stats[0].second, mono = true)
+                            V2Stat(Modifier.weight(1f), stats[1].first, stats[1].second, mono = true)
                         }
                         Row(horizontalArrangement = Arrangement.spacedBy(size.w(10f, 1.1f, 16f))) {
-                            V2Stat(Modifier.weight(1f), stats[2].first, stats[2].second)
-                            V2Stat(Modifier.weight(1f), stats[3].first, stats[3].second)
+                            V2Stat(Modifier.weight(1f), stats[2].first, stats[2].second, mono = true)
+                            V2Stat(Modifier.weight(1f), stats[3].first, stats[3].second, mono = true)
                         }
                     }
                 } else {
@@ -367,7 +367,7 @@ private fun EntryGrid(
                     tint = colors.accent,
                     modifier = Modifier.weight(1f),
                     fillHeight = true,
-                    badge = if (state.connected) "已连接" else "上次连接",
+                    badge = if (state.connected) "已连接" else "推荐",
                     onClick = onWireless,
                 )
                 V2EntryTile(
@@ -411,7 +411,7 @@ private fun EntryGrid(
                 tint = colors.accent,
                 modifier = Modifier.weight(1f).fillMaxHeight(),
                 horizontal = true,
-                badge = if (state.connected) "已连接" else "上次连接",
+                badge = if (state.connected) "已连接" else "推荐",
                 onClick = onWireless,
             )
             V2EntryTile(
@@ -452,7 +452,7 @@ private fun EntryGrid(
                 tint = colors.accent,
                 modifier = Modifier.fillMaxWidth(),
                 horizontal = true,
-                badge = if (state.connected) "已连接" else "上次连接",
+                badge = if (state.connected) "已连接" else "推荐",
                 onClick = onWireless,
             )
             V2EntryTile(

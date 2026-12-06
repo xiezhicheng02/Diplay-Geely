@@ -49,6 +49,10 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -83,14 +87,32 @@ fun V2Panel(
     modifier: Modifier = Modifier,
     color: Color = LocalV2Colors.current.surface,
     radius: Dp = LocalV2Size.current.w(14f, 1.9f, 24f),
-    borderColor: Color = LocalV2Colors.current.stroke,
+    borderColor: Color = LocalV2Colors.current.hairline,
+    glow: Color? = null,
+    fill: Color? = null,
     content: @Composable BoxScope.() -> Unit,
 ) {
+    val colors = LocalV2Colors.current
+    val shape = RoundedCornerShape(radius)
     Box(
         modifier = modifier
-            .clip(RoundedCornerShape(radius))
-            .background(color)
-            .border(1.dp, borderColor, RoundedCornerShape(radius)),
+            .drawBehind {
+                if (glow != null) {
+                    drawRect(
+                        brush = Brush.radialGradient(
+                            colors = listOf(glow, Color.Transparent),
+                            center = Offset(size.width * 0.5f, size.height * 0.12f),
+                            radius = size.maxDimension * 1.05f,
+                        ),
+                    )
+                }
+            }
+            .clip(shape)
+            .then(
+                if (fill != null) Modifier.background(fill)
+                else Modifier.background(Brush.verticalGradient(listOf(colors.glass, colors.glass2))),
+            )
+            .border(1.dp, borderColor, shape),
         content = content,
     )
 }
@@ -179,7 +201,7 @@ fun V2Brand(modifier: Modifier = Modifier) {
             text = stringRes(com.shilapi.xcertplay.R.string.v2_brand_name),
             size = if (size.portraitLarge) size.w(19f, 2.2f, 28f) else size.w(13f, 1.35f, 17f),
             weight = FontWeight.SemiBold,
-            letterSpacing = 0.4.sp,
+            letterSpacing = (-0.3).sp,
         )
         Box(
             Modifier
@@ -271,11 +293,17 @@ fun V2IconBadge(
     val size = LocalV2Size.current
     val circle = sizeOverride ?: size.w(34f, 3.4f, 48f)
     val iconSize = iconOverride ?: (circle * 0.52f)
+    val shape = RoundedCornerShape(circle * 0.32f)
     Box(
         modifier = modifier
             .size(circle)
-            .clip(RoundedCornerShape(circle * 0.32f))
-            .background(tint.copy(alpha = 0.22f)),
+            .clip(shape)
+            .background(
+                Brush.radialGradient(
+                    colors = listOf(tint.copy(alpha = 0.40f), tint.copy(alpha = 0.10f)),
+                ),
+            )
+            .border(1.dp, tint.copy(alpha = 0.42f), shape),
         contentAlignment = Alignment.Center,
     ) {
         Icon(
@@ -288,14 +316,46 @@ fun V2IconBadge(
 }
 
 @Composable
-fun V2Stat(modifier: Modifier = Modifier, label: String, value: String) {
+fun V2Stat(
+    modifier: Modifier = Modifier,
+    label: String,
+    value: String,
+    mono: Boolean = false,
+) {
     val colors = LocalV2Colors.current
     val size = LocalV2Size.current
     Column(modifier = modifier) {
-        V2Text(label, size = if (size.portraitLarge) size.w(12f, 1.4f, 20f) else size.w(10.5f, 0.95f, 13f), color = colors.text3)
-        Spacer(Modifier.height(size.w(4f, 0.45f, 7f)))
-        V2Text(value, size = if (size.portraitLarge) size.w(16f, 2.1f, 30f) else size.w(14f, 1.35f, 20f), weight = FontWeight.Medium)
+        V2Text(label, size = if (size.portraitLarge) size.w(12f, 1.4f, 20f) else size.w(10.5f, 0.95f, 13f), color = colors.text2)
+        Spacer(Modifier.height(size.w(5f, 0.55f, 8f)))
+        if (mono) {
+            V2MonoText(
+                value,
+                size = if (size.portraitLarge) size.w(17f, 2.2f, 32f) else size.w(14f, 1.4f, 21f),
+            )
+        } else {
+            V2Text(value, size = if (size.portraitLarge) size.w(16f, 2.1f, 30f) else size.w(14f, 1.35f, 20f), weight = FontWeight.Medium)
+        }
     }
+}
+
+/** Tabular tech numerals for precision data readouts. */
+@Composable
+fun V2MonoText(text: String, modifier: Modifier = Modifier, size: Dp) {
+    val colors = LocalV2Colors.current
+    Text(
+        text = text,
+        modifier = modifier,
+        color = colors.text,
+        maxLines = 1,
+        softWrap = false,
+        style = TextStyle(
+            fontSize = size.value.sp,
+            fontWeight = FontWeight.SemiBold,
+            letterSpacing = 0.3.sp,
+            // Tabular figures keep the readout from jittering without the wide mono glyphs.
+            fontFeatureSettings = "tnum",
+        ),
+    )
 }
 
 @Composable
@@ -337,6 +397,7 @@ fun V2EntryTile(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     badge: String? = null,
+    highlight: Boolean = false,
     horizontal: Boolean = false,
     fillHeight: Boolean = false,
     onClick: () -> Unit,
@@ -346,7 +407,7 @@ fun V2EntryTile(
     val press = rememberV2Press()
     val large = size.portraitLarge && !horizontal
     val iconCircle = when {
-        large -> size.w(72f, 7.6f, 112f)
+        large -> size.w(64f, 6.8f, 104f)
         horizontal -> size.w(38f, 2.6f, 50f)
         else -> size.w(46f, 4.2f, 66f)
     }
@@ -371,20 +432,21 @@ fun V2EntryTile(
                 enabled = enabled,
                 onClick = onClick,
             ),
-        color = if (enabled) colors.surface else colors.surface.copy(alpha = colors.surface.alpha * 0.5f),
         radius = radius,
+        borderColor = if (highlight) colors.accent.copy(alpha = 0.78f) else colors.hairline,
+        glow = if (highlight) colors.accent.copy(alpha = 0.30f) else null,
     ) {
         if (large) {
             Box(Modifier.fillMaxSize()) {
                 Column(
                     modifier = Modifier
                         .fillMaxSize()
-                        .padding(vertical = size.h(26f, 3.4f, 38f), horizontal = size.w(24f, 2.8f, 38f)),
-                    verticalArrangement = Arrangement.spacedBy(size.h(16f, 2.0f, 24f), Alignment.CenterVertically),
+                        .padding(vertical = size.h(22f, 2.8f, 32f), horizontal = size.w(22f, 2.6f, 34f)),
+                    verticalArrangement = Arrangement.spacedBy(size.h(12f, 1.5f, 20f), Alignment.CenterVertically),
                 ) {
-                    V2IconBadge(icon, tint, sizeOverride = iconCircle, iconOverride = iconCircle * 0.46f)
-                    V2Text(title, size = size.w(26f, 3.2f, 46f), weight = FontWeight.SemiBold, maxLines = 2)
-                    V2WideText(subtitle, size = size.w(14f, 1.75f, 26f), color = colors.text2, maxLines = 3)
+                    V2IconBadge(icon, tint, sizeOverride = iconCircle, iconOverride = iconCircle * 0.48f)
+                    V2Text(title, size = size.w(23f, 2.9f, 40f), weight = FontWeight.SemiBold, maxLines = 1)
+                    V2WideText(subtitle, size = size.w(12.5f, 1.6f, 24f), color = colors.text2, maxLines = 2)
                 }
                 if (badge != null) {
                     Box(
@@ -445,7 +507,8 @@ fun V2SmallBadge(text: String, tint: Color) {
     Box(
         Modifier
             .clip(RoundedCornerShape(size.w(5f, 0.5f, 7f)))
-            .background(tint.copy(alpha = 0.14f))
+            .background(tint.copy(alpha = 0.22f))
+            .border(1.dp, tint.copy(alpha = 0.45f), RoundedCornerShape(size.w(5f, 0.5f, 7f)))
             .padding(horizontal = size.w(7f, 0.65f, 10f), vertical = size.w(3f, 0.3f, 5f)),
     ) {
         V2Text(text, size = size.w(9f, 0.8f, 11f), color = tint)
@@ -876,6 +939,8 @@ fun V2ModalDialog(
         contentAlignment = Alignment.Center,
     ) {
         V2Panel(
+            fill = colors.surface3,
+            borderColor = colors.strokeStrong.copy(alpha = 0.42f),
             modifier = modifier
                 .width(width)
                 .heightIn(max = maxHeight)
@@ -890,9 +955,7 @@ fun V2ModalDialog(
                     shape = RoundedCornerShape(size.w(20f, 2.4f, 34f)),
                     clip = false,
                 ),
-            color = colors.surface3,
             radius = size.w(20f, 2.4f, 34f),
-            borderColor = colors.strokeStrong,
         ) {
             Column(
                 modifier = Modifier
