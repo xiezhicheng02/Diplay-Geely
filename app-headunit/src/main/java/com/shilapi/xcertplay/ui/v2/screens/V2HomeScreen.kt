@@ -97,7 +97,9 @@ fun HomeContent(
             ),
         ) {
             HeroCard(state)
-            VehicleCard(state)
+            if (state.showVehicle) {
+                VehicleCard(state)
+            }
             EntryGrid(
                 modifier = if (size.portraitLarge) Modifier.weight(1f) else Modifier,
                 state = state,

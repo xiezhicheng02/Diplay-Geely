@@ -83,6 +83,7 @@ class MockDiplayRepository(
                 it.copy(
                     hotspotSsid = store.hotspotSsid().ifBlank { it.hotspotSsid },
                     hotspotBand = store.hotspotBandLabel(),
+                    showVehicle = store.showVehicleCard(),
                 )
             }
         }
@@ -185,8 +186,13 @@ class MockDiplayRepository(
     }
 
     override fun toggle(rowId: String) {
-        row(rowId)?.let { backend?.setChecked(rowId, !it.checked) }
-        updateRow(rowId) { row -> row.copy(checked = !row.checked) }
+        val row = row(rowId) ?: return
+        val next = !row.checked
+        backend?.setChecked(rowId, next)
+        updateRow(rowId) { it.copy(checked = next) }
+        if (rowId == SettingsBackend.ID_SHOW_CAR) {
+            mutableHome.update { it.copy(showVehicle = next) }
+        }
     }
 
     override fun selectSegment(rowId: String, value: String) {

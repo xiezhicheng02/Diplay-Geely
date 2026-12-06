@@ -22,6 +22,9 @@ class SettingsBackend(context: Context) {
     private val context = context.applicationContext
 
     /** Overlays the persisted value onto [row] when this row already has a real backend. */
+    /** Current value of the display switch that shows the vehicle card on Home. */
+    fun showVehicleCard(): Boolean = AirPlayPersistence.loadShowVehicleCard(context)
+
     fun overlay(row: SettingRow): SettingRow = when (row.id) {
         ID_WIFI -> row.copy(checked = AirPlayPersistence.loadWirelessEnabled(context))
         ID_SSID -> row.copy(value = AirPlayPersistence.loadManualHotspotSsid(context).ifBlank { row.value })
@@ -33,6 +36,7 @@ class SettingsBackend(context: Context) {
         ID_DEFAULT_LINK -> row.copy(segmentValue = (if (defaultMode() == DefaultConnectionMode.USB) "usb" else "wireless"))
         ID_AUTO_RECONNECT -> row.copy(checked = DiPlayPreferences.autoConnect(context))
         ID_AUTO_CARPLAY -> row.copy(checked = DiPlayPreferences.connectOnPhoneBluetooth(context))
+        ID_SHOW_CAR -> row.copy(checked = AirPlayPersistence.loadShowVehicleCard(context))
         ID_LANG -> row.copy(segmentValue = languageKey())
         else -> row
     }
@@ -49,6 +53,10 @@ class SettingsBackend(context: Context) {
         }
         ID_DASH_NAV -> {
             AirPlayPersistence.saveClusterMapEnabled(context, checked)
+            true
+        }
+        ID_SHOW_CAR -> {
+            AirPlayPersistence.saveShowVehicleCard(context, checked)
             true
         }
         ID_AUTO_RECONNECT -> {
@@ -131,7 +139,7 @@ class SettingsBackend(context: Context) {
 
     private fun mask(secret: String): String = if (secret.isBlank()) "" else MASK
 
-    private companion object {
+    companion object {
         const val ID_WIFI = "wifi"
         const val ID_SSID = "ssid"
         const val ID_HOTSPOT_PASSWORD = "hotspotPwd"
@@ -143,6 +151,7 @@ class SettingsBackend(context: Context) {
         const val ID_AUTO_RECONNECT = "autoReconnect"
         const val ID_AUTO_CARPLAY = "autoCarplay"
         const val ID_LANG = "lang"
+        const val ID_SHOW_CAR = "showCar"
 
         const val BAND_2_4 = "2.4"
         const val BAND_5 = "5"
