@@ -1,14 +1,20 @@
 package com.shilapi.xcertplay.ui.v2
 
-import com.shilapi.xcertplay.ui.settings.DiPlayActivity
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.annotation.StringRes
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -17,8 +23,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
@@ -27,35 +33,27 @@ import androidx.core.view.WindowInsetsControllerCompat
 import com.shilapi.xcertplay.AirPlayPersistence
 import com.shilapi.xcertplay.AppAppearance
 import com.shilapi.xcertplay.CarPlayBackgroundSession
-import com.shilapi.xcertplay.ui.carplay.CarPlayScreen
 import com.shilapi.xcertplay.OwnScreenStart
-import com.shilapi.xcertplay.ui.tools.GeelyProjectionEditorActivity
 import com.shilapi.xcertplay.R
-import com.shilapi.xcertplay.ui.tools.SteeringControlsActivity
 import com.shilapi.xcertplay.resolveAppNightNow
+import com.shilapi.xcertplay.ui.UiRoutes
 import com.shilapi.xcertplay.ui.applyVehicleSystemBars
+import com.shilapi.xcertplay.ui.carplay.CarPlayScreen
+import com.shilapi.xcertplay.ui.tools.GeelyProjectionEditorActivity
+import com.shilapi.xcertplay.ui.tools.SteeringControlsActivity
 import com.shilapi.xcertplay.ui.v2.components.V2ConfirmDialog
+import com.shilapi.xcertplay.ui.v2.design.LocalV2Size
 import com.shilapi.xcertplay.ui.v2.design.V2Canvas
 import com.shilapi.xcertplay.ui.v2.design.V2Theme
+import com.shilapi.xcertplay.ui.v2.model.SettingsTab
+import com.shilapi.xcertplay.ui.v2.model.WizardOutcome
+import com.shilapi.xcertplay.ui.v2.model.WizardStep
 import com.shilapi.xcertplay.ui.v2.screens.AdvancedContent
 import com.shilapi.xcertplay.ui.v2.screens.HomeContent
 import com.shilapi.xcertplay.ui.v2.screens.SettingsContent
 import com.shilapi.xcertplay.ui.v2.screens.UsbOverlay
 import com.shilapi.xcertplay.ui.v2.screens.WizardOverlay
 import com.shilapi.xcertplay.ui.v2.vm.DiplayViewModel
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.activity.result.contract.ActivityResultContracts
-import com.shilapi.xcertplay.ui.UiRoutes
-import com.shilapi.xcertplay.ui.v2.design.LocalV2Size
-import com.shilapi.xcertplay.ui.v2.model.SettingsTab
-import com.shilapi.xcertplay.ui.v2.model.WizardOutcome
-import com.shilapi.xcertplay.ui.v2.model.WizardStep
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 
@@ -101,6 +99,7 @@ class HomeShellActivity : ComponentActivity() {
                         viewModel.openSettings()
                         screen = V2Screen.SETTINGS
                     }
+
                     "connection", "network" -> {
                         viewModel.openSettings(SettingsTab.NETWORK)
                         screen = V2Screen.SETTINGS
@@ -177,13 +176,17 @@ class HomeShellActivity : ComponentActivity() {
                                     screen = V2Screen.SETTINGS
                                 },
                             )
+
                             V2Screen.SETTINGS -> SettingsContent(
                                 state = settings,
                                 onBack = { screen = V2Screen.HOME },
                                 onTab = viewModel::selectTab,
                                 onToggle = viewModel::onToggle,
                                 onSegment = { rowId, value ->
-                                    if (rowId == "theme") applyThemeSegment(value, nightState) { nightState = it }
+                                    if (rowId == "theme") applyThemeSegment(
+                                        value,
+                                        nightState
+                                    ) { nightState = it }
                                     viewModel.onSegment(rowId, value)
                                     // The language resource configuration only changes after recreation.
                                     if (rowId == "lang") recreate()
@@ -196,6 +199,7 @@ class HomeShellActivity : ComponentActivity() {
                                     }
                                 },
                             )
+
                             V2Screen.ADVANCED -> AdvancedContent(
                                 onBack = { screen = V2Screen.SETTINGS },
                                 onItem = { id -> openAdvancedTool(id) },
@@ -323,6 +327,7 @@ class HomeShellActivity : ComponentActivity() {
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
             if (result.resultCode == RESULT_OK) toast(R.string.v2_advanced_icon_saved)
         }
+
     /**
      * Advanced tools that already exist keep their own screen for now; the redesigned page only
      * routes to them. Tools that are not ported yet say so instead of opening the legacy screen.
@@ -342,10 +347,12 @@ class HomeShellActivity : ComponentActivity() {
                 AirPlayPersistence.saveAppAppearance(this, AppAppearance.LIGHT)
                 onNight(false)
             }
+
             "dark" -> {
                 AirPlayPersistence.saveAppAppearance(this, AppAppearance.DARK)
                 onNight(true)
             }
+
             else -> {
                 AirPlayPersistence.saveAppAppearance(this, AppAppearance.AUTO)
                 onNight(this@HomeShellActivity.resolveAppNightNow())
