@@ -11,6 +11,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -38,10 +39,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.shilapi.xcertplay.R
 import com.shilapi.xcertplay.ui.v2.components.V2GhostButton
+import com.shilapi.xcertplay.ui.v2.components.V2IconButton
 import com.shilapi.xcertplay.ui.v2.components.V2IconBadge
-import com.shilapi.xcertplay.ui.v2.components.V2Panel
+import com.shilapi.xcertplay.ui.v2.components.V2ModalDialog
 import com.shilapi.xcertplay.ui.v2.components.V2PrimaryButton
-import com.shilapi.xcertplay.ui.v2.components.V2SheetHandle
 import com.shilapi.xcertplay.ui.v2.components.V2SmallBadge
 import com.shilapi.xcertplay.ui.v2.components.V2Text
 import com.shilapi.xcertplay.ui.v2.components.V2WideText
@@ -56,9 +57,9 @@ import com.shilapi.xcertplay.ui.v2.model.WizardStep
 import com.shilapi.xcertplay.ui.v2.model.WizardUiState
 
 /**
- * Wireless pairing flow, ported from the prototype's bottom sheet: pick a phone, pick a network
- * path, then watch the three connection stages. Success replaces the sheet with the "connected"
- * body. While stage three is running the sheet cannot be dismissed.
+ * Wireless pairing flow: pick a phone, pick a network path, then watch the three connection
+ * stages. Success replaces the body with the "connected" state. While stage three is running the
+ * flow cannot be dismissed.
  */
 @Composable
 fun WizardOverlay(
@@ -70,48 +71,24 @@ fun WizardOverlay(
     onFinish: () -> Unit,
     onEnterCarPlay: () -> Unit,
 ) {
-    val colors = LocalV2Colors.current
-    val size = LocalV2Size.current
-    Box(
-        Modifier
-            .fillMaxSize()
-            .background(colors.scrim)
-            .clickable(enabled = false) {},
-    ) {
-        Box(
-            Modifier
-                .fillMaxSize()
-                .padding(top = size.h(40f, 10f, 220f)),
-        )
-        Column(Modifier.align(Alignment.BottomCenter)) {
-            V2Panel(
-                modifier = Modifier.fillMaxWidth(),
-                color = colors.background,
-                radius = size.w(22f, 2.6f, 34f),
-                borderColor = colors.strokeStrong,
+    V2ModalDialog(onDismiss = if (state.connecting) null else onCancel) {
+        if (state.outcome == WizardOutcome.CONNECTED) {
+            Box(
+                Modifier
+                    .fillMaxWidth()
+                    .weight(1f),
+                contentAlignment = Alignment.Center,
             ) {
-                Column(
-                    Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = size.w(16f, 2f, 26f))
-                        .padding(bottom = size.w(14f, 1.6f, 22f)),
-                ) {
-                    Spacer(Modifier.height(size.h(8f, 1.2f, 14f)))
-                    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { V2SheetHandle() }
-                    Spacer(Modifier.height(size.h(10f, 1.4f, 16f)))
-                    if (state.outcome == WizardOutcome.CONNECTED) {
-                        SuccessBody(state, onFinish, onEnterCarPlay)
-                    } else {
-                        WizardBody(state, onCancel, onDevice, onNetwork, onNext)
-                    }
-                }
+                SuccessBody(state, onFinish, onEnterCarPlay)
             }
+        } else {
+            WizardBody(state, onCancel, onDevice, onNetwork, onNext)
         }
     }
 }
 
 @Composable
-private fun WizardBody(
+private fun ColumnScope.WizardBody(
     state: WizardUiState,
     onCancel: () -> Unit,
     onDevice: (String) -> Unit,
@@ -120,100 +97,105 @@ private fun WizardBody(
 ) {
     val colors = LocalV2Colors.current
     val size = LocalV2Size.current
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        StepChips(state.step)
-        Spacer(Modifier.weight(1f))
-        if (state.step != WizardStep.CONNECT) {
-            V2Text(
-                "第 ${state.step.ordinal + 1} 步，共 2 步",
-                size = size.w(10f, 0.95f, 13f),
-                color = colors.text3,
-            )
-        }
-    }
-    Spacer(Modifier.height(size.h(12f, 1.6f, 18f)))
-    when (state.step) {
-        WizardStep.DEVICE -> {
-            V2Text("选择蓝牙设备", size = size.w(20f, 2.3f, 30f), weight = FontWeight.SemiBold)
-            Spacer(Modifier.height(size.w(4f, 0.4f, 6f)))
-            V2WideText(
-                "先与手机完成蓝牙配对，再建立投屏通道",
-                size = size.w(10.5f, 1.0f, 13.5f),
-                color = colors.text2,
-            )
-            Spacer(Modifier.height(size.h(10f, 1.3f, 16f)))
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                ScanPulse()
-                Spacer(Modifier.width(size.w(6f, 0.5f, 8f)))
-                V2Text("正在搜索附近可配对的设备…", size = size.w(10f, 0.95f, 13f), color = colors.accent)
-            }
-            Spacer(Modifier.height(size.h(8f, 1f, 12f)))
-            Column(
-                modifier = Modifier
-                    .heightIn(max = size.h(220f, 30f, 520f))
-                    .verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(size.w(6f, 0.6f, 9f)),
-            ) {
-                state.devices.forEach { device ->
-                    DeviceRow(
-                        device = device,
-                        selected = device.name == state.selectedDevice,
-                        onClick = { onDevice(device.name) },
-                    )
-                }
-            }
-        }
-        WizardStep.NETWORK -> {
-            V2Text("选择网络方式", size = size.w(20f, 2.3f, 30f), weight = FontWeight.SemiBold)
-            Spacer(Modifier.height(size.w(4f, 0.4f, 6f)))
-            V2WideText(
-                "蓝牙已配对：${state.selectedDevice.orEmpty()}",
-                size = size.w(10.5f, 1.0f, 13.5f),
-                color = colors.text2,
-            )
-            Spacer(Modifier.height(size.h(10f, 1.3f, 16f)))
-            Column(verticalArrangement = Arrangement.spacedBy(size.w(6f, 0.6f, 9f))) {
-                NetworkRow(
-                    title = "车载热点",
-                    description = "由 Diplay 开启 5GHz 热点，手机作为客户端接入。",
-                    selected = state.network == NetworkChoice.HOTSPOT,
-                    recommended = true,
-                    onClick = { onNetwork(NetworkChoice.HOTSPOT) },
-                )
-                NetworkRow(
-                    title = "WiFi 直连",
-                    description = "手机与 Diplay 点对点直连，不经过路由器。",
-                    selected = state.network == NetworkChoice.DIRECT,
-                    recommended = false,
-                    onClick = { onNetwork(NetworkChoice.DIRECT) },
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .weight(1f, fill = false)
+            .verticalScroll(rememberScrollState()),
+    ) {
+        Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+            StepChips(state.step)
+            if (!state.connecting) {
+                V2IconButton(
+                    icon = V2Icon.Close,
+                    onClick = onCancel,
+                    modifier = Modifier.align(Alignment.CenterEnd),
+                    tint = colors.text2,
                 )
             }
         }
-        WizardStep.CONNECT -> {
-            V2Text("正在建立连接", size = size.w(20f, 2.3f, 30f), weight = FontWeight.SemiBold)
-            Spacer(Modifier.height(size.w(4f, 0.4f, 6f)))
-            V2WideText(
-                "请勿关闭设备电源，此过程约需 3 秒",
-                size = size.w(10.5f, 1.0f, 13.5f),
-                color = colors.text2,
-            )
-            Spacer(Modifier.height(size.h(12f, 1.6f, 18f)))
-            ProgressBar(fraction = state.progress / 3f)
-            Spacer(Modifier.height(size.h(10f, 1.3f, 16f)))
-            val stages = listOf("蓝牙配对与身份校验", "建立网络通道", "启动 CarPlay 会话")
-            Column(verticalArrangement = Arrangement.spacedBy(size.w(8f, 0.8f, 12f))) {
-                stages.forEachIndexed { index, label ->
-                    StageRow(
-                        label = label,
-                        done = state.progress > index,
-                        active = state.progress == index,
+        Spacer(Modifier.height(size.h(16f, 2.0f, 24f)))
+        when (state.step) {
+            WizardStep.DEVICE -> {
+                V2Text("选择蓝牙设备", size = size.w(20f, 2.3f, 30f), weight = FontWeight.SemiBold)
+                Spacer(Modifier.height(size.w(4f, 0.4f, 6f)))
+                V2WideText(
+                    "先与手机完成蓝牙配对，再建立投屏通道",
+                    size = size.w(10.5f, 1.0f, 13.5f),
+                    color = colors.text2,
+                )
+                Spacer(Modifier.height(size.h(10f, 1.3f, 16f)))
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    ScanPulse()
+                    Spacer(Modifier.width(size.w(6f, 0.5f, 8f)))
+                    V2Text("正在搜索附近可配对的设备…", size = size.w(10f, 0.95f, 13f), color = colors.accent)
+                }
+                Spacer(Modifier.height(size.h(8f, 1f, 12f)))
+                Column(verticalArrangement = Arrangement.spacedBy(size.w(6f, 0.6f, 9f))) {
+                    state.devices.forEach { device ->
+                        DeviceRow(
+                            device = device,
+                            selected = device.name == state.selectedDevice,
+                            onClick = { onDevice(device.name) },
+                        )
+                    }
+                }
+            }
+            WizardStep.NETWORK -> {
+                V2Text("选择网络方式", size = size.w(20f, 2.3f, 30f), weight = FontWeight.SemiBold)
+                Spacer(Modifier.height(size.w(4f, 0.4f, 6f)))
+                V2WideText(
+                    "蓝牙已配对：${state.selectedDevice.orEmpty()}",
+                    size = size.w(10.5f, 1.0f, 13.5f),
+                    color = colors.text2,
+                )
+                Spacer(Modifier.height(size.h(10f, 1.3f, 16f)))
+                Column(verticalArrangement = Arrangement.spacedBy(size.w(6f, 0.6f, 9f))) {
+                    NetworkRow(
+                        title = "车载热点",
+                        description = "由 Diplay 开启 5GHz 热点，手机作为客户端接入。",
+                        selected = state.network == NetworkChoice.HOTSPOT,
+                        recommended = true,
+                        onClick = { onNetwork(NetworkChoice.HOTSPOT) },
                     )
+                    NetworkRow(
+                        title = "WiFi 直连",
+                        description = "手机与 Diplay 点对点直连，不经过路由器。",
+                        selected = state.network == NetworkChoice.DIRECT,
+                        recommended = false,
+                        onClick = { onNetwork(NetworkChoice.DIRECT) },
+                    )
+                }
+            }
+            WizardStep.CONNECT -> {
+                V2Text("正在建立连接", size = size.w(20f, 2.3f, 30f), weight = FontWeight.SemiBold)
+                Spacer(Modifier.height(size.w(4f, 0.4f, 6f)))
+                V2WideText(
+                    "请勿关闭设备电源，此过程约需 3 秒",
+                    size = size.w(10.5f, 1.0f, 13.5f),
+                    color = colors.text2,
+                )
+                Spacer(Modifier.height(size.h(12f, 1.6f, 18f)))
+                ProgressBar(fraction = state.progress / 3f)
+                Spacer(Modifier.height(size.h(10f, 1.3f, 16f)))
+                val stages = listOf("蓝牙配对与身份校验", "建立网络通道", "启动 CarPlay 会话")
+                Column(verticalArrangement = Arrangement.spacedBy(size.w(8f, 0.8f, 12f))) {
+                    stages.forEachIndexed { index, label ->
+                        StageRow(
+                            label = label,
+                            done = state.progress > index,
+                            active = state.progress == index,
+                        )
+                    }
                 }
             }
         }
     }
-    Spacer(Modifier.height(size.h(14f, 1.8f, 20f)))
-    Row(horizontalArrangement = Arrangement.spacedBy(size.w(10f, 1.0f, 14f))) {
+    Spacer(Modifier.height(size.h(16f, 1.9f, 22f)))
+    Row(
+        Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(size.w(10f, 1.0f, 14f)),
+    ) {
         V2GhostButton(
             text = "取消",
             modifier = Modifier.weight(1f),
@@ -555,18 +537,19 @@ private fun InfoChip(text: String) {
     }
 }
 
-/** Fullscreen USB boot screen: shown while the wired session is being negotiated. */
+/** USB boot state: shown while the wired session is being negotiated. */
 @Composable
 fun UsbOverlay(onCancel: () -> Unit) {
     val colors = LocalV2Colors.current
     val size = LocalV2Size.current
-    Box(
-        Modifier
-            .fillMaxSize()
-            .background(colors.background),
-        contentAlignment = Alignment.Center,
-    ) {
-        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+    V2ModalDialog(onDismiss = onCancel) {
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .weight(1f),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center,
+        ) {
             V2IconBadge(
                 V2Icon.Usb,
                 colors.cyan,
@@ -584,30 +567,22 @@ fun UsbOverlay(onCancel: () -> Unit) {
             Spacer(Modifier.height(size.h(12f, 1.6f, 20f)))
             LinearProgressIndicator(
                 modifier = Modifier
-                    .width(size.w(180f, 20f, 320f))
+                    .width(size.w(220f, 24f, 380f))
                     .height(size.w(4f, 0.4f, 6f))
                     .clip(CircleShape),
                 color = colors.accent,
                 trackColor = colors.surface3,
             )
+            Spacer(Modifier.height(size.h(10f, 1.4f, 18f)))
+            V2Text(
+                "请保持数据线连接，启动过程中断开将重新握手",
+                size = size.w(9.5f, 0.9f, 12.5f),
+                color = colors.text3,
+            )
         }
-        V2Text(
-            "请保持数据线连接，启动过程中断开将重新握手",
-            size = size.w(9.5f, 0.9f, 12.5f),
-            color = colors.text3,
-            modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .padding(bottom = size.h(10f, 1.4f, 22f)),
-        )
         V2GhostButton(
             text = "取消",
-            modifier = Modifier
-                .align(Alignment.BottomEnd)
-                .padding(
-                    end = size.w(14f, 1.8f, 26f),
-                    bottom = size.h(8f, 1.2f, 18f),
-                )
-                .width(size.w(80f, 9f, 140f)),
+            modifier = Modifier.fillMaxWidth(),
             onClick = onCancel,
         )
     }

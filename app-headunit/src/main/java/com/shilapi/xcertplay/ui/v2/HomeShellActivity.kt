@@ -383,28 +383,14 @@ private fun ConfirmOverlay(
     onCancel: () -> Unit,
     danger: Boolean = false,
 ) {
-    val size = LocalV2Size.current
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(com.shilapi.xcertplay.ui.v2.design.LocalV2Colors.current.scrim),
-        contentAlignment = Alignment.BottomCenter,
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(size.w(12f, 2.2f, 30f)),
-        ) {
-            V2ConfirmDialog(
-                title = title,
-                body = body,
-                confirmText = confirmText,
-                onConfirm = onConfirm,
-                onCancel = onCancel,
-                danger = danger,
-            )
-        }
-    }
+    V2ConfirmDialog(
+        title = title,
+        body = body,
+        confirmText = confirmText,
+        onConfirm = onConfirm,
+        onCancel = onCancel,
+        danger = danger,
+    )
 }
 
 private enum class V2Screen { HOME, SETTINGS, ADVANCED }

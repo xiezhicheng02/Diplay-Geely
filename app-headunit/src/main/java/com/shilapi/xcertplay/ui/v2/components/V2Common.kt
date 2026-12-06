@@ -1,6 +1,9 @@
 package com.shilapi.xcertplay.ui.v2.components
 
+import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -10,12 +13,14 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -29,6 +34,7 @@ import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -42,6 +48,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -460,7 +467,7 @@ fun V2GhostButton(
             .clickable(onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
-        V2Text(text, size = size.w(13f, 1.2f, 17f), weight = FontWeight.Medium)
+        V2Text(text, size = size.w(13f, 1.2f, 17f), weight = FontWeight.Medium, maxLines = 1)
     }
 }
 
@@ -774,6 +781,65 @@ fun V2SheetHandle(modifier: Modifier = Modifier) {
     )
 }
 
+/**
+ * Shared centred modal: a dimming scrim plus a card sized against the artboard.
+ *
+ * The card keeps a stable minimum height so multi-step flows do not jump, and grows up to 86% of
+ * the screen; callers put any long content in a scrollable child so a large font scale still fits.
+ */
+@Composable
+fun V2ModalDialog(
+    modifier: Modifier = Modifier,
+    minHeightFraction: Float = 0f,
+    onDismiss: (() -> Unit)? = null,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    val colors = LocalV2Colors.current
+    val size = LocalV2Size.current
+    val entrance = remember { Animatable(0f) }
+    LaunchedEffect(Unit) { entrance.animateTo(1f, tween(durationMillis = 180)) }
+    val width = when {
+        size.portrait -> size.w(320f, 74f, 1100f)
+        size.aspect <= 1.05f -> size.w(340f, 72f, 1000f)
+        else -> size.w(560f, 46f, 1100f)
+    }
+    val padH = size.w(22f, 2.4f, 34f)
+    val padV = size.w(18f, 2.0f, 28f)
+    val maxHeight = size.height * 0.86f
+    val minHeight = size.height * minHeightFraction
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(colors.scrim.copy(alpha = colors.scrim.alpha * entrance.value))
+            .clickable(enabled = onDismiss != null) { onDismiss?.invoke() },
+        contentAlignment = Alignment.Center,
+    ) {
+        V2Panel(
+            modifier = modifier
+                .width(width)
+                .heightIn(max = maxHeight)
+                .animateContentSize()
+                .graphicsLayer {
+                    scaleX = 0.96f + 0.04f * entrance.value
+                    scaleY = scaleX
+                    alpha = entrance.value
+                },
+            color = colors.background,
+            radius = size.w(20f, 2.4f, 34f),
+            borderColor = colors.strokeStrong,
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = minHeight, max = maxHeight - padV * 2)
+                    .padding(horizontal = padH, vertical = padV),
+                verticalArrangement = Arrangement.SpaceBetween,
+                content = content,
+            )
+        }
+    }
+}
+
 /** Confirmation dialog used for disconnect / factory reset. */
 @Composable
 fun V2ConfirmDialog(
@@ -787,59 +853,43 @@ fun V2ConfirmDialog(
 ) {
     val colors = LocalV2Colors.current
     val size = LocalV2Size.current
-    Box(
-        modifier = modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(size.w(16f, 2f, 24f)))
-            .background(colors.panel)
-            .border(1.dp, colors.strokeStrong, RoundedCornerShape(size.w(16f, 2f, 24f))),
-    ) {
-        Column(
-            Modifier
-                .padding(size.w(16f, 2f, 26f))
-                .fillMaxWidth(),
-        ) {
-            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { V2SheetHandle() }
-            Spacer(Modifier.height(size.w(10f, 1.0f, 14f)))
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(title, color = colors.text, fontSize = size.w(16f, 1.6f, 22f).value.sp, fontWeight = FontWeight.SemiBold)
-                Spacer(Modifier.weight(1f))
-                V2IconButton(V2Icon.Close, onCancel, tint = colors.text2)
-            }
-            Spacer(Modifier.height(size.w(6f, 0.6f, 9f)))
-            Text(body, color = colors.text2, fontSize = size.w(11.5f, 1.05f, 14f).value.sp, maxLines = 3)
-            Spacer(Modifier.height(size.w(14f, 1.4f, 20f)))
-            Row(horizontalArrangement = Arrangement.spacedBy(size.w(10f, 1.0f, 14f))) {
-                V2GhostButton(
-                    text = stringRes(com.shilapi.xcertplay.R.string.v2_action_cancel),
-                    modifier = Modifier.weight(1f),
-                    onClick = onCancel,
-                )
-                Box(Modifier.weight(1f)) {
-                    if (danger) {
-                        Box(
-                            Modifier
-                                .fillMaxWidth()
-                                .height(size.w(44f, 6.4f, 64f))
-                                .clip(RoundedCornerShape(size.w(10f, 1.1f, 14f)))
-                                .background(colors.danger)
-                                .clickable(onClick = onConfirm),
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            Text(
-                                confirmText,
-                                color = Color.White,
-                                fontSize = size.w(12f, 1.1f, 15f).value.sp,
-                                fontWeight = FontWeight.SemiBold,
-                            )
-                        }
-                    } else {
-                        V2PrimaryButton(
-                            text = confirmText,
-                            modifier = Modifier.fillMaxWidth(),
-                            onClick = onConfirm,
+    V2ModalDialog(modifier = modifier, minHeightFraction = 0f, onDismiss = onCancel) {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            V2Text(title, size = size.w(18f, 2.0f, 26f), weight = FontWeight.SemiBold)
+            Spacer(Modifier.weight(1f))
+            V2IconButton(V2Icon.Close, onCancel, tint = colors.text2)
+        }
+        V2WideText(body, size = size.w(11.5f, 1.1f, 15f), color = colors.text2, maxLines = 3)
+        Row(horizontalArrangement = Arrangement.spacedBy(size.w(10f, 1.0f, 14f))) {
+            V2GhostButton(
+                text = stringRes(com.shilapi.xcertplay.R.string.v2_action_cancel),
+                modifier = Modifier.weight(1f),
+                onClick = onCancel,
+            )
+            Box(Modifier.weight(1f)) {
+                if (danger) {
+                    Box(
+                        Modifier
+                            .fillMaxWidth()
+                            .height(size.w(44f, 6.4f, 64f))
+                            .clip(RoundedCornerShape(size.w(10f, 1.1f, 14f)))
+                            .background(colors.danger)
+                            .clickable(onClick = onConfirm),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text(
+                            confirmText,
+                            color = Color.White,
+                            fontSize = size.w(12f, 1.1f, 15f).value.sp,
+                            fontWeight = FontWeight.SemiBold,
                         )
                     }
+                } else {
+                    V2PrimaryButton(
+                        text = confirmText,
+                        modifier = Modifier.fillMaxWidth(),
+                        onClick = onConfirm,
+                    )
                 }
             }
         }
