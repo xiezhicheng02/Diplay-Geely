@@ -201,7 +201,7 @@ fun ProjectionContent(
                     ) {
                         state.elements.forEach { element ->
                             val active = element.field == state.selected
-                            val label = context.getString(element.field.label)
+                            val label = stringResource(element.field.label)
                             Row(
                                 Modifier
                                     .clip(CircleShape)
@@ -246,7 +246,7 @@ fun ProjectionContent(
                                     .filter { field -> state.elements.none { it.field == field } }
                                     .forEach { field ->
                                         DropdownMenuItem(
-                                            text = { V2Text(context.getString(field.label), size = size.w(11.5f, 1.1f, 15f)) },
+                                            text = { V2Text(stringResource(field.label), size = size.w(11.5f, 1.1f, 15f)) },
                                             onClick = {
                                                 addOpen = false
                                                 onAdd(field)
