@@ -164,19 +164,19 @@ private fun SettingsNavItem(
             .clip(RoundedCornerShape(size.w(8f, 0.8f, 12f)))
             .background(if (active) colors.accentSoft else Color.Transparent)
             .clickable(onClick = onClick)
-            .padding(horizontal = size.w(10f, 1.0f, 14f), vertical = size.w(7f, 0.8f, 12f)),
+            .padding(horizontal = size.w(12f, 1.2f, 16f), vertical = size.w(8f, 0.9f, 13f)),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
             imageVector = V2Icons.of(tab.icon),
             contentDescription = null,
             tint = fg,
-            modifier = Modifier.size(size.w(15f, 1.4f, 20f)),
+            modifier = Modifier.size(size.w(16f, 1.5f, 21f)),
         )
         Spacer(Modifier.width(size.w(8f, 0.7f, 11f)))
         V2Text(
             androidx.compose.ui.res.stringResource(id = tab.titleRes),
-            size = size.w(11f, 1.05f, 15f),
+            size = size.w(12f, 1.15f, 16f),
             color = fg,
             weight = if (active) FontWeight.Medium else FontWeight.Normal,
         )

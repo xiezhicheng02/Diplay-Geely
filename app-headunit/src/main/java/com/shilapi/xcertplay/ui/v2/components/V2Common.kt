@@ -606,17 +606,17 @@ fun V2SettingRowView(
             )
             .padding(
                 horizontal = size.w(14f, 1.9f, 26f),
-                vertical = size.w(13f, 2.0f, 22f),
+                vertical = size.w(16f, 2.4f, 26f),
             ),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f)) {
-            V2Text(stringRes(row.titleRes), size = size.w(13f, 1.35f, 19f), weight = FontWeight.Medium, maxLines = 1)
+            V2Text(stringRes(row.titleRes), size = size.w(14f, 1.5f, 20f), weight = FontWeight.Medium, maxLines = 1)
             if (row.descriptionRes != 0) {
                 Spacer(Modifier.height(size.w(2f, 0.25f, 4f)))
                 V2WideText(
                     stringRes(row.descriptionRes),
-                    size = size.w(10f, 1.02f, 13.5f),
+                    size = size.w(10.5f, 1.1f, 14f),
                     color = colors.text3,
                     maxLines = 3,
                 )
@@ -709,7 +709,7 @@ fun V2SettingsGroupCard(
                 )
                 Spacer(Modifier.width(size.w(8f, 0.8f, 12f)))
                 Column(Modifier.weight(1f)) {
-                    V2Text(stringRes(group.titleRes), size = size.w(13f, 1.3f, 18f), weight = FontWeight.SemiBold)
+                    V2Text(stringRes(group.titleRes), size = size.w(14f, 1.45f, 20f), weight = FontWeight.SemiBold)
                     Spacer(Modifier.height(size.w(2f, 0.25f, 4f)))
                     V2WideText(
                         stringRes(group.descriptionRes),
