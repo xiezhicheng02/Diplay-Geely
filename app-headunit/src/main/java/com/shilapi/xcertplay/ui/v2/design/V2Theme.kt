@@ -94,15 +94,8 @@ fun V2Canvas(modifier: Modifier = Modifier, content: @Composable BoxScope.() -> 
                 drawRect(
                     brush = Brush.radialGradient(
                         colors = listOf(glow, Color.Transparent),
-                        center = Offset(size.width * 0.5f, size.height * 0.10f),
-                        radius = size.maxDimension * 0.95f,
-                    ),
-                )
-                drawRect(
-                    brush = Brush.radialGradient(
-                        colors = listOf(glow.copy(alpha = glow.alpha * 0.45f), Color.Transparent),
-                        center = Offset(size.width * 0.5f, size.height * 0.62f),
-                        radius = size.maxDimension * 0.75f,
+                        center = Offset(size.width * 0.5f, size.height * 0.08f),
+                        radius = size.maxDimension * 0.85f,
                     ),
                 )
             },

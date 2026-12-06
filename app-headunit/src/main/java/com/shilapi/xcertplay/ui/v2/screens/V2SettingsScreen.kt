@@ -160,13 +160,13 @@ private fun SettingsNavItem(
 ) {
     val colors = LocalV2Colors.current
     val size = LocalV2Size.current
-    val fg = if (active) colors.accent else colors.text2
+    val fg = if (active) Color.White else colors.text2
     Row(
         modifier = Modifier
-            .clip(RoundedCornerShape(size.w(8f, 0.8f, 12f)))
-            .background(if (active) colors.accentSoft else Color.Transparent)
+            .clip(CircleShape)
+            .background(if (active) colors.accent else Color.Transparent)
             .clickable(onClick = onClick)
-            .padding(horizontal = size.w(12f, 1.2f, 16f), vertical = size.w(8f, 0.9f, 13f)),
+            .padding(horizontal = size.w(13f, 1.25f, 18f), vertical = size.w(8f, 0.8f, 12f)),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
@@ -197,7 +197,7 @@ private fun SettingsPanel(
 ) {
     val colors = LocalV2Colors.current
     val size = LocalV2Size.current
-    V2Panel(modifier = modifier, color = colors.panel) {
+    V2Panel(modifier = modifier, color = colors.surface) {
         Column(Modifier.fillMaxSize()) {
             Column(
                 Modifier
@@ -230,11 +230,8 @@ private fun SettingsPanel(
                 Modifier
                     .fillMaxSize()
                     .verticalScroll(rememberScrollState())
-                    .padding(
-                        horizontal = size.w(12f, 1.6f, 22f),
-                        vertical = size.w(10f, 1.4f, 18f),
-                    ),
-                verticalArrangement = Arrangement.spacedBy(size.w(10f, 1.4f, 16f)),
+                    .padding(horizontal = size.w(6f, 0.8f, 12f), vertical = size.w(4f, 0.5f, 8f)),
+                verticalArrangement = Arrangement.spacedBy(size.w(2f, 0.3f, 5f)),
             ) {
                 state.groups.forEach { group ->
                     V2SettingsGroupCard(

@@ -1,14 +1,13 @@
 package com.shilapi.xcertplay.ui.v2.screens
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -16,7 +15,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -26,17 +24,12 @@ import androidx.compose.runtime.produceState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.shilapi.xcertplay.R
 import com.shilapi.xcertplay.ui.v2.components.V2Brand
 import com.shilapi.xcertplay.ui.v2.components.V2Dot
 import com.shilapi.xcertplay.ui.v2.components.V2EntryTile
@@ -46,7 +39,6 @@ import com.shilapi.xcertplay.ui.v2.components.V2Panel
 import com.shilapi.xcertplay.ui.v2.components.V2Stat
 import com.shilapi.xcertplay.ui.v2.components.V2StatusPill
 import com.shilapi.xcertplay.ui.v2.components.V2Text
-import com.shilapi.xcertplay.ui.v2.components.V2WideText
 import com.shilapi.xcertplay.ui.v2.design.LocalV2Colors
 import com.shilapi.xcertplay.ui.v2.design.LocalV2Size
 import com.shilapi.xcertplay.ui.v2.design.V2Icon
@@ -67,7 +59,6 @@ import java.util.Locale
  * row of four short tiles on wide landscape screens. Everything is scrollable when the window is
  * shorter than the content.
  */
-@Preview
 @Composable
 fun HomeContent(
     state: HomeUiState,
@@ -88,10 +79,22 @@ fun HomeContent(
             modifier = Modifier
                 .weight(1f)
                 .fillMaxWidth()
-                .then(if (size.portraitLarge) Modifier else Modifier.verticalScroll(rememberScrollState()))
+                .then(
+                    if (size.portraitLarge) Modifier else Modifier.verticalScroll(
+                        rememberScrollState()
+                    )
+                )
                 .padding(horizontal = if (size.portraitLarge) size.w(22f, 2.8f, 42f) else gutter)
-                .padding(top = if (size.portraitLarge) size.h(18f, 2.2f, 26f) else size.h(8f, 1.2f, 16f)),
-            verticalArrangement = Arrangement.spacedBy(if (size.portraitLarge) size.h(16f, 2.2f, 24f) else size.h(10f, 1.6f, 18f)),
+                .padding(
+                    top = if (size.portraitLarge) size.h(18f, 2.2f, 26f) else size.h(
+                        8f,
+                        1.2f,
+                        16f
+                    )
+                ),
+            verticalArrangement = Arrangement.spacedBy(
+                if (size.portraitLarge) size.h(16f, 2.2f, 24f) else size.h(10f, 1.6f, 18f)
+            ),
         ) {
             HeroCard(state)
             VehicleCard(state)
@@ -150,7 +153,11 @@ private fun HomeStatusBar(state: HomeUiState, night: Boolean, onToggleTheme: () 
             )
             V2Text(
                 clockDateText(),
-                size = if (size.portraitLarge) size.w(11f, 1.25f, 16f) else size.w(9.5f, 0.95f, 12f),
+                size = if (size.portraitLarge) size.w(11f, 1.25f, 16f) else size.w(
+                    9.5f,
+                    0.95f,
+                    12f
+                ),
                 color = colors.text2,
             )
         }
@@ -177,28 +184,52 @@ private fun HeroCard(state: HomeUiState) {
             Modifier
                 .fillMaxWidth()
                 .padding(
-                    vertical = if (size.portraitLarge) size.h(26f, 3.6f, 40f) else size.w(16f, 2.4f, 30f),
-                    horizontal = if (size.portraitLarge) size.w(26f, 3.0f, 42f) else size.w(16f, 2.4f, 30f),
+                    vertical = if (size.portraitLarge) size.h(26f, 3.6f, 40f) else size.w(
+                        16f,
+                        2.4f,
+                        30f
+                    ),
+                    horizontal = if (size.portraitLarge) size.w(26f, 3.0f, 42f) else size.w(
+                        16f,
+                        2.4f,
+                        30f
+                    ),
                 ),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 V2IconBadge(
                     icon = V2Icon.Spark,
                     tint = accent,
-                    sizeOverride = if (size.portraitLarge) size.w(60f, 6.6f, 88f) else size.w(44f, 5f, 78f),
-                    iconOverride = if (size.portraitLarge) size.w(30f, 3.3f, 44f) else size.w(22f, 2.4f, 40f),
+                    sizeOverride = if (size.portraitLarge) size.w(60f, 6.6f, 88f) else size.w(
+                        44f,
+                        5f,
+                        78f
+                    ),
+                    iconOverride = if (size.portraitLarge) size.w(30f, 3.3f, 44f) else size.w(
+                        22f,
+                        2.4f,
+                        40f
+                    ),
                 )
                 Spacer(Modifier.width(size.w(12f, 1.2f, 18f)))
                 Column {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         V2Dot(
                             color = if (state.connected) colors.ok else colors.text3,
-                            sizeDp = if (size.portraitLarge) size.w(6f, 0.55f, 8f) else size.w(5f, 0.45f, 7f),
+                            sizeDp = if (size.portraitLarge) size.w(6f, 0.55f, 8f) else size.w(
+                                5f,
+                                0.45f,
+                                7f
+                            ),
                         )
                         Spacer(Modifier.width(size.w(6f, 0.5f, 8f)))
                         V2Text(
                             if (state.connected) "CARPLAY · 已连接" else "尚未连接设备",
-                            size = if (size.portraitLarge) size.w(12f, 1.45f, 20f) else size.w(10.5f, 0.95f, 13f),
+                            size = if (size.portraitLarge) size.w(
+                                12f,
+                                1.45f,
+                                20f
+                            ) else size.w(10.5f, 0.95f, 13f),
                             color = if (state.connected) colors.ok else colors.text3,
                             weight = FontWeight.Medium,
                             letterSpacing = 1.2.sp,
@@ -207,7 +238,11 @@ private fun HeroCard(state: HomeUiState) {
                     Spacer(Modifier.height(size.w(4f, 0.4f, 7f)))
                     V2Text(
                         if (state.connected && state.phoneName.isNotBlank()) state.phoneName else "未连接设备",
-                        size = if (size.portraitLarge) size.w(34f, 4.4f, 60f) else size.w(24f, 3.4f, 46f),
+                        size = if (size.portraitLarge) size.w(34f, 4.4f, 60f) else size.w(
+                            24f,
+                            3.4f,
+                            46f
+                        ),
                         weight = FontWeight.Bold,
                         maxLines = 1,
                     )
@@ -226,13 +261,22 @@ private fun HeroCard(state: HomeUiState) {
                 } else {
                     buildAnnotatedString {
                         append("从下方选择一种方式开始连接 · 上次使用 ")
-                        withStyle(SpanStyle(fontWeight = FontWeight.SemiBold, color = colors.text)) {
+                        withStyle(
+                            SpanStyle(
+                                fontWeight = FontWeight.SemiBold,
+                                color = colors.text
+                            )
+                        ) {
                             append(state.lastPhone)
                         }
                     }
                 },
                 color = colors.text2,
-                fontSize = (if (size.portraitLarge) size.w(14f, 1.85f, 26f) else size.w(10.5f, 1.05f, 14f)).value.sp,
+                fontSize = (if (size.portraitLarge) size.w(14f, 1.85f, 26f) else size.w(
+                    10.5f,
+                    1.05f,
+                    14f
+                )).value.sp,
                 maxLines = 2,
             )
             Spacer(Modifier.height(size.w(14f, 1.6f, 24f)))
@@ -254,12 +298,12 @@ private fun HeroCard(state: HomeUiState) {
             if (size.aspect <= 1f) {
                 Column(verticalArrangement = Arrangement.spacedBy(size.w(10f, 1.1f, 16f))) {
                     Row(horizontalArrangement = Arrangement.spacedBy(size.w(10f, 1.1f, 16f))) {
-                        V2Stat(Modifier.weight(1f), stats[0].first, stats[0].second, mono = true)
-                        V2Stat(Modifier.weight(1f), stats[1].first, stats[1].second, mono = true)
+                        V2Stat(Modifier.weight(1f), stats[0].first, stats[0].second)
+                        V2Stat(Modifier.weight(1f), stats[1].first, stats[1].second)
                     }
                     Row(horizontalArrangement = Arrangement.spacedBy(size.w(10f, 1.1f, 16f))) {
-                        V2Stat(Modifier.weight(1f), stats[2].first, stats[2].second, mono = true)
-                        V2Stat(Modifier.weight(1f), stats[3].first, stats[3].second, mono = true)
+                        V2Stat(Modifier.weight(1f), stats[2].first, stats[2].second)
+                        V2Stat(Modifier.weight(1f), stats[3].first, stats[3].second)
                     }
                 }
             } else {
@@ -282,14 +326,26 @@ private fun VehicleCard(state: HomeUiState) {
             Modifier
                 .fillMaxWidth()
                 .padding(
-                    vertical = if (size.portraitLarge) size.h(20f, 2.8f, 30f) else size.w(14f, 1.9f, 24f),
-                    horizontal = if (size.portraitLarge) size.w(22f, 2.6f, 36f) else size.w(14f, 1.9f, 24f),
+                    vertical = if (size.portraitLarge) size.h(20f, 2.8f, 30f) else size.w(
+                        14f,
+                        1.9f,
+                        24f
+                    ),
+                    horizontal = if (size.portraitLarge) size.w(22f, 2.6f, 36f) else size.w(
+                        14f,
+                        1.9f,
+                        24f
+                    ),
                 ),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 V2Text(
                     "车辆信息",
-                    size = if (size.portraitLarge) size.w(14f, 1.7f, 26f) else size.w(13f, 1.25f, 18f),
+                    size = if (size.portraitLarge) size.w(14f, 1.7f, 26f) else size.w(
+                        13f,
+                        1.25f,
+                        18f
+                    ),
                     weight = FontWeight.Medium,
                 )
                 Spacer(Modifier.width(size.w(8f, 0.8f, 10f)))
@@ -300,12 +356,25 @@ private fun VehicleCard(state: HomeUiState) {
                         .background(colors.ok),
                 )
                 Spacer(Modifier.width(size.w(5f, 0.45f, 7f)))
-                V2Text("CAN 实时", size = if (size.portraitLarge) size.w(11f, 1.35f, 19f) else size.w(9f, 0.85f, 12f), color = colors.text2)
+                V2Text(
+                    "CAN 实时",
+                    size = if (size.portraitLarge) size.w(11f, 1.35f, 19f) else size.w(
+                        9f,
+                        0.85f,
+                        12f
+                    ),
+                    color = colors.text2
+                )
                 Spacer(Modifier.weight(1f))
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     V2Text("更多", size = size.w(10f, 0.95f, 13f), color = colors.text2)
                     Spacer(Modifier.width(size.w(3f, 0.3f, 4f)))
-                    Icon(V2Icons.of(V2Icon.Chevron), contentDescription = null, tint = colors.text2, modifier = Modifier.size(size.w(11f, 0.95f, 14f)))
+                    Icon(
+                        V2Icons.of(V2Icon.Chevron),
+                        contentDescription = null,
+                        tint = colors.text2,
+                        modifier = Modifier.size(size.w(11f, 0.95f, 14f))
+                    )
                 }
             }
             Spacer(Modifier.height(size.w(12f, 1.3f, 18f)))
@@ -332,7 +401,14 @@ private fun VehicleCard(state: HomeUiState) {
                     }
                 } else {
                     Row(horizontalArrangement = Arrangement.spacedBy(size.w(10f, 1.1f, 16f))) {
-                        stats.forEach { (label, value) -> V2Stat(Modifier.weight(1f), label, value) }
+                        stats.forEach { (label, value) ->
+                            V2Stat(
+                                Modifier.weight(1f),
+                                label,
+                                value,
+                                mono = true,
+                            )
+                        }
                     }
                 }
             }
@@ -368,6 +444,7 @@ private fun EntryGrid(
                     modifier = Modifier.weight(1f),
                     fillHeight = true,
                     badge = if (state.connected) "已连接" else "推荐",
+                    highlight = !state.connected,
                     onClick = onWireless,
                 )
                 V2EntryTile(
@@ -409,9 +486,11 @@ private fun EntryGrid(
                 title = "无线连接",
                 subtitle = wirelessSub,
                 tint = colors.accent,
-                modifier = Modifier.weight(1f).fillMaxHeight(),
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxHeight(),
                 horizontal = true,
-                badge = if (state.connected) "已连接" else "推荐",
+                badge = if (state.connected) "已连接" else "上次连接",
                 onClick = onWireless,
             )
             V2EntryTile(
@@ -419,7 +498,9 @@ private fun EntryGrid(
                 title = "有线 USB 连接",
                 subtitle = "插入数据线，自动启动 CarPlay",
                 tint = colors.cyan,
-                modifier = Modifier.weight(1f).fillMaxHeight(),
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxHeight(),
                 horizontal = true,
                 onClick = onUsb,
             )
@@ -428,7 +509,9 @@ private fun EntryGrid(
                 title = "断开连接",
                 subtitle = if (state.connected) "断开 ${state.phoneName} 的投屏会话" else "当前没有连接中的设备",
                 tint = colors.danger,
-                modifier = Modifier.weight(1f).fillMaxHeight(),
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxHeight(),
                 horizontal = true,
                 enabled = state.connected,
                 onClick = onDisconnect,
@@ -438,7 +521,9 @@ private fun EntryGrid(
                 title = "设置",
                 subtitle = "显示 · 网络 · 蓝牙 · 声音 · 系统",
                 tint = colors.accent,
-                modifier = Modifier.weight(1f).fillMaxHeight(),
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxHeight(),
                 horizontal = true,
                 onClick = onSettings,
             )
@@ -452,7 +537,7 @@ private fun EntryGrid(
                 tint = colors.accent,
                 modifier = Modifier.fillMaxWidth(),
                 horizontal = true,
-                badge = if (state.connected) "已连接" else "推荐",
+                badge = if (state.connected) "已连接" else "上次连接",
                 onClick = onWireless,
             )
             V2EntryTile(
@@ -498,9 +583,17 @@ private fun Footer(state: HomeUiState, modifier: Modifier = Modifier) {
             .padding(bottom = if (size.landscapeWide) size.h(4f, 0.6f, 8f) else 0.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        V2Text("DiplayOS 1.2.0", size = if (size.portraitLarge) size.w(11f, 1.35f, 19f) else size.w(9f, 0.85f, 12f), color = colors.text2)
+        V2Text(
+            "DiplayOS 1.2.0",
+            size = if (size.portraitLarge) size.w(11f, 1.35f, 19f) else size.w(9f, 0.85f, 12f),
+            color = colors.text2
+        )
         FooterDot(size)
-        V2Text("热点 ${state.hotspotSsid} · ${state.hotspotBand}", size = if (size.portraitLarge) size.w(11f, 1.35f, 19f) else size.w(9f, 0.85f, 12f), color = colors.text2)
+        V2Text(
+            "热点 ${state.hotspotSsid} · ${state.hotspotBand}",
+            size = if (size.portraitLarge) size.w(11f, 1.35f, 19f) else size.w(9f, 0.85f, 12f),
+            color = colors.text2
+        )
         FooterDot(size)
         V2Text(
             if (state.autoReconnect) "自动重连已开启" else "自动重连已关闭",
