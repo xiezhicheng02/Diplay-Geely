@@ -50,11 +50,13 @@ import com.shilapi.xcertplay.ui.v2.model.WizardOutcome
 import com.shilapi.xcertplay.ui.v2.model.WizardStep
 import com.shilapi.xcertplay.ui.v2.screens.AdvancedContent
 import com.shilapi.xcertplay.ui.v2.screens.HomeContent
+import com.shilapi.xcertplay.ui.v2.screens.ProjectionContent
 import com.shilapi.xcertplay.ui.v2.screens.SettingsContent
 import com.shilapi.xcertplay.ui.v2.screens.SteeringKeysContent
 import com.shilapi.xcertplay.ui.v2.screens.UsbOverlay
 import com.shilapi.xcertplay.ui.v2.screens.WizardOverlay
 import com.shilapi.xcertplay.ui.v2.vm.DiplayViewModel
+import com.shilapi.xcertplay.ui.v2.vm.ProjectionEditorViewModel
 import com.shilapi.xcertplay.ui.v2.vm.SteeringKeysViewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
@@ -72,6 +74,7 @@ class HomeShellActivity : ComponentActivity() {
 
     private val viewModel: DiplayViewModel by viewModels { DiplayViewModel.factory(application) }
     private val steeringViewModel: SteeringKeysViewModel by viewModels()
+    private val projectionViewModel: ProjectionEditorViewModel by viewModels()
 
     /**
      * A "page" extra asks for one screen, the way the legacy activity did: CarPlay sends
@@ -91,6 +94,7 @@ class HomeShellActivity : ComponentActivity() {
             val settings by viewModel.settings.collectAsState()
             val wizard by viewModel.wizard.collectAsState()
             val steering by steeringViewModel.state.collectAsState()
+        val projection by projectionViewModel.state.collectAsState()
 
             var screen by rememberSaveable { mutableStateOf(V2Screen.HOME) }
             var confirmDisconnect by rememberSaveable { mutableStateOf(false) }
@@ -153,6 +157,7 @@ class HomeShellActivity : ComponentActivity() {
                         screen = V2Screen.ADVANCED
                     }
 
+                    screen == V2Screen.PROJECTION -> screen = V2Screen.ADVANCED
                     screen == V2Screen.ADVANCED -> screen = V2Screen.SETTINGS
                     screen == V2Screen.SETTINGS -> screen = V2Screen.HOME
                 }
@@ -212,9 +217,31 @@ class HomeShellActivity : ComponentActivity() {
                             V2Screen.ADVANCED -> AdvancedContent(
                                 onBack = { screen = V2Screen.SETTINGS },
                                 onItem = { id ->
-                                    if (id == "steering") screen = V2Screen.STEERING
-                                    else openAdvancedTool(id)
+                                    when (id) {
+                                        "steering" -> screen = V2Screen.STEERING
+                                        "projection" -> screen = V2Screen.PROJECTION
+                                        else -> openAdvancedTool(id)
+                                    }
                                 },
+                            )
+
+                            V2Screen.PROJECTION -> ProjectionContent(
+                                state = projection,
+                                onBack = { screen = V2Screen.ADVANCED },
+                                onSelect = projectionViewModel::select,
+                                onInput = projectionViewModel::updateInput,
+                                onApply = { projectionViewModel.applyGeometry() },
+                                onToggleVisible = projectionViewModel::toggleVisible,
+                                onAdd = projectionViewModel::add,
+                                onRemove = projectionViewModel::removeSelected,
+                                onRestore = projectionViewModel::restoreDefaults,
+                                onSave = {
+                                    projectionViewModel.save {
+                                        screen = V2Screen.ADVANCED
+                                        toast(R.string.v2_projection_saved)
+                                    }
+                                },
+                                onElementsChanged = projectionViewModel::syncElements,
                             )
 
                             V2Screen.STEERING -> SteeringKeysContent(
@@ -427,6 +454,6 @@ private fun ConfirmOverlay(
     )
 }
 
-private enum class V2Screen { HOME, SETTINGS, ADVANCED, STEERING }
+private enum class V2Screen { HOME, SETTINGS, ADVANCED, STEERING, PROJECTION }
 
 private val Int.dp get() = androidx.compose.ui.unit.Dp(this.toFloat())

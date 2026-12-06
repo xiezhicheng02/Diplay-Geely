@@ -185,4 +185,23 @@
     <string name="v2_steering_desc">Match the wheel buttons to CarPlay actions.</string>
     <string name="v2_steering_group_car">Vehicle</string>
     <string name="v2_steering_group_keys">Button mapping</string>
+    <string name="v2_projection_title">Dashboard projection</string>
+    <string name="v2_projection_desc">Arrange the CarPlay cards on the second display</string>
+    <string name="v2_projection_group_preview">Preview</string>
+    <string name="v2_projection_group_elements">Elements</string>
+    <string name="v2_projection_group_geometry">Placement</string>
+    <string name="v2_projection_no_display">No second display detected; the saved layout applies when one is connected</string>
+    <string name="v2_projection_x">X %</string>
+    <string name="v2_projection_y">Y %</string>
+    <string name="v2_projection_width">W %</string>
+    <string name="v2_projection_height">H %</string>
+    <string name="v2_projection_visible">Visible</string>
+    <string name="v2_projection_add">Add element</string>
+    <string name="v2_projection_remove">Remove</string>
+    <string name="v2_projection_restore">Restore defaults</string>
+    <string name="v2_projection_apply">Apply placement</string>
+    <string name="v2_projection_save">Save and apply</string>
+    <string name="v2_projection_invalid">Enter a percentage between 0 and 100</string>
+    <string name="v2_projection_save_failed">Could not save the layout</string>
+    <string name="v2_projection_saved">Layout saved</string>
 </resources>

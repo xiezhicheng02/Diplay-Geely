@@ -174,4 +174,23 @@
     <string name="v2_steering_desc">把方向盘按键映射为 CarPlay 操作。</string>
     <string name="v2_steering_group_car">车辆信息</string>
     <string name="v2_steering_group_keys">按键映射</string>
+    <string name="v2_projection_title">仪表投影</string>
+    <string name="v2_projection_desc">在副屏或仪表上摆放 CarPlay 卡片</string>
+    <string name="v2_projection_group_preview">预览</string>
+    <string name="v2_projection_group_elements">元素</string>
+    <string name="v2_projection_group_geometry">位置与大小</string>
+    <string name="v2_projection_no_display">未检测到副屏，接入后自动应用已保存的布局</string>
+    <string name="v2_projection_x">X %</string>
+    <string name="v2_projection_y">Y %</string>
+    <string name="v2_projection_width">宽 %</string>
+    <string name="v2_projection_height">高 %</string>
+    <string name="v2_projection_visible">显示</string>
+    <string name="v2_projection_add">添加元素</string>
+    <string name="v2_projection_remove">删除</string>
+    <string name="v2_projection_restore">恢复默认</string>
+    <string name="v2_projection_apply">应用位置</string>
+    <string name="v2_projection_save">保存并应用</string>
+    <string name="v2_projection_invalid">请输入 0–100 的百分比</string>
+    <string name="v2_projection_save_failed">保存失败</string>
+    <string name="v2_projection_saved">已保存</string>
 </resources>
