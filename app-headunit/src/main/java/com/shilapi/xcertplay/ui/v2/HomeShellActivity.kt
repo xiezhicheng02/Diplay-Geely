@@ -34,7 +34,10 @@ import com.shilapi.xcertplay.ui.v2.screens.UsbOverlay
 import com.shilapi.xcertplay.ui.v2.screens.WizardOverlay
 import com.shilapi.xcertplay.ui.v2.vm.DiplayViewModel
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import com.shilapi.xcertplay.ui.v2.design.LocalV2Size
@@ -147,6 +150,7 @@ class HomeShellActivity : ComponentActivity() {
                                 title = getString(R.string.v2_dialog_disconnect_title),
                                 body = getString(R.string.v2_dialog_disconnect_body),
                                 confirmText = getString(R.string.v2_dialog_disconnect_confirm),
+                                danger = true,
                                 onConfirm = {
                                     confirmDisconnect = false
                                     viewModel.disconnect()
@@ -224,17 +228,22 @@ private fun ConfirmOverlay(
         modifier = Modifier
             .fillMaxSize()
             .background(com.shilapi.xcertplay.ui.v2.design.LocalV2Colors.current.scrim),
-        contentAlignment = Alignment.Center,
+        contentAlignment = Alignment.BottomCenter,
     ) {
-        V2ConfirmDialog(
-            title = title,
-            body = body,
-            confirmText = confirmText,
-            onConfirm = onConfirm,
-            onCancel = onCancel,
-            danger = danger,
-            modifier = Modifier.padding(horizontal = size.w(20f, 5f, 120f)),
-        )
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(size.w(12f, 2.2f, 30f)),
+        ) {
+            V2ConfirmDialog(
+                title = title,
+                body = body,
+                confirmText = confirmText,
+                onConfirm = onConfirm,
+                onCancel = onCancel,
+                danger = danger,
+            )
+        }
     }
 }
 

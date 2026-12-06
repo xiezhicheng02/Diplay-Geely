@@ -249,7 +249,7 @@ private fun HeroCard(state: HomeUiState) {
                     "上次连接" to "${state.lastPhone} · ${lastConnectedLabel(state)}",
                 )
             }
-            if (size.portrait) {
+            if (size.aspect <= 1f) {
                 Column(verticalArrangement = Arrangement.spacedBy(size.w(10f, 1.1f, 16f))) {
                     Row(horizontalArrangement = Arrangement.spacedBy(size.w(10f, 1.1f, 16f))) {
                         V2Stat(Modifier.weight(1f), stats[0].first, stats[0].second)

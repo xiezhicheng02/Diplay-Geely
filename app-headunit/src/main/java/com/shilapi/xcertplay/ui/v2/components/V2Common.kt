@@ -611,7 +611,7 @@ fun V2SettingRowView(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f)) {
-            V2Text(stringRes(row.titleRes), size = size.w(13f, 1.35f, 19f), weight = FontWeight.Medium)
+            V2Text(stringRes(row.titleRes), size = size.w(13f, 1.35f, 19f), weight = FontWeight.Medium, maxLines = 1)
             if (row.descriptionRes != 0) {
                 Spacer(Modifier.height(size.w(2f, 0.25f, 4f)))
                 V2WideText(
@@ -644,6 +644,8 @@ fun V2SettingRowView(
                     text = row.value.ifBlank { if (row.valueRes != 0) stringRes(row.valueRes) else "" },
                     size = size.w(11.5f, 1.05f, 15f),
                     color = if (row.valueRes != 0) colors.text2 else colors.text2,
+                    maxLines = 1,
+                    modifier = Modifier.widthIn(max = size.w(120f, 26f, 380f)),
                 )
                 if (showChevron) {
                     Spacer(Modifier.width(size.w(5f, 0.45f, 7f)))
@@ -776,14 +778,21 @@ fun V2ConfirmDialog(
         modifier = modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(size.w(16f, 2f, 24f)))
-            .background(colors.scrim),
+            .background(colors.panel)
+            .border(1.dp, colors.strokeStrong, RoundedCornerShape(size.w(16f, 2f, 24f))),
     ) {
         Column(
             Modifier
                 .padding(size.w(16f, 2f, 26f))
                 .fillMaxWidth(),
         ) {
-            Text(title, color = colors.text, fontSize = size.w(16f, 1.6f, 22f).value.sp, fontWeight = FontWeight.SemiBold)
+            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { V2SheetHandle() }
+            Spacer(Modifier.height(size.w(10f, 1.0f, 14f)))
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(title, color = colors.text, fontSize = size.w(16f, 1.6f, 22f).value.sp, fontWeight = FontWeight.SemiBold)
+                Spacer(Modifier.weight(1f))
+                V2IconButton(V2Icon.Close, onCancel, tint = colors.text2)
+            }
             Spacer(Modifier.height(size.w(6f, 0.6f, 9f)))
             Text(body, color = colors.text2, fontSize = size.w(11.5f, 1.05f, 14f).value.sp, maxLines = 3)
             Spacer(Modifier.height(size.w(14f, 1.4f, 20f)))
@@ -795,13 +804,21 @@ fun V2ConfirmDialog(
                 )
                 Box(Modifier.weight(1f)) {
                     if (danger) {
-                        OutlinedButton(
-                            onClick = onConfirm,
-                            modifier = Modifier
+                        Box(
+                            Modifier
                                 .fillMaxWidth()
-                                .height(size.w(44f, 6.4f, 64f)),
+                                .height(size.w(44f, 6.4f, 64f))
+                                .clip(RoundedCornerShape(size.w(10f, 1.1f, 14f)))
+                                .background(colors.danger)
+                                .clickable(onClick = onConfirm),
+                            contentAlignment = Alignment.Center,
                         ) {
-                            Text(confirmText, color = colors.danger)
+                            Text(
+                                confirmText,
+                                color = Color.White,
+                                fontSize = size.w(12f, 1.1f, 15f).value.sp,
+                                fontWeight = FontWeight.SemiBold,
+                            )
                         }
                     } else {
                         V2PrimaryButton(
