@@ -298,3 +298,26 @@ vehicle-bridge（独立 APK，不依赖任何模块，AIDL 自带一份）
 2. `ui/v2` 之外的新页面同样按 `ui/<域>/` 放置；页面跳转统一用 `ui/PageIntents.kt` 的类型化 `Intent`，不得再写类名字符串。
 3. 旧页面（`ui/settings/DiPlayActivity`、`ui/tools/*`）保持在原位置，迁移完成后逐个删除，届时重建 `app/lint-baseline.xml`。
 4. 测试源码暂按原包路径保留（`app/src/test/java/com/shilapi/xcertplay/*`），随旧页面删除同步收敛。
+
+### 2026-12-08 ui 包细分（导航 / 壳 / 旧页）
+
+| 包 | 职责 | 例子 |
+| --- | --- | --- |
+| `ui/nav` | 类型化跳转入口与投屏目标标识，不含页面实现 | `PageIntents`、`CarPlayScreen` |
+| `ui/shell` | 当前 Compose 主壳（原 `ui/v2`） | `HomeShellActivity`、`DiPlaySession`、`components/`、`screens/`、`vm/` |
+| `ui/carplay` | CarPlay 宿主页 | `CarPlayHostActivity`、`SameTaskCarPlayHostActivity`、`CarPlayVideoActivity` |
+| `ui/settings`、`ui/tools` | 旧版设置/工具页（迁移完成后删除，只减不增） | `DiPlayActivity`、`SteeringControlsActivity`、`VehicleProbeActivity` |
+| `ui/theme`、`ui/widget` | 旧主题与代码构建的控件 | `Theme.kt`、`DiPlayButton` |
+
+约定：`ui/nav` 只放 Intent/目标标识，不依赖页面实现；新页面不得再放进 `ui/settings`/`ui/tools`；探针契约放在 `vehicle/probe`。
+
+### 2026-12-08 session / cluster / input 细分
+
+| 包 | 子包与内容 |
+| --- | --- |
+| `session` | `core`（`CarPlayController`、`CarPlaySessionState`、`OwnScreenStart`、`HomeCardTransport`）；`video`（`CarPlayVideo/Surface`、`CarPlayViewAreas`、`CarPlayRotation`、`CarPlayPicture*`、`CarPlayBlackCornerOverlay`、`CarPlayDock`、`SidePanel`、`IphoneCornerMask`、`MapMirrors`、`FpsCounterOverlay`、`TechBackgroundView`、`TechConnectingView`）；`media`（`AlbumTrackIdentity`、`NowPlayingArtworkQueue`、`InitialAlbumRecovery`、`AudioChannelPreview`）；`service`（`DiPlaySessionService`） |
+| `cluster` | `hud`（`GeelyHudProjection`、`GeelyProjectionLayout`、`ProjectionVehicleReader`）；`display`（`AdbClusterRouter`、`ClusterActivityState`、`ClusterLaunchGate`、`ClusterMapPresentation`、`ClusterProjectionWatchdog`、`ClusterVideoTexture`、`DiLink4ClusterDisplay`、`DiLink51ClusterLayout`、`DiLink51ClusterMonitor`、`GeelyClusterDisplay`、`GeelyClusterProjection`、`LegacyClusterLayout`、`VehicleMapProjection`）；`music`（`ClusterMusicSettings/State/View`）；`ui`（`ClusterSpeedometerView`、`ClusterTurnCardView`、`ClusterCardPlacementPreview`、`ClusterSafeAreaPreviewFrame`、`CenterMapOverlay`）；`service`（`MapEmbedService`） |
+| `input` | `wheel`（`GeelyWheelKeyCodes`、`GeelyWheelKeys`、`GeelySteeringKeys`、`NavigationWheelKeyPolicy`、`NavigationWheelSettings`、`WheelKeyLog`）；`carplay`（`CarPlayCallKeys`、`CarPlayMediaKeys`、`CarPlayRemoteKeys`）；`steering`（`SteeringKeyLogMonitor`、`SteeringLogAccess`、`SteeringProfiles`、`SteeringProfileUploadService`）；`accessibility`（`WheelKeyService`、`UsbAutoConfirmService`） |
+
+约定：Android 服务放 `*/service` 或 `*/accessibility`；键码/策略等纯逻辑与服务分离；`session/core` 不依赖 `session/video` 的 Android View；`cluster/ui` 只放绘制与预览。
+

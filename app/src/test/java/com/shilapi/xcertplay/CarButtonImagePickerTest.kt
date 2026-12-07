@@ -25,7 +25,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.app.ActivityOptionsCompat
 import com.shilapi.xcertplay.R
 import com.shilapi.xcertplay.media.AndroidMediaSink
-import com.shilapi.xcertplay.session.CarPlayController
+import com.shilapi.xcertplay.session.core.CarPlayController
 import java.util.concurrent.ExecutorService
 import org.junit.Assert.*
 import org.junit.Test
@@ -44,8 +44,8 @@ import com.shilapi.xcertplay.ui.settings.SettingsCategory
 import com.shilapi.xcertplay.platform.launchCarButtonImagePicker
 import com.shilapi.xcertplay.platform.documentPickerIsSystem
 import com.shilapi.xcertplay.core.AirPlayPersistence
-import com.shilapi.xcertplay.session.CarPlayBackgroundSession
-import com.shilapi.xcertplay.session.CarPlaySessionDisplay
+import com.shilapi.xcertplay.session.core.CarPlayBackgroundSession
+import com.shilapi.xcertplay.session.core.CarPlaySessionDisplay
 import com.shilapi.xcertplay.connection.PendingReconnect
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [28, 33], qualifiers = "en", manifest = Config.NONE)

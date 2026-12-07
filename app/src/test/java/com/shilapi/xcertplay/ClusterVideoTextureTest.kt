@@ -12,8 +12,8 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.util.ReflectionHelpers
 import org.robolectric.annotation.Config
-import com.shilapi.xcertplay.session.CarPlayPicture
-import com.shilapi.xcertplay.cluster.ClusterVideoTexture
+import com.shilapi.xcertplay.session.video.CarPlayPicture
+import com.shilapi.xcertplay.cluster.display.ClusterVideoTexture
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [29], manifest = Config.NONE)

@@ -5,7 +5,7 @@ import android.util.Log
 import java.lang.ref.WeakReference
 
 import com.shilapi.xcertplay.core.AirPlayPersistence
-import com.shilapi.xcertplay.session.OwnScreenStart
+import com.shilapi.xcertplay.session.core.OwnScreenStart
 import com.shilapi.xcertplay.ui.carplay.CarPlayHostActivity
 import com.shilapi.xcertplay.ui.carplay.SameTaskCarPlayHostActivity
 /**

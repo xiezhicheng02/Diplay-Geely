@@ -6,7 +6,7 @@ import com.shilapi.xcertplay.R
 import com.shilapi.xcertplay.hud.BydClusterNaviMode
 import com.shilapi.xcertplay.orchestration.ManualHotspotValidation
 import com.shilapi.xcertplay.transport.EvChargingConnectors
-import com.shilapi.xcertplay.cluster.DiLink51ClusterLayout
+import com.shilapi.xcertplay.cluster.display.DiLink51ClusterLayout
 
 fun CarPlaySize.localizedLabel(context: Context): String = context.getString(when (this) {
     CarPlaySize.LARGE -> R.string.option_size_large

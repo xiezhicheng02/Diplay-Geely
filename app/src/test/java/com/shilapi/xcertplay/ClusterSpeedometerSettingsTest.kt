@@ -25,9 +25,9 @@ import org.robolectric.util.ReflectionHelpers
 
 import com.shilapi.xcertplay.ui.settings.SettingsCategory
 import com.shilapi.xcertplay.core.AirPlayPersistence
-import com.shilapi.xcertplay.cluster.ClusterSpeedometerView
-import com.shilapi.xcertplay.cluster.ClusterMusicState
-import com.shilapi.xcertplay.cluster.ClusterMusicView
+import com.shilapi.xcertplay.cluster.ui.ClusterSpeedometerView
+import com.shilapi.xcertplay.cluster.music.ClusterMusicState
+import com.shilapi.xcertplay.cluster.music.ClusterMusicView
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [29], manifest = Config.NONE)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)

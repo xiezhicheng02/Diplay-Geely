@@ -32,7 +32,7 @@ import org.robolectric.annotation.Implements
 import org.robolectric.shadows.ShadowAlertDialog
 import org.robolectric.shadows.ShadowSettings
 import org.robolectric.shadows.ShadowToast
-import com.shilapi.xcertplay.session.CarPlayBackgroundSession
+import com.shilapi.xcertplay.session.core.CarPlayBackgroundSession
 import com.shilapi.xcertplay.connection.CarHotspotSetup
 import com.shilapi.xcertplay.core.AirPlayPersistence
 

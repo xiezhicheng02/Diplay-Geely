@@ -3,7 +3,7 @@ package com.shilapi.xcertplay
 import com.shilapi.xcertplay.adb.LocalAdb
 import org.junit.Assert.assertEquals
 import org.junit.Test
-import com.shilapi.xcertplay.input.WheelKeyService
+import com.shilapi.xcertplay.input.accessibility.WheelKeyService
 
 /** At boot the car's adb can come up after DiPlay; one early restore left the keys unbound (#606, #619). */
 class WheelKeyRestoreRetryTest {

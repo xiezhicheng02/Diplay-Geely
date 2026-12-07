@@ -4,7 +4,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import com.shilapi.xcertplay.input.WheelSiriKey
+import com.shilapi.xcertplay.input.accessibility.WheelSiriKey
 
 class WheelSiriKeyTest {
     @Test fun pressesCloserThanTheGapBelongToOneHold() {

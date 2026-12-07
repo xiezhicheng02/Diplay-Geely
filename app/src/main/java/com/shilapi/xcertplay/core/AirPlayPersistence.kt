@@ -24,11 +24,11 @@ import com.shilapi.xcertplay.vehicle.GeelyFactoryCarPlay
 import java.io.File
 import com.shilapi.xcertplay.connection.UsbChargingCurrent
 import com.shilapi.xcertplay.ambient.AmbientLightThreshold
-import com.shilapi.xcertplay.input.GeelySteeringKeyCodes
+import com.shilapi.xcertplay.input.wheel.GeelySteeringKeyCodes
 import com.shilapi.xcertplay.integration.LauncherBubbleLayout
-import com.shilapi.xcertplay.cluster.GeelyClusterDisplay
-import com.shilapi.xcertplay.cluster.AdbClusterRouter
-import com.shilapi.xcertplay.session.CarPlayBlackCornerOverlay
+import com.shilapi.xcertplay.cluster.display.GeelyClusterDisplay
+import com.shilapi.xcertplay.cluster.display.AdbClusterRouter
+import com.shilapi.xcertplay.session.video.CarPlayBlackCornerOverlay
 
 /** SharedPreferences persistence for the accessory identity and paired controllers. */
 object AirPlayPersistence {

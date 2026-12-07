@@ -15,9 +15,9 @@ import com.shilapi.xcertplay.R
 import com.shilapi.xcertplay.media.AndroidMediaSink
 import com.shilapi.xcertplay.media.CarPlayNowPlaying
 import com.shilapi.xcertplay.media.CarPlayVideoLayout
-import com.shilapi.xcertplay.session.CarPlayController
+import com.shilapi.xcertplay.session.core.CarPlayController
 import com.shilapi.xcertplay.orchestration.CarPlayRuntimeConfig
-import com.shilapi.xcertplay.session.CarPlayStatus
+import com.shilapi.xcertplay.session.core.CarPlayStatus
 import com.shilapi.xcertplay.orchestration.MfiTarget
 import com.shilapi.xcertplay.orchestration.WirelessHotspotMode
 import com.shilapi.xcertplay.transport.Iap2IdentificationConfig
@@ -39,10 +39,10 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.LooperMode
 import org.robolectric.shadows.ShadowLog
 import com.shilapi.xcertplay.core.AirPlayPersistence
-import com.shilapi.xcertplay.session.CarPlayBackgroundSession
-import com.shilapi.xcertplay.input.CarPlayMediaKeys
+import com.shilapi.xcertplay.session.core.CarPlayBackgroundSession
+import com.shilapi.xcertplay.input.carplay.CarPlayMediaKeys
 import com.shilapi.xcertplay.platform.HarmanFullscreenCompat
-import com.shilapi.xcertplay.session.CarPlaySessionDisplay
+import com.shilapi.xcertplay.session.core.CarPlaySessionDisplay
 import com.shilapi.xcertplay.diagnostics.ThemeModeDiagnostics
 
 @RunWith(RobolectricTestRunner::class)

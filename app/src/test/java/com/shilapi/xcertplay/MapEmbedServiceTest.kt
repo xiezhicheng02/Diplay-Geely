@@ -23,8 +23,8 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.Implementation
 import org.robolectric.annotation.Implements
 import org.robolectric.annotation.LooperMode
-import com.shilapi.xcertplay.session.MapMirrors
-import com.shilapi.xcertplay.cluster.MapEmbedService
+import com.shilapi.xcertplay.session.video.MapMirrors
+import com.shilapi.xcertplay.cluster.service.MapEmbedService
 import com.shilapi.xcertplay.core.AirPlayPersistence
 
 /** Isolate service consent/lifecycle handling from native SurfaceControl rendering. */

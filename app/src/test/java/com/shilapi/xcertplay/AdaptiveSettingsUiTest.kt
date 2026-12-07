@@ -25,7 +25,7 @@ import android.widget.TextView
 import com.shilapi.xcertplay.adb.LocalAdb
 import com.shilapi.xcertplay.R
 import com.shilapi.xcertplay.orchestration.WirelessHotspotMode
-import com.shilapi.xcertplay.session.CarPlayController
+import com.shilapi.xcertplay.session.core.CarPlayController
 import com.shilapi.xcertplay.media.AndroidMediaSink
 import java.time.Duration
 import java.nio.file.Files
@@ -62,8 +62,8 @@ import com.shilapi.xcertplay.core.DiPlayPalette
 import com.shilapi.xcertplay.core.CarPlayNightMode
 import com.shilapi.xcertplay.settings.SettingsLayoutPreferences
 import com.shilapi.xcertplay.connection.DiPlayPreferences
-import com.shilapi.xcertplay.session.CarPlayBackgroundSession
-import com.shilapi.xcertplay.session.CarPlaySessionDisplay
+import com.shilapi.xcertplay.session.core.CarPlayBackgroundSession
+import com.shilapi.xcertplay.session.core.CarPlaySessionDisplay
 import com.shilapi.xcertplay.connection.PendingReconnect
 import com.shilapi.xcertplay.connection.UsbChargingCurrent
 import com.shilapi.xcertplay.connection.CarHotspotSetup

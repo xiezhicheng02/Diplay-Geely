@@ -24,7 +24,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.util.ReflectionHelpers
 
 import com.shilapi.xcertplay.ui.settings.SettingsCategory
-import com.shilapi.xcertplay.session.CarPlayBackgroundSession
+import com.shilapi.xcertplay.session.core.CarPlayBackgroundSession
 import com.shilapi.xcertplay.core.AirPlayPersistence
 /** On DiLink 3 either DiLink 4 cluster route stops the dashboard map, and Platform 21 had no warning (#722). */
 @RunWith(RobolectricTestRunner::class)

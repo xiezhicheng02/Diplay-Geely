@@ -14,7 +14,7 @@
         errorLine1="                &quot;wireless selected Bluetooth target name=${device.name ?: &quot;unknown&quot;} &quot; +"
         errorLine2="                                                           ~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/session/CarPlayController.kt"
+            file="src/main/java/com/shilapi/xcertplay/session/core/CarPlayController.kt"
             line="1580"
             column="60"/>
     </issue>
@@ -25,7 +25,7 @@
         errorLine1="        val bonded = adapter.bondedDevices.orEmpty()"
         errorLine2="                     ~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/session/CarPlayController.kt"
+            file="src/main/java/com/shilapi/xcertplay/session/core/CarPlayController.kt"
             line="2762"
             column="22"/>
     </issue>
@@ -36,7 +36,7 @@
         errorLine1="            device.name?.contains(&quot;iPhone&quot;, ignoreCase = true) == true"
         errorLine2="            ~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/session/CarPlayController.kt"
+            file="src/main/java/com/shilapi/xcertplay/session/core/CarPlayController.kt"
             line="2769"
             column="13"/>
     </issue>
@@ -47,7 +47,7 @@
         errorLine1="                    connectedIPhones.joinToString { &quot;${it.name ?: &quot;iPhone&quot;} (${it.address})&quot; },"
         errorLine2="                                                       ~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/session/CarPlayController.kt"
+            file="src/main/java/com/shilapi/xcertplay/session/core/CarPlayController.kt"
             line="2789"
             column="56"/>
     </issue>
@@ -58,7 +58,7 @@
         errorLine1="            val bonded = runCatching { currentBluetoothAdapter()?.bondedDevices?.any { it.address.equals(address, true) } == true }.getOrDefault(false)"
         errorLine2="                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/session/CarPlayController.kt"
+            file="src/main/java/com/shilapi/xcertplay/session/core/CarPlayController.kt"
             line="3012"
             column="40"/>
     </issue>
@@ -69,7 +69,7 @@
         errorLine1="            adapter.address"
         errorLine2="            ~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/session/CarPlayController.kt"
+            file="src/main/java/com/shilapi/xcertplay/session/core/CarPlayController.kt"
             line="3065"
             column="13"/>
     </issue>
@@ -146,7 +146,7 @@
         errorLine1="                    val reset = event.eventType == UsageEvents.Event.DEVICE_SHUTDOWN || event.eventType == UsageEvents.Event.DEVICE_STARTUP"
         errorLine2="                                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/cluster/DiLink51ClusterMonitor.kt"
+            file="src/main/java/com/shilapi/xcertplay/cluster/display/DiLink51ClusterMonitor.kt"
             line="59"
             column="52"/>
     </issue>
@@ -157,7 +157,7 @@
         errorLine1="                    val reset = event.eventType == UsageEvents.Event.DEVICE_SHUTDOWN || event.eventType == UsageEvents.Event.DEVICE_STARTUP"
         errorLine2="                                                                                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/cluster/DiLink51ClusterMonitor.kt"
+            file="src/main/java/com/shilapi/xcertplay/cluster/display/DiLink51ClusterMonitor.kt"
             line="59"
             column="108"/>
     </issue>
@@ -234,7 +234,7 @@
         errorLine1="        embeds.values.toList().forEach { it.release() }"
         errorLine2="                                            ~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/cluster/MapEmbedService.kt"
+            file="src/main/java/com/shilapi/xcertplay/cluster/service/MapEmbedService.kt"
             line="62"
             column="45"/>
     </issue>
@@ -245,7 +245,7 @@
         errorLine1="        attached.forEach { it.sharingDisabled() }"
         errorLine2="                              ~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/cluster/MapEmbedService.kt"
+            file="src/main/java/com/shilapi/xcertplay/cluster/service/MapEmbedService.kt"
             line="71"
             column="31"/>
     </issue>
@@ -256,7 +256,7 @@
         errorLine1="            MSG_RESIZE -> embeds[client.binder]?.resize(message.data.getInt(KEY_WIDTH), message.data.getInt(KEY_HEIGHT))"
         errorLine2="                                                 ~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/cluster/MapEmbedService.kt"
+            file="src/main/java/com/shilapi/xcertplay/cluster/service/MapEmbedService.kt"
             line="79"
             column="50"/>
     </issue>
@@ -267,7 +267,7 @@
         errorLine1="            MSG_DETACH -> embeds.remove(client.binder)?.release()"
         errorLine2="                                                        ~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/cluster/MapEmbedService.kt"
+            file="src/main/java/com/shilapi/xcertplay/cluster/service/MapEmbedService.kt"
             line="80"
             column="57"/>
     </issue>
@@ -278,7 +278,7 @@
         errorLine1="            embeds.remove(client.binder)?.release()"
         errorLine2="                                          ~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/cluster/MapEmbedService.kt"
+            file="src/main/java/com/shilapi/xcertplay/cluster/service/MapEmbedService.kt"
             line="130"
             column="43"/>
     </issue>
@@ -322,7 +322,7 @@
         errorLine1="        val serviceManager = Class.forName(&quot;android.os.ServiceManager&quot;)"
         errorLine2="                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/cluster/GeelyClusterProjection.kt"
+            file="src/main/java/com/shilapi/xcertplay/cluster/display/GeelyClusterProjection.kt"
             line="127"
             column="30"/>
     </issue>
@@ -388,7 +388,7 @@
         errorLine1="                    adapter.getProfileConnectionState(profile) == BluetoothProfile.STATE_CONNECTED"
         errorLine2="                                                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/session/CarPlayController.kt"
+            file="src/main/java/com/shilapi/xcertplay/session/core/CarPlayController.kt"
             line="2994"
             column="67"/>
     </issue>
@@ -407,8 +407,8 @@
     <issue
         id="ForegroundServicePermission"
         message="foregroundServiceType:location requires permission:[android.permission.FOREGROUND_SERVICE_LOCATION] AND any permission in list:[android.permission.ACCESS_COARSE_LOCATION, android.permission.ACCESS_FINE_LOCATION]"
-        errorLine1="        &lt;service android:name=&quot;com.shilapi.xcertplay.session.DiPlaySessionService&quot; android:exported=&quot;false&quot; android:foregroundServiceType=&quot;connectedDevice|microphone|location|mediaPlayback&quot; />"
-        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        errorLine1="        &lt;service android:name=&quot;com.shilapi.xcertplay.session.service.DiPlaySessionService&quot; android:exported=&quot;false&quot; android:foregroundServiceType=&quot;connectedDevice|microphone|location|mediaPlayback&quot; />"
+        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/AndroidManifest.xml"
             line="127"
@@ -418,8 +418,8 @@
     <issue
         id="ForegroundServicePermission"
         message="foregroundServiceType:microphone requires permission:[android.permission.FOREGROUND_SERVICE_MICROPHONE] AND any permission in list:[android.permission.CAPTURE_AUDIO_HOTWORD, android.permission.CAPTURE_AUDIO_OUTPUT, android.permission.CAPTURE_MEDIA_OUTPUT, android.permission.CAPTURE_TUNER_AUDIO_INPUT, android.permission.CAPTURE_VOICE_COMMUNICATION_OUTPUT, android.permission.RECORD_AUDIO]"
-        errorLine1="        &lt;service android:name=&quot;com.shilapi.xcertplay.session.DiPlaySessionService&quot; android:exported=&quot;false&quot; android:foregroundServiceType=&quot;connectedDevice|microphone|location|mediaPlayback&quot; />"
-        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        errorLine1="        &lt;service android:name=&quot;com.shilapi.xcertplay.session.service.DiPlaySessionService&quot; android:exported=&quot;false&quot; android:foregroundServiceType=&quot;connectedDevice|microphone|location|mediaPlayback&quot; />"
+        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/AndroidManifest.xml"
             line="127"
@@ -443,7 +443,7 @@
         errorLine1="                    app.registerReceiver(receiver, filter, android.Manifest.permission.DUMP, null)"
         errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/input/CarPlayCallKeys.kt"
+            file="src/main/java/com/shilapi/xcertplay/input/carplay/CarPlayCallKeys.kt"
             line="57"
             column="21"/>
     </issue>
@@ -4215,7 +4215,7 @@
         errorLine1="            adapter.address"
         errorLine2="            ~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/session/CarPlayController.kt"
+            file="src/main/java/com/shilapi/xcertplay/session/core/CarPlayController.kt"
             line="3065"
             column="13"/>
     </issue>
@@ -4251,7 +4251,7 @@
         errorLine1="                    canvas.drawBitmap(mask.blackPixels, null, RectF(0f, 0f, side, side), bitmapPaint)"
         errorLine2="                                                              ~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/session/CarPlayBlackCornerOverlay.kt"
+            file="src/main/java/com/shilapi/xcertplay/session/video/CarPlayBlackCornerOverlay.kt"
             line="56"
             column="63"/>
     </issue>
@@ -4262,7 +4262,7 @@
         errorLine1="        canvas.drawRoundRect(RectF(left, top, left + panelWidth, top + panelHeight),"
         errorLine2="                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/cluster/ClusterCardPlacementPreview.kt"
+            file="src/main/java/com/shilapi/xcertplay/cluster/ui/ClusterCardPlacementPreview.kt"
             line="42"
             column="30"/>
     </issue>
@@ -4273,7 +4273,7 @@
         errorLine1="            canvas.drawRoundRect(RectF(left + rect.left * scale, top + rect.top * scale,"
         errorLine2="                                 ^">
         <location
-            file="src/main/java/com/shilapi/xcertplay/cluster/ClusterCardPlacementPreview.kt"
+            file="src/main/java/com/shilapi/xcertplay/cluster/ui/ClusterCardPlacementPreview.kt"
             line="46"
             column="34"/>
     </issue>
@@ -4284,7 +4284,7 @@
         errorLine1="            canvas.drawRect(RectF(windowLeft, top, left + panelWidth, top + panelHeight), smallWindow)"
         errorLine2="                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/cluster/ClusterCardPlacementPreview.kt"
+            file="src/main/java/com/shilapi/xcertplay/cluster/ui/ClusterCardPlacementPreview.kt"
             line="62"
             column="29"/>
     </issue>
@@ -4295,7 +4295,7 @@
         errorLine1="            canvas.drawRoundRect(RectF(windowLeft + wx - cardW / 2, top + wy - cardH / 2,"
         errorLine2="                                 ^">
         <location
-            file="src/main/java/com/shilapi/xcertplay/cluster/ClusterCardPlacementPreview.kt"
+            file="src/main/java/com/shilapi/xcertplay/cluster/ui/ClusterCardPlacementPreview.kt"
             line="68"
             column="34"/>
     </issue>
@@ -4306,8 +4306,8 @@
         errorLine1="            paint.shader = LinearGradient(x0, y0, x1, y1, start, end, Shader.TileMode.CLAMP)"
         errorLine2="                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/cluster/ClusterMapPresentation.kt"
-            line="319"
+            file="src/main/java/com/shilapi/xcertplay/cluster/display/ClusterMapPresentation.kt"
+            line="322"
             column="28"/>
     </issue>
 
@@ -4317,8 +4317,8 @@
         errorLine1="            paint.shader = LinearGradient(x0, y0, x1, y1, start, end, Shader.TileMode.CLAMP)"
         errorLine2="                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/cluster/ClusterMapPresentation.kt"
-            line="319"
+            file="src/main/java/com/shilapi/xcertplay/cluster/display/ClusterMapPresentation.kt"
+            line="322"
             column="28"/>
     </issue>
 
@@ -4328,7 +4328,7 @@
         errorLine1="        val rect = RectF(left, top, left + side, top + side)"
         errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/cluster/ClusterMusicView.kt"
+            file="src/main/java/com/shilapi/xcertplay/cluster/music/ClusterMusicView.kt"
             line="118"
             column="20"/>
     </issue>
@@ -4339,7 +4339,7 @@
         errorLine1="        val artRect = RectF(left + inset, top + inset, rect.right - inset, rect.bottom - inset)"
         errorLine2="                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/cluster/ClusterMusicView.kt"
+            file="src/main/java/com/shilapi/xcertplay/cluster/music/ClusterMusicView.kt"
             line="128"
             column="23"/>
     </issue>
@@ -4350,7 +4350,7 @@
         errorLine1="        canvas.clipPath(Path().apply { addRoundRect(artRect, radius - inset, radius - inset, Path.Direction.CW) })"
         errorLine2="                        ~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/cluster/ClusterMusicView.kt"
+            file="src/main/java/com/shilapi/xcertplay/cluster/music/ClusterMusicView.kt"
             line="130"
             column="25"/>
     </issue>
@@ -4361,8 +4361,8 @@
         errorLine1="        val speedBounds = android.graphics.Rect()"
         errorLine2="                          ~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/cluster/ClusterSpeedometerView.kt"
-            line="246"
+            file="src/main/java/com/shilapi/xcertplay/cluster/ui/ClusterSpeedometerView.kt"
+            line="248"
             column="27"/>
     </issue>
 
@@ -4372,8 +4372,8 @@
         errorLine1="        val unitBounds = android.graphics.Rect()"
         errorLine2="                         ~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/cluster/ClusterSpeedometerView.kt"
-            line="247"
+            file="src/main/java/com/shilapi/xcertplay/cluster/ui/ClusterSpeedometerView.kt"
+            line="249"
             column="26"/>
     </issue>
 
@@ -4383,7 +4383,7 @@
         errorLine1="            val road = TextUtils.ellipsize(route.road, android.text.TextPaint(roadPaint), maxWidth, TextUtils.TruncateAt.END)"
         errorLine2="                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/cluster/GeelyHudProjection.kt"
+            file="src/main/java/com/shilapi/xcertplay/cluster/hud/GeelyHudProjection.kt"
             line="361"
             column="56"/>
     </issue>
@@ -4394,7 +4394,7 @@
         errorLine1="                val arrival = SimpleDateFormat(&quot;HH:mm&quot;, Locale.getDefault()).format(Date(epoch * 1000L))"
         errorLine2="                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/cluster/GeelyHudProjection.kt"
+            file="src/main/java/com/shilapi/xcertplay/cluster/hud/GeelyHudProjection.kt"
             line="370"
             column="31"/>
     </issue>
@@ -4405,7 +4405,7 @@
         errorLine1="                val arrival = SimpleDateFormat(&quot;HH:mm&quot;, Locale.getDefault()).format(Date(epoch * 1000L))"
         errorLine2="                                                                                    ~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/cluster/GeelyHudProjection.kt"
+            file="src/main/java/com/shilapi/xcertplay/cluster/hud/GeelyHudProjection.kt"
             line="370"
             column="85"/>
     </issue>
@@ -4416,7 +4416,7 @@
         errorLine1="            val text = TextUtils.ellipsize(info.joinToString(&quot; · &quot;), android.text.TextPaint(etaPaint), maxWidth, TextUtils.TruncateAt.END)"
         errorLine2="                                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/cluster/GeelyHudProjection.kt"
+            file="src/main/java/com/shilapi/xcertplay/cluster/hud/GeelyHudProjection.kt"
             line="377"
             column="70"/>
     </issue>
@@ -4427,7 +4427,7 @@
         errorLine1="                val value = if (item.field == ProjectionField.CLOCK) clock.format(Date()) else formatted(item.field)"
         errorLine2="                                                                                  ~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/cluster/GeelyProjectionLayout.kt"
+            file="src/main/java/com/shilapi/xcertplay/cluster/hud/GeelyProjectionLayout.kt"
             line="151"
             column="83"/>
     </issue>
@@ -4460,7 +4460,7 @@
         errorLine1="        bgPaint.shader = LinearGradient("
         errorLine2="                         ^">
         <location
-            file="src/main/java/com/shilapi/xcertplay/session/TechBackgroundView.kt"
+            file="src/main/java/com/shilapi/xcertplay/session/video/TechBackgroundView.kt"
             line="82"
             column="26"/>
     </issue>
@@ -4471,7 +4471,7 @@
         errorLine1="        bgPaint.shader = LinearGradient("
         errorLine2="                         ^">
         <location
-            file="src/main/java/com/shilapi/xcertplay/session/TechBackgroundView.kt"
+            file="src/main/java/com/shilapi/xcertplay/session/video/TechBackgroundView.kt"
             line="82"
             column="26"/>
     </issue>
@@ -4482,7 +4482,7 @@
         errorLine1="        glowPaint.shader = RadialGradient("
         errorLine2="                           ^">
         <location
-            file="src/main/java/com/shilapi/xcertplay/session/TechBackgroundView.kt"
+            file="src/main/java/com/shilapi/xcertplay/session/video/TechBackgroundView.kt"
             line="95"
             column="28"/>
     </issue>
@@ -4493,7 +4493,7 @@
         errorLine1="        glowPaint.shader = RadialGradient("
         errorLine2="                           ^">
         <location
-            file="src/main/java/com/shilapi/xcertplay/session/TechBackgroundView.kt"
+            file="src/main/java/com/shilapi/xcertplay/session/video/TechBackgroundView.kt"
             line="95"
             column="28"/>
     </issue>
@@ -4504,7 +4504,7 @@
         errorLine1="        val rect = RectF(cx - r, cy - r, cx + r, cy + r)"
         errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/session/TechConnectingView.kt"
+            file="src/main/java/com/shilapi/xcertplay/session/video/TechConnectingView.kt"
             line="73"
             column="20"/>
     </issue>
@@ -4515,7 +4515,7 @@
         errorLine1="            WirelessHotspotMode.LOCAL_ONLY_HOTSPOT -> if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {"
         errorLine2="                                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/session/CarPlayController.kt"
+            file="src/main/java/com/shilapi/xcertplay/session/core/CarPlayController.kt"
             line="2687"
             column="59"/>
     </issue>
@@ -4537,7 +4537,7 @@
         errorLine1="            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY"
         errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/cluster/CenterMapOverlay.kt"
+            file="src/main/java/com/shilapi/xcertplay/cluster/ui/CenterMapOverlay.kt"
             line="100"
             column="17"/>
     </issue>
@@ -4581,8 +4581,8 @@
         errorLine1="        val builder = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {"
         errorLine2="                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/session/DiPlaySessionService.kt"
-            line="27"
+            file="src/main/java/com/shilapi/xcertplay/session/service/DiPlaySessionService.kt"
+            line="28"
             column="27"/>
     </issue>
 
@@ -4647,8 +4647,8 @@
         errorLine1="                if (android.os.Build.VERSION.SDK_INT >= 28) audio.getStreamMinVolume(it) else 0"
         errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/input/WheelKeyService.kt"
-            line="337"
+            file="src/main/java/com/shilapi/xcertplay/input/accessibility/WheelKeyService.kt"
+            line="346"
             column="21"/>
     </issue>
 
@@ -4658,8 +4658,8 @@
         errorLine1="    // carlito | The independent bridge owns all OEM input implementation and interception."
         errorLine2="    ^">
         <location
-            file="src/main/java/com/shilapi/xcertplay/input/CarPlayMediaKeys.kt"
-            line="81"
+            file="src/main/java/com/shilapi/xcertplay/input/carplay/CarPlayMediaKeys.kt"
+            line="94"
             column="5"/>
     </issue>
 
@@ -4669,8 +4669,8 @@
         errorLine1="    @Volatile private var instrumentStatus: VehicleProjectionClient? = null"
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/input/CarPlayMediaKeys.kt"
-            line="87"
+            file="src/main/java/com/shilapi/xcertplay/input/carplay/CarPlayMediaKeys.kt"
+            line="100"
             column="5"/>
     </issue>
 
@@ -4680,8 +4680,8 @@
         errorLine1="    private var keyLogMonitor: SteeringKeyLogMonitor? = null"
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/input/CarPlayMediaKeys.kt"
-            line="98"
+            file="src/main/java/com/shilapi/xcertplay/input/carplay/CarPlayMediaKeys.kt"
+            line="111"
             column="5"/>
     </issue>
 
@@ -4691,7 +4691,7 @@
         errorLine1="/**"
         errorLine2="^">
         <location
-            file="src/main/java/com/shilapi/xcertplay/cluster/CenterMapOverlay.kt"
+            file="src/main/java/com/shilapi/xcertplay/cluster/ui/CenterMapOverlay.kt"
             line="26"
             column="1"/>
     </issue>
@@ -4702,7 +4702,7 @@
         errorLine1="    private var root: View? = null"
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/cluster/CenterMapOverlay.kt"
+            file="src/main/java/com/shilapi/xcertplay/cluster/ui/CenterMapOverlay.kt"
             line="41"
             column="5"/>
     </issue>
@@ -4779,7 +4779,7 @@
         errorLine1="        private var current: Poller? = null"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/cluster/ProjectionVehicleReader.kt"
+            file="src/main/java/com/shilapi/xcertplay/cluster/hud/ProjectionVehicleReader.kt"
             line="32"
             column="9"/>
     </issue>
@@ -4812,8 +4812,8 @@
         errorLine1="/** Survives Activity replacement with the same controller/sink; all view mutations run on main. */"
         errorLine2="^">
         <location
-            file="src/main/java/com/shilapi/xcertplay/cluster/VehicleMapProjection.kt"
-            line="78"
+            file="src/main/java/com/shilapi/xcertplay/cluster/display/VehicleMapProjection.kt"
+            line="80"
             column="1"/>
     </issue>
 
@@ -4823,8 +4823,8 @@
         errorLine1="    private var app: Context? = null"
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/cluster/VehicleMapProjection.kt"
-            line="81"
+            file="src/main/java/com/shilapi/xcertplay/cluster/display/VehicleMapProjection.kt"
+            line="83"
             column="5"/>
     </issue>
 
@@ -4834,8 +4834,8 @@
         errorLine1="    private var bridge: VehicleProjectionClient? = null"
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/cluster/VehicleMapProjection.kt"
-            line="85"
+            file="src/main/java/com/shilapi/xcertplay/cluster/display/VehicleMapProjection.kt"
+            line="87"
             column="5"/>
     </issue>
 
@@ -4845,8 +4845,8 @@
         errorLine1="    private var root: FrameLayout? = null"
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/cluster/VehicleMapProjection.kt"
-            line="87"
+            file="src/main/java/com/shilapi/xcertplay/cluster/display/VehicleMapProjection.kt"
+            line="89"
             column="5"/>
     </issue>
 
@@ -5691,7 +5691,7 @@
         errorLine1="class CarPlayPicturePanel("
         errorLine2="      ~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/session/CarPlayPicturePanel.kt"
+            file="src/main/java/com/shilapi/xcertplay/session/video/CarPlayPicturePanel.kt"
             line="14"
             column="7"/>
     </issue>
@@ -5702,7 +5702,7 @@
         errorLine1="class ClusterCardPlacementPreview(context: Context, private val mode: Mode = Mode.FULL) : View(context) {"
         errorLine2="      ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/cluster/ClusterCardPlacementPreview.kt"
+            file="src/main/java/com/shilapi/xcertplay/cluster/ui/ClusterCardPlacementPreview.kt"
             line="15"
             column="7"/>
     </issue>
@@ -5713,8 +5713,8 @@
         errorLine1="private class InstrumentContrastView("
         errorLine2="              ~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/cluster/ClusterMapPresentation.kt"
-            line="307"
+            file="src/main/java/com/shilapi/xcertplay/cluster/display/ClusterMapPresentation.kt"
+            line="310"
             column="15"/>
     </issue>
 
@@ -5724,7 +5724,7 @@
         errorLine1="class ClusterSafeAreaPreviewFrame(context: Context, val editor: SafeAreaEditorView) : ViewGroup(context) {"
         errorLine2="      ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/cluster/ClusterSafeAreaPreviewFrame.kt"
+            file="src/main/java/com/shilapi/xcertplay/cluster/ui/ClusterSafeAreaPreviewFrame.kt"
             line="9"
             column="7"/>
     </issue>
@@ -5735,8 +5735,8 @@
         errorLine1="class ClusterSpeedometerView("
         errorLine2="      ~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/cluster/ClusterSpeedometerView.kt"
-            line="21"
+            file="src/main/java/com/shilapi/xcertplay/cluster/ui/ClusterSpeedometerView.kt"
+            line="23"
             column="7"/>
     </issue>
 
@@ -5746,7 +5746,7 @@
         errorLine1="class ClusterVideoTexture("
         errorLine2="      ~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/cluster/ClusterVideoTexture.kt"
+            file="src/main/java/com/shilapi/xcertplay/cluster/display/ClusterVideoTexture.kt"
             line="10"
             column="7"/>
     </issue>
@@ -5757,7 +5757,7 @@
         errorLine1="class GeelyHudGuidanceView(context: Context, initialScalePercent: Int) : View(context) {"
         errorLine2="      ~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/cluster/GeelyHudProjection.kt"
+            file="src/main/java/com/shilapi/xcertplay/cluster/hud/GeelyHudProjection.kt"
             line="311"
             column="7"/>
     </issue>
@@ -7242,7 +7242,7 @@
         errorLine1="                    canvas.save()"
         errorLine2="                    ~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/session/CarPlayBlackCornerOverlay.kt"
+            file="src/main/java/com/shilapi/xcertplay/session/video/CarPlayBlackCornerOverlay.kt"
             line="52"
             column="21"/>
     </issue>
@@ -7253,7 +7253,7 @@
         errorLine1="        appContext.getSharedPreferences(WIRELESS_PREFS, Context.MODE_PRIVATE)"
         errorLine2="        ^">
         <location
-            file="src/main/java/com/shilapi/xcertplay/session/CarPlayController.kt"
+            file="src/main/java/com/shilapi/xcertplay/session/core/CarPlayController.kt"
             line="3097"
             column="9"/>
     </issue>
@@ -7264,7 +7264,7 @@
         errorLine1="            context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(KEY_DOCK, dock.name).apply()"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/session/CarPlayDock.kt"
+            file="src/main/java/com/shilapi/xcertplay/session/video/CarPlayDock.kt"
             line="25"
             column="13"/>
     </issue>
@@ -7308,8 +7308,8 @@
         errorLine1="        val small = Bitmap.createScaledBitmap(bitmap, 24, 24, true)"
         errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/input/CarPlayMediaKeys.kt"
-            line="891"
+            file="src/main/java/com/shilapi/xcertplay/input/carplay/CarPlayMediaKeys.kt"
+            line="904"
             column="21"/>
     </issue>
 
@@ -7319,8 +7319,8 @@
         errorLine1="        return Bitmap.createBitmap(side, side, Bitmap.Config.ARGB_8888).also { square ->"
         errorLine2="               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/input/CarPlayMediaKeys.kt"
-            line="931"
+            file="src/main/java/com/shilapi/xcertplay/input/carplay/CarPlayMediaKeys.kt"
+            line="944"
             column="16"/>
     </issue>
 
@@ -7330,7 +7330,7 @@
         errorLine1="        val editor = prefs.edit()"
         errorLine2="                     ~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/session/CarPlayPicture.kt"
+            file="src/main/java/com/shilapi/xcertplay/session/video/CarPlayPicture.kt"
             line="49"
             column="22"/>
     </issue>
@@ -7341,7 +7341,7 @@
         errorLine1="                    if (fromUser &amp;&amp; adjustmentsAvailable) prefs.edit().putInt(key, progress + range.first).apply()"
         errorLine2="                                                          ~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/session/CarPlayPicturePanel.kt"
+            file="src/main/java/com/shilapi/xcertplay/session/video/CarPlayPicturePanel.kt"
             line="57"
             column="59"/>
     </issue>
@@ -7352,7 +7352,7 @@
         errorLine1="    fun setEnabled(context: Context, enabled: Boolean) = prefs(context).edit().putBoolean(KEY_ENABLED, enabled).apply()"
         errorLine2="                                                         ~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/session/CarPlayRotation.kt"
+            file="src/main/java/com/shilapi/xcertplay/session/video/CarPlayRotation.kt"
             line="27"
             column="58"/>
     </issue>
@@ -7363,7 +7363,7 @@
         errorLine1="    fun setPicture(context: Context, picture: Picture) = prefs(context).edit().putString(KEY_PICTURE, picture.name).apply()"
         errorLine2="                                                         ~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/session/CarPlayRotation.kt"
+            file="src/main/java/com/shilapi/xcertplay/session/video/CarPlayRotation.kt"
             line="32"
             column="58"/>
     </issue>
@@ -7374,7 +7374,7 @@
         errorLine1="                Log.i(TAG, &quot;queue item host=${android.net.Uri.parse(item.url).host} mediaType=${queued?.get(&quot;mediaType&quot;)}&quot;)"
         errorLine2="                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/session/CarPlayVideo.kt"
+            file="src/main/java/com/shilapi/xcertplay/session/video/CarPlayVideo.kt"
             line="134"
             column="47"/>
     </issue>
@@ -7385,7 +7385,7 @@
         errorLine1="        Log.i(TAG, &quot;asked the iPhone to load a ${android.net.Uri.parse(url).scheme} URL request=$id&quot;)"
         errorLine2="                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/session/CarPlayVideo.kt"
+            file="src/main/java/com/shilapi/xcertplay/session/video/CarPlayVideo.kt"
             line="191"
             column="50"/>
     </issue>
@@ -7429,7 +7429,7 @@
         errorLine1="    fun setEnabled(context: Context, enabled: Boolean) = prefs(context).edit().putBoolean(KEY_ENABLED, enabled).apply()"
         errorLine2="                                                         ~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/session/CarPlayViewAreas.kt"
+            file="src/main/java/com/shilapi/xcertplay/session/video/CarPlayViewAreas.kt"
             line="200"
             column="58"/>
     </issue>
@@ -7440,7 +7440,7 @@
         errorLine1="        prefs(context).edit().putFloat(&quot;${key}_screen_width&quot;, width).putFloat(&quot;${key}_screen_height&quot;, height).apply()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/session/CarPlayViewAreas.kt"
+            file="src/main/java/com/shilapi/xcertplay/session/video/CarPlayViewAreas.kt"
             line="245"
             column="9"/>
     </issue>
@@ -7451,7 +7451,7 @@
         errorLine1="                        prefs.edit().putInt(KEY_X, params.x).putInt(KEY_Y, params.y).putInt(KEY_WIDTH, params.width)"
         errorLine2="                        ~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/cluster/CenterMapOverlay.kt"
+            file="src/main/java/com/shilapi/xcertplay/cluster/ui/CenterMapOverlay.kt"
             line="234"
             column="25"/>
     </issue>
@@ -7462,8 +7462,8 @@
         errorLine1="            window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))"
         errorLine2="                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/cluster/ClusterMapPresentation.kt"
-            line="84"
+            file="src/main/java/com/shilapi/xcertplay/cluster/display/ClusterMapPresentation.kt"
+            line="87"
             column="43"/>
     </issue>
 
@@ -7473,7 +7473,7 @@
         errorLine1="    fun saveEnabled(context: Context, value: Boolean) { prefs(context).edit().putBoolean(PREFIX + &quot;enabled&quot;, value).apply() }"
         errorLine2="                                                        ~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/cluster/ClusterMusicSettings.kt"
+            file="src/main/java/com/shilapi/xcertplay/cluster/music/ClusterMusicSettings.kt"
             line="14"
             column="57"/>
     </issue>
@@ -7484,7 +7484,7 @@
         errorLine1="    fun savePermanent(context: Context, value: Boolean) { prefs(context).edit().putBoolean(PREFIX + &quot;permanent&quot;, value).apply() }"
         errorLine2="                                                          ~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/cluster/ClusterMusicSettings.kt"
+            file="src/main/java/com/shilapi/xcertplay/cluster/music/ClusterMusicSettings.kt"
             line="15"
             column="59"/>
     </issue>
@@ -7495,7 +7495,7 @@
         errorLine1="        prefs(context).edit().putInt(PREFIX + key, value.coerceIn(if (key == &quot;size&quot;) 50..300 else 5..95)).apply()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/cluster/ClusterMusicSettings.kt"
+            file="src/main/java/com/shilapi/xcertplay/cluster/music/ClusterMusicSettings.kt"
             line="18"
             column="9"/>
     </issue>
@@ -7506,7 +7506,7 @@
         errorLine1="        if (visibility == VISIBLE &amp;&amp; remaining > 0) {"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/cluster/ClusterMusicView.kt"
+            file="src/main/java/com/shilapi/xcertplay/cluster/music/ClusterMusicView.kt"
             line="96"
             column="13"/>
     </issue>
@@ -7517,7 +7517,7 @@
         errorLine1="        val clipped = canvas.save()"
         errorLine2="                      ~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/cluster/ClusterMusicView.kt"
+            file="src/main/java/com/shilapi/xcertplay/cluster/music/ClusterMusicView.kt"
             line="129"
             column="23"/>
     </issue>
@@ -7528,7 +7528,7 @@
         errorLine1="        val translated = canvas.save()"
         errorLine2="                         ~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/cluster/ClusterMusicView.kt"
+            file="src/main/java/com/shilapi/xcertplay/cluster/music/ClusterMusicView.kt"
             line="182"
             column="26"/>
     </issue>
@@ -7539,7 +7539,7 @@
         errorLine1="            val sample = Bitmap.createScaledBitmap(artwork, 24, 24, true)"
         errorLine2="                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/cluster/ClusterMusicView.kt"
+            file="src/main/java/com/shilapi/xcertplay/cluster/music/ClusterMusicView.kt"
             line="200"
             column="26"/>
     </issue>
@@ -7550,7 +7550,7 @@
         errorLine1="            val bitmap = android.graphics.Bitmap.createBitmap("
         errorLine2="                         ^">
         <location
-            file="src/main/java/com/shilapi/xcertplay/cluster/ClusterTurnCardView.kt"
+            file="src/main/java/com/shilapi/xcertplay/cluster/ui/ClusterTurnCardView.kt"
             line="294"
             column="26"/>
     </issue>
@@ -7561,7 +7561,7 @@
         errorLine1="        context.getSharedPreferences(PREFS, 0).edit().putString(&quot;theme&quot;, theme.name).apply()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/cluster/DiLink51ClusterLayout.kt"
+            file="src/main/java/com/shilapi/xcertplay/cluster/display/DiLink51ClusterLayout.kt"
             line="58"
             column="9"/>
     </issue>
@@ -7572,7 +7572,7 @@
         errorLine1="        context.getSharedPreferences(PREFS, 0).edit().putBoolean(&quot;automatic&quot;, enabled).apply()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/cluster/DiLink51ClusterLayout.kt"
+            file="src/main/java/com/shilapi/xcertplay/cluster/display/DiLink51ClusterLayout.kt"
             line="62"
             column="9"/>
     </issue>
@@ -7583,7 +7583,7 @@
         errorLine1="        context.getSharedPreferences(PREFS, 0).edit().putString(&quot;contrast&quot;, contrast.name).apply()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/cluster/DiLink51ClusterLayout.kt"
+            file="src/main/java/com/shilapi/xcertplay/cluster/display/DiLink51ClusterLayout.kt"
             line="68"
             column="9"/>
     </issue>
@@ -7825,7 +7825,7 @@
         errorLine1="                        Uri.parse(&quot;package:${context.packageName}&quot;),"
         errorLine2="                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/cluster/GeelyHudProjection.kt"
+            file="src/main/java/com/shilapi/xcertplay/cluster/hud/GeelyHudProjection.kt"
             line="105"
             column="25"/>
     </issue>
@@ -7836,7 +7836,7 @@
         errorLine1="        context.getSharedPreferences(&quot;geely_projection_layout&quot;, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/cluster/GeelyHudProjection.kt"
+            file="src/main/java/com/shilapi/xcertplay/cluster/hud/GeelyHudProjection.kt"
             line="164"
             column="9"/>
     </issue>
@@ -7847,7 +7847,7 @@
         errorLine1="        val checkpoint = canvas.save()"
         errorLine2="                         ~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/cluster/GeelyHudProjection.kt"
+            file="src/main/java/com/shilapi/xcertplay/cluster/hud/GeelyHudProjection.kt"
             line="341"
             column="26"/>
     </issue>
@@ -7858,7 +7858,7 @@
         errorLine1="        val checkpoint = canvas.save()"
         errorLine2="                         ~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/cluster/GeelyHudProjection.kt"
+            file="src/main/java/com/shilapi/xcertplay/cluster/hud/GeelyHudProjection.kt"
             line="411"
             column="26"/>
     </issue>
@@ -7869,7 +7869,7 @@
         errorLine1="        check(preferences(context).edit().putString(&quot;layout&quot;, encode(elements)).commit())"
         errorLine2="              ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/cluster/GeelyProjectionLayout.kt"
+            file="src/main/java/com/shilapi/xcertplay/cluster/hud/GeelyProjectionLayout.kt"
             line="51"
             column="15"/>
     </issue>
@@ -7880,7 +7880,7 @@
         errorLine1="            val checkpoint = canvas.save()"
         errorLine2="                             ~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/cluster/GeelyProjectionLayout.kt"
+            file="src/main/java/com/shilapi/xcertplay/cluster/hud/GeelyProjectionLayout.kt"
             line="136"
             column="30"/>
     </issue>
@@ -7990,8 +7990,8 @@
         errorLine1="        prefs(context).edit().putBoolean(&quot;enabled&quot;, enabled).apply()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/input/NavigationWheelSettings.kt"
-            line="10"
+            file="src/main/java/com/shilapi/xcertplay/input/wheel/NavigationWheelSettings.kt"
+            line="11"
             column="9"/>
     </issue>
 
@@ -8001,8 +8001,8 @@
         errorLine1="        prefs(context).edit().putBoolean(&quot;authorized&quot;, true).apply()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/input/NavigationWheelSettings.kt"
-            line="15"
+            file="src/main/java/com/shilapi/xcertplay/input/wheel/NavigationWheelSettings.kt"
+            line="16"
             column="9"/>
     </issue>
 
@@ -8089,7 +8089,7 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean(KEY_ENABLED, enabled).apply()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/session/SidePanel.kt"
+            file="src/main/java/com/shilapi/xcertplay/session/video/SidePanel.kt"
             line="20"
             column="9"/>
     </issue>
@@ -8100,7 +8100,7 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putInt(KEY_SIXTHS, sixths).apply()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/session/SidePanel.kt"
+            file="src/main/java/com/shilapi/xcertplay/session/video/SidePanel.kt"
             line="28"
             column="9"/>
     </issue>
@@ -8133,7 +8133,7 @@
         errorLine1="    @Synchronized fun disable(context: Context) { check(prefs(context).edit().putBoolean(&quot;enabled&quot;, false).commit()) }"
         errorLine2="                                                        ~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/input/SteeringProfiles.kt"
+            file="src/main/java/com/shilapi/xcertplay/input/steering/SteeringProfiles.kt"
             line="148"
             column="57"/>
     </issue>
@@ -8144,7 +8144,7 @@
         errorLine1="        check(prefs(context).edit().putString(&quot;active&quot;, profile.fileName)"
         errorLine2="              ~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/input/SteeringProfiles.kt"
+            file="src/main/java/com/shilapi/xcertplay/input/steering/SteeringProfiles.kt"
             line="157"
             column="15"/>
     </issue>
@@ -8155,7 +8155,7 @@
         errorLine1="    @Synchronized fun unlockDeveloper(context: Context) { prefs(context).edit().putBoolean(&quot;developer&quot;, true).apply() }"
         errorLine2="                                                          ~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/input/SteeringProfiles.kt"
+            file="src/main/java/com/shilapi/xcertplay/input/steering/SteeringProfiles.kt"
             line="164"
             column="59"/>
     </issue>
@@ -8166,7 +8166,7 @@
         errorLine1="            prefs(context).edit().putString(&quot;upload_state&quot;, state).apply()"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/input/SteeringProfiles.kt"
+            file="src/main/java/com/shilapi/xcertplay/input/steering/SteeringProfiles.kt"
             line="178"
             column="13"/>
     </issue>
@@ -8265,8 +8265,8 @@
         errorLine1="    fun setEnabled(context: Context, value: Boolean) { prefs(context).edit().putBoolean(&quot;enabled&quot;, value).apply() }"
         errorLine2="                                                       ~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/cluster/VehicleMapProjection.kt"
-            line="40"
+            file="src/main/java/com/shilapi/xcertplay/cluster/display/VehicleMapProjection.kt"
+            line="42"
             column="56"/>
     </issue>
 
@@ -8276,8 +8276,8 @@
         errorLine1="    fun setVehicleMode(context: Context, value: Boolean) { prefs(context).edit().putBoolean(&quot;vehicle_mode&quot;, value).apply() }"
         errorLine2="                                                           ~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/cluster/VehicleMapProjection.kt"
-            line="42"
+            file="src/main/java/com/shilapi/xcertplay/cluster/display/VehicleMapProjection.kt"
+            line="44"
             column="60"/>
     </issue>
 
@@ -8287,8 +8287,8 @@
         errorLine1="        prefs(context).edit().putInt(&quot;display_id&quot;, screen.id).putString(&quot;display_name&quot;, screen.name)"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/cluster/VehicleMapProjection.kt"
-            line="52"
+            file="src/main/java/com/shilapi/xcertplay/cluster/display/VehicleMapProjection.kt"
+            line="54"
             column="9"/>
     </issue>
 
@@ -8298,8 +8298,8 @@
         errorLine1="        prefs(context).edit().putInt(&quot;width&quot;, values[0]).putInt(&quot;height&quot;, values[1]).putInt(&quot;visible_height&quot;, values[2]).apply()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/cluster/VehicleMapProjection.kt"
-            line="61"
+            file="src/main/java/com/shilapi/xcertplay/cluster/display/VehicleMapProjection.kt"
+            line="63"
             column="9"/>
     </issue>
 
@@ -8331,8 +8331,8 @@
         errorLine1="            context.getSharedPreferences(RESTORE_PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/input/WheelKeyService.kt"
-            line="659"
+            file="src/main/java/com/shilapi/xcertplay/input/accessibility/WheelKeyService.kt"
+            line="668"
             column="13"/>
     </issue>
 
@@ -8342,8 +8342,8 @@
         errorLine1="        prefs(context).edit().putBoolean(KEY_ENABLED, enabled).apply()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/input/WheelKeyService.kt"
-            line="999"
+            file="src/main/java/com/shilapi/xcertplay/input/accessibility/WheelKeyService.kt"
+            line="1008"
             column="9"/>
     </issue>
 
@@ -8353,8 +8353,8 @@
         errorLine1="        prefs(context).edit().putString(KEY_BEHAVIOUR, behaviour.name).apply()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/input/WheelKeyService.kt"
-            line="1008"
+            file="src/main/java/com/shilapi/xcertplay/input/accessibility/WheelKeyService.kt"
+            line="1017"
             column="9"/>
     </issue>
 
@@ -8364,8 +8364,8 @@
         errorLine1="        prefs(context).edit().putBoolean(KEY_JOYSTICK, enabled).apply()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/input/WheelKeyService.kt"
-            line="1016"
+            file="src/main/java/com/shilapi/xcertplay/input/accessibility/WheelKeyService.kt"
+            line="1025"
             column="9"/>
     </issue>
 
@@ -8375,8 +8375,8 @@
         errorLine1="        prefs(context).edit().putBoolean(KEY_JOYSTICK_AUTO_OFF, enabled).apply()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/input/WheelKeyService.kt"
-            line="1023"
+            file="src/main/java/com/shilapi/xcertplay/input/accessibility/WheelKeyService.kt"
+            line="1032"
             column="9"/>
     </issue>
 
@@ -8386,8 +8386,8 @@
         errorLine1="        prefs(context).edit().putBoolean(KEY_MEDIA_PLAY_PAUSE, enabled).apply()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/input/WheelKeyService.kt"
-            line="1032"
+            file="src/main/java/com/shilapi/xcertplay/input/accessibility/WheelKeyService.kt"
+            line="1041"
             column="9"/>
     </issue>
 
@@ -8397,8 +8397,8 @@
         errorLine1="        prefs(context).edit().putBoolean(KEY_SIRI_LONG_ONLY, enabled).apply()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/input/WheelKeyService.kt"
-            line="1040"
+            file="src/main/java/com/shilapi/xcertplay/input/accessibility/WheelKeyService.kt"
+            line="1049"
             column="9"/>
     </issue>
 
@@ -8408,8 +8408,8 @@
         errorLine1="        prefs(context).edit().putBoolean(KEY_SIRI, enabled).apply()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/input/WheelKeyService.kt"
-            line="1044"
+            file="src/main/java/com/shilapi/xcertplay/input/accessibility/WheelKeyService.kt"
+            line="1053"
             column="9"/>
     </issue>
 
@@ -8419,8 +8419,8 @@
         errorLine1="        prefs(context).edit().putBoolean(KEY_SIRI_DOUBLE_PRESS, enabled).apply()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/input/WheelKeyService.kt"
-            line="1051"
+            file="src/main/java/com/shilapi/xcertplay/input/accessibility/WheelKeyService.kt"
+            line="1060"
             column="9"/>
     </issue>
 
@@ -8430,8 +8430,8 @@
         errorLine1="        prefs(context).edit().putInt(KEY_SIRI_DOUBLE_PRESS_INTERVAL, value).apply()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/input/WheelKeyService.kt"
-            line="1061"
+            file="src/main/java/com/shilapi/xcertplay/input/accessibility/WheelKeyService.kt"
+            line="1070"
             column="9"/>
     </issue>
 
@@ -8441,8 +8441,8 @@
         errorLine1="        prefs(context).edit().putInt(KEY_SIRI_TRIGGER_DELAY, value).apply()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/input/WheelKeyService.kt"
-            line="1071"
+            file="src/main/java/com/shilapi/xcertplay/input/accessibility/WheelKeyService.kt"
+            line="1080"
             column="9"/>
     </issue>
 
@@ -8452,8 +8452,8 @@
         errorLine1="        prefs(context).edit().putString(&quot;key_${role.name}&quot;, key.encode()).apply()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/input/WheelKeyService.kt"
-            line="1111"
+            file="src/main/java/com/shilapi/xcertplay/input/accessibility/WheelKeyService.kt"
+            line="1120"
             column="9"/>
     </issue>
 
@@ -8529,7 +8529,7 @@
         errorLine1="        card.setOnTouchListener { view, event ->"
         errorLine2="        ^">
         <location
-            file="src/main/java/com/shilapi/xcertplay/cluster/CenterMapOverlay.kt"
+            file="src/main/java/com/shilapi/xcertplay/cluster/ui/CenterMapOverlay.kt"
             line="182"
             column="9"/>
     </issue>
@@ -8540,7 +8540,7 @@
         errorLine1="        card.setOnTouchListener { view, event ->"
         errorLine2="                                ^">
         <location
-            file="src/main/java/com/shilapi/xcertplay/cluster/CenterMapOverlay.kt"
+            file="src/main/java/com/shilapi/xcertplay/cluster/ui/CenterMapOverlay.kt"
             line="182"
             column="33"/>
     </issue>
@@ -8617,7 +8617,7 @@
         errorLine1="            fun updateLabel(value: Int) { label.text = &quot;${context.getString(labels[index])}: $value&quot; }"
         errorLine2="                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/session/CarPlayPicturePanel.kt"
+            file="src/main/java/com/shilapi/xcertplay/session/video/CarPlayPicturePanel.kt"
             line="52"
             column="56"/>
     </issue>
@@ -9211,8 +9211,8 @@
         errorLine1="            FrameLayout.LayoutParams(plan.width, plan.height, Gravity.TOP or Gravity.LEFT).apply {"
         errorLine2="                                                                                     ~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/cluster/ClusterMapPresentation.kt"
-            line="88"
+            file="src/main/java/com/shilapi/xcertplay/cluster/display/ClusterMapPresentation.kt"
+            line="91"
             column="86"/>
     </issue>
 

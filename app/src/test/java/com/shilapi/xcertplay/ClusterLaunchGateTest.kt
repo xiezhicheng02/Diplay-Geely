@@ -3,7 +3,7 @@ package com.shilapi.xcertplay
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import com.shilapi.xcertplay.cluster.ClusterLaunchGate
+import com.shilapi.xcertplay.cluster.display.ClusterLaunchGate
 
 class ClusterLaunchGateTest {
     private val gate = ClusterLaunchGate(focusWaitMillis = 1_500)

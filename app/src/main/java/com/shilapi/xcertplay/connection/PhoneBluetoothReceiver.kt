@@ -9,7 +9,7 @@ import android.content.pm.PackageManager
 import android.os.Build
 import android.os.SystemClock
 import android.util.Log
-import com.shilapi.xcertplay.session.CarPlayBackgroundSession
+import com.shilapi.xcertplay.session.core.CarPlayBackgroundSession
 
 /** Optional DiLink wake-up path for the iPhone the user selected in connection setup. */
 class PhoneBluetoothReceiver : BroadcastReceiver() {

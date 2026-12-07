@@ -19,9 +19,9 @@ import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.shadows.ShadowBuild
 import org.robolectric.shadows.ShadowDisplayManager
-import com.shilapi.xcertplay.session.MapMirrors
-import com.shilapi.xcertplay.cluster.GeelyClusterDisplay
-import com.shilapi.xcertplay.cluster.ClusterMapPresentation
+import com.shilapi.xcertplay.session.video.MapMirrors
+import com.shilapi.xcertplay.cluster.display.GeelyClusterDisplay
+import com.shilapi.xcertplay.cluster.display.ClusterMapPresentation
 import com.shilapi.xcertplay.core.AirPlayPersistence
 
 /**

@@ -10,7 +10,7 @@ import androidx.media3.datasource.DataSpec
 import androidx.media3.datasource.TransferListener
 import com.shilapi.xcertplay.airplay.VideoInCar
 import java.io.IOException
-import com.shilapi.xcertplay.session.CarPlayVideo
+import com.shilapi.xcertplay.session.video.CarPlayVideo
 
 /**
  * Loads what the car can load itself (http, https, data) directly and asks the iPhone for

@@ -27,7 +27,7 @@ import kotlinx.coroutines.flow.update
  *
  * Phase A ships a [MockDiplayRepository] backed by in-memory state so the UI can be built and
  * reviewed without touching the CarPlay session. Phase C will provide an implementation that
- * bridges the existing [com.shilapi.xcertplay.session.CarPlayController] and settings stores.
+ * bridges the existing [com.shilapi.xcertplay.session.core.CarPlayController] and settings stores.
  */
 interface DiplayRepository {
     val home: StateFlow<HomeUiState>

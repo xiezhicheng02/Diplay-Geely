@@ -37,7 +37,7 @@ import com.shilapi.xcertplay.ui.settings.SettingsInformationArchitecture
 import com.shilapi.xcertplay.ui.settings.SettingsCategory
 import com.shilapi.xcertplay.ui.settings.SettingsSection
 import com.shilapi.xcertplay.connection.DiPlayBootstrap
-import com.shilapi.xcertplay.session.CarPlayBackgroundSession
+import com.shilapi.xcertplay.session.core.CarPlayBackgroundSession
 import com.shilapi.xcertplay.core.AirPlayPersistence
 /**
  * "Keep CarPlay in the launcher card" (#463, #406, #1003): launchers that show DiPlay's task in a card or a

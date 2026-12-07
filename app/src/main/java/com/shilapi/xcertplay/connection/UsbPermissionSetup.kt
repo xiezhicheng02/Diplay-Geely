@@ -6,7 +6,7 @@ import com.shilapi.xcertplay.adb.AdbKeys
 import com.shilapi.xcertplay.adb.LocalAdb
 import java.io.Closeable
 import java.util.concurrent.atomic.AtomicBoolean
-import com.shilapi.xcertplay.input.UsbAutoConfirmService
+import com.shilapi.xcertplay.input.accessibility.UsbAutoConfirmService
 import com.shilapi.xcertplay.integration.HomeScreenMonitor
 
 /** Explicit settings action; connection startup never grants these permissions. */
@@ -114,7 +114,7 @@ object UsbPermissionSetup {
             Permission.USAGE -> "appops set $pkg GET_USAGE_STATS allow"
             Permission.OVERLAY -> "appops set $pkg SYSTEM_ALERT_WINDOW allow"
             Permission.ACCESSIBILITY -> {
-                val service = quote("$packageName/com.shilapi.xcertplay.input.UsbAutoConfirmService")
+                val service = quote("$packageName/com.shilapi.xcertplay.input.accessibility.UsbAutoConfirmService")
                 """current=${'$'}(settings get secure enabled_accessibility_services) || exit 1;
                     case "${'$'}current" in null|"") current="";; esac;
                     case "${'$'}current" in *[!a-zA-Z0-9_./:${'$'}]*) exit 1;; esac;

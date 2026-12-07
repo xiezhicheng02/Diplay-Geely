@@ -33,7 +33,7 @@ import org.robolectric.annotation.Implementation
 import org.robolectric.annotation.Implements
 import org.robolectric.annotation.LooperMode
 import org.robolectric.util.ReflectionHelpers
-import com.shilapi.xcertplay.session.CarPlayBackgroundSession
+import com.shilapi.xcertplay.session.core.CarPlayBackgroundSession
 import com.shilapi.xcertplay.diagnostics.SessionLogFile
 import com.shilapi.xcertplay.platform.VpnPreConsent
 

@@ -1,14 +1,14 @@
 package com.shilapi.xcertplay
 
-import com.shilapi.xcertplay.input.WheelZoomKeys.Action
-import com.shilapi.xcertplay.input.WheelZoomSettings.Role
+import com.shilapi.xcertplay.input.accessibility.WheelZoomKeys.Action
+import com.shilapi.xcertplay.input.accessibility.WheelZoomSettings.Role
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import com.shilapi.xcertplay.input.WheelZoomKeys
-import com.shilapi.xcertplay.input.WheelKey
+import com.shilapi.xcertplay.input.accessibility.WheelZoomKeys
+import com.shilapi.xcertplay.input.accessibility.WheelKey
 
 class WheelZoomKeysTest {
     private fun WheelZoomKeys.press(role: Role?, mapShown: Boolean = true, inCall: Boolean = false): Pair<Action, Action> =

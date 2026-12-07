@@ -42,7 +42,7 @@ import org.robolectric.annotation.LooperMode
 
 import com.shilapi.xcertplay.ui.settings.SettingsCategory
 import com.shilapi.xcertplay.vehicle.BydVehicleSettingsBackendProvider
-import com.shilapi.xcertplay.session.CarPlayBackgroundSession
+import com.shilapi.xcertplay.session.core.CarPlayBackgroundSession
 import com.shilapi.xcertplay.core.AirPlayPersistence
 import com.shilapi.xcertplay.vehicle.BydVehicleSettingsBackend
 @RunWith(RobolectricTestRunner::class)

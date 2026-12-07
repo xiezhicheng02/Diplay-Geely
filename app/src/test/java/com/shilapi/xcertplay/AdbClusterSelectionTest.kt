@@ -19,9 +19,9 @@ import org.robolectric.shadows.ShadowDisplayManager
 
 import com.shilapi.xcertplay.ui.tools.ClusterActivityOutput
 import com.shilapi.xcertplay.core.AirPlayPersistence
-import com.shilapi.xcertplay.cluster.DiLink51ClusterLayout
-import com.shilapi.xcertplay.cluster.AdbClusterRouter
-import com.shilapi.xcertplay.cluster.DiLink4ClusterDisplay
+import com.shilapi.xcertplay.cluster.display.DiLink51ClusterLayout
+import com.shilapi.xcertplay.cluster.display.AdbClusterRouter
+import com.shilapi.xcertplay.cluster.display.DiLink4ClusterDisplay
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [29], manifest = Config.NONE)
 class AdbClusterSelectionTest {

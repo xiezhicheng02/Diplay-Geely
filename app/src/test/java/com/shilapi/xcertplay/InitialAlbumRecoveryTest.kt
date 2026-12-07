@@ -3,7 +3,7 @@ package com.shilapi.xcertplay
 import com.shilapi.xcertplay.media.CarPlayNowPlaying
 import org.junit.Assert.*
 import org.junit.Test
-import com.shilapi.xcertplay.session.InitialAlbumRecovery
+import com.shilapi.xcertplay.session.media.InitialAlbumRecovery
 
 class InitialAlbumRecoveryTest {
     private fun media(title: String? = "lyric", id: Int? = 129, playing: Boolean = true,

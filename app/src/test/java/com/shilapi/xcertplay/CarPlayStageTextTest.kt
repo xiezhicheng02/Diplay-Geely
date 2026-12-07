@@ -5,7 +5,7 @@ import android.os.Handler
 import android.widget.TextView
 import com.shilapi.xcertplay.R
 import com.shilapi.xcertplay.network.WirelessStartupFailure
-import com.shilapi.xcertplay.session.CarPlayStatus
+import com.shilapi.xcertplay.session.core.CarPlayStatus
 import com.shilapi.xcertplay.orchestration.ConnectionFailureCause
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.atomic.AtomicBoolean
@@ -22,7 +22,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.LooperMode
 import org.robolectric.util.ReflectionHelpers
 import org.robolectric.util.ReflectionHelpers.ClassParameter
-import com.shilapi.xcertplay.session.CarPlayBackgroundSession
+import com.shilapi.xcertplay.session.core.CarPlayBackgroundSession
 
 /** The stage line must not fall back to "Getting CarPlay ready" just because the UI is not English. */
 @RunWith(RobolectricTestRunner::class)

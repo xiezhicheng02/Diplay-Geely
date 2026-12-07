@@ -10,7 +10,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import com.shilapi.xcertplay.ui.tools.SafeAreaEditorView
-import com.shilapi.xcertplay.cluster.ClusterSafeAreaPreviewFrame
+import com.shilapi.xcertplay.cluster.ui.ClusterSafeAreaPreviewFrame
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [29], manifest = Config.NONE)

@@ -8,7 +8,7 @@ import android.view.ViewGroup
 import android.widget.TextView
 import com.shilapi.xcertplay.R
 import com.shilapi.xcertplay.network.WirelessStartupFailure
-import com.shilapi.xcertplay.session.CarPlayStatus
+import com.shilapi.xcertplay.session.core.CarPlayStatus
 import com.shilapi.xcertplay.orchestration.ConnectionFailureCause
 import com.shilapi.xcertplay.orchestration.WirelessHotspotMode
 import org.junit.After
@@ -22,7 +22,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.util.ReflectionHelpers
-import com.shilapi.xcertplay.session.CarPlayBackgroundSession
+import com.shilapi.xcertplay.session.core.CarPlayBackgroundSession
 import com.shilapi.xcertplay.core.AirPlayPersistence
 import com.shilapi.xcertplay.core.AppAppearanceRuntime
 import com.shilapi.xcertplay.connection.LastConnectionProblem

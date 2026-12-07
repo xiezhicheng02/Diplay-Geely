@@ -4,10 +4,10 @@ import com.shilapi.xcertplay.ui.settings.DiPlayActivity
 import android.app.Activity
 import android.content.Intent
 import com.shilapi.xcertplay.core.AirPlayPersistence
-import com.shilapi.xcertplay.session.CarPlayBackgroundSession
+import com.shilapi.xcertplay.session.core.CarPlayBackgroundSession
 import com.shilapi.xcertplay.ui.nav.CarPlayScreen
 import com.shilapi.xcertplay.connection.DiPlayBootstrap
-import com.shilapi.xcertplay.session.OwnScreenStart
+import com.shilapi.xcertplay.session.core.OwnScreenStart
 import com.shilapi.xcertplay.orchestration.WirelessHotspotMode
 
 /**

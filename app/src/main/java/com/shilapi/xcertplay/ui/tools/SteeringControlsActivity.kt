@@ -27,15 +27,15 @@ import androidx.core.view.WindowInsetsControllerCompat
 import com.shilapi.xcertplay.R
 import org.json.JSONObject
 
-import com.shilapi.xcertplay.input.SteeringProfile
+import com.shilapi.xcertplay.input.steering.SteeringProfile
 import com.shilapi.xcertplay.connection.HotspotJoinControls
-import com.shilapi.xcertplay.input.SteeringProfiles
-import com.shilapi.xcertplay.input.CarPlayMediaKeys
+import com.shilapi.xcertplay.input.steering.SteeringProfiles
+import com.shilapi.xcertplay.input.carplay.CarPlayMediaKeys
 import com.shilapi.xcertplay.core.AppLocale
-import com.shilapi.xcertplay.input.SteeringBinding
-import com.shilapi.xcertplay.session.CarPlayBackgroundSession
-import com.shilapi.xcertplay.input.SteeringObservedKey
-import com.shilapi.xcertplay.input.SteeringLogAccess
+import com.shilapi.xcertplay.input.steering.SteeringBinding
+import com.shilapi.xcertplay.session.core.CarPlayBackgroundSession
+import com.shilapi.xcertplay.input.steering.SteeringObservedKey
+import com.shilapi.xcertplay.input.steering.SteeringLogAccess
 /** One panel: identify a physical key, fill its mapping, apply, and return the named profile to cloud. */
 class SteeringControlsActivity : ComponentActivity() {
     private val handler = Handler(Looper.getMainLooper())

@@ -15,7 +15,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
-import com.shilapi.xcertplay.session.CarPlayController
+import com.shilapi.xcertplay.session.core.CarPlayController
 
 /** The touch executor runs one bplist encode, one AEAD seal and one socket write per queued report. */
 @RunWith(RobolectricTestRunner::class)

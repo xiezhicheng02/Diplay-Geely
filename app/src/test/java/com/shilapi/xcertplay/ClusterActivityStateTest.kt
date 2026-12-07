@@ -1,9 +1,9 @@
 package com.shilapi.xcertplay
 
-import com.shilapi.xcertplay.cluster.DiLink51ClusterLayout.Theme
+import com.shilapi.xcertplay.cluster.display.DiLink51ClusterLayout.Theme
 import org.junit.Assert.*
 import org.junit.Test
-import com.shilapi.xcertplay.cluster.ClusterActivityState
+import com.shilapi.xcertplay.cluster.display.ClusterActivityState
 
 class ClusterActivityStateTest {
     private val state = ClusterActivityState()

@@ -16,8 +16,8 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
-import com.shilapi.xcertplay.input.CarPlayMediaCallback
-import com.shilapi.xcertplay.input.CarPlayMediaKeys
+import com.shilapi.xcertplay.input.carplay.CarPlayMediaCallback
+import com.shilapi.xcertplay.input.carplay.CarPlayMediaKeys
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [29], manifest = Config.NONE)

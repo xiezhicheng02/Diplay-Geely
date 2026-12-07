@@ -24,9 +24,9 @@ import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import org.robolectric.util.ReflectionHelpers
-import com.shilapi.xcertplay.cluster.ClusterMusicState
-import com.shilapi.xcertplay.cluster.ClusterMusicView
-import com.shilapi.xcertplay.cluster.ClusterMusicSettings
+import com.shilapi.xcertplay.cluster.music.ClusterMusicState
+import com.shilapi.xcertplay.cluster.music.ClusterMusicView
+import com.shilapi.xcertplay.cluster.music.ClusterMusicSettings
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [29], manifest = Config.NONE)

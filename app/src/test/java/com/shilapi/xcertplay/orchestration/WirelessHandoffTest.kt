@@ -3,7 +3,7 @@ package com.shilapi.xcertplay.orchestration
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import com.shilapi.xcertplay.session.isWirelessHandoffInProgress
+import com.shilapi.xcertplay.session.core.isWirelessHandoffInProgress
 
 class WirelessHandoffTest {
     @Test

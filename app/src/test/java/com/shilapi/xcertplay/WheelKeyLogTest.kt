@@ -10,9 +10,9 @@ import org.junit.After
 import org.junit.Assert.*
 import org.junit.Before
 import org.junit.Test
-import com.shilapi.xcertplay.input.WheelKeyLog
-import com.shilapi.xcertplay.input.GeelyWheelKeyCodes
-import com.shilapi.xcertplay.input.WheelZoomSettings
+import com.shilapi.xcertplay.input.wheel.WheelKeyLog
+import com.shilapi.xcertplay.input.wheel.GeelyWheelKeyCodes
+import com.shilapi.xcertplay.input.accessibility.WheelZoomSettings
 
 class WheelKeyLogTest {
     private val locale = Locale.getDefault()

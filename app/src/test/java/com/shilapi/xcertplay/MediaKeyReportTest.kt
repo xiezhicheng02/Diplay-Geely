@@ -9,8 +9,8 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
-import com.shilapi.xcertplay.input.WheelKeyLog
-import com.shilapi.xcertplay.input.CarPlayMediaKeys
+import com.shilapi.xcertplay.input.wheel.WheelKeyLog
+import com.shilapi.xcertplay.input.carplay.CarPlayMediaKeys
 
 /** A media key that reaches DiPlay's media session is in the diagnostic report, not only in logcat (#610). */
 @RunWith(RobolectricTestRunner::class)

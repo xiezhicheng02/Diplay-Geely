@@ -32,8 +32,8 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import com.shilapi.xcertplay.core.AirPlayPersistence
 import com.shilapi.xcertplay.core.AppAppearance
-import com.shilapi.xcertplay.session.CarPlayBackgroundSession
-import com.shilapi.xcertplay.session.OwnScreenStart
+import com.shilapi.xcertplay.session.core.CarPlayBackgroundSession
+import com.shilapi.xcertplay.session.core.OwnScreenStart
 import com.shilapi.xcertplay.R
 import com.shilapi.xcertplay.core.resolveAppNightNow
 import com.shilapi.xcertplay.platform.applyVehicleSystemBars

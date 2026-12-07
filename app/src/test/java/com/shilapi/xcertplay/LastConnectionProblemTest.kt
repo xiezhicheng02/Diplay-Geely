@@ -10,7 +10,7 @@ import com.shilapi.xcertplay.airplay.AirPlaySessionListener
 import com.shilapi.xcertplay.settings.backup.SettingsBackupCodec
 import com.shilapi.xcertplay.R
 import com.shilapi.xcertplay.network.WirelessStartupFailure
-import com.shilapi.xcertplay.session.CarPlayStatus
+import com.shilapi.xcertplay.session.core.CarPlayStatus
 import com.shilapi.xcertplay.orchestration.ConnectionFailureCause
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.atomic.AtomicBoolean
@@ -31,7 +31,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.LooperMode
 import org.robolectric.util.ReflectionHelpers
 import org.robolectric.util.ReflectionHelpers.ClassParameter.from
-import com.shilapi.xcertplay.session.CarPlayBackgroundSession
+import com.shilapi.xcertplay.session.core.CarPlayBackgroundSession
 import com.shilapi.xcertplay.connection.LastConnectionProblem
 
 @RunWith(RobolectricTestRunner::class)

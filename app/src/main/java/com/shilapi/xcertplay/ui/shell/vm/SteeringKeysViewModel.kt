@@ -5,12 +5,12 @@ import android.app.Application
 import androidx.annotation.StringRes
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
-import com.shilapi.xcertplay.input.CarPlayMediaKeys
-import com.shilapi.xcertplay.input.SteeringBinding
-import com.shilapi.xcertplay.input.SteeringLogAccess
-import com.shilapi.xcertplay.input.SteeringObservedKey
-import com.shilapi.xcertplay.input.SteeringProfile
-import com.shilapi.xcertplay.input.SteeringProfiles
+import com.shilapi.xcertplay.input.carplay.CarPlayMediaKeys
+import com.shilapi.xcertplay.input.steering.SteeringBinding
+import com.shilapi.xcertplay.input.steering.SteeringLogAccess
+import com.shilapi.xcertplay.input.steering.SteeringObservedKey
+import com.shilapi.xcertplay.input.steering.SteeringProfile
+import com.shilapi.xcertplay.input.steering.SteeringProfiles
 import com.shilapi.xcertplay.R as HostR
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow

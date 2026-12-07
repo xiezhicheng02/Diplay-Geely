@@ -20,7 +20,7 @@ import org.robolectric.annotation.Implements
 
 import com.shilapi.xcertplay.ui.tools.ClusterActivityOutput
 import com.shilapi.xcertplay.core.AirPlayPersistence
-import com.shilapi.xcertplay.cluster.AdbClusterRouter
+import com.shilapi.xcertplay.cluster.display.AdbClusterRouter
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [29], manifest = Config.NONE, shadows = [ClusterCalibrationRouteTest.Router::class])
 internal class ClusterCalibrationRouteTest {

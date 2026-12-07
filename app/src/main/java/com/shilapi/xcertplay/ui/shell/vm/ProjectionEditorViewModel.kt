@@ -2,11 +2,11 @@ package com.shilapi.xcertplay.ui.shell.vm
 
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
-import com.shilapi.xcertplay.cluster.GeelyHudDisplay
-import com.shilapi.xcertplay.cluster.GeelyHudProjection
-import com.shilapi.xcertplay.cluster.GeelyProjectionLayout
-import com.shilapi.xcertplay.cluster.ProjectionElement
-import com.shilapi.xcertplay.cluster.ProjectionField
+import com.shilapi.xcertplay.cluster.hud.GeelyHudDisplay
+import com.shilapi.xcertplay.cluster.hud.GeelyHudProjection
+import com.shilapi.xcertplay.cluster.hud.GeelyProjectionLayout
+import com.shilapi.xcertplay.cluster.hud.ProjectionElement
+import com.shilapi.xcertplay.cluster.hud.ProjectionField
 import com.shilapi.xcertplay.R
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow

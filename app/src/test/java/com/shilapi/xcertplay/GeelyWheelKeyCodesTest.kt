@@ -4,7 +4,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import com.shilapi.xcertplay.input.GeelyWheelKeyCodes
+import com.shilapi.xcertplay.input.wheel.GeelyWheelKeyCodes
 
 /**
  * With CarPlay audio on the car's Bluetooth, the head unit's own AVRCP already drives the iPhone's

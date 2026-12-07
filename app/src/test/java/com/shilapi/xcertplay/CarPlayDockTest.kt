@@ -3,7 +3,7 @@ package com.shilapi.xcertplay
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import com.shilapi.xcertplay.session.CarPlayDock
+import com.shilapi.xcertplay.session.video.CarPlayDock
 
 class CarPlayDockTest {
     @Test

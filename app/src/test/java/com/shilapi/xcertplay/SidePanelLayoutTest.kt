@@ -8,7 +8,7 @@ import android.view.TextureView
 import android.view.View
 import android.widget.FrameLayout
 import android.widget.LinearLayout
-import com.shilapi.xcertplay.session.CarPlayController
+import com.shilapi.xcertplay.session.core.CarPlayController
 import com.shilapi.xcertplay.media.AndroidMediaSink
 import java.util.concurrent.ExecutorService
 import org.junit.After
@@ -21,10 +21,10 @@ import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.LooperMode
-import com.shilapi.xcertplay.session.CarPlayBackgroundSession
-import com.shilapi.xcertplay.session.CarPlayViewAreas
-import com.shilapi.xcertplay.session.CarPlayDock
-import com.shilapi.xcertplay.session.CarPlaySessionDisplay
+import com.shilapi.xcertplay.session.core.CarPlayBackgroundSession
+import com.shilapi.xcertplay.session.video.CarPlayViewAreas
+import com.shilapi.xcertplay.session.video.CarPlayDock
+import com.shilapi.xcertplay.session.core.CarPlaySessionDisplay
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [29])

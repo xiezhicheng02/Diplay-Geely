@@ -10,7 +10,7 @@ import android.os.Looper
 import java.util.concurrent.Executors
 import java.util.concurrent.ScheduledExecutorService
 import java.util.concurrent.TimeUnit
-import com.shilapi.xcertplay.cluster.DiLink51ClusterMonitor
+import com.shilapi.xcertplay.cluster.display.DiLink51ClusterMonitor
 
 /**
  * Whether a home screen is in front (BYD's normal home, map home or MyCar, or whichever

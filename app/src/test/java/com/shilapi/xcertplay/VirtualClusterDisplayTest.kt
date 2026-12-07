@@ -12,7 +12,7 @@ import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import com.shilapi.xcertplay.core.AirPlayPersistence
-import com.shilapi.xcertplay.session.MapMirrors
+import com.shilapi.xcertplay.session.video.MapMirrors
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [29])

@@ -12,7 +12,7 @@ import android.widget.TextView
 import com.shilapi.xcertplay.R
 import com.shilapi.xcertplay.network.WirelessStartupException
 import com.shilapi.xcertplay.network.WirelessStartupFailure
-import com.shilapi.xcertplay.session.CarPlayStatus
+import com.shilapi.xcertplay.session.core.CarPlayStatus
 import com.shilapi.xcertplay.orchestration.ConnectionFailureCause
 import com.shilapi.xcertplay.transport.BluetoothLinkCheck
 import com.shilapi.xcertplay.transport.BluetoothRadioCheck
@@ -30,7 +30,7 @@ import org.robolectric.util.ReflectionHelpers
 import org.robolectric.util.ReflectionHelpers.ClassParameter.from
 import java.io.File
 import java.util.concurrent.atomic.AtomicBoolean
-import com.shilapi.xcertplay.session.CarPlayBackgroundSession
+import com.shilapi.xcertplay.session.core.CarPlayBackgroundSession
 import com.shilapi.xcertplay.connection.WirelessStartupRetryBudget
 import com.shilapi.xcertplay.diagnostics.SessionLogFile
 

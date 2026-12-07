@@ -3,7 +3,7 @@ package com.shilapi.xcertplay
 import com.shilapi.xcertplay.ui.tools.AdbClusterActivity
 import org.junit.Assert.*
 import org.junit.Test
-import com.shilapi.xcertplay.cluster.AdbClusterRouter
+import com.shilapi.xcertplay.cluster.display.AdbClusterRouter
 
 class AdbClusterRouterTest {
     private fun record(id: Int = 7, size: String = "1920 x 720", owner: String = "com.xdja.containerservice") =

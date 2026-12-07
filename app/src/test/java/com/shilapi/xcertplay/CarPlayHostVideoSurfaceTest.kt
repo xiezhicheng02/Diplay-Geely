@@ -15,9 +15,9 @@ import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.LooperMode
-import com.shilapi.xcertplay.session.CarPlayBlackCornerOverlay
-import com.shilapi.xcertplay.session.CarPlaySessionDisplay
-import com.shilapi.xcertplay.session.CarPlaySurfaceBounds
+import com.shilapi.xcertplay.session.video.CarPlayBlackCornerOverlay
+import com.shilapi.xcertplay.session.core.CarPlaySessionDisplay
+import com.shilapi.xcertplay.session.video.CarPlaySurfaceBounds
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [28])

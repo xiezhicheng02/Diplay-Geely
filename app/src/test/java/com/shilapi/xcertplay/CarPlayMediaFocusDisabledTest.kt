@@ -3,7 +3,7 @@ package com.shilapi.xcertplay
 import android.media.session.MediaSession
 import android.os.Looper
 import com.shilapi.xcertplay.media.CarPlayNowPlaying
-import com.shilapi.xcertplay.session.CarPlayController
+import com.shilapi.xcertplay.session.core.CarPlayController
 import org.junit.After
 import org.junit.Before
 import org.junit.Assert.assertFalse
@@ -23,8 +23,8 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.LooperMode
 import org.robolectric.util.ReflectionHelpers
 import com.shilapi.xcertplay.core.AirPlayPersistence
-import com.shilapi.xcertplay.input.CarPlayMediaKeys
-import com.shilapi.xcertplay.session.CarPlayBackgroundSession
+import com.shilapi.xcertplay.input.carplay.CarPlayMediaKeys
+import com.shilapi.xcertplay.session.core.CarPlayBackgroundSession
 
 /** An opt-in compatibility mode keeps media keys active without owning audio focus. */
 @RunWith(RobolectricTestRunner::class)

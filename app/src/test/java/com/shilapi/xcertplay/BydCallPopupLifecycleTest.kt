@@ -2,8 +2,8 @@ package com.shilapi.xcertplay
 
 import com.shilapi.xcertplay.ui.carplay.CarPlayHostActivity
 import com.shilapi.xcertplay.hud.BydCallPopupGuard
-import com.shilapi.xcertplay.session.CarPlayStatus
-import com.shilapi.xcertplay.session.CarPlayController
+import com.shilapi.xcertplay.session.core.CarPlayStatus
+import com.shilapi.xcertplay.session.core.CarPlayController
 import com.shilapi.xcertplay.media.AndroidMediaSink
 import android.view.Surface
 import java.util.concurrent.ExecutorService
@@ -20,9 +20,9 @@ import org.robolectric.util.ReflectionHelpers
 import org.mockito.Mockito.mock
 import com.shilapi.xcertplay.airplay.AirPlaySession
 import com.shilapi.xcertplay.airplay.AirPlaySessionListener
-import com.shilapi.xcertplay.session.CarPlayBackgroundSession
+import com.shilapi.xcertplay.session.core.CarPlayBackgroundSession
 import com.shilapi.xcertplay.core.AirPlayPersistence
-import com.shilapi.xcertplay.session.CarPlaySessionDisplay
+import com.shilapi.xcertplay.session.core.CarPlaySessionDisplay
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [32], manifest = Config.NONE)

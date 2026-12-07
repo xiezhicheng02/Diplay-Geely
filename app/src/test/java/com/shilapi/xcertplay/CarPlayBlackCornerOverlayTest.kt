@@ -14,9 +14,9 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
-import com.shilapi.xcertplay.session.CarPlayBlackCornerOverlay
+import com.shilapi.xcertplay.session.video.CarPlayBlackCornerOverlay
 import com.shilapi.xcertplay.core.AirPlayPersistence
-import com.shilapi.xcertplay.session.IphoneCornerMask
+import com.shilapi.xcertplay.session.video.IphoneCornerMask
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [29])

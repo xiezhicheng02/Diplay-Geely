@@ -10,9 +10,9 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.Robolectric
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
-import com.shilapi.xcertplay.input.WheelKeyService
-import com.shilapi.xcertplay.input.WheelZoomSettings
-import com.shilapi.xcertplay.input.NavigationWheelSettings
+import com.shilapi.xcertplay.input.accessibility.WheelKeyService
+import com.shilapi.xcertplay.input.accessibility.WheelZoomSettings
+import com.shilapi.xcertplay.input.wheel.NavigationWheelSettings
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [29], manifest = Config.NONE)

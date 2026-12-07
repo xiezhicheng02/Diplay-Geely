@@ -24,7 +24,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.util.ReflectionHelpers
 
 import com.shilapi.xcertplay.ui.settings.SettingsCategory
-import com.shilapi.xcertplay.input.WheelZoomSettings
+import com.shilapi.xcertplay.input.accessibility.WheelZoomSettings
 import com.shilapi.xcertplay.core.AppAppearanceRuntime
 /** Siri on long press only acts on BYD's voice keys, so Settings offers it where those keys exist. */
 @RunWith(RobolectricTestRunner::class)

@@ -2,7 +2,7 @@ package com.shilapi.xcertplay.settings.backup
 
 import android.content.Context
 import android.content.SharedPreferences.Editor
-import com.shilapi.xcertplay.session.CarPlayPicture
+import com.shilapi.xcertplay.session.video.CarPlayPicture
 import org.json.JSONArray
 import org.json.JSONObject
 

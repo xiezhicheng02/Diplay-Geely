@@ -42,9 +42,9 @@ import java.util.Locale
 import androidx.media3.ui.R as Media3R
 import kotlin.math.roundToInt
 
-import com.shilapi.xcertplay.session.CarPlayVideoPlayer
+import com.shilapi.xcertplay.session.video.CarPlayVideoPlayer
 import com.shilapi.xcertplay.connection.IphoneResolvingDataSource
-import com.shilapi.xcertplay.session.CarPlayVideo
+import com.shilapi.xcertplay.session.video.CarPlayVideo
 /**
  * The car's own player for iOS 27 video in car (see [CarPlayVideo]). Full screen over CarPlay, which
  * stays connected underneath; a tap shows Back to CarPlay, play/pause, 10 s back and forward and the

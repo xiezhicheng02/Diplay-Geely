@@ -2,7 +2,7 @@ package com.shilapi.xcertplay.backup
 
 import android.content.Context
 import com.shilapi.xcertplay.core.AirPlayPersistence
-import com.shilapi.xcertplay.session.CarPlayPicture
+import com.shilapi.xcertplay.session.video.CarPlayPicture
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

@@ -3,7 +3,7 @@ package com.shilapi.xcertplay
 import com.shilapi.xcertplay.airplay.CarPlayClusterDisplay
 import org.junit.Assert.*
 import org.junit.Test
-import com.shilapi.xcertplay.cluster.DiLink4ClusterDisplay
+import com.shilapi.xcertplay.cluster.display.DiLink4ClusterDisplay
 
 class DiLink4ClusterDisplayTest {
     @Test fun fullPanelStreamKeepsContentAndReusesDilink5SafeArea() {

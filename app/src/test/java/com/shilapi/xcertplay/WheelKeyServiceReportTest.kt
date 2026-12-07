@@ -16,12 +16,12 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.LooperMode
-import com.shilapi.xcertplay.input.WheelKeyService
-import com.shilapi.xcertplay.input.WheelKeyLog
-import com.shilapi.xcertplay.session.CarPlayBackgroundSession
-import com.shilapi.xcertplay.input.WheelZoomSettings
-import com.shilapi.xcertplay.input.WheelKey
-import com.shilapi.xcertplay.input.NavigationWheelSettings
+import com.shilapi.xcertplay.input.accessibility.WheelKeyService
+import com.shilapi.xcertplay.input.wheel.WheelKeyLog
+import com.shilapi.xcertplay.session.core.CarPlayBackgroundSession
+import com.shilapi.xcertplay.input.accessibility.WheelZoomSettings
+import com.shilapi.xcertplay.input.accessibility.WheelKey
+import com.shilapi.xcertplay.input.wheel.NavigationWheelSettings
 
 /** What the diagnostic report says about the keys the wheel key service was given. */
 @RunWith(RobolectricTestRunner::class)

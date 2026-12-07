@@ -6,7 +6,7 @@ import android.text.format.DateUtils
 import androidx.annotation.StringRes
 import com.shilapi.xcertplay.R
 import com.shilapi.xcertplay.network.WirelessStartupFailure
-import com.shilapi.xcertplay.session.CarPlayStatus
+import com.shilapi.xcertplay.session.core.CarPlayStatus
 import com.shilapi.xcertplay.orchestration.ConnectionFailureCause
 import java.text.DateFormat
 import java.text.SimpleDateFormat
