@@ -35,6 +35,7 @@ android {
 
 dependencies {
     api(project(":protocol"))
+    api(project(":vehicle"))
     // tianwen | Vehicle scanning and report imports now live here.
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)

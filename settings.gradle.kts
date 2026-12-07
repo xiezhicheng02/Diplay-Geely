@@ -47,6 +47,7 @@ rootProject.name = "xcertplay"
 include(":host")
 include(":app-headunit")
 include(":protocol")
+include(":vehicle")
 // tianwen | Client for the separate GD vehicle bridge APK.
 // tianwen | The separately installed GD vehicle bridge APK itself.
 include(":vehicle-bridge")
