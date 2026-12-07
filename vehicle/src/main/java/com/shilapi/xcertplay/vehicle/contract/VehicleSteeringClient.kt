@@ -1,5 +1,5 @@
 // carlito | Steering client for the independent vehicle bridge APK; no OEM implementation here.
-package com.shilapi.xcertplay.vehicle
+package com.shilapi.xcertplay.vehicle.contract
 
 import android.content.ComponentName
 import android.content.Context

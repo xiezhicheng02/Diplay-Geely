@@ -21,7 +21,7 @@ import com.shilapi.xcertplay.glance.CarPlayGlance
 import com.shilapi.xcertplay.R
 import com.shilapi.xcertplay.media.AndroidMediaSink
 import com.shilapi.xcertplay.session.core.CarPlayController
-import com.shilapi.xcertplay.vehicle.VehicleProjectionClient
+import com.shilapi.xcertplay.vehicle.contract.VehicleProjectionClient
 import kotlin.math.min
 import kotlin.math.roundToInt
 import com.shilapi.xcertplay.cluster.hud.GeelyHudDisplay

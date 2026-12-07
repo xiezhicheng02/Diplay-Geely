@@ -1,5 +1,5 @@
 // carlito | Read-only report-to-profile integration for DiPlay. GPL-3.0.
-package com.shilapi.xcertplay.vehicle.profile
+package com.shilapi.xcertplay.vehicle.contract.profile
 
 import android.content.Context
 import android.util.AtomicFile

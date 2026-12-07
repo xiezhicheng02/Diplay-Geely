@@ -1,5 +1,5 @@
 // carlito | DiPlay client for the separately installed GD vehicle bridge APK.
-package com.shilapi.xcertplay.vehicle
+package com.shilapi.xcertplay.vehicle.contract
 
 import android.content.ComponentName
 import android.content.Context
@@ -11,10 +11,10 @@ import android.os.IBinder
 import android.os.Looper
 import android.os.ParcelFileDescriptor
 import com.geely.desktop.vehicle.properties.IVehicleProperties
-import com.shilapi.xcertplay.vehicle.profile.ReportPropertyImporter
-import com.shilapi.xcertplay.vehicle.profile.VehicleField
-import com.shilapi.xcertplay.vehicle.profile.VehiclePropertyProfile
-import com.shilapi.xcertplay.vehicle.profile.VehiclePropertyProfiles
+import com.shilapi.xcertplay.vehicle.contract.profile.ReportPropertyImporter
+import com.shilapi.xcertplay.vehicle.contract.profile.VehicleField
+import com.shilapi.xcertplay.vehicle.contract.profile.VehiclePropertyProfile
+import com.shilapi.xcertplay.vehicle.contract.profile.VehiclePropertyProfiles
 import java.io.Closeable
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit

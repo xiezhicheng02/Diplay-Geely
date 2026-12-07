@@ -3012,10 +3012,10 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                     getString(R.string.vehicle_audio_output_factory),
                     getString(R.string.vehicle_audio_output_bluetooth)
                 ),
-                if (com.shilapi.xcertplay.vehicle.VehicleAudioOutputMode.bluetooth(this)) 1 else 0,
+                if (com.shilapi.xcertplay.vehicle.contract.VehicleAudioOutputMode.bluetooth(this)) 1 else 0,
                 reconnects = false
             ) {
-                com.shilapi.xcertplay.vehicle.VehicleAudioOutputMode.setBluetooth(this, it == 1)
+                com.shilapi.xcertplay.vehicle.contract.VehicleAudioOutputMode.setBluetooth(this, it == 1)
                 markReconnectNeeded()
             }
             card.addView(label(getString(R.string.vehicle_audio_output_hint), 14, MUTED))
@@ -6796,7 +6796,7 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                     WheelZoomSettings.Role.ZOOM_IN,
                     WheelZoomSettings.Role.ZOOM_OUT
                 ) &&
-                com.shilapi.xcertplay.vehicle.VehicleSteeringClient.installed(this)
+                com.shilapi.xcertplay.vehicle.contract.VehicleSteeringClient.installed(this)
             ) {
                 appDialogBuilder().setTitle(R.string.vehicle_map_key_input)
                     .setItems(

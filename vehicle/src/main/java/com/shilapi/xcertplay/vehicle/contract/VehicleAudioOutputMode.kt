@@ -1,5 +1,5 @@
 // carlito | Exclusive vehicle audio source; never changes Bluetooth discovery or authentication.
-package com.shilapi.xcertplay.vehicle
+package com.shilapi.xcertplay.vehicle.contract
 
 import android.content.Context
 

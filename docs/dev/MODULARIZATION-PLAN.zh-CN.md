@@ -321,3 +321,14 @@ vehicle-bridge（独立 APK，不依赖任何模块，AIDL 自带一份）
 
 约定：Android 服务放 `*/service` 或 `*/accessibility`；键码/策略等纯逻辑与服务分离；`session/core` 不依赖 `session/video` 的 Android View；`cluster/ui` 只放绘制与预览。
 
+### 2026-12-08 `:vehicle` 契约包（消除 split package）
+
+问题：`:vehicle` 模块 8 个文件的包 `com.shilapi.xcertplay.vehicle` / `.vehicle.profile` 与 app 内同名包（`BridgeVehicleSpeedSource`、`BydVehicleSettingsBackend`、`EcarxWheelSpeed`、`VehicleAudioOutput` 等实现）冲突，同一个 Kotlin 包被拆到两个模块。
+
+处理：
+
+- 模块源码移到 `vehicle/src/main/java/com/shilapi/xcertplay/vehicle/contract/`（原 `profile/` 变 `contract/profile/`），package 改为 `com.shilapi.xcertplay.vehicle.contract` 与 `com.shilapi.xcertplay.vehicle.contract.profile`。
+- `vehicle/build.gradle.kts` 的 `namespace` 同步为 `com.shilapi.xcertplay.vehicle.contract`；AIDL 仍是 `com.geely.desktop.vehicle.properties`（桥期望的稳定契约，不能改）。
+- app/engine 内 10 个文件把 `com.shilapi.xcertplay.vehicle.profile.*` / `.VehicleBridgeClient` / `.VehicleProjectionClient` / `.VehicleSteeringClient` / `.VehicleAudioOutputMode` 引用改为 `.vehicle.contract.*`；app 自己的 `com.shilapi.xcertplay.vehicle` 实现包保持不动。
+- 约定：`:vehicle` 只放契约与纯数据/客户端；Android UI、服务、资源实现不得进模块；新增车桥能力时 AIDL 与 `VehiclePropertyProfile`/`VehiclePropertyProfiles` 同步演进。
+

@@ -1,5 +1,5 @@
 // carlito | Public instrument capability/lease client; all OEM behavior remains in the GD APK.
-package com.shilapi.xcertplay.vehicle
+package com.shilapi.xcertplay.vehicle.contract
 
 import android.content.ComponentName
 import android.content.Context

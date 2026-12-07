@@ -1,10 +1,10 @@
 // carlito | Scan-to-profile automation. Only verified read-only bindings are applied.
-package com.shilapi.xcertplay.vehicle.profile
+package com.shilapi.xcertplay.vehicle.contract.profile
 
 import android.content.Context
 import android.os.Build
 import android.util.AtomicFile
-import com.shilapi.xcertplay.vehicle.VehicleBridgeClient
+import com.shilapi.xcertplay.vehicle.contract.VehicleBridgeClient
 import org.json.JSONObject
 import java.io.File
 

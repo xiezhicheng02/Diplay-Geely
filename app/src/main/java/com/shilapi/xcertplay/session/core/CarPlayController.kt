@@ -210,7 +210,7 @@ class CarPlayController(
 
     private val appContext = context.applicationContext
     private val geelyFactory = com.shilapi.xcertplay.vehicle.GeelyFactoryCarPlay.load(appContext)
-    private val bluetoothAudioOutput = com.shilapi.xcertplay.vehicle.VehicleAudioOutputMode.bluetooth(appContext)
+    private val bluetoothAudioOutput = com.shilapi.xcertplay.vehicle.contract.VehicleAudioOutputMode.bluetooth(appContext)
     // carlito | Generic audio ownership follows granted focus; explicit phone handoff remains supported.
     private var bluetoothAudioOwnership = false
     private var bluetoothAudioCommand = false

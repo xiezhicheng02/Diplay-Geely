@@ -1075,7 +1075,7 @@ object AirPlayPersistence {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
             .getBoolean(
                 KEY_GEELY_STEERING_ENABLED,
-                com.shilapi.xcertplay.vehicle.VehicleSteeringClient.installed(context) || GeelySteeringKeyCodes.enabledByDefault()
+                com.shilapi.xcertplay.vehicle.contract.VehicleSteeringClient.installed(context) || GeelySteeringKeyCodes.enabledByDefault()
             )
 
     fun saveGeelySteeringEnabled(context: Context, enabled: Boolean) {

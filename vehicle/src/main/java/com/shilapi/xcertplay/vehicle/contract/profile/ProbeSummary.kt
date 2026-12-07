@@ -1,5 +1,5 @@
 // carlito | DiPlay vehicle probe integration. GD source, GPL-3.0.
-package com.shilapi.xcertplay.vehicle.profile
+package com.shilapi.xcertplay.vehicle.contract.profile
 
 data class ProbeSummary(val total: Int = 0, val readable: Int = 0, val invalid: Int = 0) {
     val unavailable: Int get() = (total - readable - invalid).coerceAtLeast(0)

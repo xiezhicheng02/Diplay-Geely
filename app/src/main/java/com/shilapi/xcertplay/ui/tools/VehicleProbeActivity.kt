@@ -38,13 +38,13 @@ import com.shilapi.xcertplay.platform.applyVehicleSystemBars
 import com.shilapi.xcertplay.vehicle.probe.ProbeReports
 import com.shilapi.xcertplay.vehicle.probe.ProbeService
 import com.shilapi.xcertplay.vehicle.probe.ProbeState
-import com.shilapi.xcertplay.vehicle.VehicleBridgeClient
-import com.shilapi.xcertplay.vehicle.profile.ReportPropertyImporter
-import com.shilapi.xcertplay.vehicle.profile.VehicleField
-import com.shilapi.xcertplay.vehicle.profile.VehiclePropertyBinding
-import com.shilapi.xcertplay.vehicle.profile.VehiclePropertyProfile
-import com.shilapi.xcertplay.vehicle.profile.VehiclePropertyProfiles
-import com.shilapi.xcertplay.vehicle.profile.VehicleScanReport
+import com.shilapi.xcertplay.vehicle.contract.VehicleBridgeClient
+import com.shilapi.xcertplay.vehicle.contract.profile.ReportPropertyImporter
+import com.shilapi.xcertplay.vehicle.contract.profile.VehicleField
+import com.shilapi.xcertplay.vehicle.contract.profile.VehiclePropertyBinding
+import com.shilapi.xcertplay.vehicle.contract.profile.VehiclePropertyProfile
+import com.shilapi.xcertplay.vehicle.contract.profile.VehiclePropertyProfiles
+import com.shilapi.xcertplay.vehicle.contract.profile.VehicleScanReport
 
 class VehicleProbeActivity : Activity() {
     private val main = Handler(Looper.getMainLooper())

@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "com.shilapi.xcertplay.vehicle"
+    namespace = "com.shilapi.xcertplay.vehicle.contract"
     compileSdk {
         version = release(37)
     }

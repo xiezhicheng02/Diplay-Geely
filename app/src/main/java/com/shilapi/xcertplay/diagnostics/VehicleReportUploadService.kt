@@ -11,8 +11,8 @@ import android.util.AtomicFile
 import android.util.Log
 import com.shilapi.xcertplay.core.AirPlayPersistence
 import com.shilapi.xcertplay.diagnostics.DiagnosticReportUpload
-import com.shilapi.xcertplay.vehicle.profile.ReportPropertyImporter
-import com.shilapi.xcertplay.vehicle.profile.VehicleScanReport
+import com.shilapi.xcertplay.vehicle.contract.profile.ReportPropertyImporter
+import com.shilapi.xcertplay.vehicle.contract.profile.VehicleScanReport
 import org.json.JSONObject
 import java.io.File
 import java.net.HttpURLConnection

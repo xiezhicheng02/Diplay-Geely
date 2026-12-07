@@ -1,11 +1,11 @@
 // carlito | Self-contained scan metadata; raw property rows remain unchanged for import.
-package com.shilapi.xcertplay.vehicle.profile
+package com.shilapi.xcertplay.vehicle.contract.profile
 
 import android.content.Context
 import android.os.Build
 import java.text.SimpleDateFormat
 import java.util.Date
-import com.shilapi.xcertplay.vehicle.VehicleBridgeClient
+import com.shilapi.xcertplay.vehicle.contract.VehicleBridgeClient
 import java.util.Locale
 
 object VehicleScanReport {

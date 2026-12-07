@@ -25,8 +25,8 @@ import com.shilapi.xcertplay.hud.BydOutputSettings
 import com.shilapi.xcertplay.media.CarPlayNowPlaying
 import com.shilapi.xcertplay.session.core.CarPlayController
 import com.shilapi.xcertplay.vehicle.GeelyFactoryCarPlay
-import com.shilapi.xcertplay.vehicle.VehicleSteeringClient
-import com.shilapi.xcertplay.vehicle.VehicleProjectionClient
+import com.shilapi.xcertplay.vehicle.contract.VehicleSteeringClient
+import com.shilapi.xcertplay.vehicle.contract.VehicleProjectionClient
 import java.util.concurrent.Executors
 import java.util.concurrent.Executor
 import kotlin.math.roundToInt

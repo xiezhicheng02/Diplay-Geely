@@ -5515,7 +5515,7 @@ open class CarPlayHostActivity : ComponentActivity() {
             navigationOutputDevice = AirPlayPersistence.loadNavigationOutputDevice(this),
             audioOutputRoutes = VehicleAudioRoutes.load(this),
             unifiedMediaOutput = true,
-            bluetoothOutput = com.shilapi.xcertplay.vehicle.VehicleAudioOutputMode.bluetooth(this),
+            bluetoothOutput = com.shilapi.xcertplay.vehicle.contract.VehicleAudioOutputMode.bluetooth(this),
             factoryAudio = com.shilapi.xcertplay.vehicle.GeelyFactoryCarPlay.load(this),
             context = this,
             navigationStreamType = navigationStreamType,
@@ -5931,7 +5931,7 @@ open class CarPlayHostActivity : ComponentActivity() {
         updateClusterMapShown()
         next.setHudNavigationListener(GeelyHudProjection::update)
         CarPlayMediaKeys.attach(this, next,
-            manageAudioFocus = !com.shilapi.xcertplay.vehicle.VehicleAudioOutputMode.bluetooth(this) &&
+            manageAudioFocus = !com.shilapi.xcertplay.vehicle.contract.VehicleAudioOutputMode.bluetooth(this) &&
                 geelyFactory == null && !AirPlayPersistence.loadAudioFocusEnabled(this),
             onMediaPlaying = renderer::onMediaPlaying)
         renderer.setSpeechPlaybackListener { active -> CarPlayMediaKeys.onSpeechPlayback(next, active) }
