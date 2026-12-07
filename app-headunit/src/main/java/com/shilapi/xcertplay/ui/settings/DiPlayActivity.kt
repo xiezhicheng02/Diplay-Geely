@@ -72,7 +72,7 @@ import com.shilapi.xcertplay.backup.SettingsQrCode
 import com.shilapi.xcertplay.compat.closeCompat
 import com.shilapi.xcertplay.diagnostics.DiagnosticReportTooLargeException
 import com.shilapi.xcertplay.diagnostics.DiagnosticReportUpload
-import com.shilapi.xcertplay.host.R
+import com.shilapi.xcertplay.R
 import com.shilapi.xcertplay.hud.BydAdbAccess
 import com.shilapi.xcertplay.hud.BydFieldSource
 import com.shilapi.xcertplay.hud.BydNavigationOutputs

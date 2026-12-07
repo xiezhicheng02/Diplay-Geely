@@ -23,7 +23,7 @@ import android.widget.RadioButton
 import android.widget.ScrollView
 import android.widget.TextView
 import com.shilapi.xcertplay.airplay.*
-import com.shilapi.xcertplay.host.R
+import com.shilapi.xcertplay.R
 import com.shilapi.xcertplay.orchestration.*
 import com.shilapi.xcertplay.transport.Iap2IdentificationConfig
 import java.util.concurrent.ExecutorService

@@ -8,7 +8,7 @@ import android.view.View
 import android.widget.TextView
 import com.shilapi.xcertplay.airplay.AirPlaySession
 import com.shilapi.xcertplay.airplay.AirPlaySessionListener
-import com.shilapi.xcertplay.host.R
+import com.shilapi.xcertplay.R
 import com.shilapi.xcertplay.media.AndroidMediaSink
 import com.shilapi.xcertplay.media.CarPlayNowPlaying
 import com.shilapi.xcertplay.orchestration.CarPlayController

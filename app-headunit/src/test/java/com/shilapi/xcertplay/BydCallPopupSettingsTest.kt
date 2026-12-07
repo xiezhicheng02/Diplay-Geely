@@ -9,7 +9,7 @@ import android.widget.LinearLayout
 import android.widget.Switch
 import android.graphics.Bitmap
 import android.graphics.Canvas
-import com.shilapi.xcertplay.host.R
+import com.shilapi.xcertplay.R
 import java.io.File
 import org.junit.Assert.*
 import org.junit.Before

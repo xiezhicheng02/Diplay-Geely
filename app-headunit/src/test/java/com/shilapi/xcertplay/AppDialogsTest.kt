@@ -2,7 +2,7 @@ package com.shilapi.xcertplay
 
 import android.content.ContextWrapper
 import android.graphics.drawable.ColorDrawable
-import com.shilapi.xcertplay.host.R
+import com.shilapi.xcertplay.R
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
 import org.junit.Before

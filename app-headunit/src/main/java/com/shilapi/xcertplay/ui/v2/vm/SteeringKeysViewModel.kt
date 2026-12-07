@@ -11,7 +11,7 @@ import com.shilapi.xcertplay.SteeringLogAccess
 import com.shilapi.xcertplay.SteeringObservedKey
 import com.shilapi.xcertplay.SteeringProfile
 import com.shilapi.xcertplay.SteeringProfiles
-import com.shilapi.xcertplay.host.R as HostR
+import com.shilapi.xcertplay.R as HostR
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow

@@ -11,7 +11,7 @@ import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
-import com.shilapi.xcertplay.host.R
+import com.shilapi.xcertplay.R
 import org.junit.Assert.*
 import org.junit.After
 import org.junit.Before

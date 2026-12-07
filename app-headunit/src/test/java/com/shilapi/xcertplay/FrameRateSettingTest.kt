@@ -5,7 +5,7 @@ import android.app.AlertDialog
 import android.os.Looper
 import android.widget.Button
 import android.widget.LinearLayout
-import com.shilapi.xcertplay.host.R
+import com.shilapi.xcertplay.R
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.junit.runner.RunWith

@@ -6,7 +6,7 @@ import android.app.Application
 import android.content.pm.PackageManager
 import android.os.Looper
 import android.widget.TextView
-import com.shilapi.xcertplay.host.R
+import com.shilapi.xcertplay.R
 import com.shilapi.xcertplay.orchestration.MfiTarget
 import com.shilapi.xcertplay.orchestration.WirelessHotspotMode
 import org.junit.After

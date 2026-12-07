@@ -12,7 +12,7 @@ import android.view.ViewGroup
 import android.widget.ScrollView
 import android.widget.Switch
 import android.widget.TextView
-import com.shilapi.xcertplay.host.R
+import com.shilapi.xcertplay.R
 import java.nio.file.Files
 import java.nio.file.Path
 import java.nio.file.Paths

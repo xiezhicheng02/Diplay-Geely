@@ -3,7 +3,7 @@ package com.shilapi.xcertplay
 import com.shilapi.xcertplay.ui.carplay.CarPlayHostActivity
 import android.view.View
 import android.widget.TextView
-import com.shilapi.xcertplay.host.R
+import com.shilapi.xcertplay.R
 import com.shilapi.xcertplay.network.WirelessStartupFailure
 import com.shilapi.xcertplay.orchestration.CarPlayStatus
 import com.shilapi.xcertplay.orchestration.ConnectionFailureCause

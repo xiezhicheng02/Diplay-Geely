@@ -9,7 +9,7 @@ import android.view.ViewGroup
 import android.widget.TextView
 import androidx.activity.result.ActivityResultLauncher
 import androidx.core.app.ActivityOptionsCompat
-import com.shilapi.xcertplay.host.R
+import com.shilapi.xcertplay.R
 import org.junit.Assert.*
 import org.junit.Test
 import org.junit.runner.RunWith

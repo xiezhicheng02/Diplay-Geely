@@ -9,7 +9,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
 import android.widget.LinearLayout
-import com.shilapi.xcertplay.host.R
+import com.shilapi.xcertplay.R
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Before

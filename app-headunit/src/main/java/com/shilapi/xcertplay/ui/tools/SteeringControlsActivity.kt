@@ -24,7 +24,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
-import com.shilapi.xcertplay.host.R
+import com.shilapi.xcertplay.R
 import org.json.JSONObject
 
 import com.shilapi.xcertplay.SteeringProfile

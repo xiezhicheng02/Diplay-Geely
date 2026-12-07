@@ -70,7 +70,7 @@ class CarHotspotSecuritySettingsTest {
         inputs(dialog)[1].setText("")
         val security = securityButton(dialog)
         assertFalse(security.isEnabled)
-        assertTrue(security.text.toString().contains(activity.getString(com.shilapi.xcertplay.host.R.string.open)))
+        assertTrue(security.text.toString().contains(activity.getString(com.shilapi.xcertplay.R.string.open)))
         inputs(dialog)[1].setText("87654321")
         assertTrue(security.isEnabled)
         save(dialog)

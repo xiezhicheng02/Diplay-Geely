@@ -37,7 +37,7 @@ import androidx.media3.exoplayer.hls.HlsManifest
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
 import androidx.media3.ui.PlayerView
 import com.shilapi.xcertplay.airplay.VideoInCar
-import com.shilapi.xcertplay.host.R
+import com.shilapi.xcertplay.R
 import java.util.Locale
 import androidx.media3.ui.R as Media3R
 import kotlin.math.roundToInt

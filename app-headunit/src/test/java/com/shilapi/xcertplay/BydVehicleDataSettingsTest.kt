@@ -10,7 +10,7 @@ import android.widget.ScrollView
 import android.widget.LinearLayout
 import android.widget.Switch
 import android.widget.TextView
-import com.shilapi.xcertplay.host.R
+import com.shilapi.xcertplay.R
 import com.shilapi.xcertplay.adb.LocalAdb
 import com.shilapi.xcertplay.hud.BydAdbAccess
 import com.shilapi.xcertplay.hud.BydFieldProbeResult

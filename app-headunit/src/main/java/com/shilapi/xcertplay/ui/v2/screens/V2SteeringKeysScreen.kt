@@ -28,7 +28,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.shilapi.xcertplay.R
-import com.shilapi.xcertplay.host.R as HostR
+import com.shilapi.xcertplay.R as HostR
 import com.shilapi.xcertplay.ui.v2.components.V2GhostButton
 import com.shilapi.xcertplay.ui.v2.components.V2IconBadge
 import com.shilapi.xcertplay.ui.v2.components.V2IconButton

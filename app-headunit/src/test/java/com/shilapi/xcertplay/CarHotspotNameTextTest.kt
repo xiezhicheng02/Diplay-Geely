@@ -7,7 +7,7 @@ import android.content.res.Configuration
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
-import com.shilapi.xcertplay.host.R
+import com.shilapi.xcertplay.R
 import com.shilapi.xcertplay.orchestration.WirelessHotspotMode
 import java.util.Locale
 import org.junit.After

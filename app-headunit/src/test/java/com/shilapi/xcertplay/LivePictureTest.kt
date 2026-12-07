@@ -10,7 +10,7 @@ import android.widget.Button
 import android.widget.Switch
 import android.os.Bundle
 import android.view.accessibility.AccessibilityNodeInfo
-import com.shilapi.xcertplay.host.R
+import com.shilapi.xcertplay.R
 import org.junit.Assert.*
 import org.junit.Before
 import org.junit.Test

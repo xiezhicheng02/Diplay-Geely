@@ -5,7 +5,7 @@ import android.app.AlertDialog
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
-import com.shilapi.xcertplay.host.R
+import com.shilapi.xcertplay.R
 import com.shilapi.xcertplay.network.HotspotJoinRepair
 import org.junit.Assert.*
 import org.junit.Test

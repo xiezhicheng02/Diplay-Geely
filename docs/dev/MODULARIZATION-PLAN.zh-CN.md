@@ -53,7 +53,7 @@ vehicle-bridge（独立 APK，不依赖任何模块，AIDL 自带一份）
 - [ ] 全仓库 `project(":common")` → `project(":host")`（2 处：mobile、automotive）
 - [ ] `.github/workflows/android.yml`：任务名 `:shared:*`→`:protocol:*`、`:common:*`→`:host:*`；**上传路径** `shared/build/reports/...`、`common/build/reports/...` 同步改
 - [ ] `AGENTS.md` 的 CI 命令块同步改
-- [ ] 暂不动的：模块 `namespace`（`com.shilapi.xcertplay.shared` / `.host`）、Kotlin 包名
+- [ ] 暂不动的：模块 `namespace`（`com.shilapi.xcertplay.engine` / `.host`）、Kotlin 包名
 
 **验证**：`./gradlew :host:testDebugUnitTest :protocol:testDebugUnitTest :mobile:assembleDebug`
 **完成判据**：diff 中只有目录名与 5 个 `project(":")` 字面量变化，没有 `.kt` 改动。

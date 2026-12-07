@@ -12,7 +12,7 @@ import android.view.View
 import android.view.WindowManager
 import android.widget.FrameLayout
 import android.widget.TextView
-import com.shilapi.xcertplay.host.R
+import com.shilapi.xcertplay.R
 import java.lang.ref.WeakReference
 
 import com.shilapi.xcertplay.ClusterVideoTexture

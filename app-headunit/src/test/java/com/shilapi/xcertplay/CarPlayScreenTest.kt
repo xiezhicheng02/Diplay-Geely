@@ -13,7 +13,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Switch
 import com.shilapi.xcertplay.backup.SettingsBackupCodec
-import com.shilapi.xcertplay.host.R
+import com.shilapi.xcertplay.R
 import org.json.JSONObject
 import org.junit.After
 import org.junit.Assert.assertEquals

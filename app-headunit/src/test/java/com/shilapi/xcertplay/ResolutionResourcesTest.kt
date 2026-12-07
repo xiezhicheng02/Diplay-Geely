@@ -1,6 +1,6 @@
 package com.shilapi.xcertplay
 import android.content.res.Configuration
-import com.shilapi.xcertplay.host.R
+import com.shilapi.xcertplay.R
 import java.util.Locale
 import org.junit.Assert.*
 import org.junit.Test

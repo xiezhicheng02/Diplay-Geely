@@ -88,7 +88,14 @@ android {
         targetCompatibility = JavaVersion.VERSION_11
     }
 
+    lint {
+        // Legacy screens carried over from the host module keep their historical lint
+        // findings; the baseline is regenerated when those screens are removed.
+        baseline = file("lint-baseline.xml")
+    }
+
     buildFeatures {
+        aidl = true
         compose = true
     }
 
@@ -110,8 +117,8 @@ androidComponents {
 
 dependencies {
     implementation(platform(libs.androidx.compose.bom))
-    implementation(project(":host"))
-    implementation(project(":protocol"))
+        implementation(project(":engine"))
+    implementation(project(":vehicle"))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.app.projected)
     implementation(libs.androidx.compose.material3)
@@ -122,9 +129,11 @@ dependencies {
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.androidx.lifecycle.viewmodel.ktx)
+    implementation(libs.androidx.work.runtime)
     implementation(libs.androidx.media3.exoplayer)
     implementation(libs.androidx.media3.exoplayer.hls)
     implementation(libs.androidx.media3.ui)
+    implementation(libs.zxing.core)
     debugImplementation(libs.androidx.compose.ui.tooling)
     testImplementation(libs.junit)
     testImplementation("org.robolectric:robolectric:4.17")

@@ -91,7 +91,7 @@ class ClusterSpeedometerSettingsTest {
             Intent(context, DiPlayActivity::class.java).putExtra("page", "settings")).setup()
         val activity = controller.get()
         ReflectionHelpers.setField(activity, "settingsCategory", SettingsCategory.ADVANCED)
-        fun hasToggle(id: Int = com.shilapi.xcertplay.host.R.string.settings_cluster_speedometer): Boolean {
+        fun hasToggle(id: Int = com.shilapi.xcertplay.R.string.settings_cluster_speedometer): Boolean {
             fun texts(view: View): List<String> = if (view is android.view.ViewGroup)
                 (0 until view.childCount).flatMap { texts(view.getChildAt(it)) }
                 else if (view is android.widget.TextView) listOf(view.text.toString()) else emptyList()
@@ -102,7 +102,7 @@ class ClusterSpeedometerSettingsTest {
         AirPlayPersistence.saveClusterMapEnabled(context, true)
         ReflectionHelpers.callInstanceMethod<Unit>(activity, "render")
         assertTrue(hasToggle())
-        val colorSetting = com.shilapi.xcertplay.host.R.string.settings_cluster_speedometer_album_color
+        val colorSetting = com.shilapi.xcertplay.R.string.settings_cluster_speedometer_album_color
         assertFalse(hasToggle(colorSetting))
         AirPlayPersistence.saveClusterSpeedometerEnabled(context, true)
         ReflectionHelpers.callInstanceMethod<Unit>(activity, "render")
