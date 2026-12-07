@@ -8,5 +8,5 @@ plugins {
 tasks.register("assembleCarRelease") {
     group = "build"
     description = "Build the DiPlay app and vehicle-bridge release APKs together."
-    dependsOn(":app-headunit:assembleRelease", ":vehicle-bridge:assembleRelease")
+    dependsOn(":app:assembleRelease", ":vehicle-bridge:assembleRelease")
 }

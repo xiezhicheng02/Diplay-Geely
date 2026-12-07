@@ -254,7 +254,7 @@ object CarPlayVideo : CarPlayVideoListener {
 }
 
 /**
- * What [CarPlayVideo] needs from the video player screen, which lives in `:app-headunit`. The screen
+ * What [CarPlayVideo] needs from the video player screen, which lives in `:app`. The screen
  * implements this interface, so host code never names the activity class.
  */
 interface CarPlayVideoPlayer {

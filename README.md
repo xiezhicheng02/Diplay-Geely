@@ -61,13 +61,13 @@
 
 ## 05 模块职责边界
 
-主工程按「协议 / Android 集成 / 应用壳 / 车辆桥」四层拆分，**依赖方向固定为 `app-headunit → host → protocol`，`vehicle-bridge` 完全独立**。新增代码必须落到对应层，禁止反向依赖和跨层调用。
+主工程按「协议 / Android 集成 / 应用壳 / 车辆桥」四层拆分，**依赖方向固定为 `app → host → protocol`，`vehicle-bridge` 完全独立**。新增代码必须落到对应层，禁止反向依赖和跨层调用。
 
 | 模块 | 职责 | 允许依赖 | 禁止事项 |
 |---|---|---|---|
-| `protocol/` | CarPlay / AirPlay 协议栈、IAP2 连接、USB / Wi-Fi / 蓝牙传输、音视频编解码与媒体管线、热点与无线协调、HUD 数据模型 | Android 平台与第三方库 | 不放 Activity / 页面、SharedPreferences 业务、车型判断；不引用 `host`、`app-headunit` |
-| `host/` | Android 集成层：`CarPlayController` 会话编排、前台 / 后台服务、音频焦点与车厂音频注入（`FactoryAudioProfile`）、车辆属性与车桥客户端、方向盘按键、诊断导出、设置持久化、共享字符串与图标资源 | `protocol` | 不声明 Activity（页面全部在 `app-headunit`）；不引用 `app-headunit` 的类 |
-| `app-headunit/` | 唯一应用壳：全部页面与入口（`DiPlayActivity`、`CarPlayHostActivity`、`CarPlayScreen`、`AdbClusterActivity` 等）、清单 / 权限 / 组件、应用级资源、车机宿主（`androidx.car.app.projected`）、打包签名与版本 | `host`、`protocol` | 不承载协议实现；不被 `host` / `protocol` 反向依赖 |
+| `protocol/` | CarPlay / AirPlay 协议栈、IAP2 连接、USB / Wi-Fi / 蓝牙传输、音视频编解码与媒体管线、热点与无线协调、HUD 数据模型 | Android 平台与第三方库 | 不放 Activity / 页面、SharedPreferences 业务、车型判断；不引用 `host`、`app` |
+| `host/` | Android 集成层：`CarPlayController` 会话编排、前台 / 后台服务、音频焦点与车厂音频注入（`FactoryAudioProfile`）、车辆属性与车桥客户端、方向盘按键、诊断导出、设置持久化、共享字符串与图标资源 | `protocol` | 不声明 Activity（页面全部在 `app`）；不引用 `app` 的类 |
+| `app/` | 唯一应用壳：全部页面与入口（`DiPlayActivity`、`CarPlayHostActivity`、`CarPlayScreen`、`AdbClusterActivity` 等）、清单 / 权限 / 组件、应用级资源、车机宿主（`androidx.car.app.projected`）、打包签名与版本 | `host`、`protocol` | 不承载协议实现；不被 `host` / `protocol` 反向依赖 |
 | `vehicle-bridge/` | 独立安装的车辆属性**只读**桥：GD / OneOS 车辆 AIDL → 车速、续航、温度、档位等车辆属性；预置车型表在桥内 | 独立，不依赖仓内其它模块 | 不含 CarPlay；不与主工程共享代码；只读、不写车辆设置 |
 | `scripts/` | CI 与发布辅助脚本（公开树检查、下载统计、固件 action 映射） | — | 不承载应用逻辑 |
 | `docs/` | 用户与开发文档；`docs/readme/` 多语言 README；`docs/assets/` 截图 | — | — |
@@ -77,10 +77,10 @@
 
 - 页面之间 / 服务拉起页面统一走 `host` 的 `UiRoutes`（显式组件，不依赖 export 的 Intent filter）。
 - 车辆属性只经车桥 AIDL（`IVehicleProperties`）读取，主应用不直接访问车厂私有服务。
-- 车厂音频差异通过 `protocol` 的 `FactoryAudioProfile` 接口注入，由 `app-headunit` 提供实现；`protocol` 不感知车厂身份。
+- 车厂音频差异通过 `protocol` 的 `FactoryAudioProfile` 接口注入，由 `app` 提供实现；`protocol` 不感知车厂身份。
 - 协议层新增能力先加接口，再在 `host` 适配，最后才在页面暴露开关。
 - 不要新增 `common` / `shared` / `utils` / `base` 之类的兜底模块（模块化已把这些目录合并）；新类型放哪一层必须在 PR 说明理由。
-- 模块化改造（`shared → protocol`、`common → host`、双壳合并为 `app-headunit`、`vehicle-probe` 拆入 `host` / `app-headunit`）已于 2026-11-20 完成，执行记录见 [模块化计划](docs/dev/MODULARIZATION-PLAN.zh-CN.md)。
+- 模块化改造（`shared → protocol`、`common → host`、双壳合并为 `app`、`vehicle-probe` 拆入 `host` / `app`）已于 2026-11-20 完成，执行记录见 [模块化计划](docs/dev/MODULARIZATION-PLAN.zh-CN.md)。
 - 车桥隔离（把车型差异继续从 `host` 收进车桥）仍在推进，目标与迁移清单见 [车桥隔离改造计划](docs/dev/VEHICLE-BRIDGE-ISOLATION.md)。
 
 ## 06 构建与版本
@@ -88,8 +88,8 @@
 - 本地构建（Windows 用 `.\gradlew.bat`）：
 
 ```sh
-./gradlew :protocol:testDebugUnitTest :app-headunit:testDebugUnitTest \
-  :app-headunit:lintDebug :app-headunit:assembleDebug
+./gradlew :protocol:testDebugUnitTest :app:testDebugUnitTest \
+  :app:lintDebug :app:assembleDebug
 ```
 
 - 版本号统一来自 [gradle.properties](gradle.properties) 的 `GEELY_VERSION_NAME`，主应用与车桥共用。

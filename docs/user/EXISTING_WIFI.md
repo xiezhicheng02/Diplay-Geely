@@ -73,7 +73,7 @@ Bonjour control-service events alone does not prove that CarPlay discovery faile
 ## Builds
 
 A source-only debug APK omits runtime accessory authentication. Use the existing
-`:app-headunit:assembleStandaloneDebug` task with the explicit external assets described in
+`:app:assembleStandaloneDebug` task with the explicit external assets described in
 [BUILD.md](../dev/BUILD.md), following [SECURITY.md](../dev/SECURITY.md). Authentication inputs and
 Android signing material must remain outside Git. The app signing key is separate
 from the CarPlay accessory identity.

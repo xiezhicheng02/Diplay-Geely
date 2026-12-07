@@ -45,7 +45,7 @@ dependencyResolutionManagement {
 
 rootProject.name = "xcertplay"
 
-include(":app-headunit")
+include(":app")
 include(":engine")
 include(":vehicle")
 // tianwen | Client for the separate GD vehicle bridge APK.

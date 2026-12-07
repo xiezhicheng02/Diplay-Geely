@@ -15,7 +15,7 @@
 - 单 Activity（`ui.HomeShellActivity`）+ Compose；页面导航用 sealed `Screen` 状态机，暂不引入 navigation-compose。
 - MVVM：`HomeViewModel` / `SettingsViewModel` / `WizardViewModel` 暴露 `StateFlow<UiState>`；
   数据来自 `HomeRepository` 接口，当前实现为内存 Mock（`MockHomeRepository`），后续替换为真实服务。
-- 目录（`app-headunit/src/main/java/com/shilapi/xcertplay/ui/`）：
+- 目录（`app/src/main/java/com/shilapi/xcertplay/ui/`）：
   - `design/`：`V2Colors`、`V2Dimens`、`V2Theme`、`V2Icons`
   - `model/`：UI 状态模型
   - `data/`：Repository 接口与 Mock
@@ -54,7 +54,7 @@ CarPlay 夜间模式与日程决定，不改变发送给 CarPlay 的日夜模式
 ## 验收
 
 ```sh
-./gradlew :app-headunit:assembleDebug :app-headunit:testDebugUnitTest :app-headunit:lintDebug
+./gradlew :app:assembleDebug :app:testDebugUnitTest :app:lintDebug
 ```
 
 - ViewModel/Repository 单测覆盖状态迁移与 Mock 行为。

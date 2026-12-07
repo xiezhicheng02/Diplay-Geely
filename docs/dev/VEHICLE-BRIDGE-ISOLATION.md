@@ -1,4 +1,4 @@
-> 模块化后说明（2026-11-20）：`vehicle-probe` 已并入 `host`（`host/vehicle`、`host/vehicle/profile`、`host/diagnostics`）与 `app-headunit`（`ui/vehicle/VehicleProbeActivity`）；下文路径是改造前快照，仅作历史记录。
+> 模块化后说明（2026-11-20）：`vehicle-probe` 已并入 `host`（`host/vehicle`、`host/vehicle/profile`、`host/diagnostics`）与 `app`（`ui/vehicle/VehicleProbeActivity`）；下文路径是改造前快照，仅作历史记录。
 
 # 车桥隔离改造计划
 

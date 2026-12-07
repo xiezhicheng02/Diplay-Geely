@@ -25,7 +25,7 @@
 | [测试](dev/TESTING.md) | 单元测试、Robolectric 与测试约定 |
 | [安全](dev/SECURITY.md) | 漏洞报告流程与安全边界 |
 | [第三方声明](dev/THIRD_PARTY_NOTICES.md) | 上游代码、许可与来源 |
-| [模块化改造](dev/MODULARIZATION-PLAN.zh-CN.md) | `protocol` / `host` / `app-headunit` / `vehicle-bridge` 的职责边界与改造记录 |
+| [模块化改造](dev/MODULARIZATION-PLAN.zh-CN.md) | `protocol` / `host` / `app` / `vehicle-bridge` 的职责边界与改造记录 |
 | [车桥隔离计划](dev/VEHICLE-BRIDGE-ISOLATION.md) | 把车型差异继续从 `host` 收进车桥的目标与清单 |
 | [启动器 / 桌面组件接入](dev/LAUNCHER_INTEGRATION.md) | 外部启动器绑定 DiPlay 桌面组件的公开协议 |
 | [繁体中文文案维护](dev/LOCALIZATION.zh-TW.md) | 翻译流程与检查脚本 |

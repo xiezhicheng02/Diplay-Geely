@@ -5,14 +5,14 @@ import android.content.Intent
 import com.shilapi.xcertplay.AirPlayPersistence
 
 /**
- * Addresses the head-unit pages that live in `:app-headunit` from `host` code.
+ * Addresses the head-unit pages that live in `:app` from `host` code.
  *
- * `host` must not depend on `:app-headunit`, so a page is named as an explicit component inside the
+ * `host` must not depend on `:app`, so a page is named as an explicit component inside the
  * application's own package: the class strings below resolve against the app that ships them, which
  * lets a page move to another module without changing the callers here. These entry points never
  * leave the app, so they need no exported flag on the activity and no intent filter.
  *
- * Keep the class names in sync with the page declarations in `:app-headunit` and its manifest.
+ * Keep the class names in sync with the page declarations in `:app` and its manifest.
  */
 object UiRoutes {
     const val DIPLAY_MAIN = "com.shilapi.xcertplay.ui.settings.DiPlayActivity"

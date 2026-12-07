@@ -59,13 +59,13 @@ Upgrading in place keeps settings (both packages share the signing key); **do no
 
 ## 05 Module boundaries
 
-The project is split into four layers — protocol, Android integration, application shell and vehicle bridge. **Dependencies always point `app-headunit → host → protocol`; `vehicle-bridge` is independent.** New code belongs to one of these layers; reverse dependencies and cross-layer calls are forbidden.
+The project is split into four layers — protocol, Android integration, application shell and vehicle bridge. **Dependencies always point `app → host → protocol`; `vehicle-bridge` is independent.** New code belongs to one of these layers; reverse dependencies and cross-layer calls are forbidden.
 
 | Module | Responsibility | May depend on | Must not |
 |---|---|---|---|
-| `protocol/` | CarPlay / AirPlay protocol stack, IAP2 connection, USB / Wi-Fi / Bluetooth transport, audio and video codecs and media pipeline, hotspot / wireless coordination, HUD data model | Android platform and third-party libraries | No Activities / pages, no settings business logic, no model detection; no `host` / `app-headunit` references |
-| `host/` | Android integration layer: `CarPlayController` session orchestration, foreground / background services, audio focus and factory audio injection (`FactoryAudioProfile`), vehicle properties and bridge client, steering-wheel keys, diagnostics, settings persistence, shared strings and icons | `protocol` | No Activities (all pages live in `app-headunit`); no references to `app-headunit` classes |
-| `app-headunit/` | The single application shell: all pages and entry points (`DiPlayActivity`, `CarPlayHostActivity`, `CarPlayScreen`, `AdbClusterActivity`, …), manifest / permissions / components, application resources, automotive host (`androidx.car.app.projected`), signing and version | `host`, `protocol` | No protocol implementation; must not be referenced by `host` / `protocol` |
+| `protocol/` | CarPlay / AirPlay protocol stack, IAP2 connection, USB / Wi-Fi / Bluetooth transport, audio and video codecs and media pipeline, hotspot / wireless coordination, HUD data model | Android platform and third-party libraries | No Activities / pages, no settings business logic, no model detection; no `host` / `app` references |
+| `host/` | Android integration layer: `CarPlayController` session orchestration, foreground / background services, audio focus and factory audio injection (`FactoryAudioProfile`), vehicle properties and bridge client, steering-wheel keys, diagnostics, settings persistence, shared strings and icons | `protocol` | No Activities (all pages live in `app`); no references to `app` classes |
+| `app/` | The single application shell: all pages and entry points (`DiPlayActivity`, `CarPlayHostActivity`, `CarPlayScreen`, `AdbClusterActivity`, …), manifest / permissions / components, application resources, automotive host (`androidx.car.app.projected`), signing and version | `host`, `protocol` | No protocol implementation; must not be referenced by `host` / `protocol` |
 | `vehicle-bridge/` | Standalone **read-only** vehicle property bridge: GD / OneOS vehicle AIDL → speed, range, temperature, gear and other properties; model preset tables live inside the bridge | Independent, no in-repo module dependencies | No CarPlay; no shared code with the main app; read-only, never writes vehicle settings |
 | `scripts/` | CI and release helpers (public tree check, download statistics, firmware action mapping) | — | No application logic |
 | `docs/` | User and developer documentation; `docs/readme/` localised READMEs; `docs/assets/` screenshots | — | — |
@@ -75,10 +75,10 @@ The project is split into four layers — protocol, Android integration, applica
 
 - Pages are started through `UiRoutes` in `host` (explicit components, not exported intent filters).
 - Vehicle properties are read only through the bridge AIDL (`IVehicleProperties`); the main app never touches vendor services directly.
-- Factory audio differences are injected through `protocol`'s `FactoryAudioProfile`; the implementation lives in `app-headunit`, so `protocol` never detects the brand.
+- Factory audio differences are injected through `protocol`'s `FactoryAudioProfile`; the implementation lives in `app`, so `protocol` never detects the brand.
 - New protocol capabilities: add the interface first, adapt in `host`, then expose a setting in the UI.
 - Do not add catch-all modules such as `common` / `shared` / `utils` / `base` (the modularisation removed them). Explain in the pull request why a new type belongs to a given layer.
-- The modularisation (`shared → protocol`, `common → host`, two app shells merged into `app-headunit`, `vehicle-probe` folded into `host` / `app-headunit`) was completed on 2026-11-20; see the [modularisation plan](../dev/MODULARIZATION-PLAN.zh-CN.md).
+- The modularisation (`shared → protocol`, `common → host`, two app shells merged into `app`, `vehicle-probe` folded into `host` / `app`) was completed on 2026-11-20; see the [modularisation plan](../dev/MODULARIZATION-PLAN.zh-CN.md).
 - Bridge isolation — moving the remaining model knowledge out of `host` into the bridge — is still in progress; see the [bridge isolation plan](../dev/VEHICLE-BRIDGE-ISOLATION.md).
 
 ## 06 Build and version
@@ -86,8 +86,8 @@ The project is split into four layers — protocol, Android integration, applica
 - Build (use `.\gradlew.bat` on Windows):
 
 ```sh
-./gradlew :protocol:testDebugUnitTest :app-headunit:testDebugUnitTest \
-  :app-headunit:lintDebug :app-headunit:assembleDebug
+./gradlew :protocol:testDebugUnitTest :app:testDebugUnitTest \
+  :app:lintDebug :app:assembleDebug
 ```
 
 - The version comes from `GEELY_VERSION_NAME` in [gradle.properties](../../gradle.properties) and is shared by the app and the bridge.
