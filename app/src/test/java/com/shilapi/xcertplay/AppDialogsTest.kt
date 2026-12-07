@@ -11,6 +11,13 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
+import com.shilapi.xcertplay.core.AppAppearanceRuntime
+import com.shilapi.xcertplay.core.AirPlayPersistence
+import com.shilapi.xcertplay.core.AppAppearance
+import com.shilapi.xcertplay.core.appDialogContext
+import com.shilapi.xcertplay.core.DiPlayPalette
+import com.shilapi.xcertplay.core.appDialogBuilder
+import com.shilapi.xcertplay.core.AppAppearanceOwner
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [33], manifest = Config.NONE)

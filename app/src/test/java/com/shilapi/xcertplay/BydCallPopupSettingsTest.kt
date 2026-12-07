@@ -24,6 +24,8 @@ import org.robolectric.annotation.GraphicsMode
 import org.robolectric.util.ReflectionHelpers
 
 import com.shilapi.xcertplay.ui.settings.SettingsSection
+import com.shilapi.xcertplay.connection.PendingReconnect
+import com.shilapi.xcertplay.connection.CarHotspotSetup
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [29], qualifiers = "en", manifest = Config.NONE)
 class BydCallPopupSettingsTest {

@@ -22,6 +22,9 @@ import org.robolectric.Shadows.shadowOf
 import org.robolectric.android.controller.ActivityController
 import org.robolectric.annotation.Config
 import org.robolectric.util.ReflectionHelpers
+import com.shilapi.xcertplay.session.CarPlayBackgroundSession
+import com.shilapi.xcertplay.core.AirPlayPersistence
+import com.shilapi.xcertplay.connection.WirelessPermissions
 
 /** What the CarPlay screen says once the permissions a wireless start needs are refused (#290). */
 @RunWith(RobolectricTestRunner::class)

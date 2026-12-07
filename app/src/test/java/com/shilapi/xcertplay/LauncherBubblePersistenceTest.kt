@@ -11,6 +11,9 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.shadows.ShadowSettings
+import com.shilapi.xcertplay.core.AirPlayPersistence
+import com.shilapi.xcertplay.integration.LauncherBubbleLayout
+import com.shilapi.xcertplay.integration.LauncherBubble
 
 /** The bubble's setting, its remembered size, and the overlay permission it needs. */
 @RunWith(RobolectricTestRunner::class)

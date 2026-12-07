@@ -4,6 +4,7 @@ import com.shilapi.xcertplay.transport.VehicleGear
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
+import com.shilapi.xcertplay.vehicle.EcarxWheelSpeed
 
 class EcarxWheelSpeedTest {
     @Test fun ecarxGearEventsMapToTheSelectorPositions() {

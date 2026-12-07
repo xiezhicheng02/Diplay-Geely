@@ -20,6 +20,7 @@ import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.shadows.ShadowAlertDialog
 import org.robolectric.shadows.ShadowSettings
+import com.shilapi.xcertplay.connection.UsbPermissionSetup
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [29], manifest = Config.NONE, qualifiers = "en")
@@ -35,7 +36,7 @@ class UsbPermissionSetupTest {
 
     @Test fun listedServiceWithoutGlobalAccessibilityIsNotVerified() {
         Settings.Secure.putString(context.contentResolver, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES,
-            "${context.packageName}/com.shilapi.xcertplay.UsbAutoConfirmService")
+            "${context.packageName}/com.shilapi.xcertplay.input.UsbAutoConfirmService")
         assertFalse(UsbPermissionSetup.Permission.ACCESSIBILITY.granted(context))
         Settings.Secure.putInt(context.contentResolver, Settings.Secure.ACCESSIBILITY_ENABLED, 1)
         assertTrue(UsbPermissionSetup.Permission.ACCESSIBILITY.granted(context))
@@ -115,7 +116,7 @@ class UsbPermissionSetupTest {
     }
 
     @Test fun accessibilityCommandPreservesExistingServicesAndAvoidsDuplicates() {
-        val target = "${context.packageName}/com.shilapi.xcertplay.UsbAutoConfirmService"
+        val target = "${context.packageName}/com.shilapi.xcertplay.input.UsbAutoConfirmService"
         for (initial in listOf("other.package/.Service", "other.package/.Service:$target", "null", "")) {
             val actual = runAccessibilityCommand(initial)
             val expected = if (initial.isBlank() || initial == "null") target
@@ -135,7 +136,7 @@ class UsbPermissionSetupTest {
         assertTrue(command.contains("GET_USAGE_STATS allow"))
         assertTrue(command.contains("SYSTEM_ALERT_WINDOW allow"))
         // Execute the exact copied command using an adb shell fixture, including its outer quoting.
-        val target = "${context.packageName}/com.shilapi.xcertplay.UsbAutoConfirmService"
+        val target = "${context.packageName}/com.shilapi.xcertplay.input.UsbAutoConfirmService"
         val script = shellFixture("other.package/.Service") +
             "\nadb() { shift; eval \"\$1\"; }; $command; printf '%s' \"\$saved\""
         assertEquals("other.package/.Service:$target", runShell(script).trim())

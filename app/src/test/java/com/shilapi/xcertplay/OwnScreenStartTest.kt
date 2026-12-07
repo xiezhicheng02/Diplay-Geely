@@ -15,6 +15,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import com.shilapi.xcertplay.session.OwnScreenStart
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [32], manifest = Config.NONE)

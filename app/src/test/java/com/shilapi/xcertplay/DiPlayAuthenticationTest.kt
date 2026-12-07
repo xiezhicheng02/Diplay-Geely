@@ -20,6 +20,10 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.Implements
 import org.robolectric.annotation.Implementation
 import org.robolectric.annotation.LooperMode
+import com.shilapi.xcertplay.connection.DiPlayBootstrap
+import com.shilapi.xcertplay.core.AirPlayPersistence
+import com.shilapi.xcertplay.session.CarPlayStatus
+import com.shilapi.xcertplay.session.CarPlayController
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [29], shadows = [DiPlayAuthenticationTest.NavigationOutputs::class])

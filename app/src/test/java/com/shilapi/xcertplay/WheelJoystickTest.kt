@@ -1,11 +1,12 @@
 package com.shilapi.xcertplay
 
-import com.shilapi.xcertplay.WheelJoystick.Action
-import com.shilapi.xcertplay.WheelZoomSettings.Role
+import com.shilapi.xcertplay.input.WheelJoystick.Action
+import com.shilapi.xcertplay.input.WheelZoomSettings.Role
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import com.shilapi.xcertplay.input.WheelJoystick
 
 class WheelJoystickTest {
     private fun WheelJoystick.press(role: Role?, session: Boolean = true, inCall: Boolean = false): Action =

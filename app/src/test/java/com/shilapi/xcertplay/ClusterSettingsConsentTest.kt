@@ -10,7 +10,7 @@ import android.view.ViewGroup
 import android.widget.Switch
 import com.shilapi.xcertplay.R
 import com.shilapi.xcertplay.media.AndroidMediaSink
-import com.shilapi.xcertplay.orchestration.CarPlayController
+import com.shilapi.xcertplay.session.CarPlayController
 import org.junit.After
 import org.junit.Assert.*
 import org.junit.Before
@@ -29,6 +29,10 @@ import org.robolectric.util.ReflectionHelpers
 
 import com.shilapi.xcertplay.ui.tools.ClusterActivityOutput
 import com.shilapi.xcertplay.ui.settings.SettingsCategory
+import com.shilapi.xcertplay.connection.PendingReconnect
+import com.shilapi.xcertplay.session.CarPlayBackgroundSession
+import com.shilapi.xcertplay.core.AirPlayPersistence
+import com.shilapi.xcertplay.session.CarPlaySessionDisplay
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [28, 33], qualifiers = "en-w600dp-h700dp", manifest = Config.NONE)
 @LooperMode(LooperMode.Mode.PAUSED)

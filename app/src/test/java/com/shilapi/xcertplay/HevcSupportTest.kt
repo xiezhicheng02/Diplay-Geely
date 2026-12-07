@@ -1,9 +1,10 @@
 package com.shilapi.xcertplay
 
-import com.shilapi.xcertplay.HevcSupport.Decoder
+import com.shilapi.xcertplay.platform.HevcSupport.Decoder
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import com.shilapi.xcertplay.platform.HevcSupport
 
 class HevcSupportTest {
     private val software = Decoder("OMX.google.hevc.decoder", hardware = false)

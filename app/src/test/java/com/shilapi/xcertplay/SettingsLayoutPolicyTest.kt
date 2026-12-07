@@ -8,6 +8,7 @@ import org.junit.Test
 import com.shilapi.xcertplay.ui.settings.SettingsCategory
 import com.shilapi.xcertplay.ui.settings.SettingsInformationArchitecture
 import com.shilapi.xcertplay.ui.settings.SettingsSection
+import com.shilapi.xcertplay.settings.SettingsLayoutPolicy
 class SettingsLayoutPolicyTest {
     private fun expanded(widthPx: Int, heightPx: Int, dpi: Int, fontScale: Float = 1f) =
         SettingsLayoutPolicy.isExpanded(widthPx * 160 / dpi, heightPx * 160 / dpi, fontScale)

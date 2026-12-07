@@ -3,6 +3,7 @@ package com.shilapi.xcertplay
 import com.shilapi.xcertplay.media.CarPlayNowPlaying
 import org.junit.Assert.*
 import org.junit.Test
+import com.shilapi.xcertplay.session.albumTrackChanged
 
 class AlbumTrackIdentityTest {
     private val track = CarPlayNowPlaying(title = "song", artist = "artist", album = "album",

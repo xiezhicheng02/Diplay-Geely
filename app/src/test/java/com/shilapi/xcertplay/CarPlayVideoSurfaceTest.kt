@@ -3,6 +3,15 @@ package com.shilapi.xcertplay
 import com.shilapi.xcertplay.media.CarPlayVideoLayout
 import org.junit.Assert.*
 import org.junit.Test
+import com.shilapi.xcertplay.session.CarPlayVideoSurfaceMode
+import com.shilapi.xcertplay.session.carPlayVideoSurfaceMode
+import com.shilapi.xcertplay.session.VideoDecoderInfo
+import com.shilapi.xcertplay.session.textureUnsafeDecoder
+import com.shilapi.xcertplay.session.lastPictureDone
+import com.shilapi.xcertplay.session.backgroundSessionMatchesView
+import com.shilapi.xcertplay.session.smoothVideoDelayMillis
+import com.shilapi.xcertplay.session.CarPlayVideoSurfaceOwner
+import com.shilapi.xcertplay.session.CarPlaySurfaceBounds
 
 class CarPlayVideoSurfaceTest {
     @Test fun windowCapabilityKeepsTexturesAndSelectsFallbackWithoutHardwareAcceleration() {

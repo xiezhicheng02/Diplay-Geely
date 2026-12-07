@@ -16,6 +16,7 @@ import org.robolectric.Shadows.shadowOf
 import android.os.Looper
 import org.robolectric.annotation.Config
 import org.robolectric.shadows.ShadowAlertDialog
+import com.shilapi.xcertplay.connection.HotspotJoinControls
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [33], qualifiers = "en", manifest = Config.NONE)

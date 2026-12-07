@@ -13,6 +13,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import java.time.Duration
+import com.shilapi.xcertplay.core.AirPlayPersistence
 
 // #883, #803: after the iPhone left, DiPlay kept holding the BYD cluster with no map, and the cluster
 // stayed in BYD's simple mode until the head unit restarted.

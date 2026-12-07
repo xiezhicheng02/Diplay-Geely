@@ -17,6 +17,10 @@ import org.robolectric.annotation.Config
 import org.robolectric.util.ReflectionHelpers
 
 import com.shilapi.xcertplay.ui.settings.SettingsCategory
+import com.shilapi.xcertplay.core.AirPlayPersistence
+import com.shilapi.xcertplay.settings.SettingsLayoutPreferences
+import com.shilapi.xcertplay.core.AppAppearance
+import com.shilapi.xcertplay.core.AppAppearanceRuntime
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [28, 33], qualifiers = "en-w700dp-h400dp-land")
 class AppearanceLayoutCompatibilityTest {

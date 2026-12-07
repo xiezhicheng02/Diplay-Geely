@@ -28,14 +28,14 @@ import androidx.core.view.WindowInsetsControllerCompat
 import com.shilapi.xcertplay.R
 import java.util.Locale
 
-import com.shilapi.xcertplay.GeelyProjectionLayout
-import com.shilapi.xcertplay.ProjectionField
-import com.shilapi.xcertplay.GeelyProjectionView
-import com.shilapi.xcertplay.ProjectionVehicleReader
-import com.shilapi.xcertplay.GeelyHudProjection
-import com.shilapi.xcertplay.AppLocale
-import com.shilapi.xcertplay.ProjectionVehicleFrame
-import com.shilapi.xcertplay.ProjectionElement
+import com.shilapi.xcertplay.cluster.GeelyProjectionLayout
+import com.shilapi.xcertplay.cluster.ProjectionField
+import com.shilapi.xcertplay.cluster.GeelyProjectionView
+import com.shilapi.xcertplay.cluster.ProjectionVehicleReader
+import com.shilapi.xcertplay.cluster.GeelyHudProjection
+import com.shilapi.xcertplay.core.AppLocale
+import com.shilapi.xcertplay.cluster.ProjectionVehicleFrame
+import com.shilapi.xcertplay.cluster.ProjectionElement
 /** Edits a local draft. Save applies it; Back leaves the saved layout intact. */
 class GeelyProjectionEditorActivity : ComponentActivity() {
     private var draft = GeelyProjectionLayout.defaults()

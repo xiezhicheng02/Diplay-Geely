@@ -2,6 +2,7 @@ package com.shilapi.xcertplay
 
 import org.junit.Assert.*
 import org.junit.Test
+import com.shilapi.xcertplay.connection.WirelessStartupRetryBudget
 
 class WirelessStartupRetryBudgetTest {
     @Test fun stopsAfterFiveRetriesWithExistingBackoff() {

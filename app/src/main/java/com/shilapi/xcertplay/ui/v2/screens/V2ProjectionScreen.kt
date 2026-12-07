@@ -44,11 +44,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
-import com.shilapi.xcertplay.GeelyHudProjection
-import com.shilapi.xcertplay.GeelyProjectionView
-import com.shilapi.xcertplay.ProjectionField
-import com.shilapi.xcertplay.ProjectionVehicleFrame
-import com.shilapi.xcertplay.ProjectionVehicleReader
+import com.shilapi.xcertplay.cluster.GeelyHudProjection
+import com.shilapi.xcertplay.cluster.GeelyProjectionView
+import com.shilapi.xcertplay.cluster.ProjectionField
+import com.shilapi.xcertplay.cluster.ProjectionVehicleFrame
+import com.shilapi.xcertplay.cluster.ProjectionVehicleReader
 import com.shilapi.xcertplay.R
 import com.shilapi.xcertplay.ui.v2.components.V2GhostButton
 import com.shilapi.xcertplay.ui.v2.components.V2IconButton
@@ -82,7 +82,7 @@ fun ProjectionContent(
     onRemove: () -> Unit,
     onRestore: () -> Unit,
     onSave: () -> Unit,
-    onElementsChanged: (List<com.shilapi.xcertplay.ProjectionElement>) -> Unit,
+    onElementsChanged: (List<com.shilapi.xcertplay.cluster.ProjectionElement>) -> Unit,
 ) {
     val colors = LocalV2Colors.current
     val size = LocalV2Size.current

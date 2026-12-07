@@ -38,7 +38,6 @@ import com.shilapi.xcertplay.ui.v2.components.V2SettingRowView
 import com.shilapi.xcertplay.ui.v2.components.V2SettingsGroupCard
 import com.shilapi.xcertplay.ui.v2.components.V2Text
 import com.shilapi.xcertplay.ui.v2.components.V2WideText
-import com.shilapi.xcertplay.ui.v2.components.V2Panel
 import com.shilapi.xcertplay.ui.v2.design.LocalV2Colors
 import com.shilapi.xcertplay.ui.v2.design.LocalV2Size
 import com.shilapi.xcertplay.ui.v2.design.V2Icon

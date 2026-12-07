@@ -2,7 +2,7 @@ package com.shilapi.xcertplay.ui
 
 import android.content.Context
 import android.content.Intent
-import com.shilapi.xcertplay.AirPlayPersistence
+import com.shilapi.xcertplay.core.AirPlayPersistence
 import com.shilapi.xcertplay.ui.carplay.CarPlayHostActivity
 import com.shilapi.xcertplay.ui.carplay.CarPlayVideoActivity
 import com.shilapi.xcertplay.ui.carplay.SameTaskCarPlayHostActivity

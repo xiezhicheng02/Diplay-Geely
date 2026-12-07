@@ -24,6 +24,10 @@ import org.robolectric.android.controller.ActivityController
 import org.robolectric.util.ReflectionHelpers
 
 import com.shilapi.xcertplay.ui.settings.SettingsCategory
+import com.shilapi.xcertplay.session.CarPlayBackgroundSession
+import com.shilapi.xcertplay.core.AirPlayPersistence
+import com.shilapi.xcertplay.integration.BootReceiver
+import com.shilapi.xcertplay.connection.DiPlayPreferences
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [28, 33], manifest = Config.NONE)
 @LooperMode(LooperMode.Mode.PAUSED)

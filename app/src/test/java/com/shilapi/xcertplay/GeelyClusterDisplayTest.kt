@@ -19,6 +19,10 @@ import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.shadows.ShadowBuild
 import org.robolectric.shadows.ShadowDisplayManager
+import com.shilapi.xcertplay.session.MapMirrors
+import com.shilapi.xcertplay.cluster.GeelyClusterDisplay
+import com.shilapi.xcertplay.cluster.ClusterMapPresentation
+import com.shilapi.xcertplay.core.AirPlayPersistence
 
 /**
  * The Geely FX11 cluster route: a plain 2880x1080 presentation display selected only on the

@@ -4,8 +4,8 @@ import android.content.Intent
 import android.util.Log
 import java.lang.ref.WeakReference
 
-import com.shilapi.xcertplay.AirPlayPersistence
-import com.shilapi.xcertplay.OwnScreenStart
+import com.shilapi.xcertplay.core.AirPlayPersistence
+import com.shilapi.xcertplay.session.OwnScreenStart
 /**
  * Chooses which declaration of the CarPlay screen opens.
  *

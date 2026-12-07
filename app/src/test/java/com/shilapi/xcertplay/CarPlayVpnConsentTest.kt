@@ -33,6 +33,9 @@ import org.robolectric.annotation.Implementation
 import org.robolectric.annotation.Implements
 import org.robolectric.annotation.LooperMode
 import org.robolectric.util.ReflectionHelpers
+import com.shilapi.xcertplay.session.CarPlayBackgroundSession
+import com.shilapi.xcertplay.diagnostics.SessionLogFile
+import com.shilapi.xcertplay.platform.VpnPreConsent
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [28, 29], qualifiers = "en", shadows = [VpnConsentTestShadow::class, VpnPreConsentTestShadow::class])

@@ -28,8 +28,8 @@ import com.shilapi.xcertplay.ui.theme.XcertplayTheme
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 
-import com.shilapi.xcertplay.resolveAppNightNow
-import com.shilapi.xcertplay.AppAppearanceRuntime
+import com.shilapi.xcertplay.core.resolveAppNightNow
+import com.shilapi.xcertplay.core.AppAppearanceRuntime
 import com.shilapi.xcertplay.ui.PageIntents
 /**
  * Board-level I2C/MFi self-check for Linux single-board builds that attach an Apple authentication

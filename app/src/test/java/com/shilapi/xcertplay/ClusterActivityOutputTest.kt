@@ -11,6 +11,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
 import com.shilapi.xcertplay.ui.tools.ClusterActivityOutput
+import com.shilapi.xcertplay.core.AirPlayPersistence
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [29], manifest = Config.NONE)
 class ClusterActivityOutputTest {

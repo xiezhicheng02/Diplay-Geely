@@ -11,6 +11,8 @@ import org.junit.runner.RunWith
 import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import com.shilapi.xcertplay.core.AirPlayPersistence
+import com.shilapi.xcertplay.session.MapMirrors
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [29])

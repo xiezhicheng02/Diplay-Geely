@@ -5,7 +5,7 @@ import android.view.View
 import android.widget.TextView
 import com.shilapi.xcertplay.R
 import com.shilapi.xcertplay.network.WirelessStartupFailure
-import com.shilapi.xcertplay.orchestration.CarPlayStatus
+import com.shilapi.xcertplay.session.CarPlayStatus
 import com.shilapi.xcertplay.orchestration.ConnectionFailureCause
 import com.shilapi.xcertplay.orchestration.WirelessHotspotMode
 import org.junit.Assert.assertEquals
@@ -16,6 +16,7 @@ import org.junit.runner.RunWith
 import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import com.shilapi.xcertplay.connection.ConnectionFailureGuidance
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [29])

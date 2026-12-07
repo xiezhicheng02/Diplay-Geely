@@ -1,9 +1,10 @@
 package com.shilapi.xcertplay
 
-import com.shilapi.xcertplay.DiLink51ClusterLayout.Theme
-import com.shilapi.xcertplay.DiLink51ClusterLayout.Plan
+import com.shilapi.xcertplay.cluster.DiLink51ClusterLayout.Theme
+import com.shilapi.xcertplay.cluster.DiLink51ClusterLayout.Plan
 import org.junit.Assert.*
 import org.junit.Test
+import com.shilapi.xcertplay.cluster.DiLink51ClusterLayout
 
 class DiLink51ClusterLayoutTest {
     private val names = listOf(DiLink51ClusterLayout.BASE, DiLink51ClusterLayout.FULL, DiLink51ClusterLayout.SIDE)

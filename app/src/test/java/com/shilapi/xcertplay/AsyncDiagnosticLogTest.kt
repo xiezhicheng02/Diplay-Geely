@@ -3,6 +3,8 @@ package com.shilapi.xcertplay
 import java.nio.file.Files
 import org.junit.Assert.*
 import org.junit.Test
+import com.shilapi.xcertplay.diagnostics.SessionLogFile
+import com.shilapi.xcertplay.diagnostics.AsyncDiagnosticLog
 
 class AsyncDiagnosticLogTest {
     @Test fun queuedEvidenceIsRedactedAndTimestampedBeforeUsingItsCapturedFileTarget() {

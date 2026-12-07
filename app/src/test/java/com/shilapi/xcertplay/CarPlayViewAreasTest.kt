@@ -1,12 +1,16 @@
 package com.shilapi.xcertplay
 
-import com.shilapi.xcertplay.CarPlayViewAreas.Kind
+import com.shilapi.xcertplay.session.CarPlayViewAreas.Kind
 import com.shilapi.xcertplay.airplay.AirPlayInfoPlist.DOCK_EDGE_BOTTOM
 import com.shilapi.xcertplay.airplay.AirPlayInfoPlist.DOCK_EDGE_DRIVER_SIDE
 import com.shilapi.xcertplay.airplay.AirPlayViewArea
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
+import com.shilapi.xcertplay.session.CarPlayViewAreas
+import com.shilapi.xcertplay.session.CarPlayDock
+import com.shilapi.xcertplay.session.CarPlayRotation
+import com.shilapi.xcertplay.session.SplitScreenSettings
 
 class CarPlayViewAreasTest {
     // On a Tang, BYD's split screen gives DiPlay 1270x1208 of the 2560x1440 screen.

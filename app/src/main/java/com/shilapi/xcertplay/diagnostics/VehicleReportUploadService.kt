@@ -9,7 +9,7 @@ import android.content.ComponentName
 import android.content.Context
 import android.util.AtomicFile
 import android.util.Log
-import com.shilapi.xcertplay.AirPlayPersistence
+import com.shilapi.xcertplay.core.AirPlayPersistence
 import com.shilapi.xcertplay.diagnostics.DiagnosticReportUpload
 import com.shilapi.xcertplay.vehicle.profile.ReportPropertyImporter
 import com.shilapi.xcertplay.vehicle.profile.VehicleScanReport

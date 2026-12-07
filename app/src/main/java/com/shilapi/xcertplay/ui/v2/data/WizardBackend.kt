@@ -7,8 +7,8 @@ import android.bluetooth.BluetoothManager
 import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Build
-import com.shilapi.xcertplay.AirPlayPersistence
-import com.shilapi.xcertplay.DiPlayPreferences
+import com.shilapi.xcertplay.core.AirPlayPersistence
+import com.shilapi.xcertplay.connection.DiPlayPreferences
 import com.shilapi.xcertplay.orchestration.WirelessHotspotMode
 import com.shilapi.xcertplay.ui.v2.model.NetworkChoice
 

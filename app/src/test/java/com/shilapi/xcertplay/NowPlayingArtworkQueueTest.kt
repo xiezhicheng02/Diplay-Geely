@@ -4,6 +4,7 @@ import java.util.ArrayDeque
 import java.util.concurrent.Executor
 import org.junit.Assert.*
 import org.junit.Test
+import com.shilapi.xcertplay.session.NowPlayingArtworkQueue
 
 class NowPlayingArtworkQueueTest {
     private val worker = ManualExecutor()

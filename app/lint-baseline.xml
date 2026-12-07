@@ -14,8 +14,8 @@
         errorLine1="                &quot;wireless selected Bluetooth target name=${device.name ?: &quot;unknown&quot;} &quot; +"
         errorLine2="                                                           ~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/orchestration/CarPlayController.kt"
-            line="1561"
+            file="src/main/java/com/shilapi/xcertplay/session/CarPlayController.kt"
+            line="1580"
             column="60"/>
     </issue>
 
@@ -25,8 +25,8 @@
         errorLine1="        val bonded = adapter.bondedDevices.orEmpty()"
         errorLine2="                     ~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/orchestration/CarPlayController.kt"
-            line="2743"
+            file="src/main/java/com/shilapi/xcertplay/session/CarPlayController.kt"
+            line="2762"
             column="22"/>
     </issue>
 
@@ -36,8 +36,8 @@
         errorLine1="            device.name?.contains(&quot;iPhone&quot;, ignoreCase = true) == true"
         errorLine2="            ~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/orchestration/CarPlayController.kt"
-            line="2750"
+            file="src/main/java/com/shilapi/xcertplay/session/CarPlayController.kt"
+            line="2769"
             column="13"/>
     </issue>
 
@@ -47,8 +47,8 @@
         errorLine1="                    connectedIPhones.joinToString { &quot;${it.name ?: &quot;iPhone&quot;} (${it.address})&quot; },"
         errorLine2="                                                       ~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/orchestration/CarPlayController.kt"
-            line="2770"
+            file="src/main/java/com/shilapi/xcertplay/session/CarPlayController.kt"
+            line="2789"
             column="56"/>
     </issue>
 
@@ -58,8 +58,8 @@
         errorLine1="            val bonded = runCatching { currentBluetoothAdapter()?.bondedDevices?.any { it.address.equals(address, true) } == true }.getOrDefault(false)"
         errorLine2="                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/orchestration/CarPlayController.kt"
-            line="2993"
+            file="src/main/java/com/shilapi/xcertplay/session/CarPlayController.kt"
+            line="3012"
             column="40"/>
     </issue>
 
@@ -69,8 +69,8 @@
         errorLine1="            adapter.address"
         errorLine2="            ~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/orchestration/CarPlayController.kt"
-            line="3046"
+            file="src/main/java/com/shilapi/xcertplay/session/CarPlayController.kt"
+            line="3065"
             column="13"/>
     </issue>
 
@@ -80,7 +80,7 @@
         errorLine1="        val adapter = runCatching { (context.getSystemService(BluetoothManager::class.java)?.adapter ?: BluetoothAdapter.getDefaultAdapter())?.address }.getOrNull()"
         errorLine2="                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/DiPlayBluetooth.kt"
+            file="src/main/java/com/shilapi/xcertplay/connection/DiPlayBluetooth.kt"
             line="10"
             column="37"/>
     </issue>
@@ -91,7 +91,7 @@
         errorLine1="        val adapter = runCatching { (context.getSystemService(BluetoothManager::class.java)?.adapter ?: BluetoothAdapter.getDefaultAdapter())?.address }.getOrNull()"
         errorLine2="                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/DiPlayBluetooth.kt"
+            file="src/main/java/com/shilapi/xcertplay/connection/DiPlayBluetooth.kt"
             line="10"
             column="37"/>
     </issue>
@@ -102,8 +102,8 @@
         errorLine1="        if (commit) editor.commit() else editor.apply()"
         errorLine2="                           ~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="1792"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="1799"
             column="28"/>
     </issue>
 
@@ -113,8 +113,8 @@
         errorLine1="        if (commit) editor.commit() else editor.apply()"
         errorLine2="                           ~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="1806"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="1813"
             column="28"/>
     </issue>
 
@@ -124,7 +124,7 @@
         errorLine1="        prefs.edit().putLong(&quot;last_launch_elapsed&quot;, now).commit()"
         errorLine2="                                                         ~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/PhoneBluetoothReceiver.kt"
+            file="src/main/java/com/shilapi/xcertplay/connection/PhoneBluetoothReceiver.kt"
             line="38"
             column="58"/>
     </issue>
@@ -146,7 +146,7 @@
         errorLine1="                    val reset = event.eventType == UsageEvents.Event.DEVICE_SHUTDOWN || event.eventType == UsageEvents.Event.DEVICE_STARTUP"
         errorLine2="                                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/DiLink51ClusterMonitor.kt"
+            file="src/main/java/com/shilapi/xcertplay/cluster/DiLink51ClusterMonitor.kt"
             line="59"
             column="52"/>
     </issue>
@@ -157,7 +157,7 @@
         errorLine1="                    val reset = event.eventType == UsageEvents.Event.DEVICE_SHUTDOWN || event.eventType == UsageEvents.Event.DEVICE_STARTUP"
         errorLine2="                                                                                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/DiLink51ClusterMonitor.kt"
+            file="src/main/java/com/shilapi/xcertplay/cluster/DiLink51ClusterMonitor.kt"
             line="59"
             column="108"/>
     </issue>
@@ -168,7 +168,7 @@
         errorLine1="        if (sdkInt >= Build.VERSION_CODES.CINNAMON_BUN) listOf(Manifest.permission.ACCESS_LOCAL_NETWORK) else emptyList()"
         errorLine2="                                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/WiredPermissions.kt"
+            file="src/main/java/com/shilapi/xcertplay/connection/WiredPermissions.kt"
             line="15"
             column="64"/>
     </issue>
@@ -179,7 +179,7 @@
         errorLine1="            if (sdkInt >= Build.VERSION_CODES.S) listOf(Manifest.permission.BLUETOOTH_CONNECT) else emptyList()"
         errorLine2="                                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/WirelessPermissions.kt"
+            file="src/main/java/com/shilapi/xcertplay/connection/WirelessPermissions.kt"
             line="18"
             column="57"/>
     </issue>
@@ -190,7 +190,7 @@
         errorLine1="            Manifest.permission.BLUETOOTH_CONNECT,"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/WirelessPermissions.kt"
+            file="src/main/java/com/shilapi/xcertplay/connection/WirelessPermissions.kt"
             line="20"
             column="13"/>
     </issue>
@@ -201,7 +201,7 @@
         errorLine1="            Manifest.permission.NEARBY_WIFI_DEVICES,"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/WirelessPermissions.kt"
+            file="src/main/java/com/shilapi/xcertplay/connection/WirelessPermissions.kt"
             line="21"
             column="13"/>
     </issue>
@@ -212,7 +212,7 @@
         errorLine1="            Manifest.permission.BLUETOOTH_CONNECT,"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/WirelessPermissions.kt"
+            file="src/main/java/com/shilapi/xcertplay/connection/WirelessPermissions.kt"
             line="24"
             column="13"/>
     </issue>
@@ -223,7 +223,7 @@
         errorLine1="            permissions + Manifest.permission.ACCESS_LOCAL_NETWORK"
         errorLine2="                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/WirelessPermissions.kt"
+            file="src/main/java/com/shilapi/xcertplay/connection/WirelessPermissions.kt"
             line="34"
             column="27"/>
     </issue>
@@ -234,8 +234,8 @@
         errorLine1="        embeds.values.toList().forEach { it.release() }"
         errorLine2="                                            ~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/MapEmbedService.kt"
-            line="60"
+            file="src/main/java/com/shilapi/xcertplay/cluster/MapEmbedService.kt"
+            line="62"
             column="45"/>
     </issue>
 
@@ -245,8 +245,8 @@
         errorLine1="        attached.forEach { it.sharingDisabled() }"
         errorLine2="                              ~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/MapEmbedService.kt"
-            line="69"
+            file="src/main/java/com/shilapi/xcertplay/cluster/MapEmbedService.kt"
+            line="71"
             column="31"/>
     </issue>
 
@@ -256,8 +256,8 @@
         errorLine1="            MSG_RESIZE -> embeds[client.binder]?.resize(message.data.getInt(KEY_WIDTH), message.data.getInt(KEY_HEIGHT))"
         errorLine2="                                                 ~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/MapEmbedService.kt"
-            line="77"
+            file="src/main/java/com/shilapi/xcertplay/cluster/MapEmbedService.kt"
+            line="79"
             column="50"/>
     </issue>
 
@@ -267,8 +267,8 @@
         errorLine1="            MSG_DETACH -> embeds.remove(client.binder)?.release()"
         errorLine2="                                                        ~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/MapEmbedService.kt"
-            line="78"
+            file="src/main/java/com/shilapi/xcertplay/cluster/MapEmbedService.kt"
+            line="80"
             column="57"/>
     </issue>
 
@@ -278,8 +278,8 @@
         errorLine1="            embeds.remove(client.binder)?.release()"
         errorLine2="                                          ~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/MapEmbedService.kt"
-            line="128"
+            file="src/main/java/com/shilapi/xcertplay/cluster/MapEmbedService.kt"
+            line="130"
             column="43"/>
     </issue>
 
@@ -311,7 +311,7 @@
         errorLine1="            val cls = Class.forName(&quot;android.os.SystemProperties&quot;)"
         errorLine2="                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/setup/DiLinkGeneration.kt"
+            file="src/main/java/com/shilapi/xcertplay/settings/setup/DiLinkGeneration.kt"
             line="60"
             column="23"/>
     </issue>
@@ -322,8 +322,8 @@
         errorLine1="        val serviceManager = Class.forName(&quot;android.os.ServiceManager&quot;)"
         errorLine2="                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/GeelyClusterProjection.kt"
-            line="126"
+            file="src/main/java/com/shilapi/xcertplay/cluster/GeelyClusterProjection.kt"
+            line="127"
             column="30"/>
     </issue>
 
@@ -388,27 +388,27 @@
         errorLine1="                    adapter.getProfileConnectionState(profile) == BluetoothProfile.STATE_CONNECTED"
         errorLine2="                                                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/orchestration/CarPlayController.kt"
-            line="2975"
+            file="src/main/java/com/shilapi/xcertplay/session/CarPlayController.kt"
+            line="2994"
             column="67"/>
     </issue>
 
     <issue
         id="AppBundleLocaleChanges"
         message="Found dynamic locale changes, but did not find corresponding Play Core library calls for downloading languages and splitting by language is not disabled in the `bundle` configuration"
-        errorLine1="            setLocale(locale)"
-        errorLine2="            ~~~~~~~~~~~~~~~~~">
+        errorLine1="            Configuration(context.resources.configuration).apply { setLocale(Locale.ENGLISH) },"
+        errorLine2="                                                                   ~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AppLocale.kt"
-            line="88"
-            column="13"/>
+            file="src/main/java/com/shilapi/xcertplay/connection/LastConnectionProblem.kt"
+            line="82"
+            column="68"/>
     </issue>
 
     <issue
         id="ForegroundServicePermission"
         message="foregroundServiceType:location requires permission:[android.permission.FOREGROUND_SERVICE_LOCATION] AND any permission in list:[android.permission.ACCESS_COARSE_LOCATION, android.permission.ACCESS_FINE_LOCATION]"
-        errorLine1="        &lt;service android:name=&quot;com.shilapi.xcertplay.DiPlaySessionService&quot; android:exported=&quot;false&quot; android:foregroundServiceType=&quot;connectedDevice|microphone|location|mediaPlayback&quot; />"
-        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        errorLine1="        &lt;service android:name=&quot;com.shilapi.xcertplay.session.DiPlaySessionService&quot; android:exported=&quot;false&quot; android:foregroundServiceType=&quot;connectedDevice|microphone|location|mediaPlayback&quot; />"
+        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/AndroidManifest.xml"
             line="127"
@@ -418,8 +418,8 @@
     <issue
         id="ForegroundServicePermission"
         message="foregroundServiceType:microphone requires permission:[android.permission.FOREGROUND_SERVICE_MICROPHONE] AND any permission in list:[android.permission.CAPTURE_AUDIO_HOTWORD, android.permission.CAPTURE_AUDIO_OUTPUT, android.permission.CAPTURE_MEDIA_OUTPUT, android.permission.CAPTURE_TUNER_AUDIO_INPUT, android.permission.CAPTURE_VOICE_COMMUNICATION_OUTPUT, android.permission.RECORD_AUDIO]"
-        errorLine1="        &lt;service android:name=&quot;com.shilapi.xcertplay.DiPlaySessionService&quot; android:exported=&quot;false&quot; android:foregroundServiceType=&quot;connectedDevice|microphone|location|mediaPlayback&quot; />"
-        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        errorLine1="        &lt;service android:name=&quot;com.shilapi.xcertplay.session.DiPlaySessionService&quot; android:exported=&quot;false&quot; android:foregroundServiceType=&quot;connectedDevice|microphone|location|mediaPlayback&quot; />"
+        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/AndroidManifest.xml"
             line="127"
@@ -443,8 +443,8 @@
         errorLine1="                    app.registerReceiver(receiver, filter, android.Manifest.permission.DUMP, null)"
         errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/CarPlayCallKeys.kt"
-            line="56"
+            file="src/main/java/com/shilapi/xcertplay/input/CarPlayCallKeys.kt"
+            line="57"
             column="21"/>
     </issue>
 
@@ -455,7 +455,7 @@
         errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/test/java/com/shilapi/xcertplay/CarPlayControllerUsbServiceTest.kt"
-            line="294"
+            line="297"
             column="20"/>
     </issue>
 
@@ -466,7 +466,7 @@
         errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/test/java/com/shilapi/xcertplay/CarPlayControllerUsbServiceTest.kt"
-            line="299"
+            line="302"
             column="20"/>
     </issue>
 
@@ -4215,8 +4215,8 @@
         errorLine1="            adapter.address"
         errorLine2="            ~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/orchestration/CarPlayController.kt"
-            line="3046"
+            file="src/main/java/com/shilapi/xcertplay/session/CarPlayController.kt"
+            line="3065"
             column="13"/>
     </issue>
 
@@ -4226,7 +4226,7 @@
         errorLine1="        val adapter = runCatching { (context.getSystemService(BluetoothManager::class.java)?.adapter ?: BluetoothAdapter.getDefaultAdapter())?.address }.getOrNull()"
         errorLine2="                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/DiPlayBluetooth.kt"
+            file="src/main/java/com/shilapi/xcertplay/connection/DiPlayBluetooth.kt"
             line="10"
             column="37"/>
     </issue>
@@ -4251,7 +4251,7 @@
         errorLine1="                    canvas.drawBitmap(mask.blackPixels, null, RectF(0f, 0f, side, side), bitmapPaint)"
         errorLine2="                                                              ~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/CarPlayBlackCornerOverlay.kt"
+            file="src/main/java/com/shilapi/xcertplay/session/CarPlayBlackCornerOverlay.kt"
             line="56"
             column="63"/>
     </issue>
@@ -4262,8 +4262,8 @@
         errorLine1="        canvas.drawRoundRect(RectF(left, top, left + panelWidth, top + panelHeight),"
         errorLine2="                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/ClusterCardPlacementPreview.kt"
-            line="41"
+            file="src/main/java/com/shilapi/xcertplay/cluster/ClusterCardPlacementPreview.kt"
+            line="42"
             column="30"/>
     </issue>
 
@@ -4273,8 +4273,8 @@
         errorLine1="            canvas.drawRoundRect(RectF(left + rect.left * scale, top + rect.top * scale,"
         errorLine2="                                 ^">
         <location
-            file="src/main/java/com/shilapi/xcertplay/ClusterCardPlacementPreview.kt"
-            line="45"
+            file="src/main/java/com/shilapi/xcertplay/cluster/ClusterCardPlacementPreview.kt"
+            line="46"
             column="34"/>
     </issue>
 
@@ -4284,8 +4284,8 @@
         errorLine1="            canvas.drawRect(RectF(windowLeft, top, left + panelWidth, top + panelHeight), smallWindow)"
         errorLine2="                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/ClusterCardPlacementPreview.kt"
-            line="61"
+            file="src/main/java/com/shilapi/xcertplay/cluster/ClusterCardPlacementPreview.kt"
+            line="62"
             column="29"/>
     </issue>
 
@@ -4295,8 +4295,8 @@
         errorLine1="            canvas.drawRoundRect(RectF(windowLeft + wx - cardW / 2, top + wy - cardH / 2,"
         errorLine2="                                 ^">
         <location
-            file="src/main/java/com/shilapi/xcertplay/ClusterCardPlacementPreview.kt"
-            line="67"
+            file="src/main/java/com/shilapi/xcertplay/cluster/ClusterCardPlacementPreview.kt"
+            line="68"
             column="34"/>
     </issue>
 
@@ -4306,8 +4306,8 @@
         errorLine1="            paint.shader = LinearGradient(x0, y0, x1, y1, start, end, Shader.TileMode.CLAMP)"
         errorLine2="                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/ClusterMapPresentation.kt"
-            line="317"
+            file="src/main/java/com/shilapi/xcertplay/cluster/ClusterMapPresentation.kt"
+            line="319"
             column="28"/>
     </issue>
 
@@ -4317,8 +4317,8 @@
         errorLine1="            paint.shader = LinearGradient(x0, y0, x1, y1, start, end, Shader.TileMode.CLAMP)"
         errorLine2="                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/ClusterMapPresentation.kt"
-            line="317"
+            file="src/main/java/com/shilapi/xcertplay/cluster/ClusterMapPresentation.kt"
+            line="319"
             column="28"/>
     </issue>
 
@@ -4328,7 +4328,7 @@
         errorLine1="        val rect = RectF(left, top, left + side, top + side)"
         errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/ClusterMusicView.kt"
+            file="src/main/java/com/shilapi/xcertplay/cluster/ClusterMusicView.kt"
             line="118"
             column="20"/>
     </issue>
@@ -4339,7 +4339,7 @@
         errorLine1="        val artRect = RectF(left + inset, top + inset, rect.right - inset, rect.bottom - inset)"
         errorLine2="                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/ClusterMusicView.kt"
+            file="src/main/java/com/shilapi/xcertplay/cluster/ClusterMusicView.kt"
             line="128"
             column="23"/>
     </issue>
@@ -4350,7 +4350,7 @@
         errorLine1="        canvas.clipPath(Path().apply { addRoundRect(artRect, radius - inset, radius - inset, Path.Direction.CW) })"
         errorLine2="                        ~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/ClusterMusicView.kt"
+            file="src/main/java/com/shilapi/xcertplay/cluster/ClusterMusicView.kt"
             line="130"
             column="25"/>
     </issue>
@@ -4361,8 +4361,8 @@
         errorLine1="        val speedBounds = android.graphics.Rect()"
         errorLine2="                          ~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/ClusterSpeedometerView.kt"
-            line="245"
+            file="src/main/java/com/shilapi/xcertplay/cluster/ClusterSpeedometerView.kt"
+            line="246"
             column="27"/>
     </issue>
 
@@ -4372,8 +4372,8 @@
         errorLine1="        val unitBounds = android.graphics.Rect()"
         errorLine2="                         ~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/ClusterSpeedometerView.kt"
-            line="246"
+            file="src/main/java/com/shilapi/xcertplay/cluster/ClusterSpeedometerView.kt"
+            line="247"
             column="26"/>
     </issue>
 
@@ -4383,8 +4383,8 @@
         errorLine1="            val road = TextUtils.ellipsize(route.road, android.text.TextPaint(roadPaint), maxWidth, TextUtils.TruncateAt.END)"
         errorLine2="                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/GeelyHudProjection.kt"
-            line="360"
+            file="src/main/java/com/shilapi/xcertplay/cluster/GeelyHudProjection.kt"
+            line="361"
             column="56"/>
     </issue>
 
@@ -4394,8 +4394,8 @@
         errorLine1="                val arrival = SimpleDateFormat(&quot;HH:mm&quot;, Locale.getDefault()).format(Date(epoch * 1000L))"
         errorLine2="                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/GeelyHudProjection.kt"
-            line="369"
+            file="src/main/java/com/shilapi/xcertplay/cluster/GeelyHudProjection.kt"
+            line="370"
             column="31"/>
     </issue>
 
@@ -4405,8 +4405,8 @@
         errorLine1="                val arrival = SimpleDateFormat(&quot;HH:mm&quot;, Locale.getDefault()).format(Date(epoch * 1000L))"
         errorLine2="                                                                                    ~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/GeelyHudProjection.kt"
-            line="369"
+            file="src/main/java/com/shilapi/xcertplay/cluster/GeelyHudProjection.kt"
+            line="370"
             column="85"/>
     </issue>
 
@@ -4416,8 +4416,8 @@
         errorLine1="            val text = TextUtils.ellipsize(info.joinToString(&quot; · &quot;), android.text.TextPaint(etaPaint), maxWidth, TextUtils.TruncateAt.END)"
         errorLine2="                                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/GeelyHudProjection.kt"
-            line="376"
+            file="src/main/java/com/shilapi/xcertplay/cluster/GeelyHudProjection.kt"
+            line="377"
             column="70"/>
     </issue>
 
@@ -4427,7 +4427,7 @@
         errorLine1="                val value = if (item.field == ProjectionField.CLOCK) clock.format(Date()) else formatted(item.field)"
         errorLine2="                                                                                  ~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/GeelyProjectionLayout.kt"
+            file="src/main/java/com/shilapi/xcertplay/cluster/GeelyProjectionLayout.kt"
             line="151"
             column="83"/>
     </issue>
@@ -4438,8 +4438,8 @@
         errorLine1="                    sweep.shader = LinearGradient("
         errorLine2="                                   ^">
         <location
-            file="src/main/java/com/shilapi/xcertplay/LauncherBubble.kt"
-            line="349"
+            file="src/main/java/com/shilapi/xcertplay/integration/LauncherBubble.kt"
+            line="350"
             column="36"/>
     </issue>
 
@@ -4449,8 +4449,8 @@
         errorLine1="                    sweep.shader = LinearGradient("
         errorLine2="                                   ^">
         <location
-            file="src/main/java/com/shilapi/xcertplay/LauncherBubble.kt"
-            line="349"
+            file="src/main/java/com/shilapi/xcertplay/integration/LauncherBubble.kt"
+            line="350"
             column="36"/>
     </issue>
 
@@ -4460,7 +4460,7 @@
         errorLine1="        bgPaint.shader = LinearGradient("
         errorLine2="                         ^">
         <location
-            file="src/main/java/com/shilapi/xcertplay/TechBackgroundView.kt"
+            file="src/main/java/com/shilapi/xcertplay/session/TechBackgroundView.kt"
             line="82"
             column="26"/>
     </issue>
@@ -4471,7 +4471,7 @@
         errorLine1="        bgPaint.shader = LinearGradient("
         errorLine2="                         ^">
         <location
-            file="src/main/java/com/shilapi/xcertplay/TechBackgroundView.kt"
+            file="src/main/java/com/shilapi/xcertplay/session/TechBackgroundView.kt"
             line="82"
             column="26"/>
     </issue>
@@ -4482,7 +4482,7 @@
         errorLine1="        glowPaint.shader = RadialGradient("
         errorLine2="                           ^">
         <location
-            file="src/main/java/com/shilapi/xcertplay/TechBackgroundView.kt"
+            file="src/main/java/com/shilapi/xcertplay/session/TechBackgroundView.kt"
             line="95"
             column="28"/>
     </issue>
@@ -4493,7 +4493,7 @@
         errorLine1="        glowPaint.shader = RadialGradient("
         errorLine2="                           ^">
         <location
-            file="src/main/java/com/shilapi/xcertplay/TechBackgroundView.kt"
+            file="src/main/java/com/shilapi/xcertplay/session/TechBackgroundView.kt"
             line="95"
             column="28"/>
     </issue>
@@ -4504,7 +4504,7 @@
         errorLine1="        val rect = RectF(cx - r, cy - r, cx + r, cy + r)"
         errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/TechConnectingView.kt"
+            file="src/main/java/com/shilapi/xcertplay/session/TechConnectingView.kt"
             line="73"
             column="20"/>
     </issue>
@@ -4515,8 +4515,8 @@
         errorLine1="            WirelessHotspotMode.LOCAL_ONLY_HOTSPOT -> if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {"
         errorLine2="                                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/orchestration/CarPlayController.kt"
-            line="2668"
+            file="src/main/java/com/shilapi/xcertplay/session/CarPlayController.kt"
+            line="2687"
             column="59"/>
     </issue>
 
@@ -4537,7 +4537,7 @@
         errorLine1="            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY"
         errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/CenterMapOverlay.kt"
+            file="src/main/java/com/shilapi/xcertplay/cluster/CenterMapOverlay.kt"
             line="100"
             column="17"/>
     </issue>
@@ -4581,8 +4581,8 @@
         errorLine1="        val builder = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {"
         errorLine2="                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/DiPlaySessionService.kt"
-            line="26"
+            file="src/main/java/com/shilapi/xcertplay/session/DiPlaySessionService.kt"
+            line="27"
             column="27"/>
     </issue>
 
@@ -4592,8 +4592,8 @@
         errorLine1="            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {"
         errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/LauncherBubble.kt"
-            line="278"
+            file="src/main/java/com/shilapi/xcertplay/integration/LauncherBubble.kt"
+            line="279"
             column="17"/>
     </issue>
 
@@ -4647,8 +4647,8 @@
         errorLine1="                if (android.os.Build.VERSION.SDK_INT >= 28) audio.getStreamMinVolume(it) else 0"
         errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/WheelKeyService.kt"
-            line="335"
+            file="src/main/java/com/shilapi/xcertplay/input/WheelKeyService.kt"
+            line="337"
             column="21"/>
     </issue>
 
@@ -4658,8 +4658,8 @@
         errorLine1="    // carlito | The independent bridge owns all OEM input implementation and interception."
         errorLine2="    ^">
         <location
-            file="src/main/java/com/shilapi/xcertplay/CarPlayMediaKeys.kt"
-            line="73"
+            file="src/main/java/com/shilapi/xcertplay/input/CarPlayMediaKeys.kt"
+            line="81"
             column="5"/>
     </issue>
 
@@ -4669,8 +4669,8 @@
         errorLine1="    @Volatile private var instrumentStatus: VehicleProjectionClient? = null"
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/CarPlayMediaKeys.kt"
-            line="79"
+            file="src/main/java/com/shilapi/xcertplay/input/CarPlayMediaKeys.kt"
+            line="87"
             column="5"/>
     </issue>
 
@@ -4680,8 +4680,8 @@
         errorLine1="    private var keyLogMonitor: SteeringKeyLogMonitor? = null"
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/CarPlayMediaKeys.kt"
-            line="90"
+            file="src/main/java/com/shilapi/xcertplay/input/CarPlayMediaKeys.kt"
+            line="98"
             column="5"/>
     </issue>
 
@@ -4691,7 +4691,7 @@
         errorLine1="/**"
         errorLine2="^">
         <location
-            file="src/main/java/com/shilapi/xcertplay/CenterMapOverlay.kt"
+            file="src/main/java/com/shilapi/xcertplay/cluster/CenterMapOverlay.kt"
             line="26"
             column="1"/>
     </issue>
@@ -4702,7 +4702,7 @@
         errorLine1="    private var root: View? = null"
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/CenterMapOverlay.kt"
+            file="src/main/java/com/shilapi/xcertplay/cluster/CenterMapOverlay.kt"
             line="41"
             column="5"/>
     </issue>
@@ -4713,7 +4713,7 @@
         errorLine1="/**"
         errorLine2="^">
         <location
-            file="src/main/java/com/shilapi/xcertplay/EcarxWheelSpeed.kt"
+            file="src/main/java/com/shilapi/xcertplay/vehicle/EcarxWheelSpeed.kt"
             line="15"
             column="1"/>
     </issue>
@@ -4724,7 +4724,7 @@
         errorLine1="    private var context: Context? = null"
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/EcarxWheelSpeed.kt"
+            file="src/main/java/com/shilapi/xcertplay/vehicle/EcarxWheelSpeed.kt"
             line="42"
             column="5"/>
     </issue>
@@ -4735,8 +4735,8 @@
         errorLine1="/**"
         errorLine2="^">
         <location
-            file="src/main/java/com/shilapi/xcertplay/LauncherBubble.kt"
-            line="34"
+            file="src/main/java/com/shilapi/xcertplay/integration/LauncherBubble.kt"
+            line="35"
             column="1"/>
     </issue>
 
@@ -4746,8 +4746,8 @@
         errorLine1="    private var root: View? = null"
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/LauncherBubble.kt"
-            line="66"
+            file="src/main/java/com/shilapi/xcertplay/integration/LauncherBubble.kt"
+            line="67"
             column="5"/>
     </issue>
 
@@ -4757,7 +4757,7 @@
         errorLine1="/** Follows [CarPlayGlance] and redraws every placed widget, at most once a second. */"
         errorLine2="^">
         <location
-            file="src/main/java/com/shilapi/xcertplay/NavigationWidget.kt"
+            file="src/main/java/com/shilapi/xcertplay/integration/NavigationWidget.kt"
             line="32"
             column="1"/>
     </issue>
@@ -4768,7 +4768,7 @@
         errorLine1="    @Volatile private var context: Context? = null"
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/NavigationWidget.kt"
+            file="src/main/java/com/shilapi/xcertplay/integration/NavigationWidget.kt"
             line="37"
             column="5"/>
     </issue>
@@ -4779,7 +4779,7 @@
         errorLine1="        private var current: Poller? = null"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/ProjectionVehicleReader.kt"
+            file="src/main/java/com/shilapi/xcertplay/cluster/ProjectionVehicleReader.kt"
             line="32"
             column="9"/>
     </issue>
@@ -4812,7 +4812,7 @@
         errorLine1="/** Survives Activity replacement with the same controller/sink; all view mutations run on main. */"
         errorLine2="^">
         <location
-            file="src/main/java/com/shilapi/xcertplay/VehicleMapProjection.kt"
+            file="src/main/java/com/shilapi/xcertplay/cluster/VehicleMapProjection.kt"
             line="78"
             column="1"/>
     </issue>
@@ -4823,7 +4823,7 @@
         errorLine1="    private var app: Context? = null"
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/VehicleMapProjection.kt"
+            file="src/main/java/com/shilapi/xcertplay/cluster/VehicleMapProjection.kt"
             line="81"
             column="5"/>
     </issue>
@@ -4834,7 +4834,7 @@
         errorLine1="    private var bridge: VehicleProjectionClient? = null"
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/VehicleMapProjection.kt"
+            file="src/main/java/com/shilapi/xcertplay/cluster/VehicleMapProjection.kt"
             line="85"
             column="5"/>
     </issue>
@@ -4845,7 +4845,7 @@
         errorLine1="    private var root: FrameLayout? = null"
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/VehicleMapProjection.kt"
+            file="src/main/java/com/shilapi/xcertplay/cluster/VehicleMapProjection.kt"
             line="87"
             column="5"/>
     </issue>
@@ -5680,7 +5680,7 @@
         errorLine1="class AmbientSwatchGrid("
         errorLine2="      ~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AmbientSwatchGrid.kt"
+            file="src/main/java/com/shilapi/xcertplay/ambient/AmbientSwatchGrid.kt"
             line="20"
             column="7"/>
     </issue>
@@ -5691,8 +5691,8 @@
         errorLine1="class CarPlayPicturePanel("
         errorLine2="      ~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/CarPlayPicturePanel.kt"
-            line="11"
+            file="src/main/java/com/shilapi/xcertplay/session/CarPlayPicturePanel.kt"
+            line="14"
             column="7"/>
     </issue>
 
@@ -5702,8 +5702,8 @@
         errorLine1="class ClusterCardPlacementPreview(context: Context, private val mode: Mode = Mode.FULL) : View(context) {"
         errorLine2="      ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/ClusterCardPlacementPreview.kt"
-            line="14"
+            file="src/main/java/com/shilapi/xcertplay/cluster/ClusterCardPlacementPreview.kt"
+            line="15"
             column="7"/>
     </issue>
 
@@ -5713,8 +5713,8 @@
         errorLine1="private class InstrumentContrastView("
         errorLine2="              ~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/ClusterMapPresentation.kt"
-            line="305"
+            file="src/main/java/com/shilapi/xcertplay/cluster/ClusterMapPresentation.kt"
+            line="307"
             column="15"/>
     </issue>
 
@@ -5724,8 +5724,8 @@
         errorLine1="class ClusterSafeAreaPreviewFrame(context: Context, val editor: SafeAreaEditorView) : ViewGroup(context) {"
         errorLine2="      ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/ClusterSafeAreaPreviewFrame.kt"
-            line="8"
+            file="src/main/java/com/shilapi/xcertplay/cluster/ClusterSafeAreaPreviewFrame.kt"
+            line="9"
             column="7"/>
     </issue>
 
@@ -5735,8 +5735,8 @@
         errorLine1="class ClusterSpeedometerView("
         errorLine2="      ~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/ClusterSpeedometerView.kt"
-            line="20"
+            file="src/main/java/com/shilapi/xcertplay/cluster/ClusterSpeedometerView.kt"
+            line="21"
             column="7"/>
     </issue>
 
@@ -5746,8 +5746,8 @@
         errorLine1="class ClusterVideoTexture("
         errorLine2="      ~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/ClusterVideoTexture.kt"
-            line="9"
+            file="src/main/java/com/shilapi/xcertplay/cluster/ClusterVideoTexture.kt"
+            line="10"
             column="7"/>
     </issue>
 
@@ -5757,8 +5757,8 @@
         errorLine1="class GeelyHudGuidanceView(context: Context, initialScalePercent: Int) : View(context) {"
         errorLine2="      ~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/GeelyHudProjection.kt"
-            line="310"
+            file="src/main/java/com/shilapi/xcertplay/cluster/GeelyHudProjection.kt"
+            line="311"
             column="7"/>
     </issue>
 
@@ -5768,8 +5768,8 @@
         errorLine1="class SafeAreaEditorView("
         errorLine2="      ~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/SafeAreaEditorView.kt"
-            line="13"
+            file="src/main/java/com/shilapi/xcertplay/ui/tools/SafeAreaEditorView.kt"
+            line="14"
             column="7"/>
     </issue>
 
@@ -5801,7 +5801,7 @@
         errorLine1="        val scaled = Bitmap.createScaledBitmap(decoded, MAX_PIXELS, MAX_PIXELS, true)"
         errorLine2="                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayIconSizing.kt"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayIconSizing.kt"
             line="26"
             column="22"/>
     </issue>
@@ -5812,8 +5812,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="168"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="175"
             column="9"/>
     </issue>
 
@@ -5823,8 +5823,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="178"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="185"
             column="9"/>
     </issue>
 
@@ -5834,8 +5834,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="214"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="221"
             column="9"/>
     </issue>
 
@@ -5845,8 +5845,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="229"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="236"
             column="9"/>
     </issue>
 
@@ -5856,8 +5856,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="234"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="241"
             column="9"/>
     </issue>
 
@@ -5867,8 +5867,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="244"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="251"
             column="9"/>
     </issue>
 
@@ -5878,8 +5878,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="254"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="261"
             column="9"/>
     </issue>
 
@@ -5889,8 +5889,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="264"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="271"
             column="9"/>
     </issue>
 
@@ -5900,8 +5900,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="274"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="281"
             column="9"/>
     </issue>
 
@@ -5911,8 +5911,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="284"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="291"
             column="9"/>
     </issue>
 
@@ -5922,8 +5922,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="295"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="302"
             column="9"/>
     </issue>
 
@@ -5933,8 +5933,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="306"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="313"
             column="9"/>
     </issue>
 
@@ -5944,8 +5944,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="317"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="324"
             column="9"/>
     </issue>
 
@@ -5955,8 +5955,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="334"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="341"
             column="9"/>
     </issue>
 
@@ -5966,8 +5966,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="346"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="353"
             column="9"/>
     </issue>
 
@@ -5977,8 +5977,8 @@
         errorLine1="        prefs.edit()"
         errorLine2="        ~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="362"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="369"
             column="9"/>
     </issue>
 
@@ -5988,8 +5988,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="374"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="381"
             column="9"/>
     </issue>
 
@@ -5999,8 +5999,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="383"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="390"
             column="9"/>
     </issue>
 
@@ -6010,8 +6010,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="394"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="401"
             column="9"/>
     </issue>
 
@@ -6021,8 +6021,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="406"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="413"
             column="9"/>
     </issue>
 
@@ -6032,8 +6032,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="418"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="425"
             column="9"/>
     </issue>
 
@@ -6043,8 +6043,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="429"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="436"
             column="9"/>
     </issue>
 
@@ -6054,8 +6054,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="440"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="447"
             column="9"/>
     </issue>
 
@@ -6065,8 +6065,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="458"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="465"
             column="9"/>
     </issue>
 
@@ -6076,8 +6076,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="471"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="478"
             column="9"/>
     </issue>
 
@@ -6087,8 +6087,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="481"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="488"
             column="9"/>
     </issue>
 
@@ -6098,8 +6098,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="494"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="501"
             column="9"/>
     </issue>
 
@@ -6109,8 +6109,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="505"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="512"
             column="9"/>
     </issue>
 
@@ -6120,8 +6120,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="515"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="522"
             column="9"/>
     </issue>
 
@@ -6131,8 +6131,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="526"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="533"
             column="9"/>
     </issue>
 
@@ -6142,8 +6142,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="539"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="546"
             column="9"/>
     </issue>
 
@@ -6153,8 +6153,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="550"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="557"
             column="9"/>
     </issue>
 
@@ -6164,8 +6164,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="567"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="574"
             column="9"/>
     </issue>
 
@@ -6175,8 +6175,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="579"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="586"
             column="9"/>
     </issue>
 
@@ -6186,8 +6186,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="591"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="598"
             column="9"/>
     </issue>
 
@@ -6197,8 +6197,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="601"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="608"
             column="9"/>
     </issue>
 
@@ -6208,8 +6208,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="611"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="618"
             column="9"/>
     </issue>
 
@@ -6219,8 +6219,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="625"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="632"
             column="9"/>
     </issue>
 
@@ -6230,8 +6230,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="630"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="637"
             column="9"/>
     </issue>
 
@@ -6241,8 +6241,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="639"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="646"
             column="9"/>
     </issue>
 
@@ -6252,8 +6252,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="650"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="657"
             column="9"/>
     </issue>
 
@@ -6263,8 +6263,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="660"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="667"
             column="9"/>
     </issue>
 
@@ -6274,8 +6274,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="669"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="676"
             column="9"/>
     </issue>
 
@@ -6285,8 +6285,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="681"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="688"
             column="9"/>
     </issue>
 
@@ -6296,8 +6296,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="693"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="700"
             column="9"/>
     </issue>
 
@@ -6307,8 +6307,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="711"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="718"
             column="9"/>
     </issue>
 
@@ -6318,8 +6318,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="723"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="730"
             column="9"/>
     </issue>
 
@@ -6329,8 +6329,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="733"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="740"
             column="9"/>
     </issue>
 
@@ -6340,8 +6340,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="743"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="750"
             column="9"/>
     </issue>
 
@@ -6351,8 +6351,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="759"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="766"
             column="9"/>
     </issue>
 
@@ -6362,8 +6362,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="796"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="803"
             column="9"/>
     </issue>
 
@@ -6373,8 +6373,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="806"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="813"
             column="9"/>
     </issue>
 
@@ -6384,8 +6384,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="816"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="823"
             column="9"/>
     </issue>
 
@@ -6395,8 +6395,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="826"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="833"
             column="9"/>
     </issue>
 
@@ -6406,8 +6406,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="835"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="842"
             column="9"/>
     </issue>
 
@@ -6417,8 +6417,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="845"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="852"
             column="9"/>
     </issue>
 
@@ -6428,8 +6428,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="854"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="861"
             column="9"/>
     </issue>
 
@@ -6439,8 +6439,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="862"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="869"
             column="9"/>
     </issue>
 
@@ -6450,8 +6450,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="871"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="878"
             column="9"/>
     </issue>
 
@@ -6461,8 +6461,8 @@
         errorLine1="            prefs.edit()"
         errorLine2="            ~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="879"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="886"
             column="13"/>
     </issue>
 
@@ -6472,8 +6472,8 @@
         errorLine1="            prefs.edit()"
         errorLine2="            ~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="888"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="895"
             column="13"/>
     </issue>
 
@@ -6483,8 +6483,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="903"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="910"
             column="9"/>
     </issue>
 
@@ -6494,8 +6494,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="913"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="920"
             column="9"/>
     </issue>
 
@@ -6505,8 +6505,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="922"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="929"
             column="9"/>
     </issue>
 
@@ -6516,8 +6516,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="927"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="934"
             column="9"/>
     </issue>
 
@@ -6527,8 +6527,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="941"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="948"
             column="9"/>
     </issue>
 
@@ -6538,8 +6538,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="957"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="964"
             column="9"/>
     </issue>
 
@@ -6549,8 +6549,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="973"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="980"
             column="9"/>
     </issue>
 
@@ -6560,8 +6560,8 @@
         errorLine1="        val edit = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="987"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="994"
             column="20"/>
     </issue>
 
@@ -6571,8 +6571,8 @@
         errorLine1="        val edit = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="1003"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="1010"
             column="20"/>
     </issue>
 
@@ -6582,8 +6582,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="1011"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="1018"
             column="9"/>
     </issue>
 
@@ -6593,8 +6593,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="1020"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="1027"
             column="9"/>
     </issue>
 
@@ -6604,8 +6604,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="1029"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="1036"
             column="9"/>
     </issue>
 
@@ -6615,8 +6615,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="1044"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="1051"
             column="9"/>
     </issue>
 
@@ -6626,8 +6626,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="1060"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="1067"
             column="9"/>
     </issue>
 
@@ -6637,8 +6637,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="1075"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="1082"
             column="9"/>
     </issue>
 
@@ -6648,8 +6648,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="1091"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="1098"
             column="9"/>
     </issue>
 
@@ -6659,8 +6659,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="1101"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="1108"
             column="9"/>
     </issue>
 
@@ -6670,8 +6670,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="1111"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="1118"
             column="9"/>
     </issue>
 
@@ -6681,8 +6681,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="1122"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="1129"
             column="9"/>
     </issue>
 
@@ -6692,8 +6692,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="1131"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="1138"
             column="9"/>
     </issue>
 
@@ -6703,8 +6703,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="1140"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="1147"
             column="9"/>
     </issue>
 
@@ -6714,8 +6714,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="1162"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="1169"
             column="9"/>
     </issue>
 
@@ -6725,8 +6725,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="1177"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="1184"
             column="9"/>
     </issue>
 
@@ -6736,8 +6736,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="1192"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="1199"
             column="9"/>
     </issue>
 
@@ -6747,8 +6747,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="1209"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="1216"
             column="9"/>
     </issue>
 
@@ -6758,8 +6758,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="1231"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="1238"
             column="9"/>
     </issue>
 
@@ -6769,8 +6769,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="1241"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="1248"
             column="9"/>
     </issue>
 
@@ -6780,8 +6780,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="1261"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="1268"
             column="9"/>
     </issue>
 
@@ -6791,8 +6791,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="1272"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="1279"
             column="9"/>
     </issue>
 
@@ -6802,8 +6802,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="1282"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="1289"
             column="9"/>
     </issue>
 
@@ -6813,8 +6813,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="1305"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="1312"
             column="9"/>
     </issue>
 
@@ -6824,8 +6824,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="1338"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="1345"
             column="9"/>
     </issue>
 
@@ -6835,8 +6835,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="1361"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="1368"
             column="9"/>
     </issue>
 
@@ -6846,8 +6846,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="1386"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="1393"
             column="9"/>
     </issue>
 
@@ -6857,8 +6857,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="1407"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="1414"
             column="9"/>
     </issue>
 
@@ -6868,8 +6868,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="1421"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="1428"
             column="9"/>
     </issue>
 
@@ -6879,8 +6879,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="1450"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="1457"
             column="9"/>
     </issue>
 
@@ -6890,8 +6890,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="1477"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="1484"
             column="9"/>
     </issue>
 
@@ -6901,8 +6901,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="1503"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="1510"
             column="9"/>
     </issue>
 
@@ -6912,8 +6912,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="1521"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="1528"
             column="9"/>
     </issue>
 
@@ -6923,8 +6923,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="1532"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="1539"
             column="9"/>
     </issue>
 
@@ -6934,8 +6934,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="1538"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="1545"
             column="9"/>
     </issue>
 
@@ -6945,8 +6945,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="1556"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="1563"
             column="9"/>
     </issue>
 
@@ -6956,8 +6956,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="1579"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="1586"
             column="9"/>
     </issue>
 
@@ -6967,8 +6967,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="1596"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="1603"
             column="9"/>
     </issue>
 
@@ -6978,8 +6978,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="1605"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="1612"
             column="9"/>
     </issue>
 
@@ -6989,8 +6989,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="1615"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="1622"
             column="9"/>
     </issue>
 
@@ -7000,8 +7000,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="1626"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="1633"
             column="9"/>
     </issue>
 
@@ -7011,8 +7011,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="1636"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="1643"
             column="9"/>
     </issue>
 
@@ -7022,8 +7022,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="1649"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="1656"
             column="9"/>
     </issue>
 
@@ -7033,8 +7033,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="1664"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="1671"
             column="9"/>
     </issue>
 
@@ -7044,8 +7044,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="1670"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="1677"
             column="9"/>
     </issue>
 
@@ -7055,8 +7055,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="1679"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="1686"
             column="9"/>
     </issue>
 
@@ -7066,8 +7066,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="1689"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="1696"
             column="9"/>
     </issue>
 
@@ -7077,8 +7077,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="1699"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="1706"
             column="9"/>
     </issue>
 
@@ -7088,8 +7088,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="1710"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="1717"
             column="9"/>
     </issue>
 
@@ -7099,8 +7099,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="1720"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="1727"
             column="9"/>
     </issue>
 
@@ -7110,8 +7110,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="1731"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="1738"
             column="9"/>
     </issue>
 
@@ -7121,8 +7121,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="1741"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="1748"
             column="9"/>
     </issue>
 
@@ -7132,8 +7132,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="1752"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="1759"
             column="9"/>
     </issue>
 
@@ -7143,8 +7143,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="1765"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="1772"
             column="9"/>
     </issue>
 
@@ -7154,8 +7154,8 @@
         errorLine1="            prefs.edit()"
         errorLine2="            ~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="1841"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="1848"
             column="13"/>
     </issue>
 
@@ -7165,8 +7165,8 @@
         errorLine1="        prefs.edit()"
         errorLine2="        ~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="1863"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="1870"
             column="9"/>
     </issue>
 
@@ -7176,8 +7176,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="1898"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="1905"
             column="9"/>
     </issue>
 
@@ -7187,8 +7187,8 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AirPlayPersistence.kt"
-            line="1912"
+            file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
+            line="1919"
             column="9"/>
     </issue>
 
@@ -7198,7 +7198,7 @@
         errorLine1="            context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AppLocale.kt"
+            file="src/main/java/com/shilapi/xcertplay/core/AppLocale.kt"
             line="63"
             column="13"/>
     </issue>
@@ -7209,7 +7209,7 @@
         errorLine1="            context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AppLocale.kt"
+            file="src/main/java/com/shilapi/xcertplay/core/AppLocale.kt"
             line="66"
             column="13"/>
     </issue>
@@ -7220,7 +7220,7 @@
         errorLine1="                prefs.edit().putBoolean(KEY_MIGRATED, true).remove(KEY_LANGUAGE).apply()"
         errorLine2="                ~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/AppLocale.kt"
+            file="src/main/java/com/shilapi/xcertplay/core/AppLocale.kt"
             line="82"
             column="17"/>
     </issue>
@@ -7231,8 +7231,8 @@
         errorLine1="        fun setEnabled(context: Context, enabled: Boolean) { prefs(context).edit().putBoolean(&quot;enabled&quot;, enabled).apply() }"
         errorLine2="                                                             ~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/BridgeVehicleSpeedSource.kt"
-            line="61"
+            file="src/main/java/com/shilapi/xcertplay/vehicle/BridgeVehicleSpeedSource.kt"
+            line="63"
             column="62"/>
     </issue>
 
@@ -7242,7 +7242,7 @@
         errorLine1="                    canvas.save()"
         errorLine2="                    ~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/CarPlayBlackCornerOverlay.kt"
+            file="src/main/java/com/shilapi/xcertplay/session/CarPlayBlackCornerOverlay.kt"
             line="52"
             column="21"/>
     </issue>
@@ -7253,8 +7253,8 @@
         errorLine1="        appContext.getSharedPreferences(WIRELESS_PREFS, Context.MODE_PRIVATE)"
         errorLine2="        ^">
         <location
-            file="src/main/java/com/shilapi/xcertplay/orchestration/CarPlayController.kt"
-            line="3078"
+            file="src/main/java/com/shilapi/xcertplay/session/CarPlayController.kt"
+            line="3097"
             column="9"/>
     </issue>
 
@@ -7264,7 +7264,7 @@
         errorLine1="            context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(KEY_DOCK, dock.name).apply()"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/CarPlayDock.kt"
+            file="src/main/java/com/shilapi/xcertplay/session/CarPlayDock.kt"
             line="25"
             column="13"/>
     </issue>
@@ -7308,8 +7308,8 @@
         errorLine1="        val small = Bitmap.createScaledBitmap(bitmap, 24, 24, true)"
         errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/CarPlayMediaKeys.kt"
-            line="883"
+            file="src/main/java/com/shilapi/xcertplay/input/CarPlayMediaKeys.kt"
+            line="891"
             column="21"/>
     </issue>
 
@@ -7319,8 +7319,8 @@
         errorLine1="        return Bitmap.createBitmap(side, side, Bitmap.Config.ARGB_8888).also { square ->"
         errorLine2="               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/CarPlayMediaKeys.kt"
-            line="923"
+            file="src/main/java/com/shilapi/xcertplay/input/CarPlayMediaKeys.kt"
+            line="931"
             column="16"/>
     </issue>
 
@@ -7330,7 +7330,7 @@
         errorLine1="        val editor = prefs.edit()"
         errorLine2="                     ~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/CarPlayPicture.kt"
+            file="src/main/java/com/shilapi/xcertplay/session/CarPlayPicture.kt"
             line="49"
             column="22"/>
     </issue>
@@ -7341,8 +7341,8 @@
         errorLine1="                    if (fromUser &amp;&amp; adjustmentsAvailable) prefs.edit().putInt(key, progress + range.first).apply()"
         errorLine2="                                                          ~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/CarPlayPicturePanel.kt"
-            line="54"
+            file="src/main/java/com/shilapi/xcertplay/session/CarPlayPicturePanel.kt"
+            line="57"
             column="59"/>
     </issue>
 
@@ -7352,7 +7352,7 @@
         errorLine1="    fun setEnabled(context: Context, enabled: Boolean) = prefs(context).edit().putBoolean(KEY_ENABLED, enabled).apply()"
         errorLine2="                                                         ~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/CarPlayRotation.kt"
+            file="src/main/java/com/shilapi/xcertplay/session/CarPlayRotation.kt"
             line="27"
             column="58"/>
     </issue>
@@ -7363,7 +7363,7 @@
         errorLine1="    fun setPicture(context: Context, picture: Picture) = prefs(context).edit().putString(KEY_PICTURE, picture.name).apply()"
         errorLine2="                                                         ~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/CarPlayRotation.kt"
+            file="src/main/java/com/shilapi/xcertplay/session/CarPlayRotation.kt"
             line="32"
             column="58"/>
     </issue>
@@ -7374,7 +7374,7 @@
         errorLine1="                Log.i(TAG, &quot;queue item host=${android.net.Uri.parse(item.url).host} mediaType=${queued?.get(&quot;mediaType&quot;)}&quot;)"
         errorLine2="                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/CarPlayVideo.kt"
+            file="src/main/java/com/shilapi/xcertplay/session/CarPlayVideo.kt"
             line="134"
             column="47"/>
     </issue>
@@ -7385,7 +7385,7 @@
         errorLine1="        Log.i(TAG, &quot;asked the iPhone to load a ${android.net.Uri.parse(url).scheme} URL request=$id&quot;)"
         errorLine2="                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/CarPlayVideo.kt"
+            file="src/main/java/com/shilapi/xcertplay/session/CarPlayVideo.kt"
             line="191"
             column="50"/>
     </issue>
@@ -7429,7 +7429,7 @@
         errorLine1="    fun setEnabled(context: Context, enabled: Boolean) = prefs(context).edit().putBoolean(KEY_ENABLED, enabled).apply()"
         errorLine2="                                                         ~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/CarPlayViewAreas.kt"
+            file="src/main/java/com/shilapi/xcertplay/session/CarPlayViewAreas.kt"
             line="200"
             column="58"/>
     </issue>
@@ -7440,7 +7440,7 @@
         errorLine1="        prefs(context).edit().putFloat(&quot;${key}_screen_width&quot;, width).putFloat(&quot;${key}_screen_height&quot;, height).apply()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/CarPlayViewAreas.kt"
+            file="src/main/java/com/shilapi/xcertplay/session/CarPlayViewAreas.kt"
             line="245"
             column="9"/>
     </issue>
@@ -7451,7 +7451,7 @@
         errorLine1="                        prefs.edit().putInt(KEY_X, params.x).putInt(KEY_Y, params.y).putInt(KEY_WIDTH, params.width)"
         errorLine2="                        ~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/CenterMapOverlay.kt"
+            file="src/main/java/com/shilapi/xcertplay/cluster/CenterMapOverlay.kt"
             line="234"
             column="25"/>
     </issue>
@@ -7462,8 +7462,8 @@
         errorLine1="            window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))"
         errorLine2="                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/ClusterMapPresentation.kt"
-            line="82"
+            file="src/main/java/com/shilapi/xcertplay/cluster/ClusterMapPresentation.kt"
+            line="84"
             column="43"/>
     </issue>
 
@@ -7473,7 +7473,7 @@
         errorLine1="    fun saveEnabled(context: Context, value: Boolean) { prefs(context).edit().putBoolean(PREFIX + &quot;enabled&quot;, value).apply() }"
         errorLine2="                                                        ~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/ClusterMusicSettings.kt"
+            file="src/main/java/com/shilapi/xcertplay/cluster/ClusterMusicSettings.kt"
             line="14"
             column="57"/>
     </issue>
@@ -7484,7 +7484,7 @@
         errorLine1="    fun savePermanent(context: Context, value: Boolean) { prefs(context).edit().putBoolean(PREFIX + &quot;permanent&quot;, value).apply() }"
         errorLine2="                                                          ~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/ClusterMusicSettings.kt"
+            file="src/main/java/com/shilapi/xcertplay/cluster/ClusterMusicSettings.kt"
             line="15"
             column="59"/>
     </issue>
@@ -7495,7 +7495,7 @@
         errorLine1="        prefs(context).edit().putInt(PREFIX + key, value.coerceIn(if (key == &quot;size&quot;) 50..300 else 5..95)).apply()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/ClusterMusicSettings.kt"
+            file="src/main/java/com/shilapi/xcertplay/cluster/ClusterMusicSettings.kt"
             line="18"
             column="9"/>
     </issue>
@@ -7506,7 +7506,7 @@
         errorLine1="        if (visibility == VISIBLE &amp;&amp; remaining > 0) {"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/ClusterMusicView.kt"
+            file="src/main/java/com/shilapi/xcertplay/cluster/ClusterMusicView.kt"
             line="96"
             column="13"/>
     </issue>
@@ -7517,7 +7517,7 @@
         errorLine1="        val clipped = canvas.save()"
         errorLine2="                      ~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/ClusterMusicView.kt"
+            file="src/main/java/com/shilapi/xcertplay/cluster/ClusterMusicView.kt"
             line="129"
             column="23"/>
     </issue>
@@ -7528,7 +7528,7 @@
         errorLine1="        val translated = canvas.save()"
         errorLine2="                         ~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/ClusterMusicView.kt"
+            file="src/main/java/com/shilapi/xcertplay/cluster/ClusterMusicView.kt"
             line="182"
             column="26"/>
     </issue>
@@ -7539,7 +7539,7 @@
         errorLine1="            val sample = Bitmap.createScaledBitmap(artwork, 24, 24, true)"
         errorLine2="                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/ClusterMusicView.kt"
+            file="src/main/java/com/shilapi/xcertplay/cluster/ClusterMusicView.kt"
             line="200"
             column="26"/>
     </issue>
@@ -7550,7 +7550,7 @@
         errorLine1="            val bitmap = android.graphics.Bitmap.createBitmap("
         errorLine2="                         ^">
         <location
-            file="src/main/java/com/shilapi/xcertplay/ClusterTurnCardView.kt"
+            file="src/main/java/com/shilapi/xcertplay/cluster/ClusterTurnCardView.kt"
             line="294"
             column="26"/>
     </issue>
@@ -7561,7 +7561,7 @@
         errorLine1="        context.getSharedPreferences(PREFS, 0).edit().putString(&quot;theme&quot;, theme.name).apply()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/DiLink51ClusterLayout.kt"
+            file="src/main/java/com/shilapi/xcertplay/cluster/DiLink51ClusterLayout.kt"
             line="58"
             column="9"/>
     </issue>
@@ -7572,7 +7572,7 @@
         errorLine1="        context.getSharedPreferences(PREFS, 0).edit().putBoolean(&quot;automatic&quot;, enabled).apply()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/DiLink51ClusterLayout.kt"
+            file="src/main/java/com/shilapi/xcertplay/cluster/DiLink51ClusterLayout.kt"
             line="62"
             column="9"/>
     </issue>
@@ -7583,7 +7583,7 @@
         errorLine1="        context.getSharedPreferences(PREFS, 0).edit().putString(&quot;contrast&quot;, contrast.name).apply()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/DiLink51ClusterLayout.kt"
+            file="src/main/java/com/shilapi/xcertplay/cluster/DiLink51ClusterLayout.kt"
             line="68"
             column="9"/>
     </issue>
@@ -7594,7 +7594,7 @@
         errorLine1="            prefs(context).edit().putString(KEY, generation.key).apply()"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/setup/DiLinkGeneration.kt"
+            file="src/main/java/com/shilapi/xcertplay/settings/setup/DiLinkGeneration.kt"
             line="73"
             column="13"/>
     </issue>
@@ -7748,8 +7748,8 @@
         errorLine1="        prefs(context).edit().putString(&quot;phone_address&quot;, address).putString(&quot;phone_name&quot;, name).apply()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/DiPlayBootstrap.kt"
-            line="70"
+            file="src/main/java/com/shilapi/xcertplay/connection/DiPlayBootstrap.kt"
+            line="71"
             column="9"/>
     </issue>
 
@@ -7759,8 +7759,8 @@
         errorLine1="        prefs(context).edit().putString(&quot;default_connection_mode&quot;, mode.key).apply()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/DiPlayBootstrap.kt"
-            line="75"
+            file="src/main/java/com/shilapi/xcertplay/connection/DiPlayBootstrap.kt"
+            line="76"
             column="9"/>
     </issue>
 
@@ -7770,8 +7770,8 @@
         errorLine1="        prefs(context).edit().putBoolean(&quot;auto_connect&quot;, value).apply()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/DiPlayBootstrap.kt"
-            line="81"
+            file="src/main/java/com/shilapi/xcertplay/connection/DiPlayBootstrap.kt"
+            line="82"
             column="9"/>
     </issue>
 
@@ -7781,8 +7781,8 @@
         errorLine1="        prefs(context).edit().putBoolean(&quot;connect_on_phone_bluetooth&quot;, value).apply()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/DiPlayBootstrap.kt"
-            line="85"
+            file="src/main/java/com/shilapi/xcertplay/connection/DiPlayBootstrap.kt"
+            line="86"
             column="9"/>
     </issue>
 
@@ -7792,7 +7792,7 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(&quot;selection&quot;,"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/DisplayDiagnosticSnapshot.kt"
+            file="src/main/java/com/shilapi/xcertplay/diagnostics/DisplayDiagnosticSnapshot.kt"
             line="17"
             column="9"/>
     </issue>
@@ -7803,7 +7803,7 @@
         errorLine1="        val editor = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/DisplayDiagnosticSnapshot.kt"
+            file="src/main/java/com/shilapi/xcertplay/diagnostics/DisplayDiagnosticSnapshot.kt"
             line="24"
             column="22"/>
     </issue>
@@ -7814,7 +7814,7 @@
         errorLine1="        prefs.edit().putString(field, &quot;${stamp()} $safe&quot;).apply()"
         errorLine2="        ~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/DisplayDiagnosticSnapshot.kt"
+            file="src/main/java/com/shilapi/xcertplay/diagnostics/DisplayDiagnosticSnapshot.kt"
             line="49"
             column="9"/>
     </issue>
@@ -7825,8 +7825,8 @@
         errorLine1="                        Uri.parse(&quot;package:${context.packageName}&quot;),"
         errorLine2="                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/GeelyHudProjection.kt"
-            line="104"
+            file="src/main/java/com/shilapi/xcertplay/cluster/GeelyHudProjection.kt"
+            line="105"
             column="25"/>
     </issue>
 
@@ -7836,8 +7836,8 @@
         errorLine1="        context.getSharedPreferences(&quot;geely_projection_layout&quot;, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/GeelyHudProjection.kt"
-            line="163"
+            file="src/main/java/com/shilapi/xcertplay/cluster/GeelyHudProjection.kt"
+            line="164"
             column="9"/>
     </issue>
 
@@ -7847,8 +7847,8 @@
         errorLine1="        val checkpoint = canvas.save()"
         errorLine2="                         ~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/GeelyHudProjection.kt"
-            line="340"
+            file="src/main/java/com/shilapi/xcertplay/cluster/GeelyHudProjection.kt"
+            line="341"
             column="26"/>
     </issue>
 
@@ -7858,8 +7858,8 @@
         errorLine1="        val checkpoint = canvas.save()"
         errorLine2="                         ~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/GeelyHudProjection.kt"
-            line="410"
+            file="src/main/java/com/shilapi/xcertplay/cluster/GeelyHudProjection.kt"
+            line="411"
             column="26"/>
     </issue>
 
@@ -7869,7 +7869,7 @@
         errorLine1="        check(preferences(context).edit().putString(&quot;layout&quot;, encode(elements)).commit())"
         errorLine2="              ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/GeelyProjectionLayout.kt"
+            file="src/main/java/com/shilapi/xcertplay/cluster/GeelyProjectionLayout.kt"
             line="51"
             column="15"/>
     </issue>
@@ -7880,7 +7880,7 @@
         errorLine1="            val checkpoint = canvas.save()"
         errorLine2="                             ~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/GeelyProjectionLayout.kt"
+            file="src/main/java/com/shilapi/xcertplay/cluster/GeelyProjectionLayout.kt"
             line="136"
             column="30"/>
     </issue>
@@ -7913,7 +7913,7 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putInt(KEY, choice).apply()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/InterfaceSize.kt"
+            file="src/main/java/com/shilapi/xcertplay/core/InterfaceSize.kt"
             line="31"
             column="9"/>
     </issue>
@@ -7924,8 +7924,8 @@
         errorLine1="            return open(dataSpec.withUri(Uri.parse(location)), redirects + 1)"
         errorLine2="                                         ~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/IphoneResolvingDataSource.kt"
-            line="47"
+            file="src/main/java/com/shilapi/xcertplay/connection/IphoneResolvingDataSource.kt"
+            line="48"
             column="42"/>
     </issue>
 
@@ -7935,7 +7935,7 @@
         errorLine1="        prefs(context).edit().putString(KEY_PROBLEM, problem.token).putLong(KEY_AT, System.currentTimeMillis()).apply()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/LastConnectionProblem.kt"
+            file="src/main/java/com/shilapi/xcertplay/connection/LastConnectionProblem.kt"
             line="56"
             column="9"/>
     </issue>
@@ -7946,7 +7946,7 @@
         errorLine1="    fun clear(context: Context) = prefs(context).edit().clear().apply()"
         errorLine2="                                  ~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/LastConnectionProblem.kt"
+            file="src/main/java/com/shilapi/xcertplay/connection/LastConnectionProblem.kt"
             line="59"
             column="35"/>
     </issue>
@@ -7957,8 +7957,8 @@
         errorLine1="                    prefs.edit().putBoolean(KEY_LOCKED, locked).apply()"
         errorLine2="                    ~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/LauncherBubble.kt"
-            line="188"
+            file="src/main/java/com/shilapi/xcertplay/integration/LauncherBubble.kt"
+            line="189"
             column="21"/>
     </issue>
 
@@ -7968,8 +7968,8 @@
         errorLine1="                        prefs.edit().putInt(KEY_X, params.x).putInt(KEY_Y, params.y).apply()"
         errorLine2="                        ~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/LauncherBubble.kt"
-            line="239"
+            file="src/main/java/com/shilapi/xcertplay/integration/LauncherBubble.kt"
+            line="240"
             column="25"/>
     </issue>
 
@@ -7979,8 +7979,8 @@
         errorLine1="                canvas.save()"
         errorLine2="                ~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/LauncherBubble.kt"
-            line="354"
+            file="src/main/java/com/shilapi/xcertplay/integration/LauncherBubble.kt"
+            line="355"
             column="17"/>
     </issue>
 
@@ -7990,7 +7990,7 @@
         errorLine1="        prefs(context).edit().putBoolean(&quot;enabled&quot;, enabled).apply()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/NavigationWheelSettings.kt"
+            file="src/main/java/com/shilapi/xcertplay/input/NavigationWheelSettings.kt"
             line="10"
             column="9"/>
     </issue>
@@ -8001,7 +8001,7 @@
         errorLine1="        prefs(context).edit().putBoolean(&quot;authorized&quot;, true).apply()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/NavigationWheelSettings.kt"
+            file="src/main/java/com/shilapi/xcertplay/input/NavigationWheelSettings.kt"
             line="15"
             column="9"/>
     </issue>
@@ -8012,7 +8012,7 @@
         errorLine1="        prefs.edit().putLong(&quot;last_launch_elapsed&quot;, now).commit()"
         errorLine2="        ~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/PhoneBluetoothReceiver.kt"
+            file="src/main/java/com/shilapi/xcertplay/connection/PhoneBluetoothReceiver.kt"
             line="38"
             column="9"/>
     </issue>
@@ -8023,7 +8023,7 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/PhoneBluetoothReceiver.kt"
+            file="src/main/java/com/shilapi/xcertplay/connection/PhoneBluetoothReceiver.kt"
             line="65"
             column="9"/>
     </issue>
@@ -8034,7 +8034,7 @@
         errorLine1="            val editor = prefs.edit()"
         errorLine2="                         ~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/backup/SettingsBackupCodec.kt"
+            file="src/main/java/com/shilapi/xcertplay/settings/backup/SettingsBackupCodec.kt"
             line="128"
             column="26"/>
     </issue>
@@ -8045,7 +8045,7 @@
         errorLine1="        context.getSharedPreferences(&quot;diplay&quot;, Context.MODE_PRIVATE).edit()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/SettingsLayoutPreferences.kt"
+            file="src/main/java/com/shilapi/xcertplay/settings/SettingsLayoutPreferences.kt"
             line="17"
             column="9"/>
     </issue>
@@ -8078,7 +8078,7 @@
         errorLine1="        prefs(context).edit().putBoolean(&quot;setup_guide_seen&quot;, true).apply()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/setup/SetupGuide.kt"
+            file="src/main/java/com/shilapi/xcertplay/settings/setup/SetupGuide.kt"
             line="67"
             column="9"/>
     </issue>
@@ -8089,7 +8089,7 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean(KEY_ENABLED, enabled).apply()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/SidePanel.kt"
+            file="src/main/java/com/shilapi/xcertplay/session/SidePanel.kt"
             line="20"
             column="9"/>
     </issue>
@@ -8100,7 +8100,7 @@
         errorLine1="        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putInt(KEY_SIXTHS, sixths).apply()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/SidePanel.kt"
+            file="src/main/java/com/shilapi/xcertplay/session/SidePanel.kt"
             line="28"
             column="9"/>
     </issue>
@@ -8111,7 +8111,7 @@
         errorLine1="            context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/StartupDiagnosticSnapshot.kt"
+            file="src/main/java/com/shilapi/xcertplay/diagnostics/StartupDiagnosticSnapshot.kt"
             line="11"
             column="13"/>
     </issue>
@@ -8122,7 +8122,7 @@
         errorLine1="            context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/StartupDiagnosticSnapshot.kt"
+            file="src/main/java/com/shilapi/xcertplay/diagnostics/StartupDiagnosticSnapshot.kt"
             line="21"
             column="13"/>
     </issue>
@@ -8133,7 +8133,7 @@
         errorLine1="    @Synchronized fun disable(context: Context) { check(prefs(context).edit().putBoolean(&quot;enabled&quot;, false).commit()) }"
         errorLine2="                                                        ~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/SteeringProfiles.kt"
+            file="src/main/java/com/shilapi/xcertplay/input/SteeringProfiles.kt"
             line="148"
             column="57"/>
     </issue>
@@ -8144,7 +8144,7 @@
         errorLine1="        check(prefs(context).edit().putString(&quot;active&quot;, profile.fileName)"
         errorLine2="              ~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/SteeringProfiles.kt"
+            file="src/main/java/com/shilapi/xcertplay/input/SteeringProfiles.kt"
             line="157"
             column="15"/>
     </issue>
@@ -8155,7 +8155,7 @@
         errorLine1="    @Synchronized fun unlockDeveloper(context: Context) { prefs(context).edit().putBoolean(&quot;developer&quot;, true).apply() }"
         errorLine2="                                                          ~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/SteeringProfiles.kt"
+            file="src/main/java/com/shilapi/xcertplay/input/SteeringProfiles.kt"
             line="164"
             column="59"/>
     </issue>
@@ -8166,7 +8166,7 @@
         errorLine1="            prefs(context).edit().putString(&quot;upload_state&quot;, state).apply()"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/SteeringProfiles.kt"
+            file="src/main/java/com/shilapi/xcertplay/input/SteeringProfiles.kt"
             line="178"
             column="13"/>
     </issue>
@@ -8254,8 +8254,8 @@
         errorLine1="            prefs(context).edit().putString(role.name, device?.encode()).apply()"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/VehicleAudioRoutes.kt"
-            line="33"
+            file="src/main/java/com/shilapi/xcertplay/vehicle/VehicleAudioRoutes.kt"
+            line="34"
             column="13"/>
     </issue>
 
@@ -8265,7 +8265,7 @@
         errorLine1="    fun setEnabled(context: Context, value: Boolean) { prefs(context).edit().putBoolean(&quot;enabled&quot;, value).apply() }"
         errorLine2="                                                       ~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/VehicleMapProjection.kt"
+            file="src/main/java/com/shilapi/xcertplay/cluster/VehicleMapProjection.kt"
             line="40"
             column="56"/>
     </issue>
@@ -8276,7 +8276,7 @@
         errorLine1="    fun setVehicleMode(context: Context, value: Boolean) { prefs(context).edit().putBoolean(&quot;vehicle_mode&quot;, value).apply() }"
         errorLine2="                                                           ~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/VehicleMapProjection.kt"
+            file="src/main/java/com/shilapi/xcertplay/cluster/VehicleMapProjection.kt"
             line="42"
             column="60"/>
     </issue>
@@ -8287,7 +8287,7 @@
         errorLine1="        prefs(context).edit().putInt(&quot;display_id&quot;, screen.id).putString(&quot;display_name&quot;, screen.name)"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/VehicleMapProjection.kt"
+            file="src/main/java/com/shilapi/xcertplay/cluster/VehicleMapProjection.kt"
             line="52"
             column="9"/>
     </issue>
@@ -8298,7 +8298,7 @@
         errorLine1="        prefs(context).edit().putInt(&quot;width&quot;, values[0]).putInt(&quot;height&quot;, values[1]).putInt(&quot;visible_height&quot;, values[2]).apply()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/VehicleMapProjection.kt"
+            file="src/main/java/com/shilapi/xcertplay/cluster/VehicleMapProjection.kt"
             line="61"
             column="9"/>
     </issue>
@@ -8331,8 +8331,8 @@
         errorLine1="            context.getSharedPreferences(RESTORE_PREFS, Context.MODE_PRIVATE).edit()"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/WheelKeyService.kt"
-            line="657"
+            file="src/main/java/com/shilapi/xcertplay/input/WheelKeyService.kt"
+            line="659"
             column="13"/>
     </issue>
 
@@ -8342,8 +8342,8 @@
         errorLine1="        prefs(context).edit().putBoolean(KEY_ENABLED, enabled).apply()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/WheelKeyService.kt"
-            line="997"
+            file="src/main/java/com/shilapi/xcertplay/input/WheelKeyService.kt"
+            line="999"
             column="9"/>
     </issue>
 
@@ -8353,8 +8353,8 @@
         errorLine1="        prefs(context).edit().putString(KEY_BEHAVIOUR, behaviour.name).apply()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/WheelKeyService.kt"
-            line="1006"
+            file="src/main/java/com/shilapi/xcertplay/input/WheelKeyService.kt"
+            line="1008"
             column="9"/>
     </issue>
 
@@ -8364,8 +8364,8 @@
         errorLine1="        prefs(context).edit().putBoolean(KEY_JOYSTICK, enabled).apply()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/WheelKeyService.kt"
-            line="1014"
+            file="src/main/java/com/shilapi/xcertplay/input/WheelKeyService.kt"
+            line="1016"
             column="9"/>
     </issue>
 
@@ -8375,8 +8375,8 @@
         errorLine1="        prefs(context).edit().putBoolean(KEY_JOYSTICK_AUTO_OFF, enabled).apply()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/WheelKeyService.kt"
-            line="1021"
+            file="src/main/java/com/shilapi/xcertplay/input/WheelKeyService.kt"
+            line="1023"
             column="9"/>
     </issue>
 
@@ -8386,8 +8386,8 @@
         errorLine1="        prefs(context).edit().putBoolean(KEY_MEDIA_PLAY_PAUSE, enabled).apply()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/WheelKeyService.kt"
-            line="1030"
+            file="src/main/java/com/shilapi/xcertplay/input/WheelKeyService.kt"
+            line="1032"
             column="9"/>
     </issue>
 
@@ -8397,8 +8397,8 @@
         errorLine1="        prefs(context).edit().putBoolean(KEY_SIRI_LONG_ONLY, enabled).apply()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/WheelKeyService.kt"
-            line="1038"
+            file="src/main/java/com/shilapi/xcertplay/input/WheelKeyService.kt"
+            line="1040"
             column="9"/>
     </issue>
 
@@ -8408,8 +8408,8 @@
         errorLine1="        prefs(context).edit().putBoolean(KEY_SIRI, enabled).apply()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/WheelKeyService.kt"
-            line="1042"
+            file="src/main/java/com/shilapi/xcertplay/input/WheelKeyService.kt"
+            line="1044"
             column="9"/>
     </issue>
 
@@ -8419,8 +8419,8 @@
         errorLine1="        prefs(context).edit().putBoolean(KEY_SIRI_DOUBLE_PRESS, enabled).apply()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/WheelKeyService.kt"
-            line="1049"
+            file="src/main/java/com/shilapi/xcertplay/input/WheelKeyService.kt"
+            line="1051"
             column="9"/>
     </issue>
 
@@ -8430,8 +8430,8 @@
         errorLine1="        prefs(context).edit().putInt(KEY_SIRI_DOUBLE_PRESS_INTERVAL, value).apply()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/WheelKeyService.kt"
-            line="1059"
+            file="src/main/java/com/shilapi/xcertplay/input/WheelKeyService.kt"
+            line="1061"
             column="9"/>
     </issue>
 
@@ -8441,8 +8441,8 @@
         errorLine1="        prefs(context).edit().putInt(KEY_SIRI_TRIGGER_DELAY, value).apply()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/WheelKeyService.kt"
-            line="1069"
+            file="src/main/java/com/shilapi/xcertplay/input/WheelKeyService.kt"
+            line="1071"
             column="9"/>
     </issue>
 
@@ -8452,8 +8452,8 @@
         errorLine1="        prefs(context).edit().putString(&quot;key_${role.name}&quot;, key.encode()).apply()"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/WheelKeyService.kt"
-            line="1109"
+            file="src/main/java/com/shilapi/xcertplay/input/WheelKeyService.kt"
+            line="1111"
             column="9"/>
     </issue>
 
@@ -8529,7 +8529,7 @@
         errorLine1="        card.setOnTouchListener { view, event ->"
         errorLine2="        ^">
         <location
-            file="src/main/java/com/shilapi/xcertplay/CenterMapOverlay.kt"
+            file="src/main/java/com/shilapi/xcertplay/cluster/CenterMapOverlay.kt"
             line="182"
             column="9"/>
     </issue>
@@ -8540,7 +8540,7 @@
         errorLine1="        card.setOnTouchListener { view, event ->"
         errorLine2="                                ^">
         <location
-            file="src/main/java/com/shilapi/xcertplay/CenterMapOverlay.kt"
+            file="src/main/java/com/shilapi/xcertplay/cluster/CenterMapOverlay.kt"
             line="182"
             column="33"/>
     </issue>
@@ -8551,8 +8551,8 @@
         errorLine1="        bubble.setOnTouchListener { view, event ->"
         errorLine2="        ^">
         <location
-            file="src/main/java/com/shilapi/xcertplay/LauncherBubble.kt"
-            line="207"
+            file="src/main/java/com/shilapi/xcertplay/integration/LauncherBubble.kt"
+            line="208"
             column="9"/>
     </issue>
 
@@ -8562,8 +8562,8 @@
         errorLine1="        bubble.setOnTouchListener { view, event ->"
         errorLine2="                                  ^">
         <location
-            file="src/main/java/com/shilapi/xcertplay/LauncherBubble.kt"
-            line="207"
+            file="src/main/java/com/shilapi/xcertplay/integration/LauncherBubble.kt"
+            line="208"
             column="35"/>
     </issue>
 
@@ -8617,8 +8617,8 @@
         errorLine1="            fun updateLabel(value: Int) { label.text = &quot;${context.getString(labels[index])}: $value&quot; }"
         errorLine2="                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/CarPlayPicturePanel.kt"
-            line="49"
+            file="src/main/java/com/shilapi/xcertplay/session/CarPlayPicturePanel.kt"
+            line="52"
             column="56"/>
     </issue>
 
@@ -9211,8 +9211,8 @@
         errorLine1="            FrameLayout.LayoutParams(plan.width, plan.height, Gravity.TOP or Gravity.LEFT).apply {"
         errorLine2="                                                                                     ~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/ClusterMapPresentation.kt"
-            line="86"
+            file="src/main/java/com/shilapi/xcertplay/cluster/ClusterMapPresentation.kt"
+            line="88"
             column="86"/>
     </issue>
 

@@ -14,6 +14,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.shadows.ShadowAlertDialog
+import com.shilapi.xcertplay.core.AirPlayPersistence
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [33], qualifiers = "en", manifest = Config.NONE)

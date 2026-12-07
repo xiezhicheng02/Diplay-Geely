@@ -2,6 +2,8 @@ package com.shilapi.xcertplay
 
 import org.junit.Assert.assertEquals
 import org.junit.Test
+import com.shilapi.xcertplay.session.SidePanelTabIntent
+import com.shilapi.xcertplay.session.sidePanelTabIntent
 
 class SidePanelTabIntentTest {
     private val slop = 8f

@@ -11,6 +11,8 @@ import org.robolectric.annotation.Config
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.pow
+import com.shilapi.xcertplay.core.DiPlayPalette
+import com.shilapi.xcertplay.core.WaitingScreenColors
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [33], manifest = Config.NONE)

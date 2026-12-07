@@ -6,6 +6,7 @@ import java.util.concurrent.CountDownLatch
 import java.util.concurrent.atomic.AtomicInteger
 import org.junit.Assert.*
 import org.junit.Test
+import com.shilapi.xcertplay.diagnostics.SessionLogFile
 
 class SessionLogFileLatencyTest {
     private val line = "connection state " + "x".repeat(300)

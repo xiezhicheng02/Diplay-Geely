@@ -18,6 +18,8 @@ import org.robolectric.annotation.LooperMode
 import org.robolectric.shadows.ShadowMediaCodecList
 import org.robolectric.shadows.MediaCodecInfoBuilder
 import java.util.concurrent.ExecutorService
+import com.shilapi.xcertplay.core.AirPlayPersistence
+import com.shilapi.xcertplay.diagnostics.DisplayDiagnosticSnapshot
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [29])

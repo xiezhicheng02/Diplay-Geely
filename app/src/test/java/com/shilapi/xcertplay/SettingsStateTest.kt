@@ -5,6 +5,8 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import com.shilapi.xcertplay.connection.PendingReconnect
+import com.shilapi.xcertplay.settings.SettingsReadiness
 
 class SettingsStateTest {
     @After fun tearDown() = PendingReconnect.clear()

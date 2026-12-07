@@ -20,6 +20,10 @@ import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.android.util.concurrent.PausedExecutorService
 import org.robolectric.annotation.Config
+import com.shilapi.xcertplay.diagnostics.SessionLogFile
+import com.shilapi.xcertplay.diagnostics.ThemeModeDiagnostics
+import com.shilapi.xcertplay.core.CarPlayNightModeController
+import com.shilapi.xcertplay.core.CarPlayNightMode
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [29])

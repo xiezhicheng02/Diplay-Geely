@@ -11,7 +11,7 @@ import com.shilapi.xcertplay.airplay.AirPlaySessionListener
 import com.shilapi.xcertplay.R
 import com.shilapi.xcertplay.media.AndroidMediaSink
 import com.shilapi.xcertplay.media.CarPlayNowPlaying
-import com.shilapi.xcertplay.orchestration.CarPlayController
+import com.shilapi.xcertplay.session.CarPlayController
 import java.io.File
 import java.time.Duration
 import java.util.concurrent.ExecutorService
@@ -33,6 +33,9 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.LooperMode
 import org.robolectric.util.ReflectionHelpers
 import org.robolectric.util.ReflectionHelpers.ClassParameter
+import com.shilapi.xcertplay.session.CarPlayBackgroundSession
+import com.shilapi.xcertplay.diagnostics.SessionLogFile
+import com.shilapi.xcertplay.session.CarPlaySessionDisplay
 
 /**
  * #975, #249: the iPhone opened the CarPlay screen stream and played audio, but sent only keepalives on the

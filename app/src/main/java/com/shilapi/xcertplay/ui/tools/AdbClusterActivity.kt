@@ -15,14 +15,14 @@ import android.widget.TextView
 import com.shilapi.xcertplay.R
 import java.lang.ref.WeakReference
 
-import com.shilapi.xcertplay.ClusterVideoTexture
-import com.shilapi.xcertplay.ClusterTurnCardView
-import com.shilapi.xcertplay.SafeAreaEditorView
-import com.shilapi.xcertplay.AdbClusterRouter
-import com.shilapi.xcertplay.AirPlayPersistence
-import com.shilapi.xcertplay.LegacyClusterLayout
-import com.shilapi.xcertplay.ClusterMusicView
-import com.shilapi.xcertplay.ClusterSpeedometerView
+import com.shilapi.xcertplay.cluster.ClusterVideoTexture
+import com.shilapi.xcertplay.cluster.ClusterTurnCardView
+import com.shilapi.xcertplay.ui.tools.SafeAreaEditorView
+import com.shilapi.xcertplay.cluster.AdbClusterRouter
+import com.shilapi.xcertplay.core.AirPlayPersistence
+import com.shilapi.xcertplay.cluster.LegacyClusterLayout
+import com.shilapi.xcertplay.cluster.ClusterMusicView
+import com.shilapi.xcertplay.cluster.ClusterSpeedometerView
 /** A separate task for stream 111. Routing is control traffic; video stays in the app process. */
 class AdbClusterActivity : Activity() {
     private var waiting: TextView? = null

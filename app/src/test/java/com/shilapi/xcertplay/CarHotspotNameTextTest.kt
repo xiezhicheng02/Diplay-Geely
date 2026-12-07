@@ -20,6 +20,8 @@ import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
+import com.shilapi.xcertplay.core.AirPlayPersistence
+import com.shilapi.xcertplay.core.AppAppearanceRuntime
 
 /** What DiPlay says about the car hotspot before and after its name is saved. */
 @RunWith(RobolectricTestRunner::class)

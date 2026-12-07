@@ -2,7 +2,7 @@ package com.shilapi.xcertplay
 
 import com.shilapi.xcertplay.ui.carplay.CarPlayHostActivity
 import com.shilapi.xcertplay.airplay.AirPlaySessionListener
-import com.shilapi.xcertplay.orchestration.CarPlayController
+import com.shilapi.xcertplay.session.CarPlayController
 import java.io.Closeable
 import java.io.File
 import java.util.concurrent.ExecutorService
@@ -14,6 +14,7 @@ import org.junit.runner.RunWith
 import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import com.shilapi.xcertplay.diagnostics.AsyncDiagnosticLog
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [29])

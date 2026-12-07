@@ -25,6 +25,8 @@ import org.robolectric.util.ReflectionHelpers
 import java.io.IOException
 import java.lang.reflect.InvocationTargetException
 import java.util.concurrent.atomic.AtomicInteger
+import com.shilapi.xcertplay.session.CarPlayStatus
+import com.shilapi.xcertplay.session.CarPlayController
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [29], manifest = Config.NONE)

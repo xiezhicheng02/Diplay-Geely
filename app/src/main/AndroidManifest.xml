@@ -87,20 +87,20 @@
 
         <activity android:name="com.shilapi.xcertplay.ui.tools.ImageCropActivity" android:exported="false" android:resizeableActivity="true" android:screenOrientation="fullSensor" android:theme="@style/Theme.Xcertplay" />
 
-        <receiver android:name="com.shilapi.xcertplay.BootReceiver" android:enabled="true" android:exported="true">
+        <receiver android:name="com.shilapi.xcertplay.integration.BootReceiver" android:enabled="true" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
             </intent-filter>
         </receiver>
 
-        <receiver android:name="com.shilapi.xcertplay.PhoneBluetoothReceiver" android:enabled="true" android:exported="true">
+        <receiver android:name="com.shilapi.xcertplay.connection.PhoneBluetoothReceiver" android:enabled="true" android:exported="true">
             <intent-filter>
                 <action android:name="android.bluetooth.device.action.ACL_CONNECTED" />
             </intent-filter>
         </receiver>
 
         
-        <receiver android:name="com.shilapi.xcertplay.NavigationWidget" android:exported="false" android:label="@string/navigation_widget_label">
+        <receiver android:name="com.shilapi.xcertplay.integration.NavigationWidget" android:exported="false" android:label="@string/navigation_widget_label">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
@@ -116,31 +116,31 @@
 
         <service android:name="com.shilapi.xcertplay.engine.MyCarAppService" tools:node="remove" />
         <meta-data android:name="androidx.car.app.minCarApiLevel" tools:node="remove" />
-    <service android:name="com.shilapi.xcertplay.SteeringProfileUploadService" android:exported="true" android:permission="android.permission.BIND_JOB_SERVICE" />
-        <provider android:name="com.shilapi.xcertplay.CrashRecordInstaller" android:authorities="${applicationId}.crash-record" android:exported="false" />
-        <provider android:name="com.shilapi.xcertplay.DiagnosticReportProvider" android:authorities="${applicationId}.diagnostic-reports" android:exported="false" android:grantUriPermissions="true">
+    <service android:name="com.shilapi.xcertplay.input.SteeringProfileUploadService" android:exported="true" android:permission="android.permission.BIND_JOB_SERVICE" />
+        <provider android:name="com.shilapi.xcertplay.diagnostics.CrashRecordInstaller" android:authorities="${applicationId}.crash-record" android:exported="false" />
+        <provider android:name="com.shilapi.xcertplay.diagnostics.DiagnosticReportProvider" android:authorities="${applicationId}.diagnostic-reports" android:exported="false" android:grantUriPermissions="true">
             <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/diagnostic_report_paths" />
         </provider>
         <provider android:name="com.shilapi.xcertplay.update.UpdateApkProvider" android:authorities="${applicationId}.update-apks" android:exported="false" android:grantUriPermissions="true">
             <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/update_apk_paths" />
         </provider>
-        <service android:name="com.shilapi.xcertplay.DiPlaySessionService" android:exported="false" android:foregroundServiceType="connectedDevice|microphone|location|mediaPlayback" />
+        <service android:name="com.shilapi.xcertplay.session.DiPlaySessionService" android:exported="false" android:foregroundServiceType="connectedDevice|microphone|location|mediaPlayback" />
 
-        <service android:name="com.shilapi.xcertplay.MapEmbedService" android:exported="true" tools:ignore="ExportedService">
+        <service android:name="com.shilapi.xcertplay.cluster.MapEmbedService" android:exported="true" tools:ignore="ExportedService">
             <intent-filter>
                 <action android:name="com.shihab.diplay.action.EMBED_MAP" />
             </intent-filter>
         </service>
 
         
-        <service android:name="com.shilapi.xcertplay.WheelKeyService" android:exported="true" android:label="@string/wheel_key_service_label" android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+        <service android:name="com.shilapi.xcertplay.input.WheelKeyService" android:exported="true" android:label="@string/wheel_key_service_label" android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
             <intent-filter>
                 <action android:name="android.accessibilityservice.AccessibilityService" />
             </intent-filter>
             <meta-data android:name="android.accessibilityservice" android:resource="@xml/wheel_key_service" />
         </service>
 
-        <service android:name="com.shilapi.xcertplay.UsbAutoConfirmService" android:exported="true" android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+        <service android:name="com.shilapi.xcertplay.input.UsbAutoConfirmService" android:exported="true" android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
             <intent-filter>
                 <action android:name="android.accessibilityservice.AccessibilityService" />
             </intent-filter>

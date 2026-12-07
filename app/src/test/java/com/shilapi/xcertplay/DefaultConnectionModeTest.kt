@@ -24,6 +24,10 @@ import org.robolectric.annotation.Config
 import org.robolectric.shadows.ShadowAlertDialog
 import org.robolectric.annotation.LooperMode
 import org.robolectric.util.ReflectionHelpers
+import com.shilapi.xcertplay.session.CarPlayBackgroundSession
+import com.shilapi.xcertplay.connection.DiPlayPreferences
+import com.shilapi.xcertplay.core.AirPlayPersistence
+import com.shilapi.xcertplay.connection.DefaultConnectionMode
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [28, 33], qualifiers = "en", manifest = Config.NONE)

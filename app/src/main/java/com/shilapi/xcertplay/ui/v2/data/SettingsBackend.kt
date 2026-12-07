@@ -1,10 +1,10 @@
 package com.shilapi.xcertplay.ui.v2.data
 
 import android.content.Context
-import com.shilapi.xcertplay.AirPlayPersistence
-import com.shilapi.xcertplay.AppLocale
-import com.shilapi.xcertplay.DefaultConnectionMode
-import com.shilapi.xcertplay.DiPlayPreferences
+import com.shilapi.xcertplay.core.AirPlayPersistence
+import com.shilapi.xcertplay.core.AppLocale
+import com.shilapi.xcertplay.connection.DefaultConnectionMode
+import com.shilapi.xcertplay.connection.DiPlayPreferences
 import com.shilapi.xcertplay.network.WifiP2pChannels
 import com.shilapi.xcertplay.orchestration.ManualHotspotBand
 import com.shilapi.xcertplay.ui.v2.model.SettingRow

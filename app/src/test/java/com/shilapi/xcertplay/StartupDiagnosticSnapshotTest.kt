@@ -10,6 +10,10 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
+import com.shilapi.xcertplay.core.AirPlayPersistence
+import com.shilapi.xcertplay.integration.BootReceiver
+import com.shilapi.xcertplay.diagnostics.StartupDiagnosticSnapshot
+import com.shilapi.xcertplay.diagnostics.DiagnosticRedactor
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [29])

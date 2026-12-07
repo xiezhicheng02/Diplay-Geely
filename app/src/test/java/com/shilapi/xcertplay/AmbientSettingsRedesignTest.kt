@@ -25,6 +25,8 @@ import org.robolectric.annotation.Config
 import org.robolectric.shadows.ShadowAlertDialog
 import org.robolectric.shadows.ShadowToast
 import org.robolectric.util.ReflectionHelpers
+import com.shilapi.xcertplay.ambient.AmbientBehaviorText
+import com.shilapi.xcertplay.ambient.AmbientSwatchGrid
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [28, 29], qualifiers = "en", manifest = Config.NONE)

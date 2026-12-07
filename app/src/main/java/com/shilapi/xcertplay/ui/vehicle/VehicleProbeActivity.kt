@@ -32,9 +32,9 @@ import java.util.Locale
 import java.util.concurrent.Executors
 import com.shilapi.xcertplay.diagnostics.DiagnosticExportStore
 import com.shilapi.xcertplay.diagnostics.VehicleReportDelivery
-import com.shilapi.xcertplay.ui.EXTRA_HIDE_BOTTOM_BAR
-import com.shilapi.xcertplay.ui.EXTRA_HIDE_TOP_BAR
-import com.shilapi.xcertplay.ui.applyVehicleSystemBars
+import com.shilapi.xcertplay.platform.EXTRA_HIDE_BOTTOM_BAR
+import com.shilapi.xcertplay.platform.EXTRA_HIDE_TOP_BAR
+import com.shilapi.xcertplay.platform.applyVehicleSystemBars
 import com.shilapi.xcertplay.vehicle.ProbeReports
 import com.shilapi.xcertplay.vehicle.ProbeService
 import com.shilapi.xcertplay.vehicle.ProbeState

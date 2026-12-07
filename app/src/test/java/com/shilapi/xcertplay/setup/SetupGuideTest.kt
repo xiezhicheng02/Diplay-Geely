@@ -1,13 +1,15 @@
 package com.shilapi.xcertplay.setup
 
-import com.shilapi.xcertplay.setup.DiLinkGeneration.Source
-import com.shilapi.xcertplay.setup.SetupGuide.Feature
-import com.shilapi.xcertplay.setup.SetupGuide.Status
+import com.shilapi.xcertplay.settings.setup.DiLinkGeneration.Source
+import com.shilapi.xcertplay.settings.setup.SetupGuide.Feature
+import com.shilapi.xcertplay.settings.setup.SetupGuide.Status
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import com.shilapi.xcertplay.settings.setup.DiLinkGeneration
+import com.shilapi.xcertplay.settings.setup.SetupGuide
 
 class SetupGuideTest {
     @Test fun gccHanDiLink3IsDetectedFromItsProduct() {

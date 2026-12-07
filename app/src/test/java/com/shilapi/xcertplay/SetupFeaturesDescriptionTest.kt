@@ -7,8 +7,8 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import com.shilapi.xcertplay.R
-import com.shilapi.xcertplay.setup.DiLinkGeneration
-import com.shilapi.xcertplay.setup.SetupGuide
+import com.shilapi.xcertplay.settings.setup.DiLinkGeneration
+import com.shilapi.xcertplay.settings.setup.SetupGuide
 import org.junit.After
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -20,6 +20,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.util.ReflectionHelpers
+import com.shilapi.xcertplay.core.AppAppearanceRuntime
 
 /** The setup guide's features step names the car it suggests for, and no car when the version is not known. */
 @RunWith(RobolectricTestRunner::class)

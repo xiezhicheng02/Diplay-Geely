@@ -5,6 +5,7 @@ import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 import org.junit.Assert.*
 import org.junit.Test
+import com.shilapi.xcertplay.diagnostics.BoundedDiagnosticWriter
 
 class BoundedDiagnosticWriterTest {
     @Test(timeout = 5_000) fun aBlockedWriterCannotBlockEnqueueAndOnlyTheLatest64PendingEntriesSurvive() {

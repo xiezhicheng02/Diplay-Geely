@@ -22,6 +22,10 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.util.ReflectionHelpers
+import com.shilapi.xcertplay.session.CarPlayBackgroundSession
+import com.shilapi.xcertplay.vehicle.BydVehicleSettingsBackendProvider
+import com.shilapi.xcertplay.core.AirPlayPersistence
+import com.shilapi.xcertplay.vehicle.BydVehicleSettingsBackend
 
 /** Checks the combined hotspot/settings page against the real vehicle preflight callback. */
 @RunWith(RobolectricTestRunner::class)

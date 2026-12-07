@@ -81,6 +81,7 @@
 - 引擎层新增能力先加接口，再在 `app` 适配，最后才在页面暴露开关。
 - 不要新增 `common` / `shared` / `utils` / `base` 之类的兜底模块（模块化已把这些目录合并）；新类型放哪一层必须在 PR 说明理由。
 - 模块化改造（`shared → engine`、`common → app`、`vehicle-probe` 恢复为 `vehicle` 库）已于 2026-12-07 收口，执行记录见 [模块化计划](docs/dev/MODULARIZATION-PLAN.zh-CN.md)。
+- `app` 内部按功能域分包（`core` / `platform` / `connection` / `session` / `cluster` / `input` / `vehicle` / `ambient` / `diagnostics` / `settings` / `integration` / `ui`），包根不再新增 .kt；新增页面放 `ui/<域>/`，跨页跳转统一走 `ui/PageIntents.kt` 的类型化入口，包表与约定见 [模块化计划](docs/dev/MODULARIZATION-PLAN.zh-CN.md#2026-12-08-app-包结构按功能域)。
 - 车桥隔离（把车型差异继续从 `app` 收进车桥）仍在推进，目标与迁移清单见 [车桥隔离改造计划](docs/dev/VEHICLE-BRIDGE-ISOLATION.md)。
 
 ## 06 构建与版本

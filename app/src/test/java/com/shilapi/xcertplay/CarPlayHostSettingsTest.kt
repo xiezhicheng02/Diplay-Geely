@@ -50,6 +50,16 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import org.robolectric.annotation.LooperMode
 import org.robolectric.android.util.concurrent.PausedExecutorService
+import com.shilapi.xcertplay.session.CarPlayController
+import com.shilapi.xcertplay.session.CarPlayBackgroundSession
+import com.shilapi.xcertplay.core.AirPlayPersistence
+import com.shilapi.xcertplay.connection.CarHotspotSetup
+import com.shilapi.xcertplay.core.AppAppearance
+import com.shilapi.xcertplay.core.DiPlayPalette
+import com.shilapi.xcertplay.platform.HevcSupport
+import com.shilapi.xcertplay.session.CarPlayStatus
+import com.shilapi.xcertplay.ui.tools.SafeAreaEditorView
+import com.shilapi.xcertplay.session.CarPlayBlackCornerOverlay
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [29])

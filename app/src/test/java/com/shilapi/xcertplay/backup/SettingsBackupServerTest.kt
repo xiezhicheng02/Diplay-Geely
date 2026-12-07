@@ -12,6 +12,9 @@ import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
+import com.shilapi.xcertplay.settings.backup.SettingsBackupServer
+import com.shilapi.xcertplay.settings.backup.SettingsBackupEndpoint
+import com.shilapi.xcertplay.settings.backup.SettingsImportOutcome
 
 class SettingsBackupServerTest {
     private lateinit var server: SettingsBackupServer

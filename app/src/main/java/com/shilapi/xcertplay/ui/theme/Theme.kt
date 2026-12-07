@@ -6,7 +6,7 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
-import com.shilapi.xcertplay.DiPlayPalette
+import com.shilapi.xcertplay.core.DiPlayPalette
 
 private fun color(value: Int) = Color(value)
 

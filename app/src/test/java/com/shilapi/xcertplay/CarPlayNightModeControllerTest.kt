@@ -4,6 +4,12 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import com.shilapi.xcertplay.core.CarPlayNightModeController
+import com.shilapi.xcertplay.core.CarPlayNightMode
+import com.shilapi.xcertplay.ambient.AmbientLightThreshold
+import com.shilapi.xcertplay.core.NightTimeSource
+import com.shilapi.xcertplay.core.NightTimeSnapshot
+import com.shilapi.xcertplay.core.CarPlayNightSchedule
 
 class CarPlayNightModeControllerTest {
     private class Light(override val available: Boolean = true, val succeeds: Boolean = true) :

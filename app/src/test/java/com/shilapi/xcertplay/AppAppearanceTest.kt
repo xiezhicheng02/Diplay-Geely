@@ -6,6 +6,12 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import com.shilapi.xcertplay.core.CarPlayNightSchedule
+import com.shilapi.xcertplay.core.AppAppearanceRuntime
+import com.shilapi.xcertplay.core.AppAppearance
+import com.shilapi.xcertplay.core.CarPlayNightMode
+import com.shilapi.xcertplay.core.resolveAppNight
+import com.shilapi.xcertplay.core.shouldDeferAppearanceRender
 
 class AppAppearanceTest {
     private val schedule = CarPlayNightSchedule(startMinute = 18 * 60, endMinute = 6 * 60)

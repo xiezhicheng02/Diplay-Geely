@@ -14,6 +14,13 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.shadows.ShadowDisplayManager
 import org.robolectric.annotation.Config
+import com.shilapi.xcertplay.cluster.ClusterMapPresentation
+import com.shilapi.xcertplay.cluster.DiLink51ClusterLayout
+import com.shilapi.xcertplay.core.AirPlayPersistence
+import com.shilapi.xcertplay.core.AppAppearance
+import com.shilapi.xcertplay.cluster.DiLink4ClusterDisplay
+import com.shilapi.xcertplay.cluster.ClusterMusicSettings
+import com.shilapi.xcertplay.cluster.ClusterMusicState
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [29], manifest = Config.NONE)

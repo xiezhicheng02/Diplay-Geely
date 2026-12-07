@@ -15,6 +15,8 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.shadows.ShadowBuild
+import com.shilapi.xcertplay.connection.CarHotspotSetup
+import com.shilapi.xcertplay.core.AirPlayPersistence
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [29], manifest = Config.NONE)

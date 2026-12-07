@@ -17,6 +17,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.shadows.ShadowContentResolver
 import java.io.File
 import java.io.IOException
+import com.shilapi.xcertplay.diagnostics.DiagnosticExportStore
 
 /** Exercise the Android 10 storage path, including OEM/provider failure responses. */
 @RunWith(RobolectricTestRunner::class)

@@ -12,7 +12,7 @@ import com.shilapi.xcertplay.hud.BydCarPlayCall
 import com.shilapi.xcertplay.hud.CarPlayCallState
 import com.shilapi.xcertplay.iap2.message.Iap2Messages
 import com.shilapi.xcertplay.media.AndroidMediaSink
-import com.shilapi.xcertplay.orchestration.CarPlayController
+import com.shilapi.xcertplay.session.CarPlayController
 import java.time.Duration
 import org.junit.After
 import org.junit.Assert.*
@@ -25,6 +25,12 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.LooperMode
+import com.shilapi.xcertplay.input.WheelKeyService
+import com.shilapi.xcertplay.input.WheelZoomSettings
+import com.shilapi.xcertplay.input.WheelKey
+import com.shilapi.xcertplay.session.CarPlayBackgroundSession
+import com.shilapi.xcertplay.session.CarPlaySessionDisplay
+import com.shilapi.xcertplay.input.VoiceKeyPair
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [29], manifest = Config.NONE)
@@ -253,7 +259,7 @@ class WheelKeyServiceTest {
 
     @Test
     fun theAllowedListKeepsOtherServicesAndRebindsAListedButStoppedService() {
-        val ours = "com.shihab.diplay/com.shilapi.xcertplay.WheelKeyService"
+        val ours = "com.shihab.diplay/com.shilapi.xcertplay.input.WheelKeyService"
         val car = "com.byd.airconditioning/.gesture.AcGestureService:com.android.systemui/.custom.StatusBarAccessibilityService"
         assertEquals(null to "$car:$ours", WheelKeyService.allowedServices("$car\n", ours))
         assertEquals(car to "$car:$ours", WheelKeyService.allowedServices("$ours:$car", ours))

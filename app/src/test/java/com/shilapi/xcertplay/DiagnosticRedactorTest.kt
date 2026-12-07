@@ -6,6 +6,8 @@ import com.shilapi.xcertplay.iap2.message.Iap2ControlMessages
 import com.shilapi.xcertplay.iap2.trace.Iap2FrameFormatter
 import com.shilapi.xcertplay.iap2.trace.Iap2TraceDirection
 import java.nio.file.Files
+import com.shilapi.xcertplay.diagnostics.SessionLogFile
+import com.shilapi.xcertplay.diagnostics.DiagnosticRedactor
 
 class DiagnosticRedactorTest {
     @Test fun additionalTroubleshootingMetadataSurvivesSavedReportWithoutPayloads() {

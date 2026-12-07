@@ -25,6 +25,8 @@ import org.robolectric.annotation.Implements
 import org.robolectric.shadows.ShadowAlertDialog
 import org.robolectric.shadows.ShadowDialog
 import org.robolectric.util.ReflectionHelpers
+import com.shilapi.xcertplay.core.AirPlayPersistence
+import com.shilapi.xcertplay.core.AppAppearanceRuntime
 
 /**
  * Some firmware reports the car hotspot off while it is on (Geely Galaxy E8, #604). The "Car hotspot is off"

@@ -21,7 +21,7 @@ import com.shilapi.xcertplay.airplay.CarPlayMediaButton
 import com.shilapi.xcertplay.hud.BydCarPlayCall
 import com.shilapi.xcertplay.hud.CarPlayCallState
 import com.shilapi.xcertplay.iap2.message.Iap2Messages
-import com.shilapi.xcertplay.orchestration.CarPlayController
+import com.shilapi.xcertplay.session.CarPlayController
 import java.util.concurrent.ExecutorService
 import org.junit.After
 import org.junit.Assert.*
@@ -36,6 +36,15 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.LooperMode
 import org.robolectric.shadows.ShadowDisplayManager
 import org.robolectric.shadows.ShadowToast
+import com.shilapi.xcertplay.session.CarPlayBackgroundSession
+import com.shilapi.xcertplay.input.WheelZoomSettings
+import com.shilapi.xcertplay.input.WheelKey
+import com.shilapi.xcertplay.input.WheelKeyService
+import com.shilapi.xcertplay.input.inCall
+import com.shilapi.xcertplay.core.AirPlayPersistence
+import com.shilapi.xcertplay.connection.CarHotspotSetup
+import com.shilapi.xcertplay.cluster.DiLink4ClusterDisplay
+import com.shilapi.xcertplay.cluster.ClusterMapPresentation
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [28, 33], manifest = Config.NONE)

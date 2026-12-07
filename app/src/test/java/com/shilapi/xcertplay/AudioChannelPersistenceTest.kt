@@ -1,8 +1,8 @@
 package com.shilapi.xcertplay
 
 import android.content.Context
-import com.shilapi.xcertplay.setup.DiLinkGeneration
-import com.shilapi.xcertplay.setup.SetupGuide
+import com.shilapi.xcertplay.settings.setup.DiLinkGeneration
+import com.shilapi.xcertplay.settings.setup.SetupGuide
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -12,6 +12,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
+import com.shilapi.xcertplay.core.AirPlayPersistence
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [33], manifest = Config.NONE)

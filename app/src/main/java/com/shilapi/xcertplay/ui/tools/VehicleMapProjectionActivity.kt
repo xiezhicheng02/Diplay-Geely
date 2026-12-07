@@ -27,9 +27,9 @@ import com.shilapi.xcertplay.R
 import kotlin.math.min
 import kotlin.math.roundToInt
 
-import com.shilapi.xcertplay.AppLocale
-import com.shilapi.xcertplay.VehicleMapSettings
-import com.shilapi.xcertplay.GeelyHudProjection
+import com.shilapi.xcertplay.core.AppLocale
+import com.shilapi.xcertplay.cluster.VehicleMapSettings
+import com.shilapi.xcertplay.cluster.GeelyHudProjection
 class VehicleMapProjectionActivity : ComponentActivity() {
     override fun attachBaseContext(newBase: Context) = super.attachBaseContext(AppLocale.wrap(newBase))
     private lateinit var inputs: List<EditText>

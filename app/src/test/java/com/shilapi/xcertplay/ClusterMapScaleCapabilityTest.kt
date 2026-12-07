@@ -25,6 +25,10 @@ import org.robolectric.shadows.ShadowDisplayManager
 import org.robolectric.shadows.ShadowMediaCodecList
 import org.robolectric.shadows.MediaCodecInfoBuilder
 import java.util.concurrent.ExecutorService
+import com.shilapi.xcertplay.cluster.DiLink51ClusterLayout
+import com.shilapi.xcertplay.core.AirPlayPersistence
+import com.shilapi.xcertplay.session.MapMirrors
+import com.shilapi.xcertplay.cluster.DiLink4ClusterDisplay
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [29])

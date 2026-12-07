@@ -32,6 +32,8 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.Implementation
 import org.robolectric.annotation.Implements
 import org.robolectric.util.ReflectionHelpers
+import com.shilapi.xcertplay.core.AirPlayPersistence
+import com.shilapi.xcertplay.core.AppAppearanceRuntime
 
 /**
  * What Home says when DiPlay could not turn the car hotspot on at start-up for lack of the

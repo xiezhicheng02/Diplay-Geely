@@ -28,9 +28,9 @@ import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
 
-import com.shilapi.xcertplay.AppLocale
-import com.shilapi.xcertplay.InterfaceSize
-import com.shilapi.xcertplay.AirPlayPersistence
+import com.shilapi.xcertplay.core.AppLocale
+import com.shilapi.xcertplay.core.InterfaceSize
+import com.shilapi.xcertplay.core.AirPlayPersistence
 /** Loads one local image and writes a user-positioned 1:1 PNG into the AirPlay icon slot. */
 class ImageCropActivity : Activity() {
     private val executor = Executors.newSingleThreadExecutor()

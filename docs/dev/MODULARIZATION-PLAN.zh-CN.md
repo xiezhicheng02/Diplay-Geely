@@ -273,3 +273,28 @@ vehicle-bridge（独立 APK，不依赖任何模块，AIDL 自带一份）
 **连带更新**：`app/src/main/AndroidManifest.xml` 全部 Activity 的 `android:name` 改为新 FQN；`host/src/main/java/com/shilapi/xcertplay/ui/UiRoutes.kt` 的类名字符串常量同步；`host/AdbClusterRouter.kt`、`protocol/.../hud/BydClusterSong.kt` 注释里的组件名同步；约 89 个单测补 `import`（测试仍在 `com.shilapi.xcertplay` 包，验证页面类可跨包使用）。
 
 **约定**：host 不引用 app 类（只通过 `UiRoutes` 类名字符串寻址）；新增页面放 `ui/<域>/`，禁止再放包根。
+## 2026-12-08 app 包结构（按功能域）
+
+`app` 模块内部不再把文件堆在包根，而是按功能域划分。包根只保留 0 个 .kt，新增代码必须进入下列功能包之一。
+
+| 包 | 职责 | 主要文件 |
+| --- | --- | --- |
+| `core` | 跨功能的基础能力：偏好持久化、外观/夜态、图标尺寸、对话框、语言、调色板 | `AirPlayPersistence`、`AppAppearance`、`AppDialogs`、`AppLocale`、`CarPlayNightMode`、`DiPlayPalette` |
+| `platform` | Android/OEM 能力适配：输入源、全屏兼容、HEVC、系统栏、VPN 预同意、图片选择 | `AndroidTvInputMode`、`HarmanFullscreenCompat`、`HevcSupport`、`SystemBarSettings`、`VehicleSystemBars` |
+| `connection` | 连接建立：蓝牙、热点、USB 权限、失败引导、重连预算、iPhone 解析 | `DiPlayBootstrap`、`CarHotspotSetup`、`PhoneBluetoothReceiver`、`UsbPermissionSetup`、`ConnectionFailureGuidance` |
+| `session` | CarPlay 会话与投屏管线：视频面、旋转、Dock、侧栏、背景/连接动画、会话服务 | `CarPlayController`、`CarPlayVideo`、`CarPlayVideoSurface`、`CarPlayDock`、`DiPlaySessionService`、`SidePanel` |
+| `cluster` | 仪表/HUD/副屏投屏：布局、卡片、音乐/导航、探针、地图嵌入 | `GeelyHudProjection`、`GeelyProjectionLayout`、`ClusterMusicView`、`AdbClusterRouter`、`MapEmbedService` |
+| `input` | 方向盘按键与无障碍服务：按键映射、学习、上传、按键日志 | `CarPlayMediaKeys`、`GeelyWheelKeys`、`SteeringProfiles`、`WheelKeyService`、`UsbAutoConfirmService` |
+| `vehicle` | 车机偏好与车辆数据读取（app 侧）：桥客户端、BYD 设置后端、车速源、音频路由、探针服务 | `VehicleBridgeClient`、`BydVehicleSettingsBackend`、`BridgeVehicleSpeedSource`、`ProbeService` |
+| `ambient` | 气氛灯：阈值、行为文案、色板、Android 实现 | `AmbientLightThreshold`、`AmbientSwatchGrid`、`AndroidAmbientLight` |
+| `diagnostics` | 诊断证据：报告、导出、脱敏、崩溃记录、会话日志、启动快照 | `DiagnosticExportStore`、`DiagnosticReportProvider`、`CrashRecord`、`SessionLogFile` |
+| `settings` | 设置页与偏好的页面级策略；`settings/backup` 备份二维码/服务器；`settings/setup` 初始化引导 | `SettingsLayoutPolicy`、`SettingsLayoutPreferences`、`SettingsReadiness`、`backup/*`、`setup/*` |
+| `integration` | 与车机系统界面的粘合：开机自启、桌面小组件、悬浮球、Home 监听 | `BootReceiver`、`NavigationWidget`、`LauncherBubble`、`HomeScreenMonitor` |
+| `ui` | 页面层：`ui` 入口（`PageIntents.kt`）、`ui/carplay`、`ui/settings`、`ui/tools`、`ui/theme`、`ui/vehicle`、`ui/v2`（Compose 新界面） | `PageIntents`、`CarPlayHostActivity`、`DiPlayActivity`、`SteeringControlsActivity`、`HomeShellActivity` |
+
+约定：
+
+1. 新文件按功能放进对应包，包根不再新增 .kt；跨包引用显式 `import`，不再依赖同包隐式可见。
+2. `ui/v2` 之外的新页面同样按 `ui/<域>/` 放置；页面跳转统一用 `ui/PageIntents.kt` 的类型化 `Intent`，不得再写类名字符串。
+3. 旧页面（`ui/settings/DiPlayActivity`、`ui/tools/*`）保持在原位置，迁移完成后逐个删除，届时重建 `app/lint-baseline.xml`。
+4. 测试源码暂按原包路径保留（`app/src/test/java/com/shilapi/xcertplay/*`），随旧页面删除同步收敛。

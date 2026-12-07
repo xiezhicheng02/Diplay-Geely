@@ -1,7 +1,7 @@
 package com.shilapi.xcertplay.settings
 
 import android.content.Context
-import com.shilapi.xcertplay.DiPlayPalette
+import com.shilapi.xcertplay.core.DiPlayPalette
 
 class SettingsTheme private constructor(
     val isOverlay: Boolean,

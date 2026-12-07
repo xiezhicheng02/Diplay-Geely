@@ -1,8 +1,8 @@
 package com.shilapi.xcertplay.backup
 
 import android.content.Context
-import com.shilapi.xcertplay.AirPlayPersistence
-import com.shilapi.xcertplay.CarPlayPicture
+import com.shilapi.xcertplay.core.AirPlayPersistence
+import com.shilapi.xcertplay.session.CarPlayPicture
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -13,6 +13,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
+import com.shilapi.xcertplay.settings.backup.SettingsBackupCodec
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [29])

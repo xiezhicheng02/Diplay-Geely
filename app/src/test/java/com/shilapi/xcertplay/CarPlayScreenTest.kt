@@ -12,7 +12,7 @@ import android.hardware.usb.UsbManager
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Switch
-import com.shilapi.xcertplay.backup.SettingsBackupCodec
+import com.shilapi.xcertplay.settings.backup.SettingsBackupCodec
 import com.shilapi.xcertplay.R
 import org.json.JSONObject
 import org.junit.After
@@ -36,6 +36,9 @@ import java.lang.ref.WeakReference
 import com.shilapi.xcertplay.ui.settings.SettingsInformationArchitecture
 import com.shilapi.xcertplay.ui.settings.SettingsCategory
 import com.shilapi.xcertplay.ui.settings.SettingsSection
+import com.shilapi.xcertplay.connection.DiPlayBootstrap
+import com.shilapi.xcertplay.session.CarPlayBackgroundSession
+import com.shilapi.xcertplay.core.AirPlayPersistence
 /**
  * "Keep CarPlay in the launcher card" (#463, #406, #1003): launchers that show DiPlay's task in a card or a
  * picture-in-picture window need CarPlay in that task, as up to 0.2.11, not in its own `.carplay` task.

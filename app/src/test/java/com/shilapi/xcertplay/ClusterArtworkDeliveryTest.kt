@@ -3,7 +3,7 @@ package com.shilapi.xcertplay
 import android.graphics.Bitmap
 import android.os.Looper
 import com.shilapi.xcertplay.media.CarPlayNowPlaying
-import com.shilapi.xcertplay.orchestration.CarPlayController
+import com.shilapi.xcertplay.session.CarPlayController
 import org.junit.After
 import org.junit.Assert.*
 import org.junit.Test
@@ -15,6 +15,9 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.util.ReflectionHelpers
+import com.shilapi.xcertplay.input.CarPlayMediaKeys
+import com.shilapi.xcertplay.cluster.ClusterMusicState
+import com.shilapi.xcertplay.cluster.ClusterMusicSettings
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [29], manifest = Config.NONE)

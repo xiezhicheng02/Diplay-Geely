@@ -7,7 +7,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import com.shilapi.xcertplay.R
-import com.shilapi.xcertplay.setup.SetupGuide
+import com.shilapi.xcertplay.settings.setup.SetupGuide
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -22,6 +22,8 @@ import org.robolectric.annotation.Config
 import org.robolectric.util.ReflectionHelpers
 
 import com.shilapi.xcertplay.ui.settings.SettingsCategory
+import com.shilapi.xcertplay.core.AppAppearanceRuntime
+import com.shilapi.xcertplay.connection.DiPlayPreferences
 /** The Choose iPhone buttons name the chosen iPhone, and no iPhone before one is chosen. */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [29], qualifiers = "en-w1000dp-h700dp-land")

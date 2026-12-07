@@ -2,6 +2,7 @@ package com.shilapi.xcertplay
 
 import org.junit.Assert.assertEquals
 import org.junit.Test
+import com.shilapi.xcertplay.session.fpsCounterColor
 
 class FpsCounterOverlayTest {
     @Test fun theColourFollowsTheShownFrameRate() {

@@ -4,6 +4,7 @@ import android.content.res.Configuration
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
+import com.shilapi.xcertplay.core.nightModeOrNull
 
 class DarkModeTest {
     @Test

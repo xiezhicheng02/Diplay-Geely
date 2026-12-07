@@ -5,6 +5,7 @@ import com.shilapi.xcertplay.R
 import com.shilapi.xcertplay.orchestration.WirelessHotspotMode
 import org.junit.Assert.assertEquals
 import org.junit.Test
+import com.shilapi.xcertplay.connection.WirelessPermissions
 
 class WirelessPermissionsTest {
     @Test fun hotspotModesRequestLocalNetworkOnlyOnAndroid17() {

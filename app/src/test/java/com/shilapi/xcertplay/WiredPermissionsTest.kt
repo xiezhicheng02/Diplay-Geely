@@ -3,6 +3,7 @@ package com.shilapi.xcertplay
 import android.Manifest
 import org.junit.Assert.assertEquals
 import org.junit.Test
+import com.shilapi.xcertplay.connection.WiredPermissions
 
 class WiredPermissionsTest {
     @Test fun wiredStartsRequestLocalNetworkOnlyOnAndroid17() {

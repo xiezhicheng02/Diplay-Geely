@@ -2,6 +2,10 @@ package com.shilapi.xcertplay
 
 import org.junit.Assert.*
 import org.junit.Test
+import com.shilapi.xcertplay.input.navigationWheelTarget
+import com.shilapi.xcertplay.input.NavigationWheelKeyPolicy
+import com.shilapi.xcertplay.input.GeelyWheelKeyCodes
+import com.shilapi.xcertplay.input.navigationWheelMinimum
 
 class NavigationWheelKeyPolicyTest {
     @Test fun clampsStream14LimitsAndRejectsInvalidReadbacks() {

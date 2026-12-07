@@ -12,7 +12,7 @@ import com.shilapi.xcertplay.airplay.AirPlaySession
 import com.shilapi.xcertplay.airplay.AirPlaySessionListener
 import com.shilapi.xcertplay.media.AndroidMediaSink
 import com.shilapi.xcertplay.media.CarPlayNowPlaying
-import com.shilapi.xcertplay.orchestration.CarPlayController
+import com.shilapi.xcertplay.session.CarPlayController
 import java.util.concurrent.ExecutorService
 import org.junit.After
 import org.junit.Assert.*
@@ -29,6 +29,14 @@ import org.robolectric.shadows.ShadowBuild
 import org.robolectric.shadows.ShadowDisplayManager
 
 import com.shilapi.xcertplay.ui.tools.ClusterActivityOutput
+import com.shilapi.xcertplay.core.AirPlayPersistence
+import com.shilapi.xcertplay.session.CarPlayBackgroundSession
+import com.shilapi.xcertplay.session.CarPlaySessionDisplay
+import com.shilapi.xcertplay.session.MapMirrors
+import com.shilapi.xcertplay.cluster.ClusterMapPresentation
+import com.shilapi.xcertplay.cluster.DiLink4ClusterDisplay
+import com.shilapi.xcertplay.cluster.ClusterLaunchGate
+import com.shilapi.xcertplay.cluster.DiLink51ClusterLayout
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [29])
 @LooperMode(LooperMode.Mode.PAUSED)

@@ -3,6 +3,7 @@ package com.shilapi.xcertplay
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import com.shilapi.xcertplay.input.VoiceKeyPair
 
 class VoiceKeyPairTest {
     @Test fun theGenericKeyAfterACarPlayKeyIsTheSamePress() {

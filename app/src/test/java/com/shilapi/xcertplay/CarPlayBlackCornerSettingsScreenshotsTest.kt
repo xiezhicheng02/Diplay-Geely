@@ -19,6 +19,7 @@ import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import com.shilapi.xcertplay.session.CarPlayBlackCornerOverlay
 
 /** One native-graphics sandbox for all screenshots, separate from the large host settings suite. */
 @RunWith(RobolectricTestRunner::class)

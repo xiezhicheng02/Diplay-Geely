@@ -6,7 +6,7 @@ import android.view.KeyEvent
 import android.view.Surface
 import com.shilapi.xcertplay.airplay.*
 import com.shilapi.xcertplay.media.AndroidMediaSink
-import com.shilapi.xcertplay.orchestration.CarPlayController
+import com.shilapi.xcertplay.session.CarPlayController
 import com.shilapi.xcertplay.orchestration.CarPlayRuntimeConfig
 import com.shilapi.xcertplay.orchestration.MfiTarget
 import com.shilapi.xcertplay.transport.Iap2IdentificationConfig
@@ -29,6 +29,11 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.LooperMode
+import com.shilapi.xcertplay.input.WheelKeyService
+import com.shilapi.xcertplay.session.CarPlayBackgroundSession
+import com.shilapi.xcertplay.session.CarPlaySessionDisplay
+import com.shilapi.xcertplay.input.WheelZoomSettings
+import com.shilapi.xcertplay.input.WheelKey
 
 /** Exercise the production session supplier across primary-screen and phone lifecycles. */
 @RunWith(RobolectricTestRunner::class)

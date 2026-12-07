@@ -20,6 +20,8 @@ import org.robolectric.annotation.Config
 import org.robolectric.shadows.ShadowContentResolver
 import java.io.File
 import java.io.IOException
+import com.shilapi.xcertplay.diagnostics.DiagnosticExportStore
+import com.shilapi.xcertplay.diagnostics.DiagnosticReportProvider
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [28], shadows = [FileProviderPathTestShadow::class])

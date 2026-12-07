@@ -23,6 +23,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.shadows.ShadowAlertDialog
 import org.robolectric.shadows.ShadowBluetoothAdapter
 import org.robolectric.util.ReflectionHelpers
+import com.shilapi.xcertplay.core.AppAppearanceRuntime
 
 /** What "Choose iPhone" says when Android's Bluetooth is missing, off, or will not stay on. */
 @RunWith(RobolectricTestRunner::class)

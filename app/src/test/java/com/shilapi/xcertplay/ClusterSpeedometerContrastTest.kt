@@ -20,6 +20,9 @@ import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import org.robolectric.util.ReflectionHelpers
+import com.shilapi.xcertplay.cluster.ClusterMusicState
+import com.shilapi.xcertplay.core.AirPlayPersistence
+import com.shilapi.xcertplay.cluster.ClusterSpeedometerView
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [29], manifest = Config.NONE)

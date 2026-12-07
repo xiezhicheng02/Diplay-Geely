@@ -24,9 +24,9 @@ import java.util.Locale
 import com.shilapi.xcertplay.R
 import com.shilapi.xcertplay.diagnostics.DiagnosticExportStore
 import com.shilapi.xcertplay.diagnostics.VehicleReportDelivery
-import com.shilapi.xcertplay.ui.ACTION_VEHICLE_PROBE
-import com.shilapi.xcertplay.ui.EXTRA_HIDE_BOTTOM_BAR
-import com.shilapi.xcertplay.ui.EXTRA_HIDE_TOP_BAR
+import com.shilapi.xcertplay.ui.vehicle.ACTION_VEHICLE_PROBE
+import com.shilapi.xcertplay.platform.EXTRA_HIDE_BOTTOM_BAR
+import com.shilapi.xcertplay.platform.EXTRA_HIDE_TOP_BAR
 import com.shilapi.xcertplay.vehicle.profile.AutomaticVehicleProfile
 import com.shilapi.xcertplay.vehicle.profile.ProbeSummary
 import com.shilapi.xcertplay.vehicle.profile.ProfileApplication

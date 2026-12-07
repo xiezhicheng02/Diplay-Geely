@@ -19,6 +19,7 @@ import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import com.shilapi.xcertplay.input.WheelZoomSettings
 
 /** Compact/full and RTL screenshots of the optional media-key setting at 1.5x text size. */
 @RunWith(RobolectricTestRunner::class)

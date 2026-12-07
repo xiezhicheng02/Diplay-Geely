@@ -19,6 +19,9 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import com.shilapi.xcertplay.session.CarPlayPicture
+import com.shilapi.xcertplay.session.CarPlayPicturePanel
+import com.shilapi.xcertplay.core.DiPlayPalette
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [29], manifest = Config.NONE)

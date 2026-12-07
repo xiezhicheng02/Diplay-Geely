@@ -15,6 +15,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.shadows.ShadowSettings
+import com.shilapi.xcertplay.cluster.CenterMapOverlay
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [33], qualifiers = "sw720dp-w1280dp-h720dp-hdpi")

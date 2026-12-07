@@ -13,7 +13,7 @@ import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.Worker
 import androidx.work.WorkerParameters
-import com.shilapi.xcertplay.CarPlayBackgroundSession
+import com.shilapi.xcertplay.session.CarPlayBackgroundSession
 import java.util.concurrent.TimeUnit
 
 object BackgroundUpdatePolicy {

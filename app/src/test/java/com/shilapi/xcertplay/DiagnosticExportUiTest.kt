@@ -21,6 +21,8 @@ import org.robolectric.shadows.ShadowAlertDialog
 import org.robolectric.shadows.ShadowContentResolver
 import org.robolectric.util.ReflectionHelpers
 import java.io.File
+import com.shilapi.xcertplay.diagnostics.DiagnosticReportProvider
+import com.shilapi.xcertplay.input.SteeringProfiles
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [28], qualifiers = "en", shadows = [FileProviderPathTestShadow::class])
