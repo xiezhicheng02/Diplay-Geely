@@ -1,8 +1,8 @@
 package com.shilapi.xcertplay
 
-import com.shilapi.xcertplay.ui.v2.data.MockDiplayRepository
-import com.shilapi.xcertplay.ui.v2.model.RowKind
-import com.shilapi.xcertplay.ui.v2.model.SettingsTab
+import com.shilapi.xcertplay.ui.shell.data.MockDiplayRepository
+import com.shilapi.xcertplay.ui.shell.model.RowKind
+import com.shilapi.xcertplay.ui.shell.model.SettingsTab
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue

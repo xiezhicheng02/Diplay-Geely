@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // UI copy and visual language adapted from DiAuto. See docs/dev/THIRD_PARTY_NOTICES.md.
 package com.shilapi.xcertplay.ui.settings
-import com.shilapi.xcertplay.ui.carplay.CarPlayScreen
+import com.shilapi.xcertplay.ui.nav.CarPlayScreen
 import android.Manifest
 import android.annotation.SuppressLint
 import android.app.AlertDialog
@@ -107,7 +107,7 @@ import com.shilapi.xcertplay.settings.setup.DiLinkGeneration
 import com.shilapi.xcertplay.settings.setup.SetupGuide
 import com.shilapi.xcertplay.telecom.PhoneAudioRoute
 import com.shilapi.xcertplay.transport.EvChargingConnectors
-import com.shilapi.xcertplay.ui.vehicle.ACTION_VEHICLE_PROBE
+import com.shilapi.xcertplay.vehicle.probe.ACTION_VEHICLE_PROBE
 import com.shilapi.xcertplay.platform.EXTRA_HIDE_BOTTOM_BAR
 import com.shilapi.xcertplay.platform.EXTRA_HIDE_TOP_BAR
 import com.shilapi.xcertplay.platform.applyVehicleSystemBars
@@ -214,7 +214,7 @@ import com.shilapi.xcertplay.core.AppAppearanceRuntime
 import com.shilapi.xcertplay.core.shouldDeferAppearanceRender
 import com.shilapi.xcertplay.core.resolveAppNightNow
 import com.shilapi.xcertplay.ui.tools.ClusterActivityOutput
-import com.shilapi.xcertplay.ui.PageIntents
+import com.shilapi.xcertplay.ui.nav.PageIntents
 internal enum class SettingsCategory {
     OVERVIEW, CONNECTION, DISPLAY, AUDIO, NAVIGATION, VEHICLE, LANGUAGE, DIAGNOSTICS, ADVANCED, ABOUT,
 }

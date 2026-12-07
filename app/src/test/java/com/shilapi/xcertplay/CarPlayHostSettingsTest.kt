@@ -1,7 +1,7 @@
 package com.shilapi.xcertplay
 
 import com.shilapi.xcertplay.ui.carplay.CarPlayHostActivity
-import com.shilapi.xcertplay.ui.v2.HomeShellActivity
+import com.shilapi.xcertplay.ui.shell.HomeShellActivity
 
 import android.content.Intent
 import android.content.pm.ApplicationInfo

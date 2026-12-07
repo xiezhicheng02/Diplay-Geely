@@ -2,7 +2,7 @@ package com.shilapi.xcertplay
 
 import com.shilapi.xcertplay.ui.carplay.CarPlayHostActivity
 import com.shilapi.xcertplay.ui.carplay.SameTaskCarPlayHostActivity
-import com.shilapi.xcertplay.ui.carplay.CarPlayScreen
+import com.shilapi.xcertplay.ui.nav.CarPlayScreen
 import com.shilapi.xcertplay.ui.settings.DiPlayActivity
 import android.content.ComponentName
 import android.content.Context

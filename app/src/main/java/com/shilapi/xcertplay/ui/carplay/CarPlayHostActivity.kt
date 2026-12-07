@@ -239,7 +239,8 @@ import com.shilapi.xcertplay.session.sidePanelTabIntent
 import com.shilapi.xcertplay.session.carPlayVideoSurfaceMode
 import com.shilapi.xcertplay.session.SidePanelTabIntent
 import com.shilapi.xcertplay.session.CarPlayVideoSurfaceMode
-import com.shilapi.xcertplay.ui.PageIntents
+import com.shilapi.xcertplay.ui.nav.PageIntents
+import com.shilapi.xcertplay.ui.nav.CarPlayScreen
 /**
  * Full-screen CarPlay host. It renders decoded video through a [TextureView], forwards touch to
  * the active AirPlay session, and drives the complete wired or wireless bring-up through
@@ -6415,7 +6416,7 @@ open class CarPlayHostActivity : ComponentActivity() {
         val launcher = packageManager.getLaunchIntentForPackage(packageName)
             ?.putExtra("page", page)
             ?.addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
-            ?: Intent(this, com.shilapi.xcertplay.ui.v2.HomeShellActivity::class.java)
+            ?: Intent(this, com.shilapi.xcertplay.ui.shell.HomeShellActivity::class.java)
                 .putExtra("page", page)
         OwnScreenStart.start(this, launcher, ::appendLog)
     }

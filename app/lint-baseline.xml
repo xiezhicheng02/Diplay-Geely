@@ -334,7 +334,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/ui/carplay/CarPlayHostActivity.kt"
-            line="5375"
+            line="5376"
             column="9"/>
     </issue>
 
@@ -630,7 +630,7 @@
         errorLine1="                widthDp = configuration.screenWidthDp.dp,"
         errorLine2="                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/ui/v2/HomeShellActivity.kt"
+            file="src/main/java/com/shilapi/xcertplay/ui/shell/HomeShellActivity.kt"
             line="168"
             column="27"/>
     </issue>
@@ -641,7 +641,7 @@
         errorLine1="                heightDp = configuration.screenHeightDp.dp,"
         errorLine2="                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/ui/v2/HomeShellActivity.kt"
+            file="src/main/java/com/shilapi/xcertplay/ui/shell/HomeShellActivity.kt"
             line="169"
             column="28"/>
     </issue>
@@ -652,7 +652,7 @@
         errorLine1="    return remember(configuration.screenWidthDp, configuration.screenHeightDp) {"
         errorLine2="                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/ui/v2/design/V2Sizes.kt"
+            file="src/main/java/com/shilapi/xcertplay/ui/shell/design/V2Sizes.kt"
             line="68"
             column="50"/>
     </issue>
@@ -663,7 +663,7 @@
         errorLine1="    return remember(configuration.screenWidthDp, configuration.screenHeightDp) {"
         errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/ui/v2/design/V2Sizes.kt"
+            file="src/main/java/com/shilapi/xcertplay/ui/shell/design/V2Sizes.kt"
             line="68"
             column="21"/>
     </issue>
@@ -674,7 +674,7 @@
         errorLine1="            width = configuration.screenWidthDp.dp,"
         errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/ui/v2/design/V2Sizes.kt"
+            file="src/main/java/com/shilapi/xcertplay/ui/shell/design/V2Sizes.kt"
             line="70"
             column="21"/>
     </issue>
@@ -685,7 +685,7 @@
         errorLine1="            height = configuration.screenHeightDp.dp,"
         errorLine2="                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/ui/v2/design/V2Sizes.kt"
+            file="src/main/java/com/shilapi/xcertplay/ui/shell/design/V2Sizes.kt"
             line="71"
             column="22"/>
     </issue>
@@ -696,7 +696,7 @@
         errorLine1="    modifier: Modifier = Modifier,"
         errorLine2="    ~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/ui/v2/components/V2Common.kt"
+            file="src/main/java/com/shilapi/xcertplay/ui/shell/components/V2Common.kt"
             line="135"
             column="5"/>
     </issue>
@@ -741,7 +741,7 @@
         errorLine2="                           ~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/ui/carplay/CarPlayHostActivity.kt"
-            line="6700"
+            line="6701"
             column="28"/>
     </issue>
 
@@ -4527,7 +4527,7 @@
         errorLine2="               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/ui/carplay/CarPlayHostActivity.kt"
-            line="6039"
+            line="6040"
             column="16"/>
     </issue>
 
@@ -4603,8 +4603,8 @@
         errorLine1="        if (Build.VERSION.SDK_INT >= 26) {"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/vehicle/ProbeService.kt"
-            line="60"
+            file="src/main/java/com/shilapi/xcertplay/vehicle/probe/ProbeService.kt"
+            line="61"
             column="13"/>
     </issue>
 
@@ -4614,8 +4614,8 @@
         errorLine1="        val notification = if (Build.VERSION.SDK_INT >= 26) Notification.Builder(this, &quot;vehicle_scan&quot;)"
         errorLine2="                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/vehicle/ProbeService.kt"
-            line="93"
+            file="src/main/java/com/shilapi/xcertplay/vehicle/probe/ProbeService.kt"
+            line="94"
             column="32"/>
     </issue>
 
@@ -4636,7 +4636,7 @@
         errorLine1="            if (Build.VERSION.SDK_INT >= 26) startForegroundService(start) else startService(start)"
         errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/ui/vehicle/VehicleProbeActivity.kt"
+            file="src/main/java/com/shilapi/xcertplay/ui/tools/VehicleProbeActivity.kt"
             line="206"
             column="17"/>
     </issue>
@@ -4790,7 +4790,7 @@
         errorLine1="    private val app = application.applicationContext"
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/ui/v2/vm/SteeringKeysViewModel.kt"
+            file="src/main/java/com/shilapi/xcertplay/ui/shell/vm/SteeringKeysViewModel.kt"
             line="50"
             column="5"/>
     </issue>
@@ -4801,7 +4801,7 @@
         errorLine1="    private var learningOwner: Activity? = null"
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/ui/v2/vm/SteeringKeysViewModel.kt"
+            file="src/main/java/com/shilapi/xcertplay/ui/shell/vm/SteeringKeysViewModel.kt"
             line="54"
             column="5"/>
     </issue>
@@ -4856,7 +4856,7 @@
         errorLine1="    var widthPx by remember { mutableStateOf(0f) }"
         errorLine2="                              ~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/ui/v2/components/V2Common.kt"
+            file="src/main/java/com/shilapi/xcertplay/ui/shell/components/V2Common.kt"
             line="670"
             column="31"/>
     </issue>
@@ -5534,7 +5534,7 @@
         errorLine1="                .offset(x = (trackW - thumb - trackW * 0.18f) * offset)"
         errorLine2="                 ~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/ui/v2/components/V2Common.kt"
+            file="src/main/java/com/shilapi/xcertplay/ui/shell/components/V2Common.kt"
             line="610"
             column="18"/>
     </issue>
@@ -7276,7 +7276,7 @@
         errorLine2="                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/ui/carplay/CarPlayHostActivity.kt"
-            line="2889"
+            line="2890"
             column="27"/>
     </issue>
 
@@ -7287,7 +7287,7 @@
         errorLine2="                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/ui/carplay/CarPlayHostActivity.kt"
-            line="6498"
+            line="6499"
             column="32"/>
     </issue>
 
@@ -7298,7 +7298,7 @@
         errorLine2="                      ^">
         <location
             file="src/main/java/com/shilapi/xcertplay/ui/carplay/CarPlayHostActivity.kt"
-            line="6709"
+            line="6710"
             column="23"/>
     </issue>
 
@@ -8320,7 +8320,7 @@
         errorLine1="            android.net.Uri.parse(&quot;package:${VehicleBridgeClient.BRIDGE_PACKAGE}&quot;))) }.onFailure {"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/ui/vehicle/VehicleProbeActivity.kt"
+            file="src/main/java/com/shilapi/xcertplay/ui/tools/VehicleProbeActivity.kt"
             line="288"
             column="13"/>
     </issue>
@@ -8486,7 +8486,7 @@
         errorLine2="                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/ui/carplay/CarPlayHostActivity.kt"
-            line="2208"
+            line="2209"
             column="32"/>
     </issue>
 
@@ -8497,7 +8497,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/ui/carplay/CarPlayHostActivity.kt"
-            line="2406"
+            line="2407"
             column="9"/>
     </issue>
 
@@ -8508,7 +8508,7 @@
         errorLine2="                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/ui/carplay/CarPlayHostActivity.kt"
-            line="2406"
+            line="2407"
             column="34"/>
     </issue>
 
@@ -8519,7 +8519,7 @@
         errorLine2="                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/ui/carplay/CarPlayHostActivity.kt"
-            line="2637"
+            line="2638"
             column="28"/>
     </issue>
 
@@ -8574,7 +8574,7 @@
         errorLine2="                        ~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/ui/carplay/CarPlayHostActivity.kt"
-            line="2587"
+            line="2588"
             column="25"/>
     </issue>
 
@@ -8585,7 +8585,7 @@
         errorLine2="                        ~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/ui/carplay/CarPlayHostActivity.kt"
-            line="2979"
+            line="2980"
             column="25"/>
     </issue>
 
@@ -8596,7 +8596,7 @@
         errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/ui/carplay/CarPlayHostActivity.kt"
-            line="3503"
+            line="3504"
             column="20"/>
     </issue>
 
@@ -8607,7 +8607,7 @@
         errorLine2="                                    ~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/ui/carplay/CarPlayHostActivity.kt"
-            line="4995"
+            line="4996"
             column="37"/>
     </issue>
 
@@ -8958,7 +8958,7 @@
         errorLine1="        counts.text = &quot;属性项目  ${state.summary.total}\n有效读数  ${state.summary.readable}    无效读数  ${state.summary.invalid}\n暂不可用  ${state.summary.unavailable}&quot; +"
         errorLine2="                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/shilapi/xcertplay/ui/vehicle/VehicleProbeActivity.kt"
+            file="src/main/java/com/shilapi/xcertplay/ui/tools/VehicleProbeActivity.kt"
             line="266"
             column="23"/>
     </issue>
@@ -8969,7 +8969,7 @@
         errorLine1="        counts.text = &quot;属性项目  ${state.summary.total}\n有效读数  ${state.summary.readable}    无效读数  ${state.summary.invalid}\n暂不可用  ${state.summary.unavailable}&quot; +"
         errorLine2="                      ^">
         <location
-            file="src/main/java/com/shilapi/xcertplay/ui/vehicle/VehicleProbeActivity.kt"
+            file="src/main/java/com/shilapi/xcertplay/ui/tools/VehicleProbeActivity.kt"
             line="266"
             column="23"/>
     </issue>
@@ -8981,7 +8981,7 @@
         errorLine2="                                                                                               ~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/ui/carplay/CarPlayHostActivity.kt"
-            line="2374"
+            line="2375"
             column="96"/>
     </issue>
 
@@ -8992,7 +8992,7 @@
         errorLine2="                                       ~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/ui/carplay/CarPlayHostActivity.kt"
-            line="2458"
+            line="2459"
             column="40"/>
     </issue>
 
@@ -9003,7 +9003,7 @@
         errorLine2="                                ~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/ui/carplay/CarPlayHostActivity.kt"
-            line="2459"
+            line="2460"
             column="33"/>
     </issue>
 
@@ -9014,7 +9014,7 @@
         errorLine2="                                   ~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/ui/carplay/CarPlayHostActivity.kt"
-            line="2611"
+            line="2612"
             column="36"/>
     </issue>
 
@@ -9025,7 +9025,7 @@
         errorLine2="                                   ~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/ui/carplay/CarPlayHostActivity.kt"
-            line="2611"
+            line="2612"
             column="36"/>
     </issue>
 
@@ -9036,7 +9036,7 @@
         errorLine2="                                   ~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/ui/carplay/CarPlayHostActivity.kt"
-            line="2659"
+            line="2660"
             column="36"/>
     </issue>
 
@@ -9047,7 +9047,7 @@
         errorLine2="                        ~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/ui/carplay/CarPlayHostActivity.kt"
-            line="2662"
+            line="2663"
             column="25"/>
     </issue>
 
@@ -9058,7 +9058,7 @@
         errorLine2="                        ~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/ui/carplay/CarPlayHostActivity.kt"
-            line="2693"
+            line="2694"
             column="25"/>
     </issue>
 
@@ -9069,7 +9069,7 @@
         errorLine2="                                        ~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/ui/carplay/CarPlayHostActivity.kt"
-            line="2693"
+            line="2694"
             column="41"/>
     </issue>
 
@@ -9080,7 +9080,7 @@
         errorLine2="                                ~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/ui/carplay/CarPlayHostActivity.kt"
-            line="2694"
+            line="2695"
             column="33"/>
     </issue>
 
@@ -9091,7 +9091,7 @@
         errorLine2="                        ~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/ui/carplay/CarPlayHostActivity.kt"
-            line="2698"
+            line="2699"
             column="25"/>
     </issue>
 
@@ -9102,7 +9102,7 @@
         errorLine2="                            ~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/ui/carplay/CarPlayHostActivity.kt"
-            line="2731"
+            line="2732"
             column="29"/>
     </issue>
 
@@ -9113,7 +9113,7 @@
         errorLine2="                                                                                          ~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/ui/carplay/CarPlayHostActivity.kt"
-            line="2735"
+            line="2736"
             column="91"/>
     </issue>
 
@@ -9124,7 +9124,7 @@
         errorLine2="                                                     ~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/ui/carplay/CarPlayHostActivity.kt"
-            line="2763"
+            line="2764"
             column="54"/>
     </issue>
 
@@ -9135,7 +9135,7 @@
         errorLine2="                                                     ~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/ui/carplay/CarPlayHostActivity.kt"
-            line="2763"
+            line="2764"
             column="54"/>
     </issue>
 
@@ -9146,7 +9146,7 @@
         errorLine2="                                           ~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/ui/carplay/CarPlayHostActivity.kt"
-            line="2878"
+            line="2879"
             column="44"/>
     </issue>
 
@@ -9157,7 +9157,7 @@
         errorLine2="                                           ~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/ui/carplay/CarPlayHostActivity.kt"
-            line="2878"
+            line="2879"
             column="44"/>
     </issue>
 
@@ -9168,7 +9168,7 @@
         errorLine2="                                                      ~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/ui/carplay/CarPlayHostActivity.kt"
-            line="2963"
+            line="2964"
             column="55"/>
     </issue>
 
@@ -9179,7 +9179,7 @@
         errorLine2="                            ~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/ui/carplay/CarPlayHostActivity.kt"
-            line="2964"
+            line="2965"
             column="29"/>
     </issue>
 
@@ -9190,7 +9190,7 @@
         errorLine2="                                           ~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/ui/carplay/CarPlayHostActivity.kt"
-            line="6207"
+            line="6208"
             column="44"/>
     </issue>
 
@@ -9201,7 +9201,7 @@
         errorLine2="                                           ~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/ui/carplay/CarPlayHostActivity.kt"
-            line="6207"
+            line="6208"
             column="44"/>
     </issue>
 

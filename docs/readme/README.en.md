@@ -73,7 +73,7 @@ The project is split into four layers — protocol, Android integration, applica
 
 **Cross-layer rules**
 
-- Pages are started through typed entry points in `ui/PageIntents.kt` (compiler-checked, not exported intent filters).
+- Pages are started through typed entry points in `ui/nav/PageIntents.kt` (compiler-checked, not exported intent filters).
 - Vehicle properties are read only through the bridge AIDL (`IVehicleProperties`); the main app never touches vendor services directly.
 - Factory audio differences are injected through `protocol`'s `FactoryAudioProfile`; the implementation lives in `app`, so `protocol` never detects the brand.
 - New protocol capabilities: add the interface first, adapt in `host`, then expose a setting in the UI.

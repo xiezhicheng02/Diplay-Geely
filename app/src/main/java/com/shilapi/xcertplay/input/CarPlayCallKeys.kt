@@ -11,7 +11,7 @@ import com.shilapi.xcertplay.hud.BydNavigationOutputs
 import com.shilapi.xcertplay.hud.BydOutputSettings
 import com.shilapi.xcertplay.hud.CarPlayCallKeyPolicy
 import com.shilapi.xcertplay.session.CarPlayController
-import com.shilapi.xcertplay.ui.PageIntents
+import com.shilapi.xcertplay.ui.nav.PageIntents
 import com.shilapi.xcertplay.session.CarPlayBackgroundSession
 
 /**

@@ -12,7 +12,7 @@ import android.content.pm.ServiceInfo
 import android.os.Build
 import android.os.IBinder
 import com.shilapi.xcertplay.R
-import com.shilapi.xcertplay.ui.PageIntents
+import com.shilapi.xcertplay.ui.nav.PageIntents
 import com.shilapi.xcertplay.core.AirPlayPersistence
 
 /** Keeps an explicitly started connection alive when another car app is in the foreground. */

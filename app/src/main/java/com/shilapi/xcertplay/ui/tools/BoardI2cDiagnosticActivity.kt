@@ -30,7 +30,7 @@ import java.util.concurrent.Executors
 
 import com.shilapi.xcertplay.core.resolveAppNightNow
 import com.shilapi.xcertplay.core.AppAppearanceRuntime
-import com.shilapi.xcertplay.ui.PageIntents
+import com.shilapi.xcertplay.ui.nav.PageIntents
 /**
  * Board-level I2C/MFi self-check for Linux single-board builds that attach an Apple authentication
  * coprocessor to `/dev/i2c-N` (or drive it through a CH341 USB-to-I2C adapter).

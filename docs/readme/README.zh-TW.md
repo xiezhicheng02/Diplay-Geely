@@ -75,7 +75,7 @@
 
 **跨層約定**
 
-- 頁面之間 / 服務啟動頁面統一走 `app` 內的型別化入口（`ui/PageIntents.kt`，編譯器可檢查，不依賴對外開放的 Intent filter）。
+- 頁面之間 / 服務啟動頁面統一走 `app` 內的型別化入口（`ui/nav/PageIntents.kt`，編譯器可檢查，不依賴對外開放的 Intent filter）。
 - 車輛屬性只經車橋 AIDL（`IVehicleProperties`）讀取，主應用不直接存取車廠私有服務。
 - 車廠音訊差異透過 `protocol` 的 `FactoryAudioProfile` 介面注入，由 `app` 提供實作；`protocol` 不感知車廠身分。
 - 協定層新增能力先加介面，再於 `host` 適配，最後才在頁面暴露開關。

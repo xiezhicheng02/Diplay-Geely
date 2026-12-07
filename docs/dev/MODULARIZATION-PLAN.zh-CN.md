@@ -265,8 +265,8 @@ vehicle-bridge（独立 APK，不依赖任何模块，AIDL 自带一份）
 | `ui/carplay` | `CarPlayHostActivity`、`SameTaskCarPlayHostActivity`、`CarPlayVideoActivity`、`CarPlayScreen` |
 | `ui/settings` | `DiPlayActivity`（旧设置/诊断页，迁移完成后删除） |
 | `ui/tools` | `AdbClusterActivity`、`BoardI2cDiagnosticActivity`、`GeelyProjectionEditorActivity`、`ImageCropActivity`、`SteeringControlsActivity`、`VehicleMapProjectionActivity` |
-| `ui/v2` | 新 Compose 界面（Home/Settings/Advanced/向导/USB 覆盖层），不再随本次调整 |
-| `ui/vehicle` | 车辆探针页 `VehicleProbeActivity` |
+| `ui/v2` | 新 Compose 界面（Home/Settings/Advanced/向导/USB 覆盖层）；2026-12-08 更名为 `ui/shell` |
+| `ui/vehicle` | 车辆探针页 `VehicleProbeActivity`（2026-12-08 移入 `ui/tools`） |
 
 包根不再有任何 `.kt` 文件；host 侧的模块级代码仍在 `:host` 的同名包 `com.shilapi.xcertplay`。
 
@@ -285,12 +285,12 @@ vehicle-bridge（独立 APK，不依赖任何模块，AIDL 自带一份）
 | `session` | CarPlay 会话与投屏管线：视频面、旋转、Dock、侧栏、背景/连接动画、会话服务 | `CarPlayController`、`CarPlayVideo`、`CarPlayVideoSurface`、`CarPlayDock`、`DiPlaySessionService`、`SidePanel` |
 | `cluster` | 仪表/HUD/副屏投屏：布局、卡片、音乐/导航、探针、地图嵌入 | `GeelyHudProjection`、`GeelyProjectionLayout`、`ClusterMusicView`、`AdbClusterRouter`、`MapEmbedService` |
 | `input` | 方向盘按键与无障碍服务：按键映射、学习、上传、按键日志 | `CarPlayMediaKeys`、`GeelyWheelKeys`、`SteeringProfiles`、`WheelKeyService`、`UsbAutoConfirmService` |
-| `vehicle` | 车机偏好与车辆数据读取（app 侧）：桥客户端、BYD 设置后端、车速源、音频路由、探针服务 | `VehicleBridgeClient`、`BydVehicleSettingsBackend`、`BridgeVehicleSpeedSource`、`ProbeService` |
+| `vehicle` | 车机偏好与车辆数据读取（app 侧）：桥客户端、BYD 设置后端、车速源、音频路由；`vehicle/probe` 放探针服务与 probe 契约 | `VehicleBridgeClient`、`BydVehicleSettingsBackend`、`BridgeVehicleSpeedSource`、`ProbeService`、`VehicleProbeContract` |
 | `ambient` | 气氛灯：阈值、行为文案、色板、Android 实现 | `AmbientLightThreshold`、`AmbientSwatchGrid`、`AndroidAmbientLight` |
 | `diagnostics` | 诊断证据：报告、导出、脱敏、崩溃记录、会话日志、启动快照 | `DiagnosticExportStore`、`DiagnosticReportProvider`、`CrashRecord`、`SessionLogFile` |
 | `settings` | 设置页与偏好的页面级策略；`settings/backup` 备份二维码/服务器；`settings/setup` 初始化引导 | `SettingsLayoutPolicy`、`SettingsLayoutPreferences`、`SettingsReadiness`、`backup/*`、`setup/*` |
 | `integration` | 与车机系统界面的粘合：开机自启、桌面小组件、悬浮球、Home 监听 | `BootReceiver`、`NavigationWidget`、`LauncherBubble`、`HomeScreenMonitor` |
-| `ui` | 页面层：`ui` 入口（`PageIntents.kt`）、`ui/carplay`、`ui/settings`、`ui/tools`、`ui/theme`、`ui/vehicle`、`ui/v2`（Compose 新界面） | `PageIntents`、`CarPlayHostActivity`、`DiPlayActivity`、`SteeringControlsActivity`、`HomeShellActivity` |
+| `ui` | 页面层：`ui/nav`（`PageIntents`、`CarPlayScreen`）、`ui/shell`（Compose 新界面）、`ui/carplay`（投屏宿主页）、`ui/settings`、`ui/tools`、`ui/theme`；服务启动页面的契约在 `vehicle/probe` | `PageIntents`、`CarPlayScreen`、`CarPlayHostActivity`、`DiPlayActivity`、`SteeringControlsActivity`、`HomeShellActivity` |
 
 约定：
 

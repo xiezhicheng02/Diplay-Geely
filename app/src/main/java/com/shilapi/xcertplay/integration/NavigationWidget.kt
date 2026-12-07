@@ -15,7 +15,7 @@ import android.widget.RemoteViews
 import com.shilapi.xcertplay.glance.CarPlayGlance
 import com.shilapi.xcertplay.R
 import java.util.Date
-import com.shilapi.xcertplay.ui.PageIntents
+import com.shilapi.xcertplay.ui.nav.PageIntents
 
 /**
  * A home-screen widget with CarPlay's next turn (arrow, distance, road), arrival and the

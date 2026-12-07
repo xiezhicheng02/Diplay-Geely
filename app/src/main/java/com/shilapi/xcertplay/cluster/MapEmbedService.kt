@@ -24,7 +24,7 @@ import android.widget.FrameLayout
 import android.widget.TextView
 import androidx.annotation.RequiresApi
 import com.shilapi.xcertplay.R
-import com.shilapi.xcertplay.ui.PageIntents
+import com.shilapi.xcertplay.ui.nav.PageIntents
 import com.shilapi.xcertplay.core.AirPlayPersistence
 import com.shilapi.xcertplay.session.MapMirrors
 

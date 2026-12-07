@@ -62,7 +62,7 @@
         <activity android:name="com.shilapi.xcertplay.ui.settings.DiPlayActivity" android:configChanges="density|keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize|uiMode" android:exported="true" android:launchMode="singleTop" android:resizeableActivity="true" android:theme="@style/Theme.Xcertplay" />
 
         
-        <activity android:name="com.shilapi.xcertplay.ui.v2.HomeShellActivity" android:configChanges="density|keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize|uiMode" android:exported="true" android:launchMode="singleTop" android:resizeableActivity="true" android:theme="@style/Theme.Xcertplay">
+        <activity android:name="com.shilapi.xcertplay.ui.shell.HomeShellActivity" android:configChanges="density|keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize|uiMode" android:exported="true" android:launchMode="singleTop" android:resizeableActivity="true" android:theme="@style/Theme.Xcertplay">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -107,7 +107,7 @@
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/navigation_widget_info" />
         </receiver>
 
-        <activity android:name="com.shilapi.xcertplay.ui.vehicle.VehicleProbeActivity" android:exported="false" android:label="车辆扫描" android:process=":vehicle_probe" android:resizeableActivity="true" android:theme="@style/Theme.VehicleProbe">
+        <activity android:name="com.shilapi.xcertplay.ui.tools.VehicleProbeActivity" android:exported="false" android:label="车辆扫描" android:process=":vehicle_probe" android:resizeableActivity="true" android:theme="@style/Theme.VehicleProbe">
             <intent-filter>
                 <action android:name="com.shilapi.xcertplay.action.VEHICLE_PROBE" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -148,7 +148,7 @@
         </service>
 
         
-        <service android:name="com.shilapi.xcertplay.vehicle.ProbeService" android:exported="false" android:process=":vehicle_probe" android:foregroundServiceType="dataSync" />
+        <service android:name="com.shilapi.xcertplay.vehicle.probe.ProbeService" android:exported="false" android:process=":vehicle_probe" android:foregroundServiceType="dataSync" />
         
         <service android:name="com.shilapi.xcertplay.diagnostics.VehicleReportUploadService" android:permission="android.permission.BIND_JOB_SERVICE" android:exported="true" android:process=":vehicle_probe" />
     </application>
