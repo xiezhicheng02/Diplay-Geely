@@ -11,7 +11,7 @@ This repository contains the main DiPlay Android application (`app`).
 | --- | --- | --- |
 | `:app` | Main DiPlay app for Android head units | `app/build/outputs/apk/debug/Diplay-Geely-25-XingYue-L-v<version>-hud-test.apk` |
 
-The `:host` and `:protocol` modules are libraries.
+The `:engine` and `:vehicle` modules are libraries; `:app` is the only application module.
 The application uses these libraries.
 
 Build `:app` and install its debug APK to install the main app.
@@ -94,7 +94,7 @@ Select the APK from the `app` output directory.
 Run the unit tests, lint checks, and main debug build:
 
 ```sh
-./gradlew :protocol:testDebugUnitTest :app:testDebugUnitTest :app:lintDebug :app:assembleDebug
+./gradlew :engine:testDebugUnitTest :app:testDebugUnitTest :app:lintDebug :app:assembleDebug
 ```
 
 Check that Gradle reports `BUILD SUCCESSFUL`.
@@ -171,7 +171,7 @@ Editing it invalidates the Gradle configuration cache, so the next build picks u
 Run the release checks and build:
 
 ```sh
-./gradlew :protocol:testDebugUnitTest :app:testDebugUnitTest :app:lintRelease :app:assembleRelease
+./gradlew :engine:testDebugUnitTest :app:testDebugUnitTest :app:lintRelease :app:assembleRelease
 ```
 
 The output is `app/build/outputs/apk/release/Diplay-Geely-25-XingYue-L-v<version>.apk`.

@@ -1,6 +1,5 @@
 package com.shilapi.xcertplay
 
-import com.shilapi.xcertplay.ui.UiRoutes
 import android.animation.Animator
 import android.animation.AnimatorListenerAdapter
 import android.animation.ValueAnimator
@@ -30,6 +29,7 @@ import androidx.core.content.ContextCompat
 import com.shilapi.xcertplay.glance.CarPlayGlance
 import com.shilapi.xcertplay.R
 import kotlin.math.roundToInt
+import com.shilapi.xcertplay.ui.PageIntents
 
 /**
  * The app icon as a bubble over the launcher's home screen: a tap comes back to CarPlay, a drag
@@ -306,7 +306,7 @@ object LauncherBubble {
 
     /** CarPlay when a session is up, the settings screen otherwise. */
     private fun openCarPlay(context: Context) {
-        val intent = if (CarPlayGlance.snapshot().connected) UiRoutes.carPlay(context) else UiRoutes.diPlay(context)
+        val intent = if (CarPlayGlance.snapshot().connected) PageIntents.carPlay(context) else PageIntents.home(context)
         runCatching { context.startActivity(intent) }
             .onSuccess { Log.i(TAG, "bubble opened ${intent.component?.className}") }
             .onFailure { Log.w(TAG, "bubble open failed", it) }

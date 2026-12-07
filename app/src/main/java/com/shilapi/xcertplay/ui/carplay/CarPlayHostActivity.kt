@@ -1,6 +1,5 @@
 package com.shilapi.xcertplay.ui.carplay
 import com.shilapi.xcertplay.ui.settings.DiPlayActivity
-import com.shilapi.xcertplay.ui.UiRoutes
 import android.annotation.SuppressLint
 import android.app.AlertDialog
 import android.Manifest
@@ -240,6 +239,7 @@ import com.shilapi.xcertplay.sidePanelTabIntent
 import com.shilapi.xcertplay.carPlayVideoSurfaceMode
 import com.shilapi.xcertplay.SidePanelTabIntent
 import com.shilapi.xcertplay.CarPlayVideoSurfaceMode
+import com.shilapi.xcertplay.ui.PageIntents
 /**
  * Full-screen CarPlay host. It renders decoded video through a [TextureView], forwards touch to
  * the active AirPlay session, and drives the complete wired or wireless bring-up through
@@ -424,7 +424,7 @@ open class CarPlayHostActivity : ComponentActivity() {
             return
         }
         imageCrop.launch(
-            UiRoutes.imageCrop(this)
+            PageIntents.imageCrop(this)
                 .setData(uri)
                 .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION),
         )

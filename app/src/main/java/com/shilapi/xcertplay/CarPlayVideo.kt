@@ -1,6 +1,5 @@
 package com.shilapi.xcertplay
 
-import com.shilapi.xcertplay.ui.UiRoutes
 import android.content.Context
 import android.content.Intent
 import android.os.Handler
@@ -18,6 +17,7 @@ import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicLong
+import com.shilapi.xcertplay.ui.PageIntents
 
 /**
  * iOS 27 video in car (see [VideoInCar]). The iPhone hands the car a media URL (insertPlayQueueItem)
@@ -234,7 +234,7 @@ object CarPlayVideo : CarPlayVideoListener {
             url == null -> Log.w(TAG, "video player requested without a playable item")
             !VideoInCar.allowed -> Log.w(TAG, "video player requested while not parked")
             activity != null -> Unit
-            else -> context.startActivity(UiRoutes.carPlayVideo(context))
+            else -> context.startActivity(PageIntents.carPlayVideo(context))
         }
     }
 

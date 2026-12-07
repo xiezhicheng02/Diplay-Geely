@@ -110,7 +110,6 @@ import com.shilapi.xcertplay.transport.EvChargingConnectors
 import com.shilapi.xcertplay.ui.ACTION_VEHICLE_PROBE
 import com.shilapi.xcertplay.ui.EXTRA_HIDE_BOTTOM_BAR
 import com.shilapi.xcertplay.ui.EXTRA_HIDE_TOP_BAR
-import com.shilapi.xcertplay.ui.UiRoutes
 import com.shilapi.xcertplay.ui.applyVehicleSystemBars
 import com.shilapi.xcertplay.update.BackgroundUpdateScheduler
 import com.shilapi.xcertplay.update.UpdateApkExport
@@ -215,6 +214,7 @@ import com.shilapi.xcertplay.AppAppearanceRuntime
 import com.shilapi.xcertplay.shouldDeferAppearanceRender
 import com.shilapi.xcertplay.resolveAppNightNow
 import com.shilapi.xcertplay.ui.tools.ClusterActivityOutput
+import com.shilapi.xcertplay.ui.PageIntents
 internal enum class SettingsCategory {
     OVERVIEW, CONNECTION, DISPLAY, AUDIO, NAVIGATION, VEHICLE, LANGUAGE, DIAGNOSTICS, ADVANCED, ABOUT,
 }
@@ -504,7 +504,7 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
 
     private fun cropIcon(uri: Uri?) {
         if (uri != null) iconCrop.launch(
-            UiRoutes.imageCrop(this).setData(uri)
+            PageIntents.imageCrop(this).setData(uri)
                 .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         )
     }
@@ -535,7 +535,7 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
             if (uri != null) {
                 iconImageCrop.launch(
-                    UiRoutes.imageCrop(this)
+                    PageIntents.imageCrop(this)
                         .setData(uri)
                         .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION),
                 )
@@ -3191,7 +3191,7 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
             ) { index -> GeelyHudProjection.setScale(this, hudScales[index]) }
             // carlito | Same layout serves the selected HUD or instrument display.
             card.addView(button(getString(R.string.projection_editor), false) {
-                startActivity(UiRoutes.projectionEditor(this))
+                startActivity(PageIntents.projectionEditor(this))
             }, matchButton(12, 56))
             toggle(
                 card, getString(R.string.projection_three_finger),
@@ -3205,7 +3205,7 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
             getString(R.string.settings_vehicle_map_experimental), R.drawable.ic_dp_navigation
         ) { card ->
             card.addView(button(getString(R.string.vehicle_map_configure), false) {
-                startActivity(UiRoutes.vehicleMap(this))
+                startActivity(PageIntents.vehicleMap(this))
             }, matchButton(12, 56))
         }
         filteredSection(
@@ -3221,11 +3221,11 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
 
             card.addView(label(getString(R.string.steering_panel_intro), 17, MUTED))
             card.addView(button(getString(R.string.steering_identify), false) {
-                startActivity(UiRoutes.steeringControls(this))
+                startActivity(PageIntents.steeringControls(this))
             }, matchButton(12, 60))
             // carlito | Physical wheel testing is a normal settings action.
             card.addView(button(getString(R.string.steering_test), false) {
-                startActivity(UiRoutes.steeringControls(this).putExtra("wheelTest", true))
+                startActivity(PageIntents.steeringControls(this).putExtra("wheelTest", true))
             }, matchButton(10, 60))
         }
         // carlito | Read-only vehicle scanning is available without developer unlock.
@@ -4018,7 +4018,7 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                         getString(R.string.steering_diagnostics),
                         false
                     ) {
-                        startActivity(UiRoutes.steeringControls(this).putExtra("developer", true))
+                        startActivity(PageIntents.steeringControls(this).putExtra("developer", true))
                     }, matchButton(0, 56)
                 )
             }

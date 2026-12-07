@@ -1,6 +1,5 @@
 package com.shilapi.xcertplay
 
-import com.shilapi.xcertplay.ui.UiRoutes
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent

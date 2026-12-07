@@ -1,6 +1,5 @@
 package com.shilapi.xcertplay
 
-import com.shilapi.xcertplay.ui.UiRoutes
 import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
@@ -16,6 +15,7 @@ import android.widget.RemoteViews
 import com.shilapi.xcertplay.glance.CarPlayGlance
 import com.shilapi.xcertplay.R
 import java.util.Date
+import com.shilapi.xcertplay.ui.PageIntents
 
 /**
  * A home-screen widget with CarPlay's next turn (arrow, distance, road), arrival and the
@@ -67,7 +67,7 @@ object NavigationWidgetUpdater {
 
     fun views(context: Context, glance: CarPlayGlance.Snapshot): RemoteViews {
         val views = RemoteViews(context.packageName, R.layout.widget_navigation)
-        val launch = if (glance.connected) UiRoutes.carPlay(context) else UiRoutes.diPlay(context)
+        val launch = if (glance.connected) PageIntents.carPlay(context) else PageIntents.home(context)
         views.setOnClickPendingIntent(
             R.id.widget_root,
             PendingIntent.getActivity(

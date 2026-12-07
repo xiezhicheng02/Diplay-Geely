@@ -36,7 +36,6 @@ import com.shilapi.xcertplay.CarPlayBackgroundSession
 import com.shilapi.xcertplay.OwnScreenStart
 import com.shilapi.xcertplay.R
 import com.shilapi.xcertplay.resolveAppNightNow
-import com.shilapi.xcertplay.ui.UiRoutes
 import com.shilapi.xcertplay.ui.applyVehicleSystemBars
 import com.shilapi.xcertplay.ui.carplay.CarPlayScreen
 import com.shilapi.xcertplay.ui.tools.GeelyProjectionEditorActivity
@@ -60,6 +59,7 @@ import com.shilapi.xcertplay.ui.v2.vm.ProjectionEditorViewModel
 import com.shilapi.xcertplay.ui.v2.vm.SteeringKeysViewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
+import com.shilapi.xcertplay.ui.PageIntents
 
 /**
  * Primary DiPlay interface: the Compose redesign, launched from the home screen.
@@ -379,7 +379,7 @@ class HomeShellActivity : ComponentActivity() {
         registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
             if (uri != null) {
                 advancedIconCrop.launch(
-                    UiRoutes.imageCrop(this)
+                    PageIntents.imageCrop(this)
                         .setData(uri)
                         .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION),
                 )

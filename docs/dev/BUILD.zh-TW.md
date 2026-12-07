@@ -10,7 +10,7 @@
 | --- | --- | --- |
 | `:app` | 車機使用的主要 DiPlay 應用程式 | `app/build/outputs/apk/debug/Diplay-Geely-25-XingYue-L-v<版本>-hud-test.apk` |
 
-`:host` 與 `:protocol` 是共用函式庫。要安裝主程式，請選 **app**。
+`:engine` 與 `:vehicle` 是共用函式庫。要安裝主程式，請選 **app**。
 
 ## 準備環境
 
@@ -58,7 +58,7 @@ sdk.dir=C:/Users/YOUR_NAME/AppData/Local/Android/Sdk
 依 `AGENTS.md` 與 Android workflow 執行所有單元測試、lint 與 debug 建置。Windows：
 
 ```powershell
-.\gradlew.bat :protocol:testDebugUnitTest :app:testDebugUnitTest :app:lintDebug :app:assembleDebug --stacktrace
+.\gradlew.bat :engine:testDebugUnitTest :app:testDebugUnitTest :app:lintDebug :app:assembleDebug --stacktrace
 ```
 
 Linux／macOS 將 `.\gradlew.bat` 換成 `./gradlew`。確認結果為 `BUILD SUCCESSFUL`。CI 另執行 `python3 scripts/check_public_tree.py`，避免認證容器或私密金鑰進入公開原始碼。
@@ -114,7 +114,7 @@ DIPLAY_AUTH_ASSETS_DIR=/absolute/path/to/runtime-assets ./gradlew :app:assembleS
 將 keystore 與密碼留在 Git 之外。Windows 執行：
 
 ```powershell
-.\gradlew.bat :protocol:testDebugUnitTest :app:testDebugUnitTest :app:lintRelease :app:assembleRelease
+.\gradlew.bat :engine:testDebugUnitTest :app:testDebugUnitTest :app:lintRelease :app:assembleRelease
 ```
 
 Linux／macOS 使用 `./gradlew`。輸出為 `app/build/outputs/apk/release/Diplay-Geely-25-XingYue-L-v<版本>.apk`，包含你提供的配件身分，接收者可從 APK 擷取。APK 不含 Android 簽章私密金鑰。公開版本採用的實驗性身分及授權見[第三方聲明](THIRD_PARTY_NOTICES.md)。

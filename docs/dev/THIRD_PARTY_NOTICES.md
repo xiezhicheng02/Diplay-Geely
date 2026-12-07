@@ -12,7 +12,7 @@ Upstream credits [LIVI](https://github.com/f-io/LIVI) and [Showcase](https://git
 
 ## Geely vehicle integration
 
-The Geely adaptation incorporates code from the [carlito12345/DiPlay](https://github.com/carlito12345/DiPlay) fork of [shihabal3amri/DiPlay](https://github.com/shihabal3amri/DiPlay): the vehicle-data bridge (now part of `host/vehicle`), vehicle map projection and Geely steering key support under `host`, the ECARX hotspot reading and audio coordination helpers under `protocol`. Both the fork and its upstream are licensed under GNU GPL version 3. Source comments marked `carlito |` and the `author` fields in bundled vehicle property profiles retain their original attribution and are preserved as the license requires. The separately installed `vehicle-bridge` APK is an independent implementation and contains no code from that fork.
+The Geely adaptation incorporates code from the [carlito12345/DiPlay](https://github.com/carlito12345/DiPlay) fork of [shihabal3amri/DiPlay](https://github.com/shihabal3amri/DiPlay): the vehicle-data bridge (now part of the `vehicle` module), vehicle map projection and Geely steering key support under `app`, the ECARX hotspot reading and audio coordination helpers under `engine`. Both the fork and its upstream are licensed under GNU GPL version 3. Source comments marked `carlito |` and the `author` fields in bundled vehicle property profiles retain their original attribution and are preserved as the license requires. The separately installed `vehicle-bridge` APK is an independent implementation and contains no code from that fork.
 
 ## CarPlay icon
 
@@ -36,13 +36,13 @@ Gradle dependency declarations and version catalog accompany the source. License
 
 DiPlay vendors a subset of [SpeexDSP 1.2.1](https://github.com/xiph/speexdsp/tree/SpeexDSP-1.2.1) from Xiph.org Foundation and its contributors, including the acoustic echo canceller, preprocessor and FFT/filterbank support. It is compiled into `libspeex_echo.so` for the optional experimental **Call echo cancellation** feature.
 
-SpeexDSP uses a BSD-style three-clause license. The full copyright notices, redistribution conditions and disclaimer are retained in [the vendored COPYING file](../../protocol/src/main/jni/speexdsp/COPYING). Component source headers retain their additional notices, including KISS FFT's Mark Borgerding attribution. The [vendoring notes](../../protocol/src/main/jni/speexdsp/README.md) identify the source version and build configuration.
+SpeexDSP uses a BSD-style three-clause license. The full copyright notices, redistribution conditions and disclaimer are retained in [the vendored COPYING file](../../engine/src/main/jni/speexdsp/COPYING). Component source headers retain their additional notices, including KISS FFT's Mark Borgerding attribution. The [vendoring notes](../../engine/src/main/jni/speexdsp/README.md) identify the source version and build configuration.
 
 ## Software Opus microphone encoder
 
 DiPlay vendors [Concentus](https://github.com/lostromb/concentus), Logan Stromberg's pure-Java port of the Opus reference library from Xiph.Org Foundation, Skype Limited, Microsoft Corporation and other contributors. It encodes the CarPlay microphone on head units whose Android has no MediaCodec Opus encoder.
 
-Concentus uses the Opus BSD-style license. The full copyright notices, redistribution conditions and disclaimer are retained in [the vendored LICENSE file](../../protocol/src/main/java/org/concentus/LICENSE). The [vendoring notes](../../protocol/src/main/java/org/concentus/README.md) identify the source commit.
+Concentus uses the Opus BSD-style license. The full copyright notices, redistribution conditions and disclaimer are retained in [the vendored LICENSE file](../../engine/src/main/java/org/concentus/LICENSE). The [vendoring notes](../../engine/src/main/java/org/concentus/README.md) identify the source commit.
 
 ## Experimental authentication data
 
@@ -56,4 +56,4 @@ The static site layout, CSS and generator adapt DiAuto (AGPL-3.0). The AGPL lice
 
 Required Notice: Copyright AndyShaman (https://github.com/AndyShaman/BYDMate)
 
-The maneuver PNGs under `protocol/src/main/assets/byd-hud-icons` were imported from BYDMate. Its PolyForm Noncommercial 1.0.0 terms and required notice are included alongside the assets. These files are separate from the project code license; upstream describes them as donor assets and their original provenance is not independently established. The validated DiLink5.1 windshield path uses factory turn codes rather than these images.
+The maneuver PNGs under `engine/src/main/assets/byd-hud-icons` were imported from BYDMate. Its PolyForm Noncommercial 1.0.0 terms and required notice are included alongside the assets. These files are separate from the project code license; upstream describes them as donor assets and their original provenance is not independently established. The validated DiLink5.1 windshield path uses factory turn codes rather than these images.

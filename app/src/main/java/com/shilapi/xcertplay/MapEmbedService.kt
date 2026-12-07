@@ -1,6 +1,5 @@
 package com.shilapi.xcertplay
 
-import com.shilapi.xcertplay.ui.UiRoutes
 import android.app.Service
 import android.content.Context
 import android.content.Intent
@@ -25,6 +24,7 @@ import android.widget.FrameLayout
 import android.widget.TextView
 import androidx.annotation.RequiresApi
 import com.shilapi.xcertplay.R
+import com.shilapi.xcertplay.ui.PageIntents
 
 /**
  * Lets another app, such as a car launcher, show the live dashboard map (CarPlay stream 111)
@@ -183,7 +183,7 @@ class MapEmbedService : Service() {
             addView(waiting, FrameLayout.LayoutParams(-1, -1))
             // A tap opens CarPlay, as a tap on the dashboard card does.
             setOnClickListener {
-                context.startActivity(UiRoutes.carPlay(context))
+                context.startActivity(PageIntents.carPlay(context))
             }
         }
 

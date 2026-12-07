@@ -1,6 +1,5 @@
 package com.shilapi.xcertplay
 
-import com.shilapi.xcertplay.ui.UiRoutes
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -12,6 +11,7 @@ import com.shilapi.xcertplay.hud.BydNavigationOutputs
 import com.shilapi.xcertplay.hud.BydOutputSettings
 import com.shilapi.xcertplay.hud.CarPlayCallKeyPolicy
 import com.shilapi.xcertplay.orchestration.CarPlayController
+import com.shilapi.xcertplay.ui.PageIntents
 
 /**
  * The steering wheel's call keys during a CarPlay call (see [CarPlayCallKeyPolicy]): the call key answers,
@@ -84,7 +84,7 @@ object CarPlayCallKeys {
         handler.postDelayed({
             if (!BydOutputSettings.carPlayCallControls(app) || !currentController().hasSession()) return@postDelayed
             runCatching {
-                app.startActivity(UiRoutes.carPlay(app).addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT))
+                app.startActivity(PageIntents.carPlay(app).addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT))
             }.onFailure { Log.w(TAG, "could not bring CarPlay back after the call key", it) }
         }, RETURN_DELAY_MILLIS)
     }

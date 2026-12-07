@@ -61,13 +61,13 @@
 
 ## 05 模块职责边界
 
-主工程按「协议 / Android 集成 / 应用壳 / 车辆桥」四层拆分，**依赖方向固定为 `app → host → protocol`，`vehicle-bridge` 完全独立**。新增代码必须落到对应层，禁止反向依赖和跨层调用。
+主工程按「引擎 / 车辆契约 / 应用壳 / 车辆桥」拆分，**依赖方向固定为 `app → engine`、`app → vehicle`，`engine` 与 `vehicle` 互不依赖，`vehicle-bridge` 完全独立**。新增代码必须落到对应层，禁止反向依赖和跨层调用。
 
 | 模块 | 职责 | 允许依赖 | 禁止事项 |
 |---|---|---|---|
-| `protocol/` | CarPlay / AirPlay 协议栈、IAP2 连接、USB / Wi-Fi / 蓝牙传输、音视频编解码与媒体管线、热点与无线协调、HUD 数据模型 | Android 平台与第三方库 | 不放 Activity / 页面、SharedPreferences 业务、车型判断；不引用 `host`、`app` |
-| `host/` | Android 集成层：`CarPlayController` 会话编排、前台 / 后台服务、音频焦点与车厂音频注入（`FactoryAudioProfile`）、车辆属性与车桥客户端、方向盘按键、诊断导出、设置持久化、共享字符串与图标资源 | `protocol` | 不声明 Activity（页面全部在 `app`）；不引用 `app` 的类 |
-| `app/` | 唯一应用壳：全部页面与入口（`DiPlayActivity`、`CarPlayHostActivity`、`CarPlayScreen`、`AdbClusterActivity` 等）、清单 / 权限 / 组件、应用级资源、车机宿主（`androidx.car.app.projected`）、打包签名与版本 | `host`、`protocol` | 不承载协议实现；不被 `host` / `protocol` 反向依赖 |
+| `engine/` | CarPlay / AirPlay 协议栈、IAP2 连接、USB / Wi-Fi / 蓝牙传输、音视频编解码与媒体管线、热点与无线协调、HUD 数据模型 | Android 平台与第三方库 | 不放 Activity / 页面、SharedPreferences 业务、车型判断；不引用 `app`、`vehicle` |
+| `vehicle/` | GD / OneOS 车辆属性的**桥接契约**：AIDL 客户端、车型 profile 与探针数据模型（原 `vehicle-probe` 库） | Android 平台与第三方库 | 不含 UI、不含 CarPlay、不写车辆设置 |
+| `app/` | 唯一应用模块：全部页面与入口（`ui/v2/HomeShellActivity`、`CarPlayHostActivity`、`DiPlayActivity` 等）、会话编排（`CarPlayController`）、前台 / 后台服务、车辆属性客户端、方向盘按键、诊断导出、设置持久化、全部资源、清单 / 权限、车机宿主（`androidx.car.app.projected`）、打包签名与版本 | `engine`、`vehicle` | 不承载协议实现；不被 `engine` / `vehicle` 反向依赖 |
 | `vehicle-bridge/` | 独立安装的车辆属性**只读**桥：GD / OneOS 车辆 AIDL → 车速、续航、温度、档位等车辆属性；预置车型表在桥内 | 独立，不依赖仓内其它模块 | 不含 CarPlay；不与主工程共享代码；只读、不写车辆设置 |
 | `scripts/` | CI 与发布辅助脚本（公开树检查、下载统计、固件 action 映射） | — | 不承载应用逻辑 |
 | `docs/` | 用户与开发文档；`docs/readme/` 多语言 README；`docs/assets/` 截图 | — | — |
@@ -75,20 +75,20 @@
 
 **跨层约定**
 
-- 页面之间 / 服务拉起页面统一走 `host` 的 `UiRoutes`（显式组件，不依赖 export 的 Intent filter）。
+- 页面之间 / 服务拉起页面统一走 `app` 内的类型化入口（`ui/PageIntents.kt`，编译器可检查，不依赖 export 的 Intent filter）。
 - 车辆属性只经车桥 AIDL（`IVehicleProperties`）读取，主应用不直接访问车厂私有服务。
 - 车厂音频差异通过 `protocol` 的 `FactoryAudioProfile` 接口注入，由 `app` 提供实现；`protocol` 不感知车厂身份。
-- 协议层新增能力先加接口，再在 `host` 适配，最后才在页面暴露开关。
+- 引擎层新增能力先加接口，再在 `app` 适配，最后才在页面暴露开关。
 - 不要新增 `common` / `shared` / `utils` / `base` 之类的兜底模块（模块化已把这些目录合并）；新类型放哪一层必须在 PR 说明理由。
-- 模块化改造（`shared → protocol`、`common → host`、双壳合并为 `app`、`vehicle-probe` 拆入 `host` / `app`）已于 2026-11-20 完成，执行记录见 [模块化计划](docs/dev/MODULARIZATION-PLAN.zh-CN.md)。
-- 车桥隔离（把车型差异继续从 `host` 收进车桥）仍在推进，目标与迁移清单见 [车桥隔离改造计划](docs/dev/VEHICLE-BRIDGE-ISOLATION.md)。
+- 模块化改造（`shared → engine`、`common → app`、`vehicle-probe` 恢复为 `vehicle` 库）已于 2026-12-07 收口，执行记录见 [模块化计划](docs/dev/MODULARIZATION-PLAN.zh-CN.md)。
+- 车桥隔离（把车型差异继续从 `app` 收进车桥）仍在推进，目标与迁移清单见 [车桥隔离改造计划](docs/dev/VEHICLE-BRIDGE-ISOLATION.md)。
 
 ## 06 构建与版本
 
 - 本地构建（Windows 用 `.\gradlew.bat`）：
 
 ```sh
-./gradlew :protocol:testDebugUnitTest :app:testDebugUnitTest \
+./gradlew :engine:testDebugUnitTest :app:testDebugUnitTest \
   :app:lintDebug :app:assembleDebug
 ```
 
@@ -108,7 +108,7 @@
 
 本项目基于 [shihabal3amri/DiPlay](https://github.com/shihabal3amri/DiPlay)（GPL-3.0），其上游源于 [xcertplay](https://github.com/shilapi/xcertplay)；主界面 / 设置与网站改编自 [DiAuto](https://github.com/shihabal3amri/DiAuto)（AGPL-3.0，许可见 `docs/licenses`）。
 
-来源声明：吉利适配中的 `host/vehicle` 车辆属性读取、车辆地图投屏与吉利方控支持（`host`）、ECARX 热点读取与音频协调（`protocol`）及方向盘配置上传接口，代码取自 [carlito12345/DiPlay](https://github.com/carlito12345/DiPlay) fork（GPL-3.0，同样基于 shihabal3amri/DiPlay），源码中的 `carlito |` 注释与车辆 profile 作者标记按许可要求予以保留。单独安装的 `vehicle-bridge` APK 为独立实现，不含该 fork 代码。
+来源声明：吉利适配中的车辆属性读取（现 `vehicle` 模块）、车辆地图投屏与吉利方控支持（现 `app`）、ECARX 热点读取与音频协调（现 `engine`）及方向盘配置上传接口，代码取自 [carlito12345/DiPlay](https://github.com/carlito12345/DiPlay) fork（GPL-3.0，同样基于 shihabal3amri/DiPlay），源码中的 `carlito |` 注释与车辆 profile 作者标记按许可要求予以保留。单独安装的 `vehicle-bridge` APK 为独立实现，不含该 fork 代码。
 
 吉利相关新增：ECARX 原厂热点处理、吉利方向盘按键映射与按键识别、HUD / 仪表导航投屏及可编辑布局、全屏地图投至仪表、吉利音频路由，以及用于读取原厂车辆属性的车况桥接（已并入 `host/vehicle`）。
 

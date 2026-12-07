@@ -1,3 +1,5 @@
+> **2026-12-07 结构更新**：`protocol` 已改名 `engine`；`host` 已并入 `app`；`vehicle-probe` 已恢复为 `:vehicle` 库（桥接契约隔离）。本文以下章节保留 2026-11-20 的历史记录，当前模块结构见文末「2026-12-07 合并记录」。
+
 # 模块化改造计划（shared/common → protocol/host/app）
 
 > 目标形态：`protocol`（协议）→ `host`（应用内核 + 平台适配）→ `app`（唯一 APK），`vehicle-bridge` 独立 APK。
