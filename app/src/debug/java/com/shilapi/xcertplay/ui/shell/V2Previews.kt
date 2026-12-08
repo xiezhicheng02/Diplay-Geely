@@ -14,6 +14,7 @@ import com.shilapi.xcertplay.ui.shell.components.V2ConfirmDialog
 import com.shilapi.xcertplay.ui.shell.data.MockDiplayRepository
 import com.shilapi.xcertplay.ui.shell.design.V2Canvas
 import com.shilapi.xcertplay.ui.shell.design.V2Theme
+import com.shilapi.xcertplay.ui.shell.model.CarInfo
 import com.shilapi.xcertplay.ui.shell.model.ConnectionKind
 import com.shilapi.xcertplay.ui.shell.model.ConnectionPhase
 import com.shilapi.xcertplay.ui.shell.model.NetworkChoice
@@ -31,6 +32,8 @@ import com.shilapi.xcertplay.ui.shell.screens.WizardOverlay
  * These composables only live in the debug source set, so they are not part of the shipped app.
  * Open this file and use the "Split"/"Design" editor panes, picking a preview from the list.
  */
+
+private val PREVIEW_CAR = CarInfo(speedKmh = 68, rpm = 1850, acOn = true, acTemp = 23, windowsOpen = 0)
 
 private const val PORTRAIT_WIDTH_DP = 540
 private const val PORTRAIT_HEIGHT_DP = 960
@@ -58,7 +61,7 @@ private fun PreviewFrame(
 @Preview(name = "Home · disconnected · portrait · dark", widthDp = PORTRAIT_WIDTH_DP, heightDp = PORTRAIT_HEIGHT_DP, showBackground = true)
 @Composable
 private fun PreviewHomeDisconnectedDark() {
-    val repo = remember { MockDiplayRepository() }
+    val repo = remember { MockDiplayRepository(previewCar = PREVIEW_CAR) }
     PreviewFrame(night = true) {
         HomeContent(
             state = repo.home.collectAsState().value,
@@ -75,7 +78,7 @@ private fun PreviewHomeDisconnectedDark() {
 @Preview(name = "Home · disconnected · portrait · light", widthDp = PORTRAIT_WIDTH_DP, heightDp = PORTRAIT_HEIGHT_DP, showBackground = true)
 @Composable
 private fun PreviewHomeDisconnectedLight() {
-    val repo = remember { MockDiplayRepository() }
+    val repo = remember { MockDiplayRepository(previewCar = PREVIEW_CAR) }
     PreviewFrame(night = false) {
         HomeContent(
             state = repo.home.collectAsState().value,
@@ -93,7 +96,7 @@ private fun PreviewHomeDisconnectedLight() {
 @Composable
 private fun PreviewHomeConnected() {
     val state = remember {
-        MockDiplayRepository().home.value.copy(
+        MockDiplayRepository(previewCar = PREVIEW_CAR).home.value.copy(
             phase = ConnectionPhase.CONNECTED,
             kind = ConnectionKind.WIRELESS,
             phoneName = "iPhone 15 Pro",
@@ -116,7 +119,7 @@ private fun PreviewHomeConnected() {
 @Preview(name = "Home · landscape · dark", widthDp = LANDSCAPE_WIDTH_DP, heightDp = LANDSCAPE_HEIGHT_DP, showBackground = true)
 @Composable
 private fun PreviewHomeLandscape() {
-    val repo = remember { MockDiplayRepository() }
+    val repo = remember { MockDiplayRepository(previewCar = PREVIEW_CAR) }
     PreviewFrame(night = true, widthDp = LANDSCAPE_WIDTH_DP, heightDp = LANDSCAPE_HEIGHT_DP) {
         HomeContent(
             state = repo.home.collectAsState().value,
@@ -136,7 +139,7 @@ private fun PreviewHomeLandscape() {
 
 @Composable
 private fun PreviewSettings(night: Boolean, tab: SettingsTab, widthDp: Int, heightDp: Int) {
-    val repo = remember { MockDiplayRepository().apply { openSettings(tab) } }
+    val repo = remember { MockDiplayRepository(previewCar = PREVIEW_CAR).apply { openSettings(tab) } }
     PreviewFrame(night = night, widthDp = widthDp, heightDp = heightDp) {
         SettingsContent(
             state = repo.settings.collectAsState().value,
@@ -169,7 +172,7 @@ private fun PreviewSettingsSystemLandscape() = PreviewSettings(true, SettingsTab
 @Preview(name = "Wizard · choose phone", widthDp = PORTRAIT_WIDTH_DP, heightDp = PORTRAIT_HEIGHT_DP, showBackground = true)
 @Composable
 private fun PreviewWizardChooseDevice() {
-    val wizard = remember { MockDiplayRepository().apply { startWirelessWizard() }.wizard.value }
+    val wizard = remember { MockDiplayRepository(previewCar = PREVIEW_CAR).apply { startWirelessWizard() }.wizard.value }
     PreviewFrame(night = true) {
         Box(Modifier.fillMaxSize()) {
             WizardOverlay(
@@ -189,7 +192,7 @@ private fun PreviewWizardChooseDevice() {
 @Composable
 private fun PreviewWizardChooseNetwork() {
     val wizard = remember {
-        val state = MockDiplayRepository().apply { startWirelessWizard() }.wizard.value
+        val state = MockDiplayRepository(previewCar = PREVIEW_CAR).apply { startWirelessWizard() }.wizard.value
         state.copy(step = WizardStep.NETWORK, selectedDevice = state.devices.firstOrNull()?.name)
     }
     PreviewFrame(night = true) {
@@ -211,7 +214,7 @@ private fun PreviewWizardChooseNetwork() {
 @Composable
 private fun PreviewWizardConnecting() {
     val wizard = remember {
-        val state = MockDiplayRepository().apply { startWirelessWizard() }.wizard.value
+        val state = MockDiplayRepository(previewCar = PREVIEW_CAR).apply { startWirelessWizard() }.wizard.value
         state.copy(
             step = WizardStep.CONNECT,
             selectedDevice = state.devices.firstOrNull()?.name,

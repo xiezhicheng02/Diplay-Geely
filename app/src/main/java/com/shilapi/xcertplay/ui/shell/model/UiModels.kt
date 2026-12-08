@@ -12,16 +12,18 @@ enum class ConnectionKind { NONE, WIRELESS, USB }
 
 enum class ConnectionPhase { DISCONNECTED, CONNECTING, CONNECTED }
 
-/** Live vehicle data surfaced by the "车辆信息" card. */
+/** Live vehicle data surfaced by the "车辆信息" card; null means the bridge had no reading. */
 data class CarInfo(
-    val available: Boolean = true,
-    val speedKmh: Int = 68,
-    val rpm: Int = 1850,
-    val acOn: Boolean = true,
-    val acTemp: Int = 23,
-    val acModeRes: Int = R.string.v2_value_auto,
-    val windowsOpen: Int = 0,
-)
+    val speedKmh: Int? = null,
+    val rpm: Int? = null,
+    val acOn: Boolean? = null,
+    val acTemp: Int? = null,
+    val windowsOpen: Int? = null,
+) {
+    /** True once at least one real reading arrived; until then the card shows its empty state. */
+    val available: Boolean
+        get() = speedKmh != null || rpm != null || acOn != null || windowsOpen != null
+}
 
 data class HomeUiState(
     val phase: ConnectionPhase = ConnectionPhase.DISCONNECTED,
@@ -36,7 +38,7 @@ data class HomeUiState(
     val connectedSinceMillis: Long = 0L,
     val signal: Int = 3,
     val battery: Int = 82,
-    val car: CarInfo? = CarInfo(),
+    val car: CarInfo? = null,
     val autoReconnect: Boolean = true,
     val showVehicle: Boolean = true,
 ) {

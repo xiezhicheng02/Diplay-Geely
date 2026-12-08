@@ -4,6 +4,7 @@ import com.shilapi.xcertplay.R
 import com.shilapi.xcertplay.ui.shell.design.V2Icon
 import com.shilapi.xcertplay.ui.shell.model.BluetoothDevice
 import com.shilapi.xcertplay.ui.shell.model.CarInfo
+import com.shilapi.xcertplay.vehicle.HomeVehicle
 import com.shilapi.xcertplay.ui.shell.model.ConnectionKind
 import com.shilapi.xcertplay.ui.shell.model.ConnectionPhase
 import com.shilapi.xcertplay.ui.shell.model.HomeUiState
@@ -41,6 +42,9 @@ interface DiplayRepository {
     /** Mirrors the live CarPlay session so the shell does not invent a connected state. */
     fun syncSession(active: Boolean)
 
+    /** Replaces the home car card values with the bridge's latest reading. */
+    fun setVehicle(vehicle: HomeVehicle)
+
     fun openSettings(tab: SettingsTab)
     fun selectTab(tab: SettingsTab)
     fun toggle(rowId: String)
@@ -66,13 +70,15 @@ class MockDiplayRepository(
     private val versionName: String = "1.2.0",
     private val backend: SettingsBackend? = null,
     private val wizardBackend: WizardBackend? = null,
+    /** Preview-only sample so @Preview builds render a populated card without a bridge. */
+    private val previewCar: CarInfo? = null,
 ) : DiplayRepository {
 
     private val mutableHome = MutableStateFlow(
         HomeUiState(
             lastPhone = "iPhone 15 Pro",
             lastConnectedClock = "08:42",
-            car = CarInfo(),
+            car = previewCar,
         ),
     )
     private val mutableSettings = MutableStateFlow(SettingsUiState())
@@ -185,6 +191,20 @@ class MockDiplayRepository(
         mutableSettings.update { it.copy(tab = tab, groups = visibleGroups, standaloneRows = emptyList()) }
     }
 
+    override fun setVehicle(vehicle: HomeVehicle) {
+        mutableHome.update {
+            it.copy(
+                car = CarInfo(
+                    speedKmh = vehicle.speedKmh,
+                    rpm = vehicle.rpm,
+                    acOn = vehicle.acOn,
+                    acTemp = vehicle.cabinTemperatureC,
+                    windowsOpen = vehicle.windowsOpen,
+                ),
+            )
+        }
+    }
+
     override fun toggle(rowId: String) {
         val row = row(rowId) ?: return
         val next = !row.checked
@@ -208,7 +228,7 @@ class MockDiplayRepository(
         mutableHome.value = HomeUiState(
             lastPhone = "iPhone 15 Pro",
             lastConnectedClock = "08:42",
-            car = CarInfo(),
+            car = previewCar,
         )
         mutableSettings.value = SettingsUiState(tab = SettingsTab.DISPLAY, groups = displayGroups())
         mutableWizard.update { it.copy(visible = false, step = WizardStep.DEVICE, outcome = WizardOutcome.NONE, progress = 0) }

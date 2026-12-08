@@ -50,7 +50,8 @@ class ProjectionVehicleReader(context: Context, private val onFrame: (Projection
             var frame = ProjectionVehicleFrame()
             try {
                 val started = SystemClock.elapsedRealtime()
-                val names = ProjectionField.entries.mapNotNull { it.property } + "GEAR"
+                val names = (ProjectionField.entries.mapNotNull { it.property } +
+                    "GEAR" + com.shilapi.xcertplay.vehicle.HomeVehicleMapper.FIELDS).toSet()
                 val response = (bridge ?: VehicleBridgeClient(app).also { bridge = it }).readProperties(names.toSet())
                 check(response.getInt("schema") == 1) { "BRIDGE_VERSION" }
                 val values = response.getBundle("values")

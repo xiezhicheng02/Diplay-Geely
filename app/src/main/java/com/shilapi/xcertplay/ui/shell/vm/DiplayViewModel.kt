@@ -14,6 +14,7 @@ import com.shilapi.xcertplay.ui.shell.model.NetworkChoice
 import com.shilapi.xcertplay.ui.shell.model.SettingsTab
 import com.shilapi.xcertplay.ui.shell.model.SettingsUiState
 import com.shilapi.xcertplay.ui.shell.model.WizardUiState
+import com.shilapi.xcertplay.vehicle.HomeVehicleSource
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.StateFlow
@@ -27,7 +28,17 @@ import kotlinx.coroutines.launch
  */
 class DiplayViewModel(
     private val repository: DiplayRepository,
+    private val vehicleSource: HomeVehicleSource? = null,
 ) : ViewModel() {
+
+    private val vehicleListener: ((com.shilapi.xcertplay.vehicle.HomeVehicle) -> Unit)? =
+        if (vehicleSource == null) null else { vehicle -> repository.setVehicle(vehicle) }
+
+    init {
+        if (vehicleSource != null && vehicleListener != null) {
+            vehicleSource.start(vehicleListener)
+        }
+    }
 
     val home: StateFlow<HomeUiState> = repository.home
     val settings: StateFlow<SettingsUiState> = repository.settings
@@ -108,6 +119,7 @@ class DiplayViewModel(
     override fun onCleared() {
         usbJob?.cancel()
         wizardJob?.cancel()
+        if (vehicleSource != null && vehicleListener != null) vehicleSource.stop(vehicleListener)
         super.onCleared()
     }
 
@@ -124,11 +136,12 @@ class DiplayViewModel(
                             .versionName
                     }.getOrNull().orEmpty()
                     return DiplayViewModel(
-                        MockDiplayRepository(
+                        repository = MockDiplayRepository(
+                            versionName = if (versionName.isBlank()) "1.2.0" else versionName,
+                            backend = SettingsBackend(application.applicationContext),
                             wizardBackend = WizardBackend(application.applicationContext),
-                    versionName = if (versionName.isBlank()) "1.2.0" else versionName,
-                    backend = SettingsBackend(application.applicationContext),
-                ),
+                        ),
+                        vehicleSource = HomeVehicleSource(application.applicationContext),
                     ) as T
                 }
             }

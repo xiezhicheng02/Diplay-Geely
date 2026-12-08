@@ -385,10 +385,19 @@ private fun VehicleCard(state: HomeUiState) {
                 V2Text("车辆信息未连接", size = size.w(10.5f, 1.0f, 13f), color = colors.text2)
             } else {
                 val stats = listOf(
-                    "车速" to "${car.speedKmh} km/h",
-                    "转速" to "${car.rpm} rpm",
-                    "空调" to if (car.acOn) "开 · ${car.acTemp}°C" else "关",
-                    "车窗" to if (car.windowsOpen == 0) "全部关闭" else "${car.windowsOpen} 扇开启",
+                    "车速" to (car.speedKmh?.let { "$it km/h" } ?: "--"),
+                    "转速" to (car.rpm?.let { "$it rpm" } ?: "--"),
+                    "空调" to when {
+                        car.acOn == null -> "--"
+                        car.acOn == false -> "关"
+                        car.acTemp != null -> "开 · ${car.acTemp}°C"
+                        else -> "开"
+                    },
+                    "车窗" to when (val open = car.windowsOpen) {
+                        null -> "--"
+                        0 -> "全部关闭"
+                        else -> "$open 扇开启"
+                    },
                 )
                 if (size.portrait) {
                     Column(verticalArrangement = Arrangement.spacedBy(size.w(10f, 1.1f, 16f))) {

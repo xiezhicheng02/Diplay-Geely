@@ -332,3 +332,12 @@ vehicle-bridge（独立 APK，不依赖任何模块，AIDL 自带一份）
 - app/engine 内 10 个文件把 `com.shilapi.xcertplay.vehicle.profile.*` / `.VehicleBridgeClient` / `.VehicleProjectionClient` / `.VehicleSteeringClient` / `.VehicleAudioOutputMode` 引用改为 `.vehicle.contract.*`；app 自己的 `com.shilapi.xcertplay.vehicle` 实现包保持不动。
 - 约定：`:vehicle` 只放契约与纯数据/客户端；Android UI、服务、资源实现不得进模块；新增车桥能力时 AIDL 与 `VehiclePropertyProfile`/`VehiclePropertyProfiles` 同步演进。
 
+### 2026-12-08 首页车辆卡接真实数据
+
+- 数据源：pp/src/main/java/com/shilapi/xcertplay/vehicle/HomeVehicleSource.kt 通过 cluster.hud.ProjectionVehicleReader 订阅车桥每秒读数（与 HUD/投影编辑器共享同一个桥接轮询者），字段由 HomeVehicleMapper.FIELDS 指定：SPEED、RPM、TEMPERATURE_STATUS、CABIN_TEMPERATURE、四个 WINDOW_*；ProjectionVehicleReader 的批量读取已并入这些字段（其他消费者忽略未知字段）。
+- 映射：HomeVehicleMapper 为纯 Kotlin（无 Android 类型，JVM 单测覆盖）：车速 km/h（若车桥给 m/s 则 ×3.6）、转速四舍五入、GD 车窗编码 1=开 / 0=关 计开启数量、HVAC TEMPERATURE_STATUS=0 视为关（其他码暂视为开，等实车确认）、车内温度限幅 -50..80°C；异常值（负数、NaN、越界温度）直接丢弃而不是显示 0。
+- 状态：CarInfo 的读数改为可空，vailable 由“至少有一个真实读数”决定；HomeUiState.car 默认 
+ull。没有车桥/未授权/字段不可用时首页显示空状态（“车辆信息未连接”），不会回退到假数据。
+- 生命周期：DiplayViewModel 创建并持有 HomeVehicleSource（init 订阅，onCleared 释放）；MockDiplayRepository.setVehicle() 更新 HomeUiState.car；@Preview 通过 previewCar 注入示例值，不进入正式包。
+- 待实车确认：HVAC 其他状态码含义、车窗编码是否对所有 FX11 固件一致、是否补 AMBIENT_TEMPERATURE 与空调设定温度（当前显示车内温度）；验证工具为高级页「方向盘按键」同级旧探测页（VehicleProbeActivity）与投影编辑器每秒读数。
+
