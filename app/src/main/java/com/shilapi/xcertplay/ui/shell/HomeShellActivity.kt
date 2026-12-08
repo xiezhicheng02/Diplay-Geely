@@ -9,12 +9,8 @@ import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.annotation.StringRes
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -23,25 +19,22 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
+import com.shilapi.xcertplay.R
 import com.shilapi.xcertplay.core.AirPlayPersistence
 import com.shilapi.xcertplay.core.AppAppearance
-import com.shilapi.xcertplay.session.core.CarPlayBackgroundSession
-import com.shilapi.xcertplay.session.core.OwnScreenStart
-import com.shilapi.xcertplay.R
 import com.shilapi.xcertplay.core.resolveAppNightNow
 import com.shilapi.xcertplay.platform.applyVehicleSystemBars
+import com.shilapi.xcertplay.session.core.CarPlayBackgroundSession
+import com.shilapi.xcertplay.session.core.OwnScreenStart
 import com.shilapi.xcertplay.ui.nav.CarPlayScreen
-import com.shilapi.xcertplay.ui.tools.GeelyProjectionEditorActivity
-import com.shilapi.xcertplay.ui.tools.SteeringControlsActivity
+import com.shilapi.xcertplay.ui.nav.PageIntents
 import com.shilapi.xcertplay.ui.shell.components.V2ConfirmDialog
-import com.shilapi.xcertplay.ui.shell.design.LocalV2Size
 import com.shilapi.xcertplay.ui.shell.design.V2Canvas
 import com.shilapi.xcertplay.ui.shell.design.V2Theme
 import com.shilapi.xcertplay.ui.shell.model.SettingsTab
@@ -49,6 +42,7 @@ import com.shilapi.xcertplay.ui.shell.model.WizardOutcome
 import com.shilapi.xcertplay.ui.shell.model.WizardStep
 import com.shilapi.xcertplay.ui.shell.screens.AdvancedContent
 import com.shilapi.xcertplay.ui.shell.screens.HomeContent
+import com.shilapi.xcertplay.ui.shell.screens.HudTuningContent
 import com.shilapi.xcertplay.ui.shell.screens.ProjectionContent
 import com.shilapi.xcertplay.ui.shell.screens.SettingsContent
 import com.shilapi.xcertplay.ui.shell.screens.SteeringKeysContent
@@ -57,9 +51,9 @@ import com.shilapi.xcertplay.ui.shell.screens.WizardOverlay
 import com.shilapi.xcertplay.ui.shell.vm.DiplayViewModel
 import com.shilapi.xcertplay.ui.shell.vm.ProjectionEditorViewModel
 import com.shilapi.xcertplay.ui.shell.vm.SteeringKeysViewModel
+import com.shilapi.xcertplay.ui.tools.GeelyProjectionEditorActivity
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
-import com.shilapi.xcertplay.ui.nav.PageIntents
 
 /**
  * Primary DiPlay interface: the Compose redesign, launched from the home screen.
@@ -86,7 +80,7 @@ class HomeShellActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         requestedPage.value = intent?.getStringExtra("page")
-        var night = this@HomeShellActivity.resolveAppNightNow()
+        val night = this@HomeShellActivity.resolveAppNightNow()
         applyImmersiveMode(night)
         setContent {
             var nightState by remember { mutableStateOf(night) }
@@ -94,7 +88,7 @@ class HomeShellActivity : ComponentActivity() {
             val settings by viewModel.settings.collectAsState()
             val wizard by viewModel.wizard.collectAsState()
             val steering by steeringViewModel.state.collectAsState()
-        val projection by projectionViewModel.state.collectAsState()
+            val projection by projectionViewModel.state.collectAsState()
 
             var screen by rememberSaveable { mutableStateOf(V2Screen.HOME) }
             var confirmDisconnect by rememberSaveable { mutableStateOf(false) }
@@ -158,6 +152,7 @@ class HomeShellActivity : ComponentActivity() {
                     }
 
                     screen == V2Screen.PROJECTION -> screen = V2Screen.ADVANCED
+                            screen == V2Screen.HUD -> screen = V2Screen.ADVANCED
                     screen == V2Screen.ADVANCED -> screen = V2Screen.SETTINGS
                     screen == V2Screen.SETTINGS -> screen = V2Screen.HOME
                 }
@@ -220,6 +215,7 @@ class HomeShellActivity : ComponentActivity() {
                                     when (id) {
                                         "steering" -> screen = V2Screen.STEERING
                                         "projection" -> screen = V2Screen.PROJECTION
+                                        "hud" -> screen = V2Screen.HUD
                                         else -> openAdvancedTool(id)
                                     }
                                 },
@@ -242,6 +238,10 @@ class HomeShellActivity : ComponentActivity() {
                                     }
                                 },
                                 onElementsChanged = projectionViewModel::syncElements,
+                            )
+
+                            V2Screen.HUD -> HudTuningContent(
+                                onBack = { screen = V2Screen.ADVANCED },
                             )
 
                             V2Screen.STEERING -> SteeringKeysContent(
@@ -454,6 +454,6 @@ private fun ConfirmOverlay(
     )
 }
 
-private enum class V2Screen { HOME, SETTINGS, ADVANCED, STEERING, PROJECTION }
+private enum class V2Screen { HOME, SETTINGS, ADVANCED, STEERING, PROJECTION, HUD }
 
 private val Int.dp get() = androidx.compose.ui.unit.Dp(this.toFloat())

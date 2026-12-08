@@ -204,4 +204,21 @@
     <string name="v2_projection_invalid">Enter a percentage between 0 and 100</string>
     <string name="v2_projection_save_failed">Could not save the layout</string>
     <string name="v2_projection_saved">Layout saved</string>
+    <string name="v2_hud_title">Instrument cluster</string>
+    <string name="v2_hud_desc">Navigation card and head-up display</string>
+    <string name="v2_hud_group_display">Display</string>
+    <string name="v2_hud_group_status">Instrument status</string>
+    <string name="v2_hud_supported">Vehicle support</string>
+    <string name="v2_hud_supported_yes">Supported</string>
+    <string name="v2_hud_supported_no">FX11 only</string>
+    <string name="v2_hud_dim_service">DIM service</string>
+    <string name="v2_hud_dim_ready">Connected</string>
+    <string name="v2_hud_dim_binding">Connecting</string>
+    <string name="v2_hud_dim_missing">Not connected</string>
+    <string name="v2_hud_last_push">Last card</string>
+    <string name="v2_hud_no_push">None</string>
+    <string name="v2_hud_send_test">Send test card</string>
+    <string name="v2_hud_end_nav">End navigation</string>
+    <string name="v2_hud_test_sent">Test card sent</string>
+    <string name="v2_hud_note">The card updates automatically while CarPlay navigation is active.</string>
 </resources>

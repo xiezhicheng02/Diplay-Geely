@@ -40,6 +40,7 @@ object DimNaviClient {
     private var binding = false
     private var status = STATUS_UNNAVI
     private var pending: Frame? = null
+    private var lastSummary: String? = null
 
     private data class Frame(
         val arrow: Bitmap?,
@@ -116,6 +117,38 @@ object DimNaviClient {
         )
     }
 
+    /** True when the DIM service binder is currently connected. */
+    fun serviceReady(): Boolean = service != null
+
+    /** True while a bind request is in flight. */
+    fun bindingInFlight(): Boolean = binding
+
+    /** One-line description of the last successfully pushed frame, for diagnostics. */
+    fun lastPushSummary(): String? = lastSummary
+
+    /** Sends a synthetic card so the channel can be checked without a live CarPlay route. */
+    fun pushTest(
+        context: Context,
+        road: String = "前方路口左转",
+        distanceMeters: Int = 300,
+        icon: Int = 2,
+        remainingMeters: Long = 5200,
+        remainingSeconds: Long = 600,
+    ) {
+        attach(context)
+        show(
+            ClusterTurnGuidance(
+                icon = icon,
+                roundaboutExit = 0,
+                distanceMeters = distanceMeters,
+                road = road,
+                remainingSeconds = remainingSeconds,
+                remainingMeters = remainingMeters,
+            ),
+            null,
+        )
+    }
+
     /** Tells the cluster the route is over. */
     fun clear() {
         val target = service
@@ -152,6 +185,9 @@ object DimNaviClient {
             }
             frame.remainingMeters?.takeIf { it > 0 }?.let { target.updateDistanceToDestination(it.toInt()) }
             frame.remainingSeconds?.takeIf { it > 0 }?.let { target.updateETA(it.toInt()) }
+            lastSummary =
+                "${frame.road} · ${frame.distanceMeters}m · turn=${frame.turnId}" +
+                    (frame.remainingMeters?.let { " · ${it / 1000}km" } ?: "")
             Log.i(
                 TAG,
                 "DIM navi push road=${frame.road} dist=${frame.distanceMeters}m " +

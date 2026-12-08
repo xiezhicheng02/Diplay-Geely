@@ -193,4 +193,21 @@
     <string name="v2_projection_invalid">请输入 0–100 的百分比</string>
     <string name="v2_projection_save_failed">保存失败</string>
     <string name="v2_projection_saved">已保存</string>
+    <string name="v2_hud_title">仪表与抬头</string>
+    <string name="v2_hud_desc">仪表导航卡片与抬头显示</string>
+    <string name="v2_hud_group_display">显示</string>
+    <string name="v2_hud_group_status">仪表状态</string>
+    <string name="v2_hud_supported">车机支持</string>
+    <string name="v2_hud_supported_yes">支持</string>
+    <string name="v2_hud_supported_no">仅博越L(FX11)</string>
+    <string name="v2_hud_dim_service">DIM 服务</string>
+    <string name="v2_hud_dim_ready">已连接</string>
+    <string name="v2_hud_dim_binding">连接中</string>
+    <string name="v2_hud_dim_missing">未连接</string>
+    <string name="v2_hud_last_push">最近推送</string>
+    <string name="v2_hud_no_push">暂无</string>
+    <string name="v2_hud_send_test">发送测试卡片</string>
+    <string name="v2_hud_end_nav">结束导航</string>
+    <string name="v2_hud_test_sent">测试卡片已发送</string>
+    <string name="v2_hud_note">CarPlay 导航时仪表卡片会自动更新。</string>
 </resources>

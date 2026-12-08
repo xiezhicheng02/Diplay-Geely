@@ -341,3 +341,22 @@ ull。没有车桥/未授权/字段不可用时首页显示空状态（“车辆
 - 生命周期：DiplayViewModel 创建并持有 HomeVehicleSource（init 订阅，onCleared 释放）；MockDiplayRepository.setVehicle() 更新 HomeUiState.car；@Preview 通过 previewCar 注入示例值，不进入正式包。
 - 待实车确认：HVAC 其他状态码含义、车窗编码是否对所有 FX11 固件一致、是否补 AMBIENT_TEMPERATURE 与空调设定温度（当前显示车内温度）；验证工具为高级页「方向盘按键」同级旧探测页（VehicleProbeActivity）与投影编辑器每秒读数。
 
+## 2026-12-09 仪表导航卡片（DIM 通道）与自测页
+
+博越L（FX11）的仪表不是 Android display，Presentation 到不了仪表；导航卡片走 ECARX DIM 服务
+（com.autolink.diminteraction/.DIMNaviInteractioncService）。
+
+- 推送链路：CarPlay 导航帧 → engine/.../hud/BydNavigationOutputs → CarPlayHostActivity.clusterTurnOverlayListener
+  → pushDimClusterGuidance()（受 AirPlayPersistence.loadClusterMapEnabled 控制）→ engine/.../hud/DimNaviClient.show()
+  （
+otifyNavigationStatus(START) + 箭头 bitmap/int + 下一个转向距离/路名 + 到终点距离 + ETA）。
+- 图标：engine/.../hud/BydClusterFrame 把 iAP2 maneuver type 映射为 AMap NEW_ICON（2/3/4/5/6/7/8/9/11/12/15/17/18/19，环岛 exit=type-27），
+  ClusterTurnCardView.arrowBitmap(..., DIM_ARROW_SIZE_PX=96) 渲染白色 96px 位图。
+- 本次修正：AirPlayPersistence.saveClusterMapEnabled / saveGeelyHudEnabled 现在会触发 overlaySettingsListener
+  → 新 UI 的开关在 CarPlayHost 运行时会立即推送/清除卡片，不必等下一次导航帧。
+- 自测页：新 UI「设置 → 高级 → 仪表与抬头」（ui/shell/screens/V2HudScreen.kt，V2Screen.HUD）显示
+  车机支持（FX11 判定）、DIM 服务连接状态、最近一次成功推送摘要；提供仪表导航卡片/HUD 开关、
+  「发送测试卡片」（DimNaviClient.pushTest，无导航也能验证通道）与「结束导航」。
+- 约定：DIM 只在 CarPlayHost 前台（onStart attach / onResume 设 listener）时工作；无 CarPlay 导航时
+  不会显示卡片；GeelyClusterDisplay.supported() 之外的 ECARX 车机暂不 attach，后续可改为运行时探测服务。
+
