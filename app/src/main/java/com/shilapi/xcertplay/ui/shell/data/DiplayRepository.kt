@@ -401,12 +401,19 @@ class MockDiplayRepository(
         options = options,
     )
 
+    private fun actionRow(id: String, title: Int, description: Int) = SettingRow(
+        id = id,
+        titleRes = title,
+        descriptionRes = description,
+        kind = RowKind.ACTION,
+        chevron = true,
+    )
+
     private fun displayGroups(): List<SettingsGroup> = listOf(
         SettingsGroup(
             titleRes = R.string.v2_group_screen,
             descriptionRes = R.string.v2_group_screen_desc,
             icon = V2Icon.Sun,
-            
             chipOk = true,
             rows = listOf(
                 segmentRow(
@@ -453,10 +460,23 @@ class MockDiplayRepository(
                         SegmentOption("10", R.string.v2_value_10min),
                     ),
                 ),
+                switchRow("showCar", R.string.v2_setting_show_car, R.string.v2_setting_show_car_desc, true),
+            ),
+        ),
+        SettingsGroup(
+            titleRes = R.string.v2_group_cluster,
+            descriptionRes = R.string.v2_group_cluster_desc,
+            icon = V2Icon.Map,
+            rows = listOf(
                 switchRow("hud", R.string.v2_setting_hud, R.string.v2_setting_hud_desc, true),
                 switchRow("dashNav", R.string.v2_setting_dash_nav, R.string.v2_setting_dash_nav_desc, true),
                 switchRow("dashMusic", R.string.v2_setting_dash_music, R.string.v2_setting_dash_music_desc, false),
-                switchRow("showCar", R.string.v2_setting_show_car, R.string.v2_setting_show_car_desc, true),
+                actionRow("hudTuning", R.string.v2_advanced_hud, R.string.v2_advanced_hud_desc),
+                actionRow(
+                    "projectionLayout",
+                    R.string.v2_advanced_projection,
+                    R.string.v2_advanced_projection_desc,
+                ),
             ),
         ),
     )

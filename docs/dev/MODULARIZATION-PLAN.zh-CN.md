@@ -359,4 +359,5 @@ otifyNavigationStatus(START) + 箭头 bitmap/int + 下一个转向距离/路名 
   「发送测试卡片」（DimNaviClient.pushTest，无导航也能验证通道）与「结束导航」。
 - 约定：DIM 只在 CarPlayHost 前台（onStart attach / onResume 设 listener）时工作；无 CarPlay 导航时
   不会显示卡片；GeelyClusterDisplay.supported() 之外的 ECARX 车机暂不 attach，后续可改为运行时探测服务。
-
+- 入口归位：HUD 调参与仪表投影编辑器原在「高级」，2026-12-09 移入「显示 → 仪表与抬头」组，
+  与仪表盘导航卡片/仪表盘音乐卡片/HUD 开关并列；高级页只留方向盘按键与维护工具（诊断/更新/图标）。

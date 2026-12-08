@@ -21,6 +21,8 @@
 
     <string name="v2_group_screen">画面</string>
     <string name="v2_group_screen_desc">按车内光线调节画面</string>
+    <string name="v2_group_cluster">仪表与抬头</string>
+    <string name="v2_group_cluster_desc">导航卡片、HUD 与仪表投影布局</string>
     <string name="v2_group_hotspot">车载热点</string>
     <string name="v2_group_hotspot_desc">Diplay 开启热点，手机作为客户端接入。</string>
     <string name="v2_group_direct">Wi-Fi 直连</string>
@@ -155,7 +157,7 @@
     <string name="v2_setting_advanced_desc">诊断、投影与方控工具</string>
     <string name="v2_advanced_title">高级</string>
     <string name="v2_advanced_desc">改变车机行为的工具</string>
-    <string name="v2_advanced_group_vehicle">车辆与画面</string>
+    <string name="v2_advanced_group_vehicle">车辆</string>
     <string name="v2_advanced_group_service">维护</string>
     <string name="v2_advanced_steering">方向盘按键</string>
     <string name="v2_advanced_steering_desc">把方向盘按键映射为 CarPlay 操作</string>

@@ -48,8 +48,6 @@ private data class AdvancedItem(
 
 private val vehicleTools = listOf(
     AdvancedItem("steering", R.string.v2_advanced_steering, R.string.v2_advanced_steering_desc, V2Icon.Sliders),
-    AdvancedItem("hud", R.string.v2_advanced_hud, R.string.v2_advanced_hud_desc, V2Icon.Sun),
-    AdvancedItem("projection", R.string.v2_advanced_projection, R.string.v2_advanced_projection_desc, V2Icon.Map),
 )
 
 private val serviceTools = listOf(

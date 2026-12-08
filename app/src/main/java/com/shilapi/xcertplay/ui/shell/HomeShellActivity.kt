@@ -151,8 +151,8 @@ class HomeShellActivity : ComponentActivity() {
                         screen = V2Screen.ADVANCED
                     }
 
-                    screen == V2Screen.PROJECTION -> screen = V2Screen.ADVANCED
-                            screen == V2Screen.HUD -> screen = V2Screen.ADVANCED
+                    screen == V2Screen.PROJECTION || screen == V2Screen.HUD ->
+                        screen = V2Screen.SETTINGS
                     screen == V2Screen.ADVANCED -> screen = V2Screen.SETTINGS
                     screen == V2Screen.SETTINGS -> screen = V2Screen.HOME
                 }
@@ -205,6 +205,8 @@ class HomeShellActivity : ComponentActivity() {
                                     when (row.id) {
                                         "advanced" -> screen = V2Screen.ADVANCED
                                         "reset" -> confirmReset = true
+                                        "hudTuning" -> screen = V2Screen.HUD
+                                        "projectionLayout" -> screen = V2Screen.PROJECTION
                                     }
                                 },
                             )
@@ -214,8 +216,6 @@ class HomeShellActivity : ComponentActivity() {
                                 onItem = { id ->
                                     when (id) {
                                         "steering" -> screen = V2Screen.STEERING
-                                        "projection" -> screen = V2Screen.PROJECTION
-                                        "hud" -> screen = V2Screen.HUD
                                         else -> openAdvancedTool(id)
                                     }
                                 },
@@ -223,7 +223,7 @@ class HomeShellActivity : ComponentActivity() {
 
                             V2Screen.PROJECTION -> ProjectionContent(
                                 state = projection,
-                                onBack = { screen = V2Screen.ADVANCED },
+                                onBack = { screen = V2Screen.SETTINGS },
                                 onSelect = projectionViewModel::select,
                                 onInput = projectionViewModel::updateInput,
                                 onApply = { projectionViewModel.applyGeometry() },
@@ -233,7 +233,7 @@ class HomeShellActivity : ComponentActivity() {
                                 onRestore = projectionViewModel::restoreDefaults,
                                 onSave = {
                                     projectionViewModel.save {
-                                        screen = V2Screen.ADVANCED
+                                        screen = V2Screen.SETTINGS
                                         toast(R.string.v2_projection_saved)
                                     }
                                 },
@@ -241,7 +241,7 @@ class HomeShellActivity : ComponentActivity() {
                             )
 
                             V2Screen.HUD -> HudTuningContent(
-                                onBack = { screen = V2Screen.ADVANCED },
+                                onBack = { screen = V2Screen.SETTINGS },
                             )
 
                             V2Screen.STEERING -> SteeringKeysContent(

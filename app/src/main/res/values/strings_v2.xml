@@ -23,6 +23,8 @@
     <!-- Groups -->
     <string name="v2_group_screen">Screen</string>
     <string name="v2_group_screen_desc">Tune the picture to the cabin light</string>
+    <string name="v2_group_cluster">Cluster and HUD</string>
+    <string name="v2_group_cluster_desc">Navigation card, HUD and projection layout</string>
     <string name="v2_group_hotspot">Car hotspot</string>
     <string name="v2_group_hotspot_desc">Diplay starts the hotspot and the phone joins it as a client.</string>
     <string name="v2_group_direct">Wi-Fi Direct</string>
@@ -166,7 +168,7 @@
     <string name="v2_setting_advanced_desc">Diagnostics, projection and controller tools</string>
     <string name="v2_advanced_title">Advanced</string>
     <string name="v2_advanced_desc">Tools that change how the head unit behaves</string>
-    <string name="v2_advanced_group_vehicle">Vehicle and screen</string>
+    <string name="v2_advanced_group_vehicle">Vehicle</string>
     <string name="v2_advanced_group_service">Service</string>
     <string name="v2_advanced_steering">Steering wheel keys</string>
     <string name="v2_advanced_steering_desc">Map the wheel keys to CarPlay actions</string>
