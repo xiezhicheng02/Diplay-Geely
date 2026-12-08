@@ -1931,6 +1931,85 @@ object AirPlayPersistence {
             .apply()
     }
 
+    // --- Display and system preferences for the redesigned settings shell -----------------------
+
+    private const val KEY_NIGHT_BRIGHTNESS = "night_brightness"
+    private const val KEY_DAY_BRIGHTNESS = "day_brightness"
+    private const val KEY_UI_ORIENTATION = "ui_orientation"
+    private const val KEY_SCREEN_SLEEP_MINUTES = "screen_sleep_minutes"
+    private const val KEY_CLOCK_24H = "clock_24h"
+    private const val KEY_DEVICE_NAME = "device_name"
+
+    /** 0 means the screen never dims on idle; any other value is minutes. */
+    const val SCREEN_SLEEP_NEVER = 0
+
+    fun loadNightBrightness(context: Context): Int =
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            .getInt(KEY_NIGHT_BRIGHTNESS, 38).coerceIn(0, 100)
+
+    fun saveNightBrightness(context: Context, percent: Int) {
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
+            .putInt(KEY_NIGHT_BRIGHTNESS, percent.coerceIn(0, 100)).apply()
+    }
+
+    fun loadDayBrightness(context: Context): Int =
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            .getInt(KEY_DAY_BRIGHTNESS, 92).coerceIn(0, 100)
+
+    fun saveDayBrightness(context: Context, percent: Int) {
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
+            .putInt(KEY_DAY_BRIGHTNESS, percent.coerceIn(0, 100)).apply()
+    }
+
+    /** "auto", "landscape" or "portrait"; the shell maps this to requestedOrientation. */
+    fun loadUiOrientation(context: Context): String =
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            .getString(KEY_UI_ORIENTATION, "auto")
+            ?.takeIf { it in UI_ORIENTATIONS }
+            ?: "auto"
+
+    fun saveUiOrientation(context: Context, preference: String) {
+        require(preference in UI_ORIENTATIONS) { "unknown orientation: $preference" }
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
+            .putString(KEY_UI_ORIENTATION, preference).apply()
+    }
+
+    fun loadScreenSleepMinutes(context: Context): Int =
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            .getInt(KEY_SCREEN_SLEEP_MINUTES, 5).coerceIn(0, 60)
+
+    fun saveScreenSleepMinutes(context: Context, minutes: Int) {
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
+            .putInt(KEY_SCREEN_SLEEP_MINUTES, minutes.coerceIn(0, 60)).apply()
+    }
+
+    fun loadClock24h(context: Context): Boolean =
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            .getBoolean(KEY_CLOCK_24H, true)
+
+    fun saveClock24h(context: Context, enabled: Boolean) {
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
+            .putBoolean(KEY_CLOCK_24H, enabled).apply()
+    }
+
+    fun loadDeviceName(context: Context): String =
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            .getString(KEY_DEVICE_NAME, "").orEmpty().trim()
+
+    fun saveDeviceName(context: Context, name: String) {
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
+            .putString(KEY_DEVICE_NAME, name.trim().take(40)).apply()
+    }
+
+    private val UI_ORIENTATIONS = setOf("auto", "landscape", "portrait")
+
+    /** Factory reset: clears every preference this app owns, including the pairing identity. */
+    fun resetAllLocalPreferences(context: Context) {
+        listOf(PREFS, "carplay_picture", "diplay").forEach { name ->
+            context.getSharedPreferences(name, Context.MODE_PRIVATE).edit().clear().apply()
+        }
+    }
+
     private fun ByteArray.toHex(): String = joinToString("") { "%02x".format(it.toInt() and 0xff) }
 
     private fun String.decodeHex(): ByteArray {

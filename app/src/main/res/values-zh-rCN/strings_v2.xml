@@ -135,6 +135,9 @@
     <string name="v2_setting_reset_desc">清空全部偏好设置与配对记录</string>
     <string name="v2_action_reset">重置</string>
     <string name="v2_action_cancel">取消</string>
+    <string name="v2_action_save">保存</string>
+    <string name="v2_device_name_title">设备名称</string>
+    <string name="v2_device_name_hint">显示在 DiPlay 界面与诊断报告中。</string>
 
         <string name="v2_bt_meta_bonded">已配对</string>
 <string name="v2_bt_meta_ios">iOS 18 · 已配对</string>

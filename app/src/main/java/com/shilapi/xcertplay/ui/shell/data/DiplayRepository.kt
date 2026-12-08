@@ -50,6 +50,7 @@ interface DiplayRepository {
     fun toggle(rowId: String)
     fun selectSegment(rowId: String, value: String)
     fun setProgress(rowId: String, progress: Float)
+    fun setValueSetting(rowId: String, value: String)
     fun resetAll()
 
     fun startWirelessWizard()
@@ -90,6 +91,7 @@ class MockDiplayRepository(
                     hotspotSsid = store.hotspotSsid().ifBlank { it.hotspotSsid },
                     hotspotBand = store.hotspotBandLabel(),
                     showVehicle = store.showVehicleCard(),
+                    clock24h = store.clock24h(),
                 )
             }
         }
@@ -213,6 +215,9 @@ class MockDiplayRepository(
         if (rowId == SettingsBackend.ID_SHOW_CAR) {
             mutableHome.update { it.copy(showVehicle = next) }
         }
+        if (rowId == SettingsBackend.ID_H24) {
+            mutableHome.update { it.copy(clock24h = next) }
+        }
     }
 
     override fun selectSegment(rowId: String, value: String) {
@@ -221,16 +226,25 @@ class MockDiplayRepository(
     }
 
     override fun setProgress(rowId: String, progress: Float) {
+        backend?.setProgress(rowId, progress)
         updateRow(rowId) { row -> row.copy(progress = progress.coerceIn(0f, 1f)) }
     }
 
+    override fun setValueSetting(rowId: String, value: String) {
+        backend?.setValue(rowId, value)
+        updateRow(rowId) { row -> row.copy(value = value) }
+    }
+
     override fun resetAll() {
+        backend?.resetAll()
         mutableHome.value = HomeUiState(
             lastPhone = "iPhone 15 Pro",
             lastConnectedClock = "08:42",
             car = previewCar,
+            clock24h = true,
         )
-        mutableSettings.value = SettingsUiState(tab = SettingsTab.DISPLAY, groups = displayGroups())
+        mutableSettings.value = SettingsUiState()
+        selectTab(SettingsTab.DISPLAY)
         mutableWizard.update { it.copy(visible = false, step = WizardStep.DEVICE, outcome = WizardOutcome.NONE, progress = 0) }
     }
 
@@ -623,7 +637,12 @@ class MockDiplayRepository(
                     ),
                 ),
                 switchRow("h24", R.string.v2_setting_24h, R.string.v2_setting_24h_desc, true),
-                valueRow("deviceName", R.string.v2_setting_device_name, "Diplay 12.3\""),
+                SettingRow(
+                    id = "deviceName",
+                    titleRes = R.string.v2_setting_device_name,
+                    kind = RowKind.VALUE,
+                    chevron = true,
+                ),
                 valueRow("firmware", R.string.v2_setting_firmware, "v$versionName (build 308)"),
                 resValueRow("storage", R.string.v2_setting_storage, R.string.v2_value_storage),
                 SettingRow(

@@ -144,6 +144,9 @@
     <string name="v2_setting_reset_desc">Clear every saved preference and pairing</string>
     <string name="v2_action_reset">Reset</string>
     <string name="v2_action_cancel">Cancel</string>
+    <string name="v2_action_save">Save</string>
+    <string name="v2_device_name_title">Device name</string>
+    <string name="v2_device_name_hint">Shown on the DiPlay screens and in diagnostic reports.</string>
 
     <!-- Bluetooth scan rows -->
         <string name="v2_bt_meta_bonded">Paired</string>

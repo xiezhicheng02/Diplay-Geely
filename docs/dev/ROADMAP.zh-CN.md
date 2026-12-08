@@ -42,19 +42,21 @@
 - [ ] MockDiplayRepository 改名 DefaultDiplayRepository，把「读写偏好」拆到 SettingsStore、「连接编排」拆到 ConnectionCoordinator、「首页状态」拆到 HomeStateSource；Mock 仅留 test/debug。
 - [ ] 单测：设置失败回滚、重启后保留。
 
-### 1.2 显示 Tab（1 天，复用旧能力）
+### 1.2 显示 Tab（1 天，复用旧能力）✅ 2026-12-09
 
-> 已完成：页面结构（画面 + 仪表与抬头）与 HUD/DIM 入口（`fc69a6c9`、`1b3691de`）；下面仍是具体参数接线。
-- [ ] 夜间亮度、白天亮度 → CarPlayPicture.BRIGHTNESS（-50..50，按 0..100 滑块映射）。
-- [ ] 对比度 → CarPlayPicture.CONTRAST（0..200，默认 100）；色温 → CarPlayPicture.WARMTH。
-- [ ] 屏幕方向 → CarPlayRotation/Activity orientation（自动/横屏/竖屏）。
-- [ ] 息屏时间 → 系统休眠超时（Settings.System.SCREEN_OFF_TIMEOUT 或页面自身定时）。
-- [ ] 仪表盘音乐卡 dashMusic → ClusterMusicSettings（若已有键则直接接）。
+> 已完成：页面结构（画面 + 仪表与抬头）与 HUD/DIM 入口（fc69a6c9、1b3691de）；参数接线已完成。
+- [x] 夜间亮度、白天亮度 → 新偏好 night_brightness/day_brightness（0..100），按主题应用到窗口 screenBrightness；
+  不改 CarPlayPicture.BRIGHTNESS（投屏画面亮度归 CarPlayHost 的画面面板，避免两套百分比互相覆盖）。
+- [x] 对比度 → CarPlayPicture.CONTRAST（0..200，默认 100，滑块按 /200 映射）；色温 → CarPlayPicture.WARMTH（暖 +40 / 标准 0 / 冷 -40）。
+- [x] 屏幕方向 → Activity.requestedOrientation（自动/横屏/竖屏，存 ui_orientation）。
+- [x] 息屏时间 → 页面自身定时（screen_sleep_minutes，默认 5 分钟；0=从不），到点把窗口亮度降到 0，触摸恢复。
+- [x] 仪表盘音乐卡 dashMusic → ClusterMusicSettings.saveEnabled。
 
-### 1.3 系统 Tab（0.5 天）
-- [ ] 24 小时制 → 状态栏时间格式（AirPlayPersistence 新键）。
-- [ ] 设备名称 → 写入蓝牙/热点显示名（需与蓝牙适配器/热点配置一致）。
-- [ ] 存储空间 → StatFs 实时值（已用/总量）。
+### 1.3 系统 Tab（0.5 天）✅ 2026-12-09
+- [x] 24 小时制 → 状态栏时间格式（clock_24h；V2HomeScreen.clockText 之前恒 24h 的 bug 已修）。
+- [x] 设备名称 → device_name（弹窗编辑，空值回退 Build.MODEL）；仅内部称谓，尚未同步蓝牙/热点广播名。
+- [x] 存储空间 → StatFs 实时值（已用/总量），不再写死。
+- [x] 恢复出厂设置 → AirPlayPersistence.resetAllLocalPreferences() 清空 xcertplay_airplay/carplay_picture/diplay 三个 prefs 并回默认首页与显示 Tab。
 
 ### 1.4 网络 Tab（0.5 天）
 - [ ] 已接入设备数：热点模式读系统热点客户端数；P2P 用 WifiP2pManager.requestGroupInfo。

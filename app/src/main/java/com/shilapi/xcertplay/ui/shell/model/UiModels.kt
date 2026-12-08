@@ -41,6 +41,7 @@ data class HomeUiState(
     val car: CarInfo? = null,
     val autoReconnect: Boolean = true,
     val showVehicle: Boolean = true,
+    val clock24h: Boolean = true,
 ) {
     val connected: Boolean get() = phase == ConnectionPhase.CONNECTED
     val connecting: Boolean get() = phase == ConnectionPhase.CONNECTING

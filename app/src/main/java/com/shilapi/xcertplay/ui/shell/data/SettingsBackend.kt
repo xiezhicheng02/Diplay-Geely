@@ -7,7 +7,13 @@ import com.shilapi.xcertplay.connection.DefaultConnectionMode
 import com.shilapi.xcertplay.connection.DiPlayPreferences
 import com.shilapi.xcertplay.network.WifiP2pChannels
 import com.shilapi.xcertplay.orchestration.ManualHotspotBand
+import android.os.Build
+import android.os.StatFs
+import com.shilapi.xcertplay.cluster.music.ClusterMusicSettings
+import com.shilapi.xcertplay.session.video.CarPlayPicture
 import com.shilapi.xcertplay.ui.shell.model.SettingRow
+import java.util.Locale
+import kotlin.math.roundToInt
 
 /**
  * Real persistence behind the Compose settings, for the rows that already have a backend.
@@ -38,6 +44,16 @@ class SettingsBackend(context: Context) {
         ID_AUTO_CARPLAY -> row.copy(checked = DiPlayPreferences.connectOnPhoneBluetooth(context))
         ID_SHOW_CAR -> row.copy(checked = AirPlayPersistence.loadShowVehicleCard(context))
         ID_LANG -> row.copy(segmentValue = languageKey())
+        ID_NIGHT_BRIGHT -> row.copy(progress = AirPlayPersistence.loadNightBrightness(context) / 100f)
+        ID_DAY_BRIGHT -> row.copy(progress = AirPlayPersistence.loadDayBrightness(context) / 100f)
+        ID_CONTRAST -> row.copy(progress = CarPlayPicture.value(picturePrefs(), CarPlayPicture.CONTRAST) / 200f)
+        ID_TEMP -> row.copy(segmentValue = warmthKey())
+        ID_ORIENTATION -> row.copy(segmentValue = AirPlayPersistence.loadUiOrientation(context))
+        ID_SLEEP -> row.copy(segmentValue = sleepKey(AirPlayPersistence.loadScreenSleepMinutes(context)))
+        ID_H24 -> row.copy(checked = AirPlayPersistence.loadClock24h(context))
+        ID_DASH_MUSIC -> row.copy(checked = ClusterMusicSettings.enabled(context))
+        ID_DEVICE_NAME -> row.copy(value = deviceName())
+        ID_STORAGE -> row.copy(value = storageText())
         else -> row
     }
 
@@ -65,6 +81,14 @@ class SettingsBackend(context: Context) {
         }
         ID_AUTO_CARPLAY -> {
             DiPlayPreferences.saveConnectOnPhoneBluetooth(context, checked)
+            true
+        }
+        ID_H24 -> {
+            AirPlayPersistence.saveClock24h(context, checked)
+            true
+        }
+        ID_DASH_MUSIC -> {
+            ClusterMusicSettings.saveEnabled(context, checked)
             true
         }
         else -> false
@@ -100,6 +124,23 @@ class SettingsBackend(context: Context) {
             AppLocale.save(context, language)
             true
         }
+        ID_TEMP -> {
+            val warmth = when (value) {
+                "warm" -> 40
+                "cool" -> -40
+                else -> 0
+            }
+            picturePrefs().edit().putInt(CarPlayPicture.WARMTH, warmth).apply()
+            true
+        }
+        ID_ORIENTATION -> {
+            AirPlayPersistence.saveUiOrientation(context, value)
+            true
+        }
+        ID_SLEEP -> {
+            AirPlayPersistence.saveScreenSleepMinutes(context, value.toIntOrNull() ?: 0)
+            true
+        }
         else -> false
     }
 
@@ -115,6 +156,68 @@ class SettingsBackend(context: Context) {
         ManualHotspotBand.GHZ_5 -> "5GHz"
         ManualHotspotBand.AUTO -> "5GHz"
     }
+
+    /** Writes a slider change into CarPlayPicture and the display preferences. */
+    fun setProgress(rowId: String, progress: Float): Boolean {
+        val fraction = progress.coerceIn(0f, 1f)
+        return when (rowId) {
+            ID_NIGHT_BRIGHT -> {
+                AirPlayPersistence.saveNightBrightness(context, (fraction * 100).roundToInt())
+                true
+            }
+            ID_DAY_BRIGHT -> {
+                AirPlayPersistence.saveDayBrightness(context, (fraction * 100).roundToInt())
+                true
+            }
+            ID_CONTRAST -> {
+                picturePrefs().edit()
+                    .putInt(CarPlayPicture.CONTRAST, (fraction * 200).roundToInt())
+                    .apply()
+                true
+            }
+            else -> false
+        }
+    }
+
+    /** Writes a literal value (currently the device name). */
+    fun setValue(rowId: String, value: String): Boolean = when (rowId) {
+        ID_DEVICE_NAME -> {
+            AirPlayPersistence.saveDeviceName(context, value)
+            true
+        }
+        else -> false
+    }
+
+    fun clock24h(): Boolean = AirPlayPersistence.loadClock24h(context)
+
+    fun deviceName(): String =
+        AirPlayPersistence.loadDeviceName(context).ifBlank { Build.MODEL ?: "Diplay" }
+
+    fun storageText(): String = try {
+        val stat = StatFs(context.filesDir.path)
+        val blockSize = stat.blockSizeLong
+        val used = (stat.blockCountLong - stat.availableBlocksLong) * blockSize
+        val total = stat.blockCountLong * blockSize
+        val gb = 1024.0 * 1024.0 * 1024.0
+        String.format(Locale.US, "%.1f GB / %d GB", used / gb, (total / gb).toInt())
+    } catch (_: Exception) {
+        "--"
+    }
+
+    /** Factory reset clears every local preference this app owns. */
+    fun resetAll() {
+        AirPlayPersistence.resetAllLocalPreferences(context)
+    }
+
+    private fun picturePrefs() = CarPlayPicture.preferences(context)
+
+    private fun warmthKey(): String = when {
+        CarPlayPicture.value(picturePrefs(), CarPlayPicture.WARMTH) > 10 -> "warm"
+        CarPlayPicture.value(picturePrefs(), CarPlayPicture.WARMTH) < -10 -> "cool"
+        else -> "std"
+    }
+
+    private fun sleepKey(minutes: Int): String = if (minutes <= 0) "never" else minutes.toString()
 
     private fun bandKey(band: ManualHotspotBand): String =
         if (band == ManualHotspotBand.GHZ_2_4) BAND_2_4 else BAND_5
@@ -152,10 +255,20 @@ class SettingsBackend(context: Context) {
         const val ID_AUTO_CARPLAY = "autoCarplay"
         const val ID_LANG = "lang"
         const val ID_SHOW_CAR = "showCar"
+        const val ID_NIGHT_BRIGHT = "nightBright"
+        const val ID_DAY_BRIGHT = "dayBright"
+        const val ID_CONTRAST = "contrast"
+        const val ID_TEMP = "temp"
+        const val ID_ORIENTATION = "orientation"
+        const val ID_SLEEP = "sleep"
+        const val ID_H24 = "h24"
+        const val ID_DASH_MUSIC = "dashMusic"
+        const val ID_DEVICE_NAME = "deviceName"
+        const val ID_STORAGE = "storage"
 
         const val BAND_2_4 = "2.4"
         const val BAND_5 = "5"
         const val DEFAULT_P2P_CHANNEL = "6"
-        const val MASK = "••••••••"
+        const val MASK = "••••••"
     }
 }

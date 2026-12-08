@@ -731,7 +731,9 @@ fun V2SettingRowView(
             .clickable(
                 enabled = row.kind == RowKind.VALUE || row.kind == RowKind.ACTION || row.kind == RowKind.DANGER,
                 onClick = {
-                    if (row.kind == RowKind.ACTION || row.kind == RowKind.DANGER) onAction()
+                    if (row.kind == RowKind.ACTION || row.kind == RowKind.DANGER || row.kind == RowKind.VALUE) {
+                        onAction()
+                    }
                 },
             )
             .padding(

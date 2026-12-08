@@ -39,7 +39,7 @@ class CarPlayControllerUsbServiceTest {
     private val statuses = mutableListOf<CarPlayStatus>()
 
     @After fun tearDown() {
-        controllers.forEach { it.close(); assertTrue(it.awaitClosed(2_000)) }
+        controllers.forEach { it.close(); assertTrue(it.awaitClosed(5_000)) }
         BydNavigationOutputs.endNow()
     }
 

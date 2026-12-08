@@ -57,6 +57,8 @@ class DiplayViewModel(
 
     fun onProgress(rowId: String, progress: Float) = repository.setProgress(rowId, progress)
 
+    fun onValueSetting(rowId: String, value: String) = repository.setValueSetting(rowId, value)
+
     fun resetAll() = repository.resetAll()
 
     fun connectWireless() {

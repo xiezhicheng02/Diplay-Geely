@@ -149,7 +149,7 @@ private fun HomeStatusBar(state: HomeUiState, night: Boolean, onToggleTheme: () 
         Spacer(Modifier.width(size.w(8f, 0.8f, 12f)))
         Column(horizontalAlignment = Alignment.End) {
             V2Text(
-                clockText(),
+                clockText(state.clock24h),
                 size = if (size.portraitLarge) size.w(19f, 2.2f, 30f) else size.w(13f, 1.3f, 18f),
                 weight = FontWeight.SemiBold,
             )
@@ -649,13 +649,9 @@ private fun signalBars(bars: Int): String = when (bars) {
     else -> "▂░░░"
 }
 
-private fun clockText(): String {
-    val calendar = Calendar.getInstance()
-    return if (calendar.get(Calendar.HOUR_OF_DAY) in 0..23) {
-        SimpleDateFormat("HH:mm", Locale.getDefault()).format(Date())
-    } else {
-        SimpleDateFormat("hh:mm a", Locale.getDefault()).format(Date())
-    }
+private fun clockText(use24h: Boolean): String {
+    val pattern = if (use24h) "HH:mm" else "hh:mm a"
+    return SimpleDateFormat(pattern, Locale.getDefault()).format(Date())
 }
 
 private fun clockDateText(): String {

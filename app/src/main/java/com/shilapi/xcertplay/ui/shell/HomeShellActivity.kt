@@ -1,7 +1,10 @@
 package com.shilapi.xcertplay.ui.shell
 
 import android.content.Intent
+import android.content.pm.ActivityInfo
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
@@ -9,8 +12,17 @@ import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.annotation.StringRes
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -19,8 +31,16 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
@@ -35,6 +55,14 @@ import com.shilapi.xcertplay.session.core.OwnScreenStart
 import com.shilapi.xcertplay.ui.nav.CarPlayScreen
 import com.shilapi.xcertplay.ui.nav.PageIntents
 import com.shilapi.xcertplay.ui.shell.components.V2ConfirmDialog
+import com.shilapi.xcertplay.ui.shell.components.V2GhostButton
+import com.shilapi.xcertplay.ui.shell.components.V2ModalDialog
+import com.shilapi.xcertplay.ui.shell.components.V2PrimaryButton
+import com.shilapi.xcertplay.ui.shell.components.V2Text
+import com.shilapi.xcertplay.ui.shell.components.V2WideText
+import com.shilapi.xcertplay.ui.shell.design.LocalV2Colors
+import com.shilapi.xcertplay.ui.shell.design.LocalV2Size
+import com.shilapi.xcertplay.ui.shell.data.SettingsBackend
 import com.shilapi.xcertplay.ui.shell.design.V2Canvas
 import com.shilapi.xcertplay.ui.shell.design.V2Theme
 import com.shilapi.xcertplay.ui.shell.model.SettingsTab
@@ -82,6 +110,8 @@ class HomeShellActivity : ComponentActivity() {
         requestedPage.value = intent?.getStringExtra("page")
         val night = this@HomeShellActivity.resolveAppNightNow()
         applyImmersiveMode(night)
+        applyUiOrientation(AirPlayPersistence.loadUiOrientation(this))
+
         setContent {
             var nightState by remember { mutableStateOf(night) }
             val home by viewModel.home.collectAsState()
@@ -93,6 +123,7 @@ class HomeShellActivity : ComponentActivity() {
             var screen by rememberSaveable { mutableStateOf(V2Screen.HOME) }
             var confirmDisconnect by rememberSaveable { mutableStateOf(false) }
             var confirmReset by rememberSaveable { mutableStateOf(false) }
+            var editDeviceName by remember { mutableStateOf<String?>(null) }
 
             val pendingPage by requestedPage
             LaunchedEffect(pendingPage) {
@@ -138,7 +169,12 @@ class HomeShellActivity : ComponentActivity() {
             }
 
             val configuration = LocalConfiguration.current
-            LaunchedEffect(nightState) { applyImmersiveMode(nightState) }
+            LaunchedEffect(nightState) {
+                applyImmersiveMode(nightState)
+                currentNight = nightState
+                applyWindowBrightness(nightState)
+                scheduleScreenSleep()
+            }
 
             BackHandler(
                 enabled = screen != V2Screen.HOME || wizard.visible || home.connecting,
@@ -197,6 +233,7 @@ class HomeShellActivity : ComponentActivity() {
                                         nightState
                                     ) { nightState = it }
                                     viewModel.onSegment(rowId, value)
+                                    if (rowId == "orientation") applyUiOrientation(value)
                                     // The language resource configuration only changes after recreation.
                                     if (rowId == "lang") recreate()
                                 },
@@ -207,6 +244,9 @@ class HomeShellActivity : ComponentActivity() {
                                         "reset" -> confirmReset = true
                                         "hudTuning" -> screen = V2Screen.HUD
                                         "projectionLayout" -> screen = V2Screen.PROJECTION
+                                        "deviceName" -> editDeviceName = AirPlayPersistence
+                                            .loadDeviceName(this@HomeShellActivity)
+                                            .ifBlank { android.os.Build.MODEL ?: "Diplay" }
                                     }
                                 },
                             )
@@ -295,6 +335,17 @@ class HomeShellActivity : ComponentActivity() {
                                 onCancel = { confirmDisconnect = false },
                             )
                         }
+                        if (editDeviceName != null) {
+                            DeviceNameDialog(
+                                value = editDeviceName.orEmpty(),
+                                onValueChange = { editDeviceName = it },
+                                onDismiss = { editDeviceName = null },
+                                onSave = { name ->
+                                    viewModel.onValueSetting(SettingsBackend.ID_DEVICE_NAME, name)
+                                    editDeviceName = null
+                                },
+                            )
+                        }
                         if (confirmReset) {
                             ConfirmOverlay(
                                 title = getString(R.string.v2_dialog_reset_title),
@@ -315,6 +366,49 @@ class HomeShellActivity : ComponentActivity() {
         }
     }
 
+    private val sleepHandler = Handler(Looper.getMainLooper())
+    private var screenDimmed = false
+    private var currentNight = false
+
+    private fun applyUiOrientation(preference: String) {
+        requestedOrientation = when (preference) {
+            "landscape" -> ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
+            "portrait" -> ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+            else -> ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
+        }
+    }
+
+    private fun applyWindowBrightness(night: Boolean) {
+        if (screenDimmed) return
+        val percent = if (night) {
+            AirPlayPersistence.loadNightBrightness(this)
+        } else {
+            AirPlayPersistence.loadDayBrightness(this)
+        }
+        window.attributes = window.attributes.apply {
+            screenBrightness = (percent / 100f).coerceIn(0.01f, 1f)
+        }
+    }
+
+    private fun scheduleScreenSleep() {
+        sleepHandler.removeCallbacksAndMessages(null)
+        val minutes = AirPlayPersistence.loadScreenSleepMinutes(this)
+        if (minutes <= 0) return
+        sleepHandler.postDelayed({
+            screenDimmed = true
+            window.attributes = window.attributes.apply { screenBrightness = 0f }
+        }, minutes * 60_000L)
+    }
+
+    override fun onUserInteraction() {
+        super.onUserInteraction()
+        if (screenDimmed) {
+            screenDimmed = false
+            applyWindowBrightness(currentNight)
+        }
+        scheduleScreenSleep()
+    }
+
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
@@ -326,6 +420,8 @@ class HomeShellActivity : ComponentActivity() {
         // The CarPlay screen runs in its own task; when it closes the session state is the truth.
         viewModel.syncSession(CarPlayBackgroundSession.active)
         steeringViewModel.onResume()
+        applyWindowBrightness(currentNight)
+        scheduleScreenSleep()
     }
 
     override fun onStop() {
@@ -457,3 +553,57 @@ private fun ConfirmOverlay(
 private enum class V2Screen { HOME, SETTINGS, ADVANCED, STEERING, PROJECTION, HUD }
 
 private val Int.dp get() = androidx.compose.ui.unit.Dp(this.toFloat())
+
+@Composable
+private fun DeviceNameDialog(
+    value: String,
+    onValueChange: (String) -> Unit,
+    onDismiss: () -> Unit,
+    onSave: (String) -> Unit,
+) {
+    val colors = LocalV2Colors.current
+    val size = LocalV2Size.current
+    V2ModalDialog(minHeightFraction = 0f, onDismiss = onDismiss) {
+        V2Text(
+            stringResource(R.string.v2_device_name_title),
+            size = size.w(18f, 2.0f, 26f),
+            weight = FontWeight.SemiBold,
+        )
+        Spacer(Modifier.height(size.h(12f, 1.4f, 18f)))
+        BasicTextField(
+            value = value,
+            onValueChange = { onValueChange(it.take(40)) },
+            singleLine = true,
+            textStyle = TextStyle(
+                color = colors.text,
+                fontSize = size.w(13f, 1.4f, 17f).value.sp,
+            ),
+            cursorBrush = SolidColor(colors.accent),
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(size.w(10f, 1.2f, 14f)))
+                .background(colors.control)
+                .padding(
+                    horizontal = size.w(12f, 1.4f, 18f),
+                    vertical = size.w(11f, 1.3f, 16f),
+                ),
+        )
+        Spacer(Modifier.height(size.h(8f, 0.9f, 12f)))
+        V2WideText(
+            stringResource(R.string.v2_device_name_hint),
+            size = size.w(10.5f, 1.05f, 14f),
+            color = colors.text3,
+        )
+        Spacer(Modifier.height(size.h(16f, 1.8f, 24f)))
+        Row(horizontalArrangement = Arrangement.spacedBy(size.w(10f, 1.0f, 14f))) {
+            V2GhostButton(
+                text = stringResource(R.string.v2_action_cancel),
+                modifier = Modifier.weight(1f),
+            ) { onDismiss() }
+            V2PrimaryButton(
+                text = stringResource(R.string.v2_action_save),
+                modifier = Modifier.weight(1f),
+            ) { onSave(value.trim()) }
+        }
+    }
+}
