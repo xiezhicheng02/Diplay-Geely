@@ -29,6 +29,9 @@
 | [车桥隔离计划](dev/VEHICLE-BRIDGE-ISOLATION.md) | 把车型差异继续从 `app` 收进车桥的目标与清单 |
 | [启动器 / 桌面组件接入](dev/LAUNCHER_INTEGRATION.md) | 外部启动器绑定 DiPlay 桌面组件的公开协议 |
 | [繁体中文文案维护](dev/LOCALIZATION.zh-TW.md) | 翻译流程与检查脚本 |
+| [配色与对比度](dev/THEME.md) | 深色 / 浅色两套 token、对比度实测值与使用规则 |
+| [UI 重设计](dev/UI-REDESIGN.zh-CN.md) | 原型、V2 容器与迁移说明 |
+| [后续功能计划](dev/ROADMAP.zh-CN.md) | 实车验证收尾、设置真实接线、高级页剩余迁移、删旧 UI、engine 拆包与发布流程 |
 
 ## 其他
 
@@ -38,4 +41,3 @@
 - [`index.html`](index.html) — 网站首页；本站由 `.github/workflows/pages.yml` 以 Jekyll 构建本目录。
 
 > 2026-11-20 的文档梳理删除了上游历史文档（逐版本发布说明、BYD 专项排查记录、审核报告、验证日志、旧站点生成物等）。如需追溯，可从 git 历史取回。
-| [后续功能计划](dev/ROADMAP.zh-CN.md) | 实车验证收尾、设置真实接线、高级页剩余迁移、删旧 UI、engine 拆包与发布流程 |

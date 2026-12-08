@@ -50,43 +50,48 @@ data class V2Colors(
     val cyan: Color,
     val cyanSoft: Color,
     val scrim: Color,
+
+    /** Card shadow colour; transparent in the night theme so hierarchy comes from surface steps. */
+    val shadow: Color,
     val heroGlow: Color,
 )
 
 /**
- * Night palette "曜夜": near-black canvas, navy cards that clearly sit above the background,
- * and a bright blue accent (#4D8DFF) whose white labels reach 4.7:1.
+ * Night palette "曜夜": deep-gray canvas (#14181F) instead of pure black, soft-white primary text
+ * at ~15:1, softened brand blue at ~3.3:1 against the canvas, and surface steps that build hierarchy
+ * without drop shadows.
  */
 val V2ColorsNight = V2Colors(
-    background = Color(0xFF0A0F18),
-    backgroundAlt = Color(0xFF070A11),
-    glass = Color(0xFF121A28),
-    glass2 = Color(0xFF101724),
-    hairline = Color(0x1FFFFFFF),
-    glow = Color(0x223B82F6),
-    surface = Color(0xFF121A28),
-    surface2 = Color(0xFF1B2537),
-    surface3 = Color(0xFF1D283E),
-    control = Color(0xFF223049),
-    controlStroke = Color(0xFF33425E),
-    stroke = Color(0xFF233149),
-    strokeStrong = Color(0xFF3A4C6B),
-    panel = Color(0xFF121A28),
-    panel2 = Color(0xFF1B2537),
-    text = Color(0xFFF8FAFF),
-    text2 = Color(0xFFA7B6D0),
-    text3 = Color(0xFF7F8FA9),
-    accent = Color(0xFF3B82F6),
-    accent2 = Color(0xFF2A66D9),
-    accentSoft = Color(0x2E3B82F6),
-    ok = Color(0xFF34D399),
-    okSoft = Color(0x2E34D399),
-    danger = Color(0xFFF2555A),
-    dangerSoft = Color(0x33F2555A),
-    cyan = Color(0xFF38BDF8),
-    cyanSoft = Color(0x2E38BDF8),
-    scrim = Color(0xB3000409),
-    heroGlow = Color(0x213B82F6),
+    background = Color(0xFF14181F),
+    backgroundAlt = Color(0xFF10141A),
+    glass = Color(0xE61C2129),
+    glass2 = Color(0xE6222A34),
+    hairline = Color(0x18FFFFFF),
+    glow = Color(0x1A3F6AA5),
+    surface = Color(0xFF1C2129),
+    surface2 = Color(0xFF242B35),
+    surface3 = Color(0xFF2C333E),
+    control = Color(0xFF313A46),
+    controlStroke = Color(0xFF4A5564),
+    stroke = Color(0xFF262D37),
+    strokeStrong = Color(0xFF49535F),
+    panel = Color(0xFF1C2129),
+    panel2 = Color(0xFF242B35),
+    text = Color(0xFFEDEFF3),
+    text2 = Color(0xFFA3ADBB),
+    text3 = Color(0xFF8E99A8),
+    accent = Color(0xFF3F6AA5),
+    accent2 = Color(0xFF315A90),
+    accentSoft = Color(0x333F6AA5),
+    ok = Color(0xFF67B493),
+    okSoft = Color(0x3367B493),
+    danger = Color(0xFFA94F4F),
+    dangerSoft = Color(0x33A94F4F),
+    cyan = Color(0xFF79C0D8),
+    cyanSoft = Color(0x3379C0D8),
+    scrim = Color(0xB310141A),
+    shadow = Color(0x00000000),
+    heroGlow = Color(0x1A4A79B8),
 )
 
 /**
@@ -121,6 +126,7 @@ val V2ColorsDay = V2Colors(
     dangerSoft = Color(0x1AD92D20),
     cyan = Color(0xFF0B8FBF),
     cyanSoft = Color(0x1A0B8FBF),
+    shadow = Color(0x33000000),
     scrim = Color(0x66060B14),
     heroGlow = Color(0x0F2F6BE6),
 )

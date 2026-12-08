@@ -97,15 +97,21 @@ fun V2Panel(
     val colors = LocalV2Colors.current
     val size = LocalV2Size.current
     val shape = RoundedCornerShape(radius)
+    // Night theme: no drop shadow, the surface steps alone separate the card from the canvas.
+    val shadowModifier = if (colors.shadow.alpha > 0f) {
+        Modifier.shadow(
+            elevation = size.w(10f, 1.2f, 18f),
+            shape = shape,
+            clip = false,
+            ambientColor = colors.shadow,
+            spotColor = colors.shadow,
+        )
+    } else {
+        Modifier
+    }
     Box(
         modifier = modifier
-            .shadow(
-                elevation = size.w(10f, 1.2f, 18f),
-                shape = shape,
-                clip = false,
-                ambientColor = Color.Black.copy(alpha = 0.18f),
-                spotColor = Color.Black.copy(alpha = 0.22f),
-            )
+            .then(shadowModifier)
             .clip(shape)
             .background(fill ?: color)
             .border(borderWidth, borderColor, shape),
@@ -962,10 +968,18 @@ fun V2ModalDialog(
                     scaleY = scaleX
                     alpha = entrance.value
                 }
-                .shadow(
-                    elevation = size.w(22f, 2.6f, 34f),
-                    shape = RoundedCornerShape(size.w(20f, 2.4f, 34f)),
-                    clip = false,
+                .then(
+                    if (colors.shadow.alpha > 0f) {
+                        Modifier.shadow(
+                            elevation = size.w(22f, 2.6f, 34f),
+                            shape = RoundedCornerShape(size.w(20f, 2.4f, 34f)),
+                            clip = false,
+                            ambientColor = colors.shadow,
+                            spotColor = colors.shadow,
+                        )
+                    } else {
+                        Modifier
+                    },
                 ),
             radius = size.w(20f, 2.4f, 34f),
         ) {
