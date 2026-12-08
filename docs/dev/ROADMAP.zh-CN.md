@@ -19,13 +19,17 @@
 
 ## 阶段 0：实车验证收尾（P0，1 天）
 
+- [x] 首页车辆卡接车桥真实数据（`9a99bb00`）：`HomeVehicleSource` + `ProjectionVehicleReader` 推送，读不到时显示「车辆信息未连接」。
+- [x] DIM 仪表导航卡片：开关实时生效 + 自测页（`1b3691de`，设置 → 显示 → 仪表与抬头 → HUD 抬头调参，可「发送测试卡片」）。
+- [x] HUD 调参/仪表投影编辑器入口从「高级」移入「显示 → 仪表与抬头」（`fc69a6c9`）。
+- [ ] 明天实车：确认 DIM 服务「已连接」并能收到测试卡片；CarPlay 导航时看转向/距离/路名/ETA 是否更新；**若只出文字不出箭头，记录 icon 编号**。
 - [~] 车上验证首页车辆卡：车速、转速、空调、车内温度、车窗。
 - [ ] 确认 HVAC TEMPERATURE_STATUS 其他状态码含义（当前仅 0=关，其余暂视为开）。
 - [ ] 确认四个车窗编码是否统一 1=开（不同 FX11 固件可能不同）。
 - [ ] 决定是否补字段：AMBIENT_TEMPERATURE（车外温度）、GEAR、MILEAGE、空调设定温度。
-- [ ] 若字段不可读：用高级页投影编辑器/VehicleProbeActivity 现场生成 binding（saveProfile），不改 APK。
+- [ ] 若字段不可读：用投影编辑器/VehicleProbeActivity 现场生成 binding（saveProfile），不改 APK。
 - [ ] 升级验证：旧版本→新 release 覆盖安装后，配对/热点/主题/语言/缩放/HUD/方控/投影布局是否保留。
-- [ ] 修 CarPlayControllerUsbServiceTest 的 waitClosed(2_000) flake（放宽到 5s 或轮询），恢复全量测试绿。
+- [ ] 修 CarPlayControllerUsbServiceTest 的 `awaitClosed(2_000)` flake（改 5s 或轮询），恢复全量测试绿。
 
 **验收**：车辆卡在真车显示真实数据；升级后配置不丢；全量单测绿。
 
@@ -39,6 +43,8 @@
 - [ ] 单测：设置失败回滚、重启后保留。
 
 ### 1.2 显示 Tab（1 天，复用旧能力）
+
+> 已完成：页面结构（画面 + 仪表与抬头）与 HUD/DIM 入口（`fc69a6c9`、`1b3691de`）；下面仍是具体参数接线。
 - [ ] 夜间亮度、白天亮度 → CarPlayPicture.BRIGHTNESS（-50..50，按 0..100 滑块映射）。
 - [ ] 对比度 → CarPlayPicture.CONTRAST（0..200，默认 100）；色温 → CarPlayPicture.WARMTH。
 - [ ] 屏幕方向 → CarPlayRotation/Activity orientation（自动/横屏/竖屏）。
@@ -65,17 +71,15 @@
 - [ ] 开机音/按键音/UI 音效：接现有播放入口（若没有则先做开关+偏好，播放路径另立任务）。
 
 ### 1.7 连接 Tab（0.5 天）
-- [ ] ackHome（断开后返回首页）接入真实断开流程。
+- [ ] backHome（断开后返回首页）接入真实断开流程。
 - [ ] defaultLink 影响首页主按钮与自动连接方式（USB/无线）。
 
 **验收**：每个设置项改完重启仍在；UI 状态与真实行为一致；失败有提示且不假装成功。
 
-## 阶段 2：高级页剩余三件（P0，3 天）
+## 阶段 2：高级页剩余两件（P0，2 天）
 
-### 2.1 HUD 抬头调参（1 天）
-- [ ] 复用 GeelyHudProjection：开关、高度/纵向位置、预览、恢复默认。
-- [ ] 新 Compose 页接入高级页（替换 2_advanced_soon）。
-- [ ] 验收：真车 HUD 位置/高度生效，重启保留。
+> HUD 调参基础版已完成（`1b3691de`，含 DIM 状态/发送测试卡片），入口已并入显示 tab（`fc69a6c9`）；
+> 剩余增强（HUD 高度/纵向位置滑杆）随后并入同一页。
 
 ### 2.2 诊断报告（1 天）
 - [ ] 迁移旧流程：收集 logcat/dumpsys/车辆/设置快照 → 预览 → 导出（SAF/Downloads）→ 上传（loadDiagnosticUploadEndpoint）→ 清理。
@@ -92,7 +96,7 @@
 - [ ] 盘点旧页：ui/settings/DiPlayActivity（约 9700 行）、ui/tools/{AdbCluster,BoardI2c,GeelyProjectionEditor,ImageCrop,SafeAreaEditor,SteeringControls,VehicleMapProjection,VehicleProbe}。
 - [ ] 保留隐藏入口：AdbCluster（hidden，PageIntents）、BoardI2c（hidden，仅内核调试）、VehicleProbe（hidden）。
 - [ ] 删除已被 Compose 页替代的旧页与其 strings（settings_* 等）、drawable/layout；同步移除 PageIntents 中不再需要的入口与 manifest 组件。
-- [ ] 重建 pp/lint-baseline.xml（旧页告警应大幅减少）；删除仅测旧页的 Robolectric 测试，保留行为测试并迁移到 Repository/VM 测试。
+- [ ] 重建 app/lint-baseline.xml（旧页告警应大幅减少）；删除仅测旧页的 Robolectric 测试，保留行为测试并迁移到 Repository/VM 测试。
 - [ ] 验收：:app:assembleDebug、:app:lintDebug、:app:testDebugUnitTest 全绿；无旧类引用；APK 体积下降。
 
 ## 阶段 4：engine 模块拆包（P1，2 天）
@@ -106,7 +110,7 @@
 
 - [ ] 真 iPhone 联调无线向导：真实蓝牙列表、车机热点模式、Wi-Fi Direct 模式、第 3 步会话启动。
 - [ ] 状态机：正在连接/已连接/断开/失败原因在首页与设置页一致；CarPlayBackgroundSession 与 HomeUiState 同步。
-- [ ] 自动重连：utoReconnect 生效，断连后重试预算与退避（WirelessStartupRetryBudget）。
+- [ ] 自动重连：autoReconnect 生效，断连后重试预算与退避（WirelessStartupRetryBudget）。
 - [ ] 异常路径：USB 拔插、权限拒绝、热点切换、蓝牙关闭、iPhone 锁屏/信任提示。
 - [ ] 投屏体验：旋转、侧栏、多窗口、画面安全区在真车验证；LastConnectionProblem 展示与重试按钮。
 - [ ] 验收：真车+真 iPhone 无线/有线均能连、断、重连；异常有明确提示。
@@ -121,17 +125,17 @@
 
 ## 阶段 7：发布流程（P2，1 天）
 
-- [ ] ssembleRelease 校验脚本：包名、versionCode/Name、签名证书、权限、sha256。
+- [ ] assembleRelease 校验脚本：包名、versionCode/Name、签名证书、权限、sha256。
 - [ ] release notes 模板与上车回滚说明（旧 APK、备份 diplay-settings.json）。
 - [ ] CI：构建 release 并归档（可选，需签名密钥 secret 管理）。
 - [ ] 更新 README.md 的发布段与 docs/dev/BUILD.md。
 
-## 本周最小可交付（2 天）
+## 本周最小可交付（按 2026-12-09 进度更新）
 
-1. 实车验证车辆卡字段并补齐 HVAC/车窗映射。
-2. 显示 Tab（亮度/对比度/色温/方向/息屏）+ 系统 Tab（24 小时制/存储/设备名）接真实持久化。
-3. HUD 抬头调参 Compose 页上线，删掉「即将推出」占位。
-4. 修 USB 测试 flake，恢复全量测试绿。
+1. 实车验证：车辆卡、DIM 导航卡片、HUD 测试卡片、升级后配置保留。
+2. 显示 Tab 剩余项接真实持久化（亮度/对比度/色温/方向/息屏/音乐卡）。
+3. 系统/网络/蓝牙/声音/连接 Tab 的真实读写（失败回滚 + toast）。
+4. 修 USB 测试 flake，恢复全量测试绿；之后做诊断报告与在线更新，再删旧 UI。
 
 ## 风险与依赖
 
