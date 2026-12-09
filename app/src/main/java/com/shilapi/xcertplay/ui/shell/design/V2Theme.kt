@@ -15,7 +15,6 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 
 val LocalV2Colors = staticCompositionLocalOf { V2ColorsNight }
@@ -31,7 +30,6 @@ val LocalV2Size = staticCompositionLocalOf<V2Size> {
  * [widthDp]/[heightDp] normally come from `LocalConfiguration`; passing them in explicitly keeps
  * previews and the emulator consistent with the design's container-query maths (see [V2Size]).
  */
-@Preview
 @Composable
 fun V2Theme(
     night: Boolean,
@@ -81,7 +79,6 @@ fun V2Theme(
  * Full-screen background that mirrors the prototype's `body::before` radial glow: a soft accent
  * wash from the top-centre fading into the base colour.
  */
-@Preview
 @Composable
 fun V2Canvas(modifier: Modifier = Modifier, content: @Composable BoxScope.() -> Unit) {
     val colors = LocalV2Colors.current

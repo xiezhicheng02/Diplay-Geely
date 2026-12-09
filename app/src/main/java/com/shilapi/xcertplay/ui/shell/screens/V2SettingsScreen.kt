@@ -27,7 +27,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.shilapi.xcertplay.R
@@ -51,7 +50,6 @@ import com.shilapi.xcertplay.ui.shell.model.SettingsUiState
  * landscape keeps the sidebar navigation next to the panel, portrait switches to a horizontal
  * scrollable tab strip above the panel.
  */
-@Preview
 @Composable
 fun SettingsContent(
     state: SettingsUiState,
