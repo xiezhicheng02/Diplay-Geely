@@ -86,6 +86,11 @@ android {
     }
 }
 
+dependencies {
+    // The AIDL contract and typed client are shared, not copied: the bridge implements the API.
+    implementation(project(":vehicle-api"))
+}
+
 androidComponents {
     onVariants { variant ->
         variant.outputs.forEach { output ->

@@ -61,14 +61,14 @@
 
 ## 05 模块职责边界
 
-主工程按「引擎 / 车辆契约 / 应用壳 / 车辆桥」拆分，**依赖方向固定为 `app → engine`、`app → vehicle`，`engine` 与 `vehicle` 互不依赖，`vehicle-bridge` 完全独立**。新增代码必须落到对应层，禁止反向依赖和跨层调用。
+主工程按「引擎 / 车辆 API / 应用壳 / 车辆桥」拆分，**依赖方向固定为 `app → engine`、`app → vehicle-api`、`engine → vehicle-api`；`vehicle-api` 不依赖任何仓内模块，`vehicle-bridge` 是唯一的实现方并依赖 `vehicle-api` 的契约**。新增代码必须落到对应层，禁止反向依赖和跨层调用。
 
 | 模块 | 职责 | 允许依赖 | 禁止事项 |
 |---|---|---|---|
-| `engine/` | CarPlay / AirPlay 协议栈、IAP2 连接、USB / Wi-Fi / 蓝牙传输、音视频编解码与媒体管线、热点与无线协调、HUD 数据模型 | Android 平台与第三方库 | 不放 Activity / 页面、SharedPreferences 业务、车型判断；不引用 `app`、`vehicle` |
-| `vehicle/` | GD / OneOS 车辆属性的**桥接契约**：AIDL 客户端、车型 profile 与探针数据模型（原 `vehicle-probe` 库） | Android 平台与第三方库 | 不含 UI、不含 CarPlay、不写车辆设置 |
-| `app/` | 唯一应用模块：全部页面与入口（`ui/shell/HomeShellActivity`、`ui/carplay/CarPlayHostActivity`、`ui/settings/DiPlayActivity` 等）、会话编排（`CarPlayController`）、前台 / 后台服务、车辆属性客户端、方向盘按键、诊断导出、设置持久化、全部资源、清单 / 权限、车机宿主（`androidx.car.app.projected`）、打包签名与版本 | `engine`、`vehicle` | 不承载协议实现；不被 `engine` / `vehicle` 反向依赖 |
-| `vehicle-bridge/` | 独立安装的车辆属性**只读**桥：GD / OneOS 车辆 AIDL → 车速、续航、温度、档位等车辆属性；预置车型表在桥内 | 独立，不依赖仓内其它模块 | 不含 CarPlay；不与主工程共享代码；只读、不写车辆设置 |
+| `engine/` | CarPlay / AirPlay 协议栈、IAP2 连接、USB / Wi-Fi / 蓝牙传输、音视频编解码与媒体管线、热点与无线协调、HUD 数据模型 | Android 平台、第三方库、`vehicle-api` | 不放 Activity / 页面、SharedPreferences 业务、车型判断；不引用 `app`；车型/固件差异只能经 `vehicle-api` 读取 |
+| `vehicle-api/` | **不同车机固件的统一抽象**（只放契约）：车桥 AIDL（`IVehicleProperties`、`IVehicleSteeringCallback`）、typed client 门面（`VehicleBridgeClient`/`VehicleSteeringClient`/`VehicleProjectionClient`）、车型 profile 与探针 DTO | 仅 Android 平台 | 不含实现、UI、服务、资源、CarPlay；不依赖 `app` / `engine` / `vehicle-bridge` |
+| `app/` | 唯一应用模块：全部页面与入口（`ui/shell/HomeShellActivity`、`ui/carplay/CarPlayHostActivity`、`ui/settings/DiPlayActivity` 等）、会话编排（`CarPlayController`）、前台 / 后台服务、车辆属性客户端、方向盘按键、诊断导出、设置持久化、全部资源、清单 / 权限、车机宿主（`androidx.car.app.projected`）、打包签名与版本 | `engine`、`vehicle-api` | 不承载协议实现；不被 `engine` / `vehicle-api` 反向依赖 |
+| `vehicle-bridge/` | `vehicle-api` 契约的**唯一实现**：GD / OneOS 车辆 AIDL → 车速、续航、温度、档位等只读车辆属性；预置车型表在桥内，用来抹平不同车机固件差异 | Android 平台、`vehicle-api`（contract only） | 不含 CarPlay；不与主工程共享实现代码；只读、不写车辆设置 |
 | `scripts/` | CI 与发布辅助脚本（公开树检查、下载统计、固件 action 映射） | — | 不承载应用逻辑 |
 | `docs/` | 用户与开发文档；`docs/readme/` 多语言 README；`docs/assets/` 截图 | — | — |
 | `.github/` | CI：`android.yml`（单测 + lint + 打包）、`release.yml`、`build-android-tv.yml`、`pages.yml`（构建 `docs/` 站点） | — | — |
@@ -76,14 +76,14 @@
 **跨层约定**
 
 - 页面之间 / 服务拉起页面统一走 `app` 内的类型化入口（`ui/nav/PageIntents.kt`，编译器可检查，不依赖 export 的 Intent filter）。
-- 车辆属性只经车桥 AIDL（`IVehicleProperties`）读取，主应用不直接访问车厂私有服务。
-- 车厂音频差异通过 `protocol` 的 `FactoryAudioProfile` 接口注入，由 `app` 提供实现；`protocol` 不感知车厂身份。
+- 车辆属性只经 `vehicle-api` 的契约（车桥 AIDL `IVehicleProperties` + typed client）读取，`app` / `engine` 不绑定车桥服务、不 import `com.geely.desktop.vehicle.*`；方向盘/仪表等固件差异后续也收口到 `vehicle-api`（当前 `app` 仍保留 OneOS 方控 AIDL，待迁移，见路线图）。
+- 车厂音频差异通过 `engine` 的 `FactoryAudioProfile` 接口注入，由 `app` 提供实现；`engine` 不感知车厂身份。
 - 引擎层新增能力先加接口，再在 `app` 适配，最后才在页面暴露开关。
 - 不要新增 `common` / `shared` / `utils` / `base` 之类的兜底模块（模块化已把这些目录合并）；新类型放哪一层必须在 PR 说明理由。
-- 模块化改造（`shared → engine`、`common → app`、`vehicle-probe` 恢复为 `vehicle` 库）已于 2026-12-07 收口，执行记录见 [模块化计划](docs/dev/MODULARIZATION-PLAN.zh-CN.md)。
-- `:vehicle` 模块的契约使用独立包 `com.shilapi.xcertplay.vehicle.contract`（含 `contract.profile`），与 app 内 `com.shilapi.xcertplay.vehicle` 实现包分开，避免跨模块同包（split package）；车桥 AIDL 仍是 `com.geely.desktop.vehicle.properties`。
+- 模块化改造（`shared → engine`、`common → app`、`vehicle-probe` 恢复为 `vehicle` 库）已于 2026-12-07 收口，`vehicle` 于 2026-12-09 更名为 `vehicle-api` 并收敛为纯契约模块，执行记录见 [模块化计划](docs/dev/MODULARIZATION-PLAN.zh-CN.md)。
+- `:vehicle-api` 模块的契约使用独立包 `com.shilapi.xcertplay.vehicle.contract`（含 `contract.profile`），与 app 内 `com.shilapi.xcertplay.vehicle` 实现包分开，避免跨模块同包（split package）；车桥 AIDL 仍是 `com.geely.desktop.vehicle.properties`（AIDL 单一来源在 `vehicle-api`，桥模块不得再放副本）。
 - `app` 内部按功能域分包（`core` / `platform` / `connection` / `session` / `cluster` / `input` / `vehicle` / `ambient` / `diagnostics` / `settings` / `integration` / `ui`），包根不再新增 .kt；`session`/`cluster`/`input` 再按职责拆子包（`core/video/media/service`、`hud/display/music/ui/service`、`wheel/carplay/steering/accessibility`），服务与纯逻辑分离；新增页面放 `ui/<域>/`，跨页跳转统一走 `ui/nav/PageIntents.kt` 的类型化入口，包表与约定见 [模块化计划](docs/dev/MODULARIZATION-PLAN.zh-CN.md#2026-12-08-app-包结构按功能域)。
-- 车桥隔离（把车型差异继续从 `app` 收进车桥）仍在推进，目标与迁移清单见 [车桥隔离改造计划](docs/dev/VEHICLE-BRIDGE-ISOLATION.md)。
+- 车桥隔离（把车型差异继续从 `app` 收进车桥）仍在推进：`vehicle-api` 定义抽象、`vehicle-bridge` 实现，目标与迁移清单见 [车桥隔离改造计划](docs/dev/VEHICLE-BRIDGE-ISOLATION.md)。
 
 ## 06 构建与版本
 

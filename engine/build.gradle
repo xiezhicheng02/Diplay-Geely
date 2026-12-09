@@ -38,6 +38,8 @@ android {
     }
 }
 dependencies {
+    // Unified vehicle abstraction: engine must not know which firmware/bridge is installed.
+    api project(':vehicle-api')
     implementation libs.androidx.app
     implementation libs.bouncycastle
     implementation libs.jmdns

@@ -1,6 +1,7 @@
-// GD vehicle bridge contract: the read-only vehicle property client for DiPlay.
-// The separately installed bridge APK implements `com.geely.desktop.vehicle.properties`; this
-// module owns only our side of that contract so another bridge can be swapped in later.
+// GD vehicle bridge API: the firmware-agnostic vehicle abstraction consumed by app and engine.
+// This module is contracts only - AIDL (`com.geely.desktop.vehicle.properties`), the typed
+// client facade and the profile DTOs. The implementation lives in the `vehicle-bridge` APK, so a
+// different bridge/firmware can be swapped in without touching app or engine.
 plugins {
     id("com.android.library")
 }

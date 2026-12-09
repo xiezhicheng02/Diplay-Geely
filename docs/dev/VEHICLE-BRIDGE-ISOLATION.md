@@ -1,4 +1,5 @@
-> **2026-12-07 结构更新**：`host` 已并入 `app`，`protocol` 已改名 `engine`，`vehicle-probe` 已恢复为 `app` 侧的 `:vehicle` 库（`vehicle/src/main/...`）。下文路径是 2026-11-20 的历史快照。
+> **2026-12-07 结构更新**：`host` 已并入 `app`，`protocol` 已改名 `engine`，`vehicle-probe` 已恢复为 `app` 侧的 `:vehicle` 库（`vehicle/src/main/...`）。
+> **2026-12-09 结构更新**：`:vehicle` 已更名为 `:vehicle-api` 且只放契约；`app` / `engine` 依赖它，车桥实现移到 `vehicle-bridge`（桥也依赖 `vehicle-api`，不再自带 AIDL 副本）。下文路径是 2026-11-20 的历史快照。
 
 > 模块化后说明（2026-11-20）：`vehicle-probe` 已并入 `host`（`host/vehicle`、`host/vehicle/profile`、`host/diagnostics`）与 `app`（`ui/vehicle/VehicleProbeActivity`）；下文路径是改造前快照，仅作历史记录。
 

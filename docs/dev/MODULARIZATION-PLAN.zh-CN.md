@@ -1,4 +1,5 @@
-> **2026-12-07 结构更新**：`protocol` 已改名 `engine`；`host` 已并入 `app`；`vehicle-probe` 已恢复为 `:vehicle` 库（桥接契约隔离）。本文以下章节保留 2026-11-20 的历史记录，当前模块结构见文末「2026-12-07 合并记录」。
+> **2026-12-07 结构更新**：`protocol` 已改名 `engine`；`host` 已并入 `app`；`vehicle-probe` 已恢复为 `:vehicle` 库（桥接契约隔离）。
+> **2026-12-09 结构更新**：`:vehicle` 已更名为 **`:vehicle-api`**，只放契约（AIDL + typed client + 车型 DTO）；实现全部留在 `vehicle-bridge`，`app` / `engine` 都依赖 `vehicle-api`。本文以下章节保留 2026-11-20 的历史记录，当前模块结构见文末「2026-12-07 合并记录」与「2026-12-09 vehicle-api 契约模块」。
 
 # 模块化改造计划（shared/common → protocol/host/app）
 
@@ -361,3 +362,21 @@ otifyNavigationStatus(START) + 箭头 bitmap/int + 下一个转向距离/路名 
   不会显示卡片；GeelyClusterDisplay.supported() 之外的 ECARX 车机暂不 attach，后续可改为运行时探测服务。
 - 入口归位：HUD 调参与仪表投影编辑器原在「高级」，2026-12-09 移入「显示 → 仪表与抬头」组，
   与仪表盘导航卡片/仪表盘音乐卡片/HUD 开关并列；高级页只留方向盘按键与维护工具（诊断/更新/图标）。
+
+### 2026-12-09 `vehicle-api` 契约模块
+
+把 `vehicle` 改名为 `vehicle-api`，明确它是跨模块的**统一抽象层**，用于封装不同车机固件（GD / OneOS / 后续平台）的差异；实现全部在 `vehicle-bridge`。
+
+**依赖关系**
+
+```
+app ──┬─→ engine ──→ vehicle-api
+      └────────────→ vehicle-api
+vehicle-bridge ────→ vehicle-api   （唯一实现方，独立 APK）
+```
+
+- `vehicle-api` 只有契约：`com.geely.desktop.vehicle.properties` AIDL（`IVehicleProperties`、`IVehicleSteeringCallback`）、typed client（`VehicleBridgeClient`/`VehicleSteeringClient`/`VehicleProjectionClient`/`VehicleAudioOutputMode`）、`contract.profile` DTO（`VehiclePropertyProfile`、`AutomaticVehicleProfile`、`VehicleScanReport`、`ProbeSummary`）。
+- `vehicle-bridge` 实现契约：`VehiclePropertiesService`、`PropertyReader`、`Profiles`、`SteeringBridge`、`ProjectionLease`、`res/raw/*_properties.json` 车型表。它保留独立 APK 身份（`applicationId com.geely.desktop.vehicle.bridge`）与自己的权限/签名，只通过 `vehicle-api` 共享类型。
+- AIDL 只保留一份（在 `vehicle-api`）；删除 `vehicle-bridge` 里的副本，桥通过 `implementation(project(":vehicle-api"))` 使用同一契约，避免两端演化漂移。
+- 约定：`app` / `engine` 不得直接 import `com.geely.*` 或绑定车桥服务；新增车机能力时先改 `vehicle-api`（AIDL + DTO + client），再在 `vehicle-bridge` 实现，最后在 `app` 暴露 UI。
+

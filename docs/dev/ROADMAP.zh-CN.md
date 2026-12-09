@@ -1,6 +1,6 @@
 # DiPlay 后续功能计划（2026-12-08 起）
 
-> 背景：模块合并（app/engine/vehicle/vehicle-bridge）与界面重做已收尾，首页车辆卡已接车桥真实数据（9a99bb00）。
+> 背景：模块合并（app/engine/vehicle-api/vehicle-bridge）与界面重做已收尾，首页车辆卡已接车桥真实数据（9a99bb00）；`vehicle-api` 只放契约、实现全在 `vehicle-bridge`。
 > 本计划按「上车可用 → 功能完整 → 干净可维护」排序，每个阶段都有可验收的产物。
 > 状态标记：[ ] 未开始，[~] 进行中，[x] 已完成。
 

@@ -10,7 +10,7 @@
 | --- | --- | --- |
 | `:app` | 車機使用的主要 DiPlay 應用程式 | `app/build/outputs/apk/debug/Diplay-Geely-25-XingYue-L-v<版本>-hud-test.apk` |
 
-`:engine` 與 `:vehicle` 是共用函式庫。要安裝主程式，請選 **app**。
+`:engine`、`:vehicle-api` 與 `:vehicle-bridge` 是共用函式庫（`:vehicle-api` 只放契約，`:vehicle-bridge` 產生獨立車橋 APK）。要安裝主程式，請選 **app**。
 
 ## 準備環境
 

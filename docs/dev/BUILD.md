@@ -11,7 +11,7 @@ This repository contains the main DiPlay Android application (`app`).
 | --- | --- | --- |
 | `:app` | Main DiPlay app for Android head units | `app/build/outputs/apk/debug/Diplay-Geely-25-XingYue-L-v<version>-hud-test.apk` |
 
-The `:engine` and `:vehicle` modules are libraries; `:app` is the only application module.
+The `:engine`, `:vehicle-api` and `:vehicle-bridge` modules are libraries; `:app` is the only application module of the main project. `:vehicle-api` holds contracts only and is depended on by `app`, `engine` and `vehicle-bridge`; `:vehicle-bridge` produces the separate bridge APK.
 The application uses these libraries.
 
 Build `:app` and install its debug APK to install the main app.

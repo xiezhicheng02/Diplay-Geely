@@ -47,8 +47,8 @@ rootProject.name = "xcertplay"
 
 include(":app")
 include(":engine")
-include(":vehicle")
-// tianwen | Client for the separate GD vehicle bridge APK.
+include(":vehicle-api")
+// tianwen | Vehicle bridge contract API (AIDL + typed client) shared by app, engine and bridge.
 // tianwen | The separately installed GD vehicle bridge APK itself.
 include(":vehicle-bridge")
 
