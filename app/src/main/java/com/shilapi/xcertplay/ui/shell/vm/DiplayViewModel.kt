@@ -17,6 +17,7 @@ import com.shilapi.xcertplay.ui.shell.model.WizardUiState
 import com.shilapi.xcertplay.vehicle.HomeVehicleSource
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 
@@ -43,6 +44,9 @@ class DiplayViewModel(
     val home: StateFlow<HomeUiState> = repository.home
     val settings: StateFlow<SettingsUiState> = repository.settings
     val wizard: StateFlow<WizardUiState> = repository.wizard
+
+    /** Persistence failures and other one-shot messages for the shell. */
+    val notices: SharedFlow<Int> = repository.notices
 
     private var usbJob: Job? = null
     private var wizardJob: Job? = null

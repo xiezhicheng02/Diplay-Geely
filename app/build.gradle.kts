@@ -103,6 +103,14 @@ android {
         unitTests.isIncludeAndroidResources = true
         unitTests.all { it.maxHeapSize = "2g" }
     }
+
+    packaging {
+        resources {
+            // Bouncy Castle ships PQC test vectors and X.509 reviewer messages we never read.
+            excludes += "org/bouncycastle/pqc/**"
+            excludes += "org/bouncycastle/x509/CertPathReviewerMessages*.properties"
+        }
+    }
 }
 
 // tianwen | Always publish the APK as Diplay-Geely-25-XingYue-L-v<version>[-hud-test].apk.

@@ -226,4 +226,5 @@
     <string name="v2_hud_end_nav">End navigation</string>
     <string name="v2_hud_test_sent">Test card sent</string>
     <string name="v2_hud_note">The card updates automatically while CarPlay navigation is active.</string>
+    <string name="v2_setting_not_saved">This setting is not wired yet and will not be saved</string>
 </resources>

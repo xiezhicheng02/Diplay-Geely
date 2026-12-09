@@ -147,22 +147,33 @@ private fun HomeStatusBar(state: HomeUiState, night: Boolean, onToggleTheme: () 
             onClick = onToggleTheme,
         )
         Spacer(Modifier.width(size.w(8f, 0.8f, 12f)))
-        Column(horizontalAlignment = Alignment.End) {
-            V2Text(
-                clockText(state.clock24h),
-                size = if (size.portraitLarge) size.w(19f, 2.2f, 30f) else size.w(13f, 1.3f, 18f),
-                weight = FontWeight.SemiBold,
-            )
-            V2Text(
-                clockDateText(),
-                size = if (size.portraitLarge) size.w(11f, 1.25f, 16f) else size.w(
-                    9.5f,
-                    0.95f,
-                    12f
-                ),
-                color = colors.text2,
-            )
+        ClockLabels(state.clock24h)
+    }
+}
+
+@Composable
+private fun ClockLabels(use24h: Boolean) {
+    val colors = LocalV2Colors.current
+    val size = LocalV2Size.current
+    // The status bar used to read the wall clock only when something else recomposed the screen,
+    // which froze the time while Home sat idle. A one-second tick keeps minute changes exact.
+    val now by produceState(initialValue = System.currentTimeMillis()) {
+        while (true) {
+            value = System.currentTimeMillis()
+            delay(1_000)
         }
+    }
+    Column(horizontalAlignment = Alignment.End) {
+        V2Text(
+            clockText(use24h, now),
+            size = if (size.portraitLarge) size.w(19f, 2.2f, 30f) else size.w(13f, 1.3f, 18f),
+            weight = FontWeight.SemiBold,
+        )
+        V2Text(
+            clockDateText(now),
+            size = if (size.portraitLarge) size.w(11f, 1.25f, 16f) else size.w(9.5f, 0.95f, 12f),
+            color = colors.text2,
+        )
     }
 }
 
@@ -649,13 +660,13 @@ private fun signalBars(bars: Int): String = when (bars) {
     else -> "▂░░░"
 }
 
-private fun clockText(use24h: Boolean): String {
+private fun clockText(use24h: Boolean, at: Long = System.currentTimeMillis()): String {
     val pattern = if (use24h) "HH:mm" else "hh:mm a"
-    return SimpleDateFormat(pattern, Locale.getDefault()).format(Date())
+    return SimpleDateFormat(pattern, Locale.getDefault()).format(Date(at))
 }
 
-private fun clockDateText(): String {
-    val calendar = Calendar.getInstance()
+private fun clockDateText(at: Long = System.currentTimeMillis()): String {
+    val calendar = Calendar.getInstance().apply { timeInMillis = at }
     val week = when (calendar.get(Calendar.DAY_OF_WEEK)) {
         Calendar.MONDAY -> "周一"
         Calendar.TUESDAY -> "周二"
@@ -665,5 +676,5 @@ private fun clockDateText(): String {
         Calendar.SATURDAY -> "周六"
         else -> "周日"
     }
-    return week + " " + SimpleDateFormat("MM/dd", Locale.getDefault()).format(Date())
+    return week + " " + SimpleDateFormat("MM/dd", Locale.getDefault()).format(Date(at))
 }

@@ -20,6 +20,9 @@ import com.shilapi.xcertplay.ui.shell.model.WizardStep
 import com.shilapi.xcertplay.ui.shell.model.WizardUiState
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 
@@ -34,6 +37,9 @@ interface DiplayRepository {
     val home: StateFlow<HomeUiState>
     val settings: StateFlow<SettingsUiState>
     val wizard: StateFlow<WizardUiState>
+
+    /** One-shot UI messages, for example a setting the real store refused to save. */
+    val notices: SharedFlow<Int>
 
     fun connect(kind: ConnectionKind)
     fun disconnect()
@@ -97,10 +103,13 @@ class MockDiplayRepository(
         }
     }
     private val mutableWizard = MutableStateFlow(WizardUiState(devices = wizardDevices()))
+    private val mutableNotices = MutableSharedFlow<Int>(replay = 1, extraBufferCapacity = 8)
+    private val warnedRows = mutableSetOf<String>()
 
     override val home: StateFlow<HomeUiState> = mutableHome.asStateFlow()
     override val settings: StateFlow<SettingsUiState> = mutableSettings.asStateFlow()
     override val wizard: StateFlow<WizardUiState> = mutableWizard.asStateFlow()
+    override val notices: SharedFlow<Int> = mutableNotices.asSharedFlow()
 
     init {
         mutableSettings.value = mutableSettings.value.copy(
@@ -207,10 +216,25 @@ class MockDiplayRepository(
         }
     }
 
+    /**
+     * Persists a write and reports rows that have no backend yet.
+     *
+     * Previews and unit tests construct the repository without a backend, so they keep the
+     * in-memory behaviour; the shipped app always has one and must not pretend a write landed.
+     */
+    private fun persist(rowId: String, write: (SettingsBackend) -> Boolean): Boolean {
+        val store = backend ?: return true
+        val saved = runCatching { write(store) }.getOrDefault(false)
+        if (!saved && warnedRows.add(rowId)) {
+            mutableNotices.tryEmit(R.string.v2_setting_not_saved)
+        }
+        return saved
+    }
+
     override fun toggle(rowId: String) {
         val row = row(rowId) ?: return
         val next = !row.checked
-        backend?.setChecked(rowId, next)
+        if (!persist(rowId) { it.setChecked(rowId, next) }) return
         updateRow(rowId) { it.copy(checked = next) }
         if (rowId == SettingsBackend.ID_SHOW_CAR) {
             mutableHome.update { it.copy(showVehicle = next) }
@@ -221,17 +245,17 @@ class MockDiplayRepository(
     }
 
     override fun selectSegment(rowId: String, value: String) {
-        backend?.setSegment(rowId, value)
+        if (!persist(rowId) { it.setSegment(rowId, value) }) return
         updateRow(rowId) { row -> row.copy(segmentValue = value) }
     }
 
     override fun setProgress(rowId: String, progress: Float) {
-        backend?.setProgress(rowId, progress)
+        if (!persist(rowId) { it.setProgress(rowId, progress) }) return
         updateRow(rowId) { row -> row.copy(progress = progress.coerceIn(0f, 1f)) }
     }
 
     override fun setValueSetting(rowId: String, value: String) {
-        backend?.setValue(rowId, value)
+        if (!persist(rowId) { it.setValue(rowId, value) }) return
         updateRow(rowId) { row -> row.copy(value = value) }
     }
 

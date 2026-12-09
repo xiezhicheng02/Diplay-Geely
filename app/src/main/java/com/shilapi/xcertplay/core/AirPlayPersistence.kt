@@ -2,6 +2,7 @@ package com.shilapi.xcertplay.core
 
 import android.content.Context
 import android.util.AtomicFile
+import androidx.core.content.edit
 import com.shilapi.xcertplay.airplay.AirPlayDisplaySettings
 import com.shilapi.xcertplay.airplay.AirPlayIdentity
 import com.shilapi.xcertplay.airplay.AirPlayPhysicalSizeBasis
@@ -1948,8 +1949,9 @@ object AirPlayPersistence {
             .getInt(KEY_NIGHT_BRIGHTNESS, 38).coerceIn(0, 100)
 
     fun saveNightBrightness(context: Context, percent: Int) {
-        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
-            .putInt(KEY_NIGHT_BRIGHTNESS, percent.coerceIn(0, 100)).apply()
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit {
+            putInt(KEY_NIGHT_BRIGHTNESS, percent.coerceIn(0, 100))
+        }
     }
 
     fun loadDayBrightness(context: Context): Int =
@@ -1957,8 +1959,9 @@ object AirPlayPersistence {
             .getInt(KEY_DAY_BRIGHTNESS, 92).coerceIn(0, 100)
 
     fun saveDayBrightness(context: Context, percent: Int) {
-        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
-            .putInt(KEY_DAY_BRIGHTNESS, percent.coerceIn(0, 100)).apply()
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit {
+            putInt(KEY_DAY_BRIGHTNESS, percent.coerceIn(0, 100))
+        }
     }
 
     /** "auto", "landscape" or "portrait"; the shell maps this to requestedOrientation. */
@@ -1970,8 +1973,9 @@ object AirPlayPersistence {
 
     fun saveUiOrientation(context: Context, preference: String) {
         require(preference in UI_ORIENTATIONS) { "unknown orientation: $preference" }
-        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
-            .putString(KEY_UI_ORIENTATION, preference).apply()
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit {
+            putString(KEY_UI_ORIENTATION, preference)
+        }
     }
 
     fun loadScreenSleepMinutes(context: Context): Int =
@@ -1979,8 +1983,9 @@ object AirPlayPersistence {
             .getInt(KEY_SCREEN_SLEEP_MINUTES, 5).coerceIn(0, 60)
 
     fun saveScreenSleepMinutes(context: Context, minutes: Int) {
-        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
-            .putInt(KEY_SCREEN_SLEEP_MINUTES, minutes.coerceIn(0, 60)).apply()
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit {
+            putInt(KEY_SCREEN_SLEEP_MINUTES, minutes.coerceIn(0, 60))
+        }
     }
 
     fun loadClock24h(context: Context): Boolean =
@@ -1988,8 +1993,9 @@ object AirPlayPersistence {
             .getBoolean(KEY_CLOCK_24H, true)
 
     fun saveClock24h(context: Context, enabled: Boolean) {
-        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
-            .putBoolean(KEY_CLOCK_24H, enabled).apply()
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit {
+            putBoolean(KEY_CLOCK_24H, enabled)
+        }
     }
 
     fun loadDeviceName(context: Context): String =
@@ -1997,8 +2003,9 @@ object AirPlayPersistence {
             .getString(KEY_DEVICE_NAME, "").orEmpty().trim()
 
     fun saveDeviceName(context: Context, name: String) {
-        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
-            .putString(KEY_DEVICE_NAME, name.trim().take(40)).apply()
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit {
+            putString(KEY_DEVICE_NAME, name.trim().take(40))
+        }
     }
 
     private val UI_ORIENTATIONS = setOf("auto", "landscape", "portrait")
@@ -2006,7 +2013,7 @@ object AirPlayPersistence {
     /** Factory reset: clears every preference this app owns, including the pairing identity. */
     fun resetAllLocalPreferences(context: Context) {
         listOf(PREFS, "carplay_picture", "diplay").forEach { name ->
-            context.getSharedPreferences(name, Context.MODE_PRIVATE).edit().clear().apply()
+            context.getSharedPreferences(name, Context.MODE_PRIVATE).edit { clear() }
         }
     }
 

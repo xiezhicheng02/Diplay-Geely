@@ -81,6 +81,7 @@ import com.shilapi.xcertplay.ui.shell.vm.ProjectionEditorViewModel
 import com.shilapi.xcertplay.ui.shell.vm.SteeringKeysViewModel
 import com.shilapi.xcertplay.ui.tools.GeelyProjectionEditorActivity
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.isActive
 
 /**
@@ -165,6 +166,12 @@ class HomeShellActivity : ComponentActivity() {
                         break
                     }
                     delay(400)
+                }
+            }
+
+            LaunchedEffect(viewModel) {
+                viewModel.notices.collect { message ->
+                    Toast.makeText(this@HomeShellActivity, message, Toast.LENGTH_SHORT).show()
                 }
             }
 

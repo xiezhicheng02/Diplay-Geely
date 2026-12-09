@@ -9,6 +9,7 @@ import com.shilapi.xcertplay.network.WifiP2pChannels
 import com.shilapi.xcertplay.orchestration.ManualHotspotBand
 import android.os.Build
 import android.os.StatFs
+import androidx.core.content.edit
 import com.shilapi.xcertplay.cluster.music.ClusterMusicSettings
 import com.shilapi.xcertplay.session.video.CarPlayPicture
 import com.shilapi.xcertplay.ui.shell.model.SettingRow
@@ -130,7 +131,7 @@ class SettingsBackend(context: Context) {
                 "cool" -> -40
                 else -> 0
             }
-            picturePrefs().edit().putInt(CarPlayPicture.WARMTH, warmth).apply()
+            picturePrefs().edit { putInt(CarPlayPicture.WARMTH, warmth) }
             true
         }
         ID_ORIENTATION -> {
@@ -170,9 +171,9 @@ class SettingsBackend(context: Context) {
                 true
             }
             ID_CONTRAST -> {
-                picturePrefs().edit()
-                    .putInt(CarPlayPicture.CONTRAST, (fraction * 200).roundToInt())
-                    .apply()
+                picturePrefs().edit {
+                    putInt(CarPlayPicture.CONTRAST, (fraction * 200).roundToInt())
+                }
                 true
             }
             else -> false
