@@ -4,12 +4,12 @@ import android.content.Context
 import android.os.Looper
 import android.view.KeyEvent
 import android.view.Surface
-import com.shilapi.xcertplay.airplay.*
-import com.shilapi.xcertplay.media.AndroidMediaSink
+import com.shilapi.xcertplay.engine.airplay.*
+import com.shilapi.xcertplay.engine.media.AndroidMediaSink
 import com.shilapi.xcertplay.session.core.CarPlayController
-import com.shilapi.xcertplay.orchestration.CarPlayRuntimeConfig
-import com.shilapi.xcertplay.orchestration.MfiTarget
-import com.shilapi.xcertplay.transport.Iap2IdentificationConfig
+import com.shilapi.xcertplay.engine.orchestration.CarPlayRuntimeConfig
+import com.shilapi.xcertplay.engine.orchestration.MfiTarget
+import com.shilapi.xcertplay.engine.transport.Iap2IdentificationConfig
 import java.time.Duration
 import java.net.Socket
 import java.util.concurrent.AbstractExecutorService

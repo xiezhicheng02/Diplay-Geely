@@ -10,17 +10,17 @@ import android.view.TextureView
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Switch
-import com.shilapi.xcertplay.airplay.*
+import com.shilapi.xcertplay.engine.airplay.*
 import com.shilapi.xcertplay.R
-import com.shilapi.xcertplay.media.AndroidMediaSink
-import com.shilapi.xcertplay.media.CarPlayNowPlaying
-import com.shilapi.xcertplay.media.CarPlayVideoLayout
+import com.shilapi.xcertplay.engine.media.AndroidMediaSink
+import com.shilapi.xcertplay.engine.media.CarPlayNowPlaying
+import com.shilapi.xcertplay.engine.media.CarPlayVideoLayout
 import com.shilapi.xcertplay.session.core.CarPlayController
-import com.shilapi.xcertplay.orchestration.CarPlayRuntimeConfig
+import com.shilapi.xcertplay.engine.orchestration.CarPlayRuntimeConfig
 import com.shilapi.xcertplay.session.core.CarPlayStatus
-import com.shilapi.xcertplay.orchestration.MfiTarget
-import com.shilapi.xcertplay.orchestration.WirelessHotspotMode
-import com.shilapi.xcertplay.transport.Iap2IdentificationConfig
+import com.shilapi.xcertplay.engine.orchestration.MfiTarget
+import com.shilapi.xcertplay.engine.orchestration.WirelessHotspotMode
+import com.shilapi.xcertplay.engine.transport.Iap2IdentificationConfig
 import java.time.Duration
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.atomic.AtomicBoolean
@@ -74,7 +74,7 @@ class CarPlayHostDisplaySizeTest {
         (getField("shuttingDown") as AtomicBoolean).set(true)
         (getField("mainHandler") as Handler).removeCallbacksAndMessages(null)
         AirPlayPersistence.overlaySettingsListener = null
-        com.shilapi.xcertplay.hud.BydNavigationOutputs.setTurnOverlayListener(null)
+        com.shilapi.xcertplay.engine.hud.BydNavigationOutputs.setTurnOverlayListener(null)
         (getField("controller") as? CarPlayController)?.let {
             CarPlayMediaKeys.detach(it)
             it.close()

@@ -2,10 +2,10 @@ package com.shilapi.xcertplay.connection
 
 import androidx.annotation.StringRes
 import com.shilapi.xcertplay.R
-import com.shilapi.xcertplay.network.WirelessStartupFailure
+import com.shilapi.xcertplay.engine.network.WirelessStartupFailure
 import com.shilapi.xcertplay.session.core.CarPlayStatus
-import com.shilapi.xcertplay.orchestration.ConnectionFailureCause
-import com.shilapi.xcertplay.orchestration.WirelessHotspotMode
+import com.shilapi.xcertplay.engine.orchestration.ConnectionFailureCause
+import com.shilapi.xcertplay.engine.orchestration.WirelessHotspotMode
 import java.util.Locale
 
 /** Suggested user action, never a diagnosis inferred from an arbitrary exception message. */

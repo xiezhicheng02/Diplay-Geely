@@ -2,7 +2,7 @@ package com.shilapi.xcertplay
 
 import com.shilapi.xcertplay.ui.carplay.CarPlayHostActivity
 import android.content.res.Configuration
-import com.shilapi.xcertplay.airplay.AirPlaySession
+import com.shilapi.xcertplay.engine.airplay.AirPlaySession
 import java.io.File
 import java.util.concurrent.ExecutorService
 import org.junit.After

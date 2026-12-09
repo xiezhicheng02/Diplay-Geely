@@ -6,11 +6,11 @@ import android.os.Looper
 import android.view.Surface
 import android.view.View
 import android.widget.TextView
-import com.shilapi.xcertplay.airplay.AirPlaySession
-import com.shilapi.xcertplay.airplay.AirPlaySessionListener
+import com.shilapi.xcertplay.engine.airplay.AirPlaySession
+import com.shilapi.xcertplay.engine.airplay.AirPlaySessionListener
 import com.shilapi.xcertplay.R
-import com.shilapi.xcertplay.media.AndroidMediaSink
-import com.shilapi.xcertplay.media.CarPlayNowPlaying
+import com.shilapi.xcertplay.engine.media.AndroidMediaSink
+import com.shilapi.xcertplay.engine.media.CarPlayNowPlaying
 import com.shilapi.xcertplay.session.core.CarPlayController
 import java.io.File
 import java.time.Duration

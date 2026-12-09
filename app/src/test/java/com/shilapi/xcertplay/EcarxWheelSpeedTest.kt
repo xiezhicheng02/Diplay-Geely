@@ -1,6 +1,6 @@
 package com.shilapi.xcertplay
 
-import com.shilapi.xcertplay.transport.VehicleGear
+import com.shilapi.xcertplay.engine.transport.VehicleGear
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test

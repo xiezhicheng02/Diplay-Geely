@@ -78,54 +78,54 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
-import com.shilapi.xcertplay.adb.LocalAdb
-import com.shilapi.xcertplay.airplay.CarPlayMediaButton
-import com.shilapi.xcertplay.airplay.AirPlayConfig
-import com.shilapi.xcertplay.airplay.AirPlayDisplaySettings
-import com.shilapi.xcertplay.airplay.AirPlayPhysicalSizeBasis
-import com.shilapi.xcertplay.airplay.AirPlayPhysicalSizeMm
-import com.shilapi.xcertplay.airplay.CarPlayDisplayScale
-import com.shilapi.xcertplay.airplay.CarPlayUiScale
-import com.shilapi.xcertplay.airplay.AirPlayDisplayConfig
-import com.shilapi.xcertplay.airplay.AirPlayIdentity
-import com.shilapi.xcertplay.airplay.AirPlayIcon
-import com.shilapi.xcertplay.airplay.CarPlayClusterDisplay
-import com.shilapi.xcertplay.airplay.AirPlaySafeArea
-import com.shilapi.xcertplay.airplay.AirPlaySession
-import com.shilapi.xcertplay.airplay.AirPlaySessionListener
-import com.shilapi.xcertplay.airplay.CarPlayMediaEngine
-import com.shilapi.xcertplay.airplay.SafeAreaRect
+import com.shilapi.xcertplay.engine.adb.LocalAdb
+import com.shilapi.xcertplay.engine.airplay.CarPlayMediaButton
+import com.shilapi.xcertplay.engine.airplay.AirPlayConfig
+import com.shilapi.xcertplay.engine.airplay.AirPlayDisplaySettings
+import com.shilapi.xcertplay.engine.airplay.AirPlayPhysicalSizeBasis
+import com.shilapi.xcertplay.engine.airplay.AirPlayPhysicalSizeMm
+import com.shilapi.xcertplay.engine.airplay.CarPlayDisplayScale
+import com.shilapi.xcertplay.engine.airplay.CarPlayUiScale
+import com.shilapi.xcertplay.engine.airplay.AirPlayDisplayConfig
+import com.shilapi.xcertplay.engine.airplay.AirPlayIdentity
+import com.shilapi.xcertplay.engine.airplay.AirPlayIcon
+import com.shilapi.xcertplay.engine.airplay.CarPlayClusterDisplay
+import com.shilapi.xcertplay.engine.airplay.AirPlaySafeArea
+import com.shilapi.xcertplay.engine.airplay.AirPlaySession
+import com.shilapi.xcertplay.engine.airplay.AirPlaySessionListener
+import com.shilapi.xcertplay.engine.airplay.CarPlayMediaEngine
+import com.shilapi.xcertplay.engine.airplay.SafeAreaRect
 import com.shilapi.xcertplay.R
-import com.shilapi.xcertplay.location.AndroidCarPlayLocationProvider
-import com.shilapi.xcertplay.media.AndroidMediaSink
-import com.shilapi.xcertplay.media.CarPlayTouchMapper
-import com.shilapi.xcertplay.media.CarPlayVideoLayout
-import com.shilapi.xcertplay.network.CarPlayVpnService
+import com.shilapi.xcertplay.engine.location.AndroidCarPlayLocationProvider
+import com.shilapi.xcertplay.engine.media.AndroidMediaSink
+import com.shilapi.xcertplay.engine.media.CarPlayTouchMapper
+import com.shilapi.xcertplay.engine.media.CarPlayVideoLayout
+import com.shilapi.xcertplay.engine.network.CarPlayVpnService
 import com.shilapi.xcertplay.session.core.CarPlayController
-import com.shilapi.xcertplay.orchestration.CarPlayRuntimeConfig
-import com.shilapi.xcertplay.network.WirelessStartupFailure
-import com.shilapi.xcertplay.network.WirelessStartupPolicy
+import com.shilapi.xcertplay.engine.orchestration.CarPlayRuntimeConfig
+import com.shilapi.xcertplay.engine.network.WirelessStartupFailure
+import com.shilapi.xcertplay.engine.network.WirelessStartupPolicy
 import com.shilapi.xcertplay.session.core.CarPlayStatus
-import com.shilapi.xcertplay.orchestration.CarPlayTransport
-import com.shilapi.xcertplay.orchestration.ConnectionFailureCause
-import com.shilapi.xcertplay.orchestration.ManualHotspotBand
-import com.shilapi.xcertplay.orchestration.ManualHotspotSecurity
-import com.shilapi.xcertplay.orchestration.MfiTarget
-import com.shilapi.xcertplay.orchestration.WirelessHotspotMode
-import com.shilapi.xcertplay.orchestration.isManualHotspotChannelCompatible
+import com.shilapi.xcertplay.engine.orchestration.CarPlayTransport
+import com.shilapi.xcertplay.engine.orchestration.ConnectionFailureCause
+import com.shilapi.xcertplay.engine.orchestration.ManualHotspotBand
+import com.shilapi.xcertplay.engine.orchestration.ManualHotspotSecurity
+import com.shilapi.xcertplay.engine.orchestration.MfiTarget
+import com.shilapi.xcertplay.engine.orchestration.WirelessHotspotMode
+import com.shilapi.xcertplay.engine.orchestration.isManualHotspotChannelCompatible
 import com.shilapi.xcertplay.settings.ConnectionSettingsSection
 import com.shilapi.xcertplay.settings.DisplaySettingsSection
 import com.shilapi.xcertplay.settings.SettingsTheme
 import com.shilapi.xcertplay.settings.SettingsWidgets
-import com.shilapi.xcertplay.transport.Iap2IdentificationConfig
-import com.shilapi.xcertplay.transport.Iap2LocationProvider
-import com.shilapi.xcertplay.transport.BluetoothLinkCheck
-import com.shilapi.xcertplay.transport.BluetoothRadioCheck
-import com.shilapi.xcertplay.transport.IphoneUsbMatcher
-import com.shilapi.xcertplay.transport.UsbDeviceId
-import com.shilapi.xcertplay.transport.VehicleSpeedLocationProvider
+import com.shilapi.xcertplay.engine.transport.Iap2IdentificationConfig
+import com.shilapi.xcertplay.engine.transport.Iap2LocationProvider
+import com.shilapi.xcertplay.engine.transport.BluetoothLinkCheck
+import com.shilapi.xcertplay.engine.transport.BluetoothRadioCheck
+import com.shilapi.xcertplay.engine.transport.IphoneUsbMatcher
+import com.shilapi.xcertplay.engine.transport.UsbDeviceId
+import com.shilapi.xcertplay.engine.transport.VehicleSpeedLocationProvider
 import com.shilapi.xcertplay.vehicle.GeelyFactoryCarPlay
-import com.shilapi.xcertplay.media.VideoDecoderSupport
+import com.shilapi.xcertplay.engine.media.VideoDecoderSupport
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.text.SimpleDateFormat
@@ -319,10 +319,10 @@ open class CarPlayHostActivity : ComponentActivity() {
             hardwareVersion = "1.0",
             carPlayUsbInterfaceNumber = 3,
             locationInformationEnabled = locationReportingEnabled,
-            vehicleStatusEnabled = com.shilapi.xcertplay.hud.BydOutputSettings.batteryToIphoneActive(this),
-            chargingConnectors = com.shilapi.xcertplay.hud.BydOutputSettings.chargingConnectors(this),
+            vehicleStatusEnabled = com.shilapi.xcertplay.engine.hud.BydOutputSettings.batteryToIphoneActive(this),
+            chargingConnectors = com.shilapi.xcertplay.engine.hud.BydOutputSettings.chargingConnectors(this),
             vehicleSpeedEnabled = locationReportingEnabled &&
-                (com.shilapi.xcertplay.hud.BydOutputSettings.wheelSpeedToIphoneActive(this) ||
+                (com.shilapi.xcertplay.engine.hud.BydOutputSettings.wheelSpeedToIphoneActive(this) ||
                     EcarxWheelSpeed.present() || BridgeVehicleSpeedSource.enabled(this)),
         ),
         label = "DiPlay",
@@ -582,8 +582,8 @@ open class CarPlayHostActivity : ComponentActivity() {
     private var detectedCluster = ClusterActivityState.Snapshot(null, false)
     // Keep one surface per layer alive, including while its map card is hidden.
     private val clusterLayers = mutableMapOf<Boolean, ClusterMapPresentation>()
-    private var clusterTurnGuidance: com.shilapi.xcertplay.hud.ClusterTurnGuidance? = null
-    private val clusterTurnOverlayListener: (com.shilapi.xcertplay.hud.ClusterTurnGuidance?) -> Unit = { guidance ->
+    private var clusterTurnGuidance: com.shilapi.xcertplay.engine.hud.ClusterTurnGuidance? = null
+    private val clusterTurnOverlayListener: (com.shilapi.xcertplay.engine.hud.ClusterTurnGuidance?) -> Unit = { guidance ->
         runOnUiThread {
             clusterTurnGuidance = guidance
             applyClusterTurnOverlay()
@@ -766,7 +766,7 @@ open class CarPlayHostActivity : ComponentActivity() {
     private var controlRunningCount = 0
     private var lossSinceControlRunning = false
     private var requestedSmallWindowForStream: Boolean? = null
-    @Volatile private var adbNaviMode: com.shilapi.xcertplay.hud.BydClusterNaviMode? = null
+    @Volatile private var adbNaviMode: com.shilapi.xcertplay.engine.hud.BydClusterNaviMode? = null
     // carlito | One cancellable retry per Activity; stale callbacks must not own a new attempt.
     private var reconnectTask: Runnable? = null
     private var reconnectRecoverableBySession = false
@@ -875,7 +875,7 @@ open class CarPlayHostActivity : ComponentActivity() {
     private val expireOldLogLines = Runnable { refreshLogView(System.currentTimeMillis()) }
     private val refreshTurnOverlay = object : Runnable {
         override fun run() {
-            com.shilapi.xcertplay.hud.BydNavigationOutputs.refreshTurnOverlay()
+            com.shilapi.xcertplay.engine.hud.BydNavigationOutputs.refreshTurnOverlay()
             mainHandler.postDelayed(this, 1_000L)
         }
     }
@@ -1316,7 +1316,7 @@ open class CarPlayHostActivity : ComponentActivity() {
         CenterMapOverlay.onDiPlayScreenShown()
         LauncherBubble.attach(this)
         LauncherBubble.onAppScreenShown()
-        if (GeelyClusterDisplay.supported()) com.shilapi.xcertplay.hud.DimNaviClient.attach(this)
+        if (GeelyClusterDisplay.supported()) com.shilapi.xcertplay.engine.hud.DimNaviClient.attach(this)
         homeMonitor?.stop()
         homeScreenVisible = null
         // Read here so a change made in Settings applies when the projection comes back.
@@ -1383,11 +1383,11 @@ open class CarPlayHostActivity : ComponentActivity() {
         GeelyHudProjection.attach(this)
         controller?.setHudNavigationListener(GeelyHudProjection::update)
         if (AirPlayPersistence.loadClusterSmallWindowMode(this) == CLUSTER_SMALL_WINDOW_AUTO) {
-            com.shilapi.xcertplay.hud.BydNavigationOutputs.setClusterNaviModeListener { mode ->
+            com.shilapi.xcertplay.engine.hud.BydNavigationOutputs.setClusterNaviModeListener { mode ->
                 mainHandler.post { onAdbNaviMode(mode) }
             }
         } else {
-            com.shilapi.xcertplay.hud.BydNavigationOutputs.setClusterNaviModeListener(null)
+            com.shilapi.xcertplay.engine.hud.BydNavigationOutputs.setClusterNaviModeListener(null)
             adbNaviMode = null
         }
         if (!menuOpen) gestureFingerCount = AirPlayPersistence.loadSettingsGestureFingers(this)
@@ -1395,7 +1395,7 @@ open class CarPlayHostActivity : ComponentActivity() {
         settingsGestureHint?.text = settingsGestureHintText()
         ensureClusterPresentation()
         AirPlayPersistence.overlaySettingsListener = { runOnUiThread { applyClusterTurnOverlay() } }
-        com.shilapi.xcertplay.hud.BydNavigationOutputs.setTurnOverlayListener(clusterTurnOverlayListener)
+        com.shilapi.xcertplay.engine.hud.BydNavigationOutputs.setTurnOverlayListener(clusterTurnOverlayListener)
         mainHandler.removeCallbacks(refreshTurnOverlay)
         mainHandler.post(refreshTurnOverlay)
         var systemBarsChanged = false
@@ -1427,14 +1427,14 @@ open class CarPlayHostActivity : ComponentActivity() {
         if (DiLink51ClusterLayout.automatic(this)) detectedCluster.theme ?: DiLink51ClusterLayout.theme(this)
         else DiLink51ClusterLayout.theme(this)
 
-    private fun onAdbNaviMode(mode: com.shilapi.xcertplay.hud.BydClusterNaviMode?) {
+    private fun onAdbNaviMode(mode: com.shilapi.xcertplay.engine.hud.BydClusterNaviMode?) {
         val previous = adbNaviMode
         if (mode == previous) return
         adbNaviMode = mode
         appendLog("Cluster map: ADB navi mode=${mode?.label ?: "unknown"}")
         if (AirPlayPersistence.loadClusterSmallWindowMode(this) != CLUSTER_SMALL_WINDOW_AUTO) return
-        if (mode == com.shilapi.xcertplay.hud.BydClusterNaviMode.SMALL ||
-            mode == com.shilapi.xcertplay.hud.BydClusterNaviMode.FULL) {
+        if (mode == com.shilapi.xcertplay.engine.hud.BydClusterNaviMode.SMALL ||
+            mode == com.shilapi.xcertplay.engine.hud.BydClusterNaviMode.FULL) {
             applyClusterTurnOverlay()
             if (CarPlayBackgroundSession.active && requestedSmallWindowForStream != null &&
                 requestedSmallWindowForStream != smallWindowActive()) {
@@ -1467,8 +1467,8 @@ open class CarPlayHostActivity : ComponentActivity() {
     private fun smallWindowActive(): Boolean = when (AirPlayPersistence.loadClusterSmallWindowMode(this)) {
         CLUSTER_SMALL_WINDOW_ON -> true
         CLUSTER_SMALL_WINDOW_AUTO -> when (adbNaviMode) {
-            com.shilapi.xcertplay.hud.BydClusterNaviMode.SMALL -> true
-            com.shilapi.xcertplay.hud.BydClusterNaviMode.FULL -> false
+            com.shilapi.xcertplay.engine.hud.BydClusterNaviMode.SMALL -> true
+            com.shilapi.xcertplay.engine.hud.BydClusterNaviMode.FULL -> false
             else -> detectedCluster.smallWindow
         }
         else -> false
@@ -1522,7 +1522,7 @@ open class CarPlayHostActivity : ComponentActivity() {
         presentation.setOnDismissListener {
             if (clusterPresentation === presentation) {
                 clusterPresentation = null
-                com.shilapi.xcertplay.hud.BydNavigationOutputs.setClusterMapShown(false)
+                com.shilapi.xcertplay.engine.hud.BydNavigationOutputs.setClusterMapShown(false)
                 updateClusterMapShown()
             }
         }
@@ -1658,7 +1658,7 @@ open class CarPlayHostActivity : ComponentActivity() {
         if (!GeelyClusterDisplay.supported()) return
         val guidance = clusterTurnGuidance.takeIf { AirPlayPersistence.loadClusterMapEnabled(this) }
         val arrow = guidance?.let { ClusterTurnCardView.arrowBitmap(this, it.icon, DIM_ARROW_SIZE_PX) }
-        com.shilapi.xcertplay.hud.DimNaviClient.show(guidance, arrow)
+        com.shilapi.xcertplay.engine.hud.DimNaviClient.show(guidance, arrow)
     }
     private fun dismissClusterPresentation() {
         ClusterActivityOutput.stop(this)
@@ -1668,7 +1668,7 @@ open class CarPlayHostActivity : ComponentActivity() {
         clusterSurface?.let { sink?.clearSurface(SCREEN_TYPE_ALT, it) }
         clusterSurface = null
         presentations.forEach { runCatching { it.dismiss() } }
-        com.shilapi.xcertplay.hud.BydNavigationOutputs.setClusterMapShown(false)
+        com.shilapi.xcertplay.engine.hud.BydNavigationOutputs.setClusterMapShown(false)
         controller?.setDashboardMapOutputVisible(false)
     }
 
@@ -2099,7 +2099,7 @@ open class CarPlayHostActivity : ComponentActivity() {
     // The dashboard map pause must not stop the stream while a copy of the map is on screen.
     private fun updateClusterMapShown() {
         if (VehicleMapProjection.owns(controller)) return
-        com.shilapi.xcertplay.hud.BydNavigationOutputs.setClusterMapShown((clusterPresentation != null ||
+        com.shilapi.xcertplay.engine.hud.BydNavigationOutputs.setClusterMapShown((clusterPresentation != null ||
             (ClusterActivityOutput.hasConfirmedRoute() && clusterSurface != null)) && !MapMirrors.any)
         // Wheel zoom needs a physical map; centre-screen copies must not suppress that eligibility.
         val surface = clusterSurface?.takeIf { it.isValid }
@@ -2141,7 +2141,7 @@ open class CarPlayHostActivity : ComponentActivity() {
         }
         CarPlayScreen.destroyed(this)
         runCatching { unregisterReceiver(bluetoothOnReceiver) }
-        if (GeelyClusterDisplay.supported()) com.shilapi.xcertplay.hud.DimNaviClient.detach()
+        if (GeelyClusterDisplay.supported()) com.shilapi.xcertplay.engine.hud.DimNaviClient.detach()
         mainHandler.removeCallbacks(hideTemporarySystemBars)
         dropHeldTouch()
         discardLastPicture()
@@ -2166,8 +2166,8 @@ open class CarPlayHostActivity : ComponentActivity() {
         pendingDoubleSiri = null
         delayedDoubleSiri = null
         AirPlayPersistence.overlaySettingsListener = null
-        com.shilapi.xcertplay.hud.BydNavigationOutputs.setTurnOverlayListener(null)
-        com.shilapi.xcertplay.hud.BydNavigationOutputs.setClusterNaviModeListener(null)
+        com.shilapi.xcertplay.engine.hud.BydNavigationOutputs.setTurnOverlayListener(null)
+        com.shilapi.xcertplay.engine.hud.BydNavigationOutputs.setClusterNaviModeListener(null)
         clusterMonitor?.stop()
         getSystemService(android.hardware.display.DisplayManager::class.java)
             ?.unregisterDisplayListener(clusterDisplayListener)
@@ -2919,7 +2919,7 @@ open class CarPlayHostActivity : ComponentActivity() {
         sidePanelShown = show
         sidePanel?.visibility = if (show) View.VISIBLE else View.GONE
         mainHandler.removeCallbacks(sidePanelTick)
-        if (show) startSidePanelTyres() else com.shilapi.xcertplay.hud.BydTyreStatus.stop()
+        if (show) startSidePanelTyres() else com.shilapi.xcertplay.engine.hud.BydTyreStatus.stop()
         if (show) sidePanelTick.run()
         if (show) showSidePanelGripHint()
         updateVideoLayout(view.width, view.height)
@@ -2929,13 +2929,13 @@ open class CarPlayHostActivity : ComponentActivity() {
         sidePanelShown = false
         sidePanel?.visibility = View.GONE
         mainHandler.removeCallbacks(sidePanelTick)
-        com.shilapi.xcertplay.hud.BydTyreStatus.stop()
+        com.shilapi.xcertplay.engine.hud.BydTyreStatus.stop()
         videoView?.let { placeSidePanelTab(it.width, it.height) }
     }
 
     // Tyres through the head unit's adb shell; the reader stops by itself where there is no BYD autoservice.
     private fun startSidePanelTyres() {
-        com.shilapi.xcertplay.hud.BydTyreStatus.start(this)
+        com.shilapi.xcertplay.engine.hud.BydTyreStatus.start(this)
     }
 
     // Stops the hints and the blur of a host that goes away.
@@ -2968,11 +2968,11 @@ open class CarPlayHostActivity : ComponentActivity() {
 
     // The battery shows only where DiPlay already reads it for the iPhone.
     private fun refreshSidePanel() {
-        val battery = if (com.shilapi.xcertplay.hud.BydOutputSettings.batteryToIphoneActive(this)) {
-            com.shilapi.xcertplay.hud.BydNavigationOutputs.batteryStatus(applicationContext).snapshot()
+        val battery = if (com.shilapi.xcertplay.engine.hud.BydOutputSettings.batteryToIphoneActive(this)) {
+            com.shilapi.xcertplay.engine.hud.BydNavigationOutputs.batteryStatus(applicationContext).snapshot()
         } else null
         sidePanelBattery?.text = battery?.let { "🔋 ${Math.round(it.batteryPercent)} %  ·  ${it.rangeKm} km" }.orEmpty()
-        val tyres = com.shilapi.xcertplay.hud.BydTyreStatus.latest()
+        val tyres = com.shilapi.xcertplay.engine.hud.BydTyreStatus.latest()
         sidePanelTyres?.visibility = if (tyres == null) View.GONE else View.VISIBLE
         if (tyres != null) sidePanelTyreTexts.forEachIndexed { tyre, text ->
             val pressure = tyres.pressureKpa.getOrNull(tyre)?.let { "$it kPa" } ?: "—"
@@ -4885,7 +4885,7 @@ open class CarPlayHostActivity : ComponentActivity() {
 
     private fun validateManualHotspotSettings(): Boolean {
         if (wirelessHotspotMode == WirelessHotspotMode.EXISTING_WIFI) {
-            val error = com.shilapi.xcertplay.orchestration.ManualHotspotValidation.error(existingWifiSsid, existingWifiPassphrase)
+            val error = com.shilapi.xcertplay.engine.orchestration.ManualHotspotValidation.error(existingWifiSsid, existingWifiPassphrase)
             existingWifiErrorView?.text = error?.let { getString(it.messageResource()) }.orEmpty()
             existingWifiErrorView?.visibility = if (error == null) View.GONE else View.VISIBLE
             return error == null
@@ -5306,12 +5306,12 @@ open class CarPlayHostActivity : ComponentActivity() {
             rightHandDrive = rightHandDrive,
             hevc = sessionHevc,
             microphone = microphoneAvailable,
-            microphoneOpus = com.shilapi.xcertplay.media.OpusEncoderSupport.isAvailable(),
+            microphoneOpus = com.shilapi.xcertplay.engine.media.OpusEncoderSupport.isAvailable(),
             manufacturer = normalizedManufacturer(),
             model = normalizedModel(),
             oemLabel = oemLabel,
             icons = loadAirPlayIcons().icons,
-            videoInCar = com.shilapi.xcertplay.hud.BydOutputSettings.videoWhileParkedActive(this),
+            videoInCar = com.shilapi.xcertplay.engine.hud.BydOutputSettings.videoWhileParkedActive(this),
             mainBufferedAudio = AirPlayPersistence.loadMainBufferedAudio(this),
             speechWithout8And16Khz = AirPlayPersistence.loadSpeechWithout8And16Khz(this),
             callAtCallRate = AirPlayPersistence.loadCallAtCallRate(this),
@@ -5515,7 +5515,7 @@ open class CarPlayHostActivity : ComponentActivity() {
             navigationOutputDevice = AirPlayPersistence.loadNavigationOutputDevice(this),
             audioOutputRoutes = VehicleAudioRoutes.load(this),
             unifiedMediaOutput = true,
-            bluetoothOutput = com.shilapi.xcertplay.vehicle.contract.VehicleAudioOutputMode.bluetooth(this),
+            bluetoothOutput = com.shilapi.xcertplay.vehicle.api.VehicleAudioOutputMode.bluetooth(this),
             factoryAudio = com.shilapi.xcertplay.vehicle.GeelyFactoryCarPlay.load(this),
             context = this,
             navigationStreamType = navigationStreamType,
@@ -5853,7 +5853,7 @@ open class CarPlayHostActivity : ComponentActivity() {
             when {
                 !config.locationReportingEnabled -> null
                 config.identification.vehicleSpeedEnabled &&
-                    !com.shilapi.xcertplay.hud.BydOutputSettings.wheelSpeedToIphoneActive(this) ->
+                    !com.shilapi.xcertplay.engine.hud.BydOutputSettings.wheelSpeedToIphoneActive(this) ->
                     // ECARX: the head unit has no GPS of its own, so only the wheel speed goes to the iPhone.
                     VehicleSpeedLocationProvider(
                         EcarxWheelSpeed.NoPosition,
@@ -5863,7 +5863,7 @@ open class CarPlayHostActivity : ComponentActivity() {
                 config.identification.vehicleSpeedEnabled -> VehicleSpeedLocationProvider(
                     AndroidCarPlayLocationProvider(this),
                     if (BridgeVehicleSpeedSource.enabled(this)) BridgeVehicleSpeedSource(applicationContext)
-                    else com.shilapi.xcertplay.hud.BydNavigationOutputs.wheelSpeed(applicationContext),
+                    else com.shilapi.xcertplay.engine.hud.BydNavigationOutputs.wheelSpeed(applicationContext),
                 )
                 else -> AndroidCarPlayLocationProvider(this)
             }
@@ -5919,8 +5919,8 @@ open class CarPlayHostActivity : ComponentActivity() {
             clearPairRecord = { AirPlayPersistence.clearLockdownRecord(this) },
             locationProvider = locationProvider,
             onNativeBluetoothPlaying = renderer::setNativeBluetoothPlaying,
-            vehicleStatusProvider = if (com.shilapi.xcertplay.hud.BydOutputSettings.batteryToIphoneActive(this)) {
-                com.shilapi.xcertplay.hud.BydNavigationOutputs.batteryStatus(applicationContext)
+            vehicleStatusProvider = if (com.shilapi.xcertplay.engine.hud.BydOutputSettings.batteryToIphoneActive(this)) {
+                com.shilapi.xcertplay.engine.hud.BydNavigationOutputs.batteryStatus(applicationContext)
             } else {
                 null
             },
@@ -5931,7 +5931,7 @@ open class CarPlayHostActivity : ComponentActivity() {
         updateClusterMapShown()
         next.setHudNavigationListener(GeelyHudProjection::update)
         CarPlayMediaKeys.attach(this, next,
-            manageAudioFocus = !com.shilapi.xcertplay.vehicle.contract.VehicleAudioOutputMode.bluetooth(this) &&
+            manageAudioFocus = !com.shilapi.xcertplay.vehicle.api.VehicleAudioOutputMode.bluetooth(this) &&
                 geelyFactory == null && !AirPlayPersistence.loadAudioFocusEnabled(this),
             onMediaPlaying = renderer::onMediaPlaying)
         renderer.setSpeechPlaybackListener { active -> CarPlayMediaKeys.onSpeechPlayback(next, active) }
@@ -6982,7 +6982,7 @@ open class CarPlayHostActivity : ComponentActivity() {
 
     private fun updateCallPopupGuard() {
         if (CarPlayBackgroundSession.isOwner(this)) CarPlayBackgroundSession.callPopupReady = callPopupSessionReady
-        com.shilapi.xcertplay.hud.BydCallPopupGuard.update(this, this, shouldHideBydCallPopup()) {
+        com.shilapi.xcertplay.engine.hud.BydCallPopupGuard.update(this, this, shouldHideBydCallPopup()) {
             CarPlayBackgroundSession.active && CarPlayBackgroundSession.callPopupReady && CarPlayBackgroundSession.isOwner(this)
         }
     }

@@ -1,6 +1,6 @@
 package com.shilapi.xcertplay
 
-import com.shilapi.xcertplay.adb.LocalAdb
+import com.shilapi.xcertplay.engine.adb.LocalAdb
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import com.shilapi.xcertplay.input.accessibility.WheelKeyService

@@ -22,10 +22,10 @@ import android.widget.Switch
 import android.widget.RadioButton
 import android.widget.ScrollView
 import android.widget.TextView
-import com.shilapi.xcertplay.airplay.*
+import com.shilapi.xcertplay.engine.airplay.*
 import com.shilapi.xcertplay.R
-import com.shilapi.xcertplay.orchestration.*
-import com.shilapi.xcertplay.transport.Iap2IdentificationConfig
+import com.shilapi.xcertplay.engine.orchestration.*
+import com.shilapi.xcertplay.engine.transport.Iap2IdentificationConfig
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.atomic.AtomicBoolean
 import java.io.File
@@ -905,7 +905,7 @@ class CarPlayHostSettingsTest {
         assertEquals(MfiTarget.USB_CH341, AirPlayPersistence.loadMfiTarget(activity))
         val config = invoke("createRuntimeConfig") as CarPlayRuntimeConfig
         assertEquals(MfiTarget.USB_CH341, config.mfiTarget)
-        assertEquals(listOf(com.shilapi.xcertplay.transport.UsbDeviceId(0x1a86, 0x5512)), config.ch341Devices)
+        assertEquals(listOf(com.shilapi.xcertplay.engine.transport.UsbDeviceId(0x1a86, 0x5512)), config.ch341Devices)
         assertEquals(1, field("restartGeneration"))
     }
 

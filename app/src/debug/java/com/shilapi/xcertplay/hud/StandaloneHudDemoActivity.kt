@@ -16,6 +16,8 @@ import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.TextView
 import java.security.MessageDigest
+import com.shilapi.xcertplay.engine.hud.BydNavigationOutputs
+import com.shilapi.xcertplay.engine.hud.BydStandalonePackets
 
 /** Parked, finite probe of stock IPC. No shell, socket, SDK privilege or helper. */
 class StandaloneHudDemoActivity : Activity() {

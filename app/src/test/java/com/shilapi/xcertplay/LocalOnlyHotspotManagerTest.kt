@@ -4,7 +4,7 @@ import android.net.wifi.WifiManager
 import android.net.wifi.SoftApConfiguration
 import android.os.Handler
 import android.os.Looper
-import com.shilapi.xcertplay.network.LocalOnlyHotspotManager
+import com.shilapi.xcertplay.engine.network.LocalOnlyHotspotManager
 import org.junit.Assert.*
 import org.junit.Test
 import org.junit.runner.RunWith

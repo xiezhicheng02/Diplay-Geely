@@ -2,8 +2,8 @@ package com.shilapi.xcertplay.connection
 
 import android.content.Context
 import android.provider.Settings
-import com.shilapi.xcertplay.adb.AdbKeys
-import com.shilapi.xcertplay.adb.LocalAdb
+import com.shilapi.xcertplay.engine.adb.AdbKeys
+import com.shilapi.xcertplay.engine.adb.LocalAdb
 import java.io.Closeable
 import java.util.concurrent.atomic.AtomicBoolean
 import com.shilapi.xcertplay.input.accessibility.UsbAutoConfirmService

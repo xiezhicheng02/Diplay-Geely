@@ -59,54 +59,54 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.core.view.doOnLayout
 import androidx.core.widget.doAfterTextChanged
-import com.shilapi.xcertplay.adb.LocalAdb
-import com.shilapi.xcertplay.airplay.AirPlayDisplaySettings
-import com.shilapi.xcertplay.airplay.CarPlayClusterDisplay
-import com.shilapi.xcertplay.airplay.CarPlayDisplayScale
-import com.shilapi.xcertplay.airplay.ClusterSpeedometerOverlay
-import com.shilapi.xcertplay.airplay.ClusterTurnCardOverlay
+import com.shilapi.xcertplay.engine.adb.LocalAdb
+import com.shilapi.xcertplay.engine.airplay.AirPlayDisplaySettings
+import com.shilapi.xcertplay.engine.airplay.CarPlayClusterDisplay
+import com.shilapi.xcertplay.engine.airplay.CarPlayDisplayScale
+import com.shilapi.xcertplay.engine.airplay.ClusterSpeedometerOverlay
+import com.shilapi.xcertplay.engine.airplay.ClusterTurnCardOverlay
 import com.shilapi.xcertplay.settings.backup.SettingsBackupCodec
 import com.shilapi.xcertplay.settings.backup.SettingsBackupEndpoint
 import com.shilapi.xcertplay.settings.backup.SettingsBackupServer
 import com.shilapi.xcertplay.settings.backup.SettingsQrCode
-import com.shilapi.xcertplay.compat.closeCompat
+import com.shilapi.xcertplay.engine.compat.closeCompat
 import com.shilapi.xcertplay.diagnostics.DiagnosticReportTooLargeException
 import com.shilapi.xcertplay.diagnostics.DiagnosticReportUpload
 import com.shilapi.xcertplay.R
-import com.shilapi.xcertplay.hud.BydAdbAccess
-import com.shilapi.xcertplay.hud.BydFieldSource
-import com.shilapi.xcertplay.hud.BydNavigationOutputs
-import com.shilapi.xcertplay.hud.BydOutputSettings
-import com.shilapi.xcertplay.hud.BydVehicleCapabilities
-import com.shilapi.xcertplay.hud.BydVehicleField
-import com.shilapi.xcertplay.hud.BydVehicleFieldStore
-import com.shilapi.xcertplay.hud.BydVehicleProbeOutcome
-import com.shilapi.xcertplay.media.AmbientColorMode
-import com.shilapi.xcertplay.media.AmbientColorSource
-import com.shilapi.xcertplay.media.AmbientColorSpeed
-import com.shilapi.xcertplay.media.AmbientIdleBehavior
-import com.shilapi.xcertplay.media.AmbientMusicController
-import com.shilapi.xcertplay.media.AmbientMusicSettings
-import com.shilapi.xcertplay.media.AudioOutputDevice
-import com.shilapi.xcertplay.media.MtkDecoderTuning
-import com.shilapi.xcertplay.network.CarHotspotConfigRead
-import com.shilapi.xcertplay.network.CarHotspotConfigWrite
-import com.shilapi.xcertplay.network.CarHotspotSavedCredentials
-import com.shilapi.xcertplay.network.CarHotspotSettings
-import com.shilapi.xcertplay.network.CarHotspotTethering
-import com.shilapi.xcertplay.network.HotspotCredentials
-import com.shilapi.xcertplay.network.WifiP2pChannels
-import com.shilapi.xcertplay.orchestration.ManualHotspotProvisioning
-import com.shilapi.xcertplay.orchestration.ManualHotspotSecurity
-import com.shilapi.xcertplay.orchestration.ManualHotspotValidation
-import com.shilapi.xcertplay.orchestration.MfiTarget
-import com.shilapi.xcertplay.orchestration.WirelessHotspotMode
+import com.shilapi.xcertplay.engine.hud.BydAdbAccess
+import com.shilapi.xcertplay.engine.hud.BydFieldSource
+import com.shilapi.xcertplay.engine.hud.BydNavigationOutputs
+import com.shilapi.xcertplay.engine.hud.BydOutputSettings
+import com.shilapi.xcertplay.engine.hud.BydVehicleCapabilities
+import com.shilapi.xcertplay.engine.hud.BydVehicleField
+import com.shilapi.xcertplay.engine.hud.BydVehicleFieldStore
+import com.shilapi.xcertplay.engine.hud.BydVehicleProbeOutcome
+import com.shilapi.xcertplay.engine.media.AmbientColorMode
+import com.shilapi.xcertplay.engine.media.AmbientColorSource
+import com.shilapi.xcertplay.engine.media.AmbientColorSpeed
+import com.shilapi.xcertplay.engine.media.AmbientIdleBehavior
+import com.shilapi.xcertplay.engine.media.AmbientMusicController
+import com.shilapi.xcertplay.engine.media.AmbientMusicSettings
+import com.shilapi.xcertplay.engine.media.AudioOutputDevice
+import com.shilapi.xcertplay.engine.media.MtkDecoderTuning
+import com.shilapi.xcertplay.engine.network.CarHotspotConfigRead
+import com.shilapi.xcertplay.engine.network.CarHotspotConfigWrite
+import com.shilapi.xcertplay.engine.network.CarHotspotSavedCredentials
+import com.shilapi.xcertplay.engine.network.CarHotspotSettings
+import com.shilapi.xcertplay.engine.network.CarHotspotTethering
+import com.shilapi.xcertplay.engine.network.HotspotCredentials
+import com.shilapi.xcertplay.engine.network.WifiP2pChannels
+import com.shilapi.xcertplay.engine.orchestration.ManualHotspotProvisioning
+import com.shilapi.xcertplay.engine.orchestration.ManualHotspotSecurity
+import com.shilapi.xcertplay.engine.orchestration.ManualHotspotValidation
+import com.shilapi.xcertplay.engine.orchestration.MfiTarget
+import com.shilapi.xcertplay.engine.orchestration.WirelessHotspotMode
 import com.shilapi.xcertplay.settings.SettingsTheme
 import com.shilapi.xcertplay.settings.SettingsWidgets
 import com.shilapi.xcertplay.settings.setup.DiLinkGeneration
 import com.shilapi.xcertplay.settings.setup.SetupGuide
-import com.shilapi.xcertplay.telecom.PhoneAudioRoute
-import com.shilapi.xcertplay.transport.EvChargingConnectors
+import com.shilapi.xcertplay.engine.telecom.PhoneAudioRoute
+import com.shilapi.xcertplay.engine.transport.EvChargingConnectors
 import com.shilapi.xcertplay.vehicle.probe.ACTION_VEHICLE_PROBE
 import com.shilapi.xcertplay.platform.EXTRA_HIDE_BOTTOM_BAR
 import com.shilapi.xcertplay.platform.EXTRA_HIDE_TOP_BAR
@@ -199,7 +199,7 @@ import com.shilapi.xcertplay.session.core.HomeCardTransport
 import com.shilapi.xcertplay.connection.LastConnectionProblem
 import com.shilapi.xcertplay.diagnostics.DiagnosticExportStore
 import com.shilapi.xcertplay.connection.PhoneWakeDiagnostics
-import com.shilapi.xcertplay.BluetoothDiagnosticSnapshot
+import com.shilapi.xcertplay.engine.BluetoothDiagnosticSnapshot
 import com.shilapi.xcertplay.diagnostics.DiagnosticRedactor
 import com.shilapi.xcertplay.diagnostics.DisplayDiagnosticSnapshot
 import com.shilapi.xcertplay.diagnostics.StartupDiagnosticSnapshot
@@ -304,7 +304,7 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
     internal var ambientSupportCheck: (Context) -> java.util.concurrent.CompletableFuture<Boolean> =
         AmbientMusicController::checkSupport
     internal var carRhythmSupportCheck: (Context) -> java.util.concurrent.CompletableFuture<Boolean> =
-        com.shilapi.xcertplay.hud.BydCarMusicRhythm::checkSupport
+        com.shilapi.xcertplay.engine.hud.BydCarMusicRhythm::checkSupport
     private var settingsCategory = SettingsCategory.OVERVIEW
     private var connectionSettingsReturnCategory: SettingsCategory? = null
     private var setupStep = SetupGuide.STEP_CAR
@@ -580,7 +580,7 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         refreshAppearance()
         rememberLaunchAppearance()
         languagePreferenceAtCreate = AppLocale.preference(this)
-        com.shilapi.xcertplay.hud.BydNavigationOutputs.onAppOpened(applicationContext)
+        com.shilapi.xcertplay.engine.hud.BydNavigationOutputs.onAppOpened(applicationContext)
         // A previous run may have been killed while it held the cluster projection; hand it back
         // before showing anything, so the cluster is not left on DiPlay's last frame.
         GeelyClusterProjection.releaseStale(applicationContext)
@@ -1295,7 +1295,7 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                         true,
                         AirPlayPersistence.loadWirelessHotspotMode(this)
                     ) &&
-                    com.shilapi.xcertplay.network.CarHotspotStatus.isEnabled(this) != true
+                    com.shilapi.xcertplay.engine.network.CarHotspotStatus.isEnabled(this) != true
         }
         if (startupProblem != null) {
             // Off BYD units the access is allowed on Android's "Modify system settings" screen; ADB plays no part.
@@ -3012,10 +3012,10 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                     getString(R.string.vehicle_audio_output_factory),
                     getString(R.string.vehicle_audio_output_bluetooth)
                 ),
-                if (com.shilapi.xcertplay.vehicle.contract.VehicleAudioOutputMode.bluetooth(this)) 1 else 0,
+                if (com.shilapi.xcertplay.vehicle.api.VehicleAudioOutputMode.bluetooth(this)) 1 else 0,
                 reconnects = false
             ) {
-                com.shilapi.xcertplay.vehicle.contract.VehicleAudioOutputMode.setBluetooth(this, it == 1)
+                com.shilapi.xcertplay.vehicle.api.VehicleAudioOutputMode.setBluetooth(this, it == 1)
                 markReconnectNeeded()
             }
             card.addView(label(getString(R.string.vehicle_audio_output_hint), 14, MUTED))
@@ -3023,8 +3023,8 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
             navigationOutputControl(card, VehicleAudioRole.MEDIA)
             val gainSlider = overlaySliderRow(
                 getString(R.string.settings_navigation_attenuation),
-                (com.shilapi.xcertplay.media.NavigationAudioGain.MIN_DB..
-                        com.shilapi.xcertplay.media.NavigationAudioGain.MAX_DB).toList(),
+                (com.shilapi.xcertplay.engine.media.NavigationAudioGain.MIN_DB..
+                        com.shilapi.xcertplay.engine.media.NavigationAudioGain.MAX_DB).toList(),
                 AirPlayPersistence.loadNavigationAudioAttenuationDb(this),
             ) { db -> getString(R.string.settings_navigation_attenuation_value, db) }
             val gainTitle = getString(R.string.settings_navigation_attenuation)
@@ -3293,11 +3293,11 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                     ) { ClusterActivityOutput.retry(force = true) }, matchButton(10, 56)
                 )
             }
-            if (adbCluster && !AirPlayPersistence.loadLegacyClusterEnabled(this) && com.shilapi.xcertplay.hud.BydOemClusterNavi.applicable(
+            if (adbCluster && !AirPlayPersistence.loadLegacyClusterEnabled(this) && com.shilapi.xcertplay.engine.hud.BydOemClusterNavi.applicable(
                     this
                 )
             ) {
-                val holds = com.shilapi.xcertplay.hud.BydOemClusterHold.entries
+                val holds = com.shilapi.xcertplay.engine.hud.BydOemClusterHold.entries
                 card.addView(label(getString(R.string.oem_cluster_map_description), 14, MUTED))
                 choice(
                     card,
@@ -3772,7 +3772,7 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                                         }
                                         .also { it.onCommit = { markReconnectNeeded() } })
                                 if (AirPlayPersistence.loadClusterContent(this) ==
-                                    com.shilapi.xcertplay.airplay.CarPlayClusterDisplay.Content.MAP_WITH_CUSTOM_CARD
+                                    com.shilapi.xcertplay.engine.airplay.CarPlayClusterDisplay.Content.MAP_WITH_CUSTOM_CARD
                                 ) {
                                     choice(
                                         card,
@@ -3895,7 +3895,7 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                                 // DiPlay switches the cluster to half screen whenever the map appears,
                                 // which overrides the shape picked on the car, so the choice lives here.
                                 val shapes =
-                                    com.shilapi.xcertplay.hud.BydClusterProjectionShape.entries
+                                    com.shilapi.xcertplay.engine.hud.BydClusterProjectionShape.entries
                                 choice(
                                     card,
                                     getString(R.string.cluster_projection_shape),
@@ -3938,8 +3938,8 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
             toggle(
                 card, getString(R.string.navigation_on_hud_and_instrument_cluster),
                 getString(R.string.show_phone_navigation_arrows_distance_and_street_names_on),
-                com.shilapi.xcertplay.hud.BydOutputSettings.enabled(this)
-            ) { com.shilapi.xcertplay.hud.BydOutputSettings.setEnabled(this, it) }
+                com.shilapi.xcertplay.engine.hud.BydOutputSettings.enabled(this)
+            ) { com.shilapi.xcertplay.engine.hud.BydOutputSettings.setEnabled(this, it) }
             if (BydOutputSettings.fceClusterAvailable()) {
                 toggle(
                     card, getString(R.string.settings_fce_cluster_guidance),
@@ -4448,7 +4448,7 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         AirPlayPersistence.loadWirelessHotspotMode(this) == WirelessHotspotMode.MANUAL &&
                 CarHotspotSettings.reportedOff(
                     this,
-                    com.shilapi.xcertplay.network.CarHotspotStatus.isEnabled(this)
+                    com.shilapi.xcertplay.engine.network.CarHotspotStatus.isEnabled(this)
                 ) &&
                 !(CarHotspotSettings.enabled(this) && CarHotspotTethering.permitted(this))
 
@@ -4905,7 +4905,7 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
             .show()
         Thread({
             val result = runCatching {
-                com.shilapi.xcertplay.hud.BydBootStartRepair.apply(applicationContext, packageName)
+                com.shilapi.xcertplay.engine.hud.BydBootStartRepair.apply(applicationContext, packageName)
             }.getOrNull()
             runOnUiThread {
                 if (isFinishing || isDestroyed) return@runOnUiThread
@@ -5886,7 +5886,7 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
     private fun storedInterface() = AirPlayPersistence.loadManualHotspotInterface(this)
     private fun storedPassword() = AirPlayPersistence.loadManualHotspotPassphrase(this)
     private fun hotspotError(ssid: String, password: String) =
-        com.shilapi.xcertplay.orchestration.ManualHotspotValidation.error(ssid, password)
+        com.shilapi.xcertplay.engine.orchestration.ManualHotspotValidation.error(ssid, password)
             ?.let { getString(it.messageResource()) }
 
     /** True until a usable car hotspot name and password are saved, as on a first run. */
@@ -5904,7 +5904,7 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         AirPlayPersistence.saveManualHotspotSecurity(this, security)
         AirPlayPersistence.saveManualHotspotBand(
             this,
-            com.shilapi.xcertplay.orchestration.ManualHotspotBand.AUTO
+            com.shilapi.xcertplay.engine.orchestration.ManualHotspotBand.AUTO
         )
         AirPlayPersistence.saveManualHotspotChannel(this, 0)
         AirPlayPersistence.saveManualHotspotInterface(this, interfaceName)
@@ -5971,7 +5971,7 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         val nameWarning = label(getString(R.string.settings_hotspot_name_non_english), 14, WARNING)
         fun updateNameWarning() {
             nameWarning.visibility = if (!existingWifi &&
-                com.shilapi.xcertplay.orchestration.ManualHotspotValidation.nameMayNotReachIphone(
+                com.shilapi.xcertplay.engine.orchestration.ManualHotspotValidation.nameMayNotReachIphone(
                     ssid.text.toString()
                 )
             ) View.VISIBLE else View.GONE
@@ -6526,7 +6526,7 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
             Thread({
                 val access = WheelKeyService.enableOverAdb(this)
                 runOnUiThread {
-                    if (access != com.shilapi.xcertplay.adb.LocalAdb.Access.READY) {
+                    if (access != com.shilapi.xcertplay.engine.adb.LocalAdb.Access.READY) {
                         toast(getString(R.string.wheel_keys_adb_failed, access.name))
                     }
                     render()
@@ -6727,7 +6727,7 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                 Thread({
                     val access = WheelKeyService.enableOverAdb(this)
                     runOnUiThread {
-                        if (access != com.shilapi.xcertplay.adb.LocalAdb.Access.READY) {
+                        if (access != com.shilapi.xcertplay.engine.adb.LocalAdb.Access.READY) {
                             toast(getString(R.string.wheel_keys_adb_failed, access.name))
                         }
                         render()
@@ -6796,7 +6796,7 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                     WheelZoomSettings.Role.ZOOM_IN,
                     WheelZoomSettings.Role.ZOOM_OUT
                 ) &&
-                com.shilapi.xcertplay.vehicle.contract.VehicleSteeringClient.installed(this)
+                com.shilapi.xcertplay.vehicle.api.VehicleSteeringClient.installed(this)
             ) {
                 appDialogBuilder().setTitle(R.string.vehicle_map_key_input)
                     .setItems(
@@ -6973,7 +6973,7 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         if (enabled && !WheelKeyService.connected()) {
             Thread({
                 val access = WheelKeyService.enableOverAdb(this)
-                if (access != com.shilapi.xcertplay.adb.LocalAdb.Access.READY) {
+                if (access != com.shilapi.xcertplay.engine.adb.LocalAdb.Access.READY) {
                     runOnUiThread { toast(getString(R.string.wheel_keys_adb_failed, access.name)) }
                 }
             }, "diplay-call-keys-enable").start()
@@ -8679,7 +8679,7 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         val app = applicationContext
         Thread({
             val result = runCatching {
-                com.shilapi.xcertplay.adb.LocalAdb(com.shilapi.xcertplay.adb.AdbKeys.load(app))
+                com.shilapi.xcertplay.engine.adb.LocalAdb(com.shilapi.xcertplay.engine.adb.AdbKeys.load(app))
                     .use {
                         it.connect(mayAsk = true)
                     }
@@ -8687,10 +8687,10 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
             runOnUiThread {
                 if (!isFinishing && !isDestroyed) {
                     toast(
-                        if (result == com.shilapi.xcertplay.adb.LocalAdb.Access.READY)
+                        if (result == com.shilapi.xcertplay.engine.adb.LocalAdb.Access.READY)
                             getString(R.string.adb_access_ready) else getString(R.string.adb_not_approved)
                     )
-                    if (result == com.shilapi.xcertplay.adb.LocalAdb.Access.READY) ClusterActivityOutput.retry()
+                    if (result == com.shilapi.xcertplay.engine.adb.LocalAdb.Access.READY) ClusterActivityOutput.retry()
                 }
             }
         }, "adb-cluster-authorize").start()
@@ -8899,7 +8899,7 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         appendLine(
             "CarPlay size: ${
                 AirPlayPersistence.loadWidthPhysicalMm(appContext)
-                    .let { mm -> "${com.shilapi.xcertplay.airplay.CarPlaySize.exact(mm)?.label ?: "Custom"}, $mm mm" }
+                    .let { mm -> "${com.shilapi.xcertplay.engine.airplay.CarPlaySize.exact(mm)?.label ?: "Custom"}, $mm mm" }
             }"
         )
         appendLine(
@@ -8970,7 +8970,7 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                     "bydHeadUnit=${runCatching { CarHotspotSetup.isBydHeadUnit(appContext) }.getOrNull()} " +
                     "hotspotOn=${
                         runCatching {
-                            com.shilapi.xcertplay.network.CarHotspotStatus.isEnabled(
+                            com.shilapi.xcertplay.engine.network.CarHotspotStatus.isEnabled(
                                 appContext
                             )
                         }.getOrNull()
@@ -9616,7 +9616,7 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
 
     /** Music buffer for one transport. A change reconnects only a running session of that transport. */
     private fun musicBufferChoice(card: LinearLayout, wireless: Boolean) {
-        val buffer = com.shilapi.xcertplay.media.MediaAudioBuffer
+        val buffer = com.shilapi.xcertplay.engine.media.MediaAudioBuffer
         val presets = if (wireless) buffer.wirelessPresets else buffer.wiredPresets
         val labels = presets.map { millis ->
             when (millis) {

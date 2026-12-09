@@ -2,7 +2,7 @@ package com.shilapi.xcertplay
 
 import android.widget.LinearLayout
 import android.view.View
-import com.shilapi.xcertplay.airplay.SafeAreaRect
+import com.shilapi.xcertplay.engine.airplay.SafeAreaRect
 import org.junit.Assert.*
 import org.junit.Test
 import org.junit.runner.RunWith

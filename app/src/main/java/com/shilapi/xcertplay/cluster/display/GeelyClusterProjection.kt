@@ -21,7 +21,7 @@ import com.shilapi.xcertplay.core.AirPlayPersistence
  * "DimNaviService is not registered"). That head unit's cluster is not an Android display at all;
  * its navigation card is filled through
  * `com.autolink.diminteraction/.DIMNaviInteractioncService` - see
- * `com.shilapi.xcertplay.hud.DimNaviClient`. Keep this route for the Geely units that do expose
+ * `com.shilapi.xcertplay.engine.hud.DimNaviClient`. Keep this route for the Geely units that do expose
  * the projection binder.
  *
  * <p>Only the Geely device takes this route; everywhere else the cluster projection is driven by

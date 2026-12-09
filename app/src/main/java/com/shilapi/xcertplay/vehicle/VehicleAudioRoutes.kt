@@ -4,8 +4,8 @@ package com.shilapi.xcertplay.vehicle
 import android.content.Context
 import android.media.AudioAttributes
 import com.shilapi.xcertplay.R
-import com.shilapi.xcertplay.media.AudioOutputDevice
-import com.shilapi.xcertplay.media.AudioOutputRoutes
+import com.shilapi.xcertplay.engine.media.AudioOutputDevice
+import com.shilapi.xcertplay.engine.media.AudioOutputRoutes
 import com.shilapi.xcertplay.core.AirPlayPersistence
 
 enum class VehicleAudioRole(val label: Int, val usage: Int, val factoryKind: String, val input: Boolean = false) {

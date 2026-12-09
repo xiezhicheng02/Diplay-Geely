@@ -2,10 +2,10 @@ package com.shilapi.xcertplay
 
 import android.content.Context
 import android.os.Looper
-import com.shilapi.xcertplay.airplay.*
-import com.shilapi.xcertplay.orchestration.*
-import com.shilapi.xcertplay.transport.Iap2IdentificationConfig
-import com.shilapi.xcertplay.transport.UsbDeviceId
+import com.shilapi.xcertplay.engine.airplay.*
+import com.shilapi.xcertplay.engine.orchestration.*
+import com.shilapi.xcertplay.engine.transport.Iap2IdentificationConfig
+import com.shilapi.xcertplay.engine.transport.UsbDeviceId
 import java.io.File
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.TimeUnit
@@ -102,7 +102,7 @@ class DiPlayAuthenticationTest {
 
     // Authentication tests do not have a real SOME/IP service. Avoid starting a periodic OEM
     // output worker that can bind again after Robolectric replaces the application context.
-    @Implements(com.shilapi.xcertplay.hud.BydNavigationOutputs::class, isInAndroidSdk = false)
+    @Implements(com.shilapi.xcertplay.engine.hud.BydNavigationOutputs::class, isInAndroidSdk = false)
     class NavigationOutputs {
         @Implementation fun start(context: Context) = Unit
     }

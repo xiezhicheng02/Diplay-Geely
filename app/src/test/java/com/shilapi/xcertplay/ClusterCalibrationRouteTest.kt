@@ -3,7 +3,7 @@ package com.shilapi.xcertplay
 import com.shilapi.xcertplay.ui.tools.AdbClusterActivity
 import android.app.Activity
 import android.content.Context
-import com.shilapi.xcertplay.airplay.SafeAreaRect
+import com.shilapi.xcertplay.engine.airplay.SafeAreaRect
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 import org.junit.After

@@ -1,9 +1,9 @@
 package com.shilapi.xcertplay
 
 import com.shilapi.xcertplay.session.video.CarPlayViewAreas.Kind
-import com.shilapi.xcertplay.airplay.AirPlayInfoPlist.DOCK_EDGE_BOTTOM
-import com.shilapi.xcertplay.airplay.AirPlayInfoPlist.DOCK_EDGE_DRIVER_SIDE
-import com.shilapi.xcertplay.airplay.AirPlayViewArea
+import com.shilapi.xcertplay.engine.airplay.AirPlayInfoPlist.DOCK_EDGE_BOTTOM
+import com.shilapi.xcertplay.engine.airplay.AirPlayInfoPlist.DOCK_EDGE_DRIVER_SIDE
+import com.shilapi.xcertplay.engine.airplay.AirPlayViewArea
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test

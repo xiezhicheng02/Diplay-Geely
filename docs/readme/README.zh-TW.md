@@ -65,10 +65,11 @@
 
 | 模組 | 職責 | 可相依 | 禁止事項 |
 |---|---|---|---|
-| `protocol/` | CarPlay / AirPlay 協定堆疊、IAP2 連線、USB / Wi-Fi / 藍牙傳輸、音視訊編解碼與媒體管線、熱點與無線協調、HUD 資料模型 | Android 平台與第三方函式庫 | 不放 Activity / 頁面、SharedPreferences 業務邏輯、車型判斷；不引用 `host`、`app` |
-| `host/` | Android 整合層：`CarPlayController` 工作階段編排、前景 / 背景服務、音訊焦點與車廠音訊注入（`FactoryAudioProfile`）、車輛屬性與車橋用戶端、方向盤按鍵、診斷匯出、設定持久化、共用字串與圖示資源 | `protocol` | 不宣告 Activity（頁面全部在 `app`）；不引用 `app` 的類別 |
-| `app/` | 唯一應用殼：全部頁面與入口（`DiPlayActivity`、`CarPlayHostActivity`、`CarPlayScreen`、`AdbClusterActivity` 等）、清單 / 權限 / 元件、應用層級資源、車機宿主（`androidx.car.app.projected`）、打包簽章與版本 | `host`、`protocol` | 不承載協定實作；不被 `host` / `protocol` 反向相依 |
-| `vehicle-bridge/` | 獨立安裝的車輛屬性**唯讀**橋：GD / OneOS 車輛 AIDL → 車速、續航、溫度、檔位等車輛屬性；預設車型表在橋內 | 獨立，不依賴倉庫內其他模組 | 不含 CarPlay；不與主工程共用程式碼；唯讀、不寫入車輛設定 |
+| `engine/` | CarPlay / AirPlay 協定堆疊、IAP2 連線、USB / Wi-Fi / 藍牙傳輸、音視訊編解碼與媒體管線、熱點與無線協調、HUD 資料模型 | Android 平台與第三方函式庫 | 不放 Activity / 頁面、SharedPreferences 業務邏輯、車型判斷；不引用 `host`、`app` |
+| `app/` | Android 整合層：`CarPlayController` 工作階段編排、前景 / 背景服務、音訊焦點與車廠音訊注入（`FactoryAudioProfile`）、車輛屬性與車橋用戶端、方向盤按鍵、診斷匯出、設定持久化、共用字串與圖示資源 | `protocol` | 不宣告 Activity（頁面全部在 `app`）；不引用 `app` 的類別 |
+| `app/` | 唯一應用殼：全部頁面與入口（`DiPlayActivity`、`CarPlayHostActivity`、`CarPlayScreen`、`AdbClusterActivity` 等）、清單 / 權限 / 元件、應用層級資源、車機宿主（`androidx.car.app.projected`）、打包簽章與版本 
+| `vehicle-api/` | 不同車機韌體的統一抽象（只放契約）：車橋 AIDL（`IVehicleProperties`、`IVehicleSteeringCallback`）、typed client 門面（`VehicleBridgeClient` / `VehicleSteeringClient` / `VehicleProjectionClient`）、車型 profile 與探針 DTO | 僅 Android 平台 | 不含實作、UI、服務、資源、CarPlay；不依賴 `app` / `engine` / `vehicle-bridge` |
+| `vehicle-bridge/` | 獨立安裝的車輛屬性**唯讀**橋：GD / OneOS 車輛 AIDL → 車速、續航、溫度、檔位等車輛屬性；預設車型表在橋內 | `vehicle-api`（僅契約） | 不含 CarPlay；不與主工程共用程式碼；唯讀、不寫入車輛設定 |
 | `scripts/` | CI 與發佈輔助腳本（公開樹檢查、下載統計、韌體 action 對應） | — | 不承載應用邏輯 |
 | `docs/` | 使用者與開發文件；`docs/readme/` 多語言 README；`docs/assets/` 截圖 | — | — |
 | `.github/` | CI：`android.yml`（單元測試 + lint + 打包）、`release.yml`、`build-android-tv.yml`、`pages.yml`（建置 `docs/` 網站） | — | — |

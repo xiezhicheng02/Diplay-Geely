@@ -10,7 +10,7 @@ import android.view.ViewGroup
 import android.widget.FrameLayout
 import android.widget.TextView
 import com.shilapi.xcertplay.R
-import com.shilapi.xcertplay.media.AmbientAlbumPalette
+import com.shilapi.xcertplay.engine.media.AmbientAlbumPalette
 import kotlin.math.roundToInt
 
 /**

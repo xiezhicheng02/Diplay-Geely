@@ -12,7 +12,7 @@ Upstream credits [LIVI](https://github.com/f-io/LIVI) and [Showcase](https://git
 
 ## Geely vehicle integration
 
-The Geely adaptation incorporates code from the [carlito12345/DiPlay](https://github.com/carlito12345/DiPlay) fork of [shihabal3amri/DiPlay](https://github.com/shihabal3amri/DiPlay): the vehicle-data bridge (now part of the `vehicle` module), vehicle map projection and Geely steering key support under `app`, the ECARX hotspot reading and audio coordination helpers under `engine`. Both the fork and its upstream are licensed under GNU GPL version 3. Source comments marked `carlito |` and the `author` fields in bundled vehicle property profiles retain their original attribution and are preserved as the license requires. The separately installed `vehicle-bridge` APK is an independent implementation and contains no code from that fork.
+The Geely adaptation incorporates code from the [carlito12345/DiPlay](https://github.com/carlito12345/DiPlay) fork of [shihabal3amri/DiPlay](https://github.com/shihabal3amri/DiPlay): the vehicle-data bridge (contracts in `vehicle-api`, implementation in `vehicle-bridge`), vehicle map projection and Geely steering key support under `app`, the ECARX hotspot reading and audio coordination helpers under `engine`. Both the fork and its upstream are licensed under GNU GPL version 3. Source comments marked `carlito |` and the `author` fields in bundled vehicle property profiles retain their original attribution and are preserved as the license requires. The separately installed `vehicle-bridge` APK is an independent implementation and contains no code from that fork.
 
 ## CarPlay icon
 

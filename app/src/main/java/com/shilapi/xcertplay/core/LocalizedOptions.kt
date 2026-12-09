@@ -1,11 +1,11 @@
 package com.shilapi.xcertplay.core
 
 import android.content.Context
-import com.shilapi.xcertplay.airplay.CarPlaySize
+import com.shilapi.xcertplay.engine.airplay.CarPlaySize
 import com.shilapi.xcertplay.R
-import com.shilapi.xcertplay.hud.BydClusterNaviMode
-import com.shilapi.xcertplay.orchestration.ManualHotspotValidation
-import com.shilapi.xcertplay.transport.EvChargingConnectors
+import com.shilapi.xcertplay.engine.hud.BydClusterNaviMode
+import com.shilapi.xcertplay.engine.orchestration.ManualHotspotValidation
+import com.shilapi.xcertplay.engine.transport.EvChargingConnectors
 import com.shilapi.xcertplay.cluster.display.DiLink51ClusterLayout
 
 fun CarPlaySize.localizedLabel(context: Context): String = context.getString(when (this) {
@@ -60,8 +60,8 @@ fun ManualHotspotValidation.Error.messageResource(): Int = when (this) {
     ManualHotspotValidation.Error.PASSWORD_LENGTH -> R.string.hotspot_error_password_length
 }
 
-fun com.shilapi.xcertplay.hud.BydOemClusterHold.localizedLabel(context: Context): String = context.getString(when (this) {
-    com.shilapi.xcertplay.hud.BydOemClusterHold.OFF -> R.string.oem_cluster_hold_off
-    com.shilapi.xcertplay.hud.BydOemClusterHold.COMPONENT -> R.string.oem_cluster_hold_component
-    com.shilapi.xcertplay.hud.BydOemClusterHold.PACKAGE -> R.string.oem_cluster_hold_package
+fun com.shilapi.xcertplay.engine.hud.BydOemClusterHold.localizedLabel(context: Context): String = context.getString(when (this) {
+    com.shilapi.xcertplay.engine.hud.BydOemClusterHold.OFF -> R.string.oem_cluster_hold_off
+    com.shilapi.xcertplay.engine.hud.BydOemClusterHold.COMPONENT -> R.string.oem_cluster_hold_component
+    com.shilapi.xcertplay.engine.hud.BydOemClusterHold.PACKAGE -> R.string.oem_cluster_hold_package
 })

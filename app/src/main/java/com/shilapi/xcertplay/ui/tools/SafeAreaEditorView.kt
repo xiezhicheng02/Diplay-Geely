@@ -6,8 +6,8 @@ import android.graphics.Color
 import android.graphics.Paint
 import android.view.MotionEvent
 import android.view.View
-import com.shilapi.xcertplay.airplay.AirPlaySafeArea
-import com.shilapi.xcertplay.airplay.SafeAreaRect
+import com.shilapi.xcertplay.engine.airplay.AirPlaySafeArea
+import com.shilapi.xcertplay.engine.airplay.SafeAreaRect
 import com.shilapi.xcertplay.core.DiPlayPalette
 
 /** Full-screen editor for the two horizontal and two vertical safe-area boundaries. */

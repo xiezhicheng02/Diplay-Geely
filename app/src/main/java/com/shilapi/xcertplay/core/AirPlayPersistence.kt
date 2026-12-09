@@ -3,24 +3,24 @@ package com.shilapi.xcertplay.core
 import android.content.Context
 import android.util.AtomicFile
 import androidx.core.content.edit
-import com.shilapi.xcertplay.airplay.AirPlayDisplaySettings
-import com.shilapi.xcertplay.airplay.AirPlayIdentity
-import com.shilapi.xcertplay.airplay.AirPlayPhysicalSizeBasis
-import com.shilapi.xcertplay.airplay.CarPlayClusterDisplay
-import com.shilapi.xcertplay.airplay.CarPlayDisplayScale
-import com.shilapi.xcertplay.airplay.CarPlayUiScale
-import com.shilapi.xcertplay.airplay.ClusterSpeedometerOverlay
-import com.shilapi.xcertplay.airplay.ClusterTurnCardOverlay
-import com.shilapi.xcertplay.airplay.PairingStore
-import com.shilapi.xcertplay.airplay.SafeAreaCodec
-import com.shilapi.xcertplay.airplay.SafeAreaRect
-import com.shilapi.xcertplay.media.AudioOutputDevice
-import com.shilapi.xcertplay.network.WifiP2pChannels
-import com.shilapi.xcertplay.orchestration.ManualHotspotBand
-import com.shilapi.xcertplay.orchestration.ManualHotspotSecurity
-import com.shilapi.xcertplay.orchestration.MfiTarget
-import com.shilapi.xcertplay.orchestration.WirelessHotspotMode
-import com.shilapi.xcertplay.transport.LockdownPairRecord
+import com.shilapi.xcertplay.engine.airplay.AirPlayDisplaySettings
+import com.shilapi.xcertplay.engine.airplay.AirPlayIdentity
+import com.shilapi.xcertplay.engine.airplay.AirPlayPhysicalSizeBasis
+import com.shilapi.xcertplay.engine.airplay.CarPlayClusterDisplay
+import com.shilapi.xcertplay.engine.airplay.CarPlayDisplayScale
+import com.shilapi.xcertplay.engine.airplay.CarPlayUiScale
+import com.shilapi.xcertplay.engine.airplay.ClusterSpeedometerOverlay
+import com.shilapi.xcertplay.engine.airplay.ClusterTurnCardOverlay
+import com.shilapi.xcertplay.engine.airplay.PairingStore
+import com.shilapi.xcertplay.engine.airplay.SafeAreaCodec
+import com.shilapi.xcertplay.engine.airplay.SafeAreaRect
+import com.shilapi.xcertplay.engine.media.AudioOutputDevice
+import com.shilapi.xcertplay.engine.network.WifiP2pChannels
+import com.shilapi.xcertplay.engine.orchestration.ManualHotspotBand
+import com.shilapi.xcertplay.engine.orchestration.ManualHotspotSecurity
+import com.shilapi.xcertplay.engine.orchestration.MfiTarget
+import com.shilapi.xcertplay.engine.orchestration.WirelessHotspotMode
+import com.shilapi.xcertplay.engine.transport.LockdownPairRecord
 import com.shilapi.xcertplay.vehicle.GeelyFactoryCarPlay
 import java.io.File
 import com.shilapi.xcertplay.connection.UsbChargingCurrent
@@ -345,7 +345,7 @@ object AirPlayPersistence {
     }
 
     fun loadNavigationAudioAttenuationDb(context: Context): Int =
-        com.shilapi.xcertplay.media.NavigationAudioGain.clamp(
+        com.shilapi.xcertplay.engine.media.NavigationAudioGain.clamp(
             context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
                 .getInt(KEY_NAVIGATION_AUDIO_ATTENUATION, 0),
         )
@@ -354,7 +354,7 @@ object AirPlayPersistence {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
             .putInt(
                 KEY_NAVIGATION_AUDIO_ATTENUATION,
-                com.shilapi.xcertplay.media.NavigationAudioGain.clamp(db)
+                com.shilapi.xcertplay.engine.media.NavigationAudioGain.clamp(db)
             )
             .apply()
     }
@@ -780,13 +780,13 @@ object AirPlayPersistence {
         val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         val shared = prefs.getInt(
             KEY_MEDIA_BUFFER_MS,
-            com.shilapi.xcertplay.media.MediaAudioBuffer.DEFAULT_MILLIS
+            com.shilapi.xcertplay.engine.media.MediaAudioBuffer.DEFAULT_MILLIS
         )
         return if (wireless) {
-            com.shilapi.xcertplay.media.MediaAudioBuffer.sanitizeWireless(shared)
+            com.shilapi.xcertplay.engine.media.MediaAudioBuffer.sanitizeWireless(shared)
         } else {
             // Until wired has its own value, keep the delay saved when one setting covered both transports.
-            com.shilapi.xcertplay.media.MediaAudioBuffer.sanitizeWired(
+            com.shilapi.xcertplay.engine.media.MediaAudioBuffer.sanitizeWired(
                 prefs.getInt(
                     KEY_WIRED_MEDIA_BUFFER_MS,
                     shared
@@ -889,14 +889,14 @@ object AirPlayPersistence {
                 .putInt(KEY_WIRED_MEDIA_BUFFER_MS, wired)
                 .putInt(
                     KEY_MEDIA_BUFFER_MS,
-                    com.shilapi.xcertplay.media.MediaAudioBuffer.sanitizeWireless(millis)
+                    com.shilapi.xcertplay.engine.media.MediaAudioBuffer.sanitizeWireless(millis)
                 )
                 .apply()
         } else {
             prefs.edit()
                 .putInt(
                     KEY_WIRED_MEDIA_BUFFER_MS,
-                    com.shilapi.xcertplay.media.MediaAudioBuffer.sanitizeWired(millis)
+                    com.shilapi.xcertplay.engine.media.MediaAudioBuffer.sanitizeWired(millis)
                 )
                 .apply()
         }
@@ -941,7 +941,7 @@ object AirPlayPersistence {
         AirPlayDisplaySettings.sanitizeWidthPhysicalMm(
             context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getInt(
                 KEY_WIDTH_PHYSICAL_MM,
-                com.shilapi.xcertplay.airplay.CarPlaySize.DEFAULT.widthMillimeters,
+                com.shilapi.xcertplay.engine.airplay.CarPlaySize.DEFAULT.widthMillimeters,
             ),
         )
 
@@ -1078,7 +1078,7 @@ object AirPlayPersistence {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
             .getBoolean(
                 KEY_GEELY_STEERING_ENABLED,
-                com.shilapi.xcertplay.vehicle.contract.VehicleSteeringClient.installed(context) || GeelySteeringKeyCodes.enabledByDefault()
+                com.shilapi.xcertplay.vehicle.api.VehicleSteeringClient.installed(context) || GeelySteeringKeyCodes.enabledByDefault()
             )
 
     fun saveGeelySteeringEnabled(context: Context, enabled: Boolean) {

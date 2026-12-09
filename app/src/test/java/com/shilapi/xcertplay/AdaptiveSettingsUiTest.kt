@@ -22,11 +22,11 @@ import android.widget.ScrollView
 import android.widget.SeekBar
 import android.widget.Switch
 import android.widget.TextView
-import com.shilapi.xcertplay.adb.LocalAdb
+import com.shilapi.xcertplay.engine.adb.LocalAdb
 import com.shilapi.xcertplay.R
-import com.shilapi.xcertplay.orchestration.WirelessHotspotMode
+import com.shilapi.xcertplay.engine.orchestration.WirelessHotspotMode
 import com.shilapi.xcertplay.session.core.CarPlayController
-import com.shilapi.xcertplay.media.AndroidMediaSink
+import com.shilapi.xcertplay.engine.media.AndroidMediaSink
 import java.time.Duration
 import java.nio.file.Files
 import java.nio.file.Paths

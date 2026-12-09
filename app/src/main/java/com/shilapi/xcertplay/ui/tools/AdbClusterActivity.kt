@@ -122,7 +122,7 @@ class AdbClusterActivity : Activity() {
     private fun confirmDisplay(token: String?, display: Int) {
         if (isFinishing || isDestroyed || !ClusterActivityOutput.confirm(this, token, display)) {
             if (token != null && !ClusterActivityOutput.hasConfirmedRoute())
-                com.shilapi.xcertplay.hud.BydOemClusterNavi.release(this, token)
+                com.shilapi.xcertplay.engine.hud.BydOemClusterNavi.release(this, token)
             finish(); return
         }
         routeStatus = getString(R.string.adb_cluster_routed)
@@ -138,7 +138,7 @@ class AdbClusterActivity : Activity() {
         videoTexture = null
         if (ClusterActivityOutput.activity.get() === this) {
             intent.getStringExtra("cluster_launch_token")?.let {
-                com.shilapi.xcertplay.hud.BydOemClusterNavi.release(this, it)
+                com.shilapi.xcertplay.engine.hud.BydOemClusterNavi.release(this, it)
             }
             ClusterActivityOutput.activity.clear()
             ClusterActivityOutput.launchPending = false
@@ -205,20 +205,20 @@ object ClusterActivityOutput {
     var streamActive = false
         private set
 
-    var guidance: com.shilapi.xcertplay.hud.ClusterTurnGuidance? = null
+    var guidance: com.shilapi.xcertplay.engine.hud.ClusterTurnGuidance? = null
         private set
-    var cardX = com.shilapi.xcertplay.airplay.ClusterTurnCardOverlay.DEFAULT_X_PERCENT
+    var cardX = com.shilapi.xcertplay.engine.airplay.ClusterTurnCardOverlay.DEFAULT_X_PERCENT
         private set
-    var cardY = com.shilapi.xcertplay.airplay.ClusterTurnCardOverlay.DEFAULT_Y_PERCENT
+    var cardY = com.shilapi.xcertplay.engine.airplay.ClusterTurnCardOverlay.DEFAULT_Y_PERCENT
         private set
-    var cardSize = com.shilapi.xcertplay.airplay.ClusterTurnCardOverlay.DEFAULT_SIZE_PERCENT
+    var cardSize = com.shilapi.xcertplay.engine.airplay.ClusterTurnCardOverlay.DEFAULT_SIZE_PERCENT
         private set
-    var cardOpacity = com.shilapi.xcertplay.airplay.ClusterTurnCardOverlay.DEFAULT_OPACITY_PERCENT
+    var cardOpacity = com.shilapi.xcertplay.engine.airplay.ClusterTurnCardOverlay.DEFAULT_OPACITY_PERCENT
         private set
     var cardNight = false
         private set
 
-    fun setTurnCard(next: com.shilapi.xcertplay.hud.ClusterTurnGuidance?, x: Int, y: Int,
+    fun setTurnCard(next: com.shilapi.xcertplay.engine.hud.ClusterTurnGuidance?, x: Int, y: Int,
         size: Int, opacity: Int, night: Boolean) {
         guidance = next
         cardX = x
@@ -231,10 +231,10 @@ object ClusterActivityOutput {
 
     private var previewOwner: Any? = null
     private var previewHost = WeakReference<Activity>(null)
-    var previewRect: com.shilapi.xcertplay.airplay.SafeAreaRect? = null
+    var previewRect: com.shilapi.xcertplay.engine.airplay.SafeAreaRect? = null
         private set
 
-    fun beginSafeAreaPreview(owner: Any, rect: com.shilapi.xcertplay.airplay.SafeAreaRect, host: Activity? = null) {
+    fun beginSafeAreaPreview(owner: Any, rect: com.shilapi.xcertplay.engine.airplay.SafeAreaRect, host: Activity? = null) {
         previewOwner = owner
         previewHost = WeakReference(host)
         updateSafeAreaPreview(owner, rect)
@@ -242,7 +242,7 @@ object ClusterActivityOutput {
         if (hostOwner == null && host != null) ensure(host)
     }
 
-    fun updateSafeAreaPreview(owner: Any, rect: com.shilapi.xcertplay.airplay.SafeAreaRect) {
+    fun updateSafeAreaPreview(owner: Any, rect: com.shilapi.xcertplay.engine.airplay.SafeAreaRect) {
         if (previewOwner !== owner) return
         previewRect = rect.clampTo(1920, 720)
         activity.get()?.updateSafeAreaPreview()
@@ -292,7 +292,7 @@ object ClusterActivityOutput {
             }
             main.post {
                 completeLaunch(token, generation == epoch, result.success) {
-                    com.shilapi.xcertplay.hud.BydOemClusterNavi.release(app, token)
+                    com.shilapi.xcertplay.engine.hud.BydOemClusterNavi.release(app, token)
                 }
             }
         }, "adb-cluster-launch").start()
@@ -347,7 +347,7 @@ object ClusterActivityOutput {
         expectedDisplay = -1
         launchHost.clear()
         if (releaseContext != null)
-            com.shilapi.xcertplay.hud.BydOemClusterNavi.release(releaseContext, releaseLease)
+            com.shilapi.xcertplay.engine.hud.BydOemClusterNavi.release(releaseContext, releaseLease)
         main.removeCallbacks(retryTick)
         onSurface?.invoke(null)
         onSurface = null

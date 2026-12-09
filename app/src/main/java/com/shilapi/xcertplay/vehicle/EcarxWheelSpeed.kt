@@ -3,11 +3,11 @@ package com.shilapi.xcertplay.vehicle
 import android.content.Context
 import android.os.SystemClock
 import android.util.Log
-import com.shilapi.xcertplay.transport.Iap2LocationProvider
-import com.shilapi.xcertplay.transport.VehicleGear
-import com.shilapi.xcertplay.transport.VehicleSpeedReading
-import com.shilapi.xcertplay.transport.VehicleSpeedSample
-import com.shilapi.xcertplay.transport.VehicleSpeedSource
+import com.shilapi.xcertplay.engine.transport.Iap2LocationProvider
+import com.shilapi.xcertplay.engine.transport.VehicleGear
+import com.shilapi.xcertplay.engine.transport.VehicleSpeedReading
+import com.shilapi.xcertplay.engine.transport.VehicleSpeedSample
+import com.shilapi.xcertplay.engine.transport.VehicleSpeedSource
 import java.util.concurrent.Executors
 import java.util.concurrent.ScheduledExecutorService
 import java.util.concurrent.TimeUnit

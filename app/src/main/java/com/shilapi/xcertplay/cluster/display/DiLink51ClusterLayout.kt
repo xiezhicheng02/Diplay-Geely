@@ -2,8 +2,8 @@ package com.shilapi.xcertplay.cluster.display
 
 import android.content.Context
 import android.os.Build
-import com.shilapi.xcertplay.airplay.AirPlayDisplayConfig
-import com.shilapi.xcertplay.airplay.CarPlayClusterDisplay
+import com.shilapi.xcertplay.engine.airplay.AirPlayDisplayConfig
+import com.shilapi.xcertplay.engine.airplay.CarPlayClusterDisplay
 
 /** Geometry measured against the stock full-map and right-hand side-card layers on this firmware. */
 object DiLink51ClusterLayout {

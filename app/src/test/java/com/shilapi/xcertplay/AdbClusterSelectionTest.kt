@@ -4,7 +4,7 @@ import com.shilapi.xcertplay.ui.carplay.CarPlayHostActivity
 import android.content.Context
 import android.hardware.display.DisplayManager
 import android.view.Display
-import com.shilapi.xcertplay.airplay.AirPlayDisplayConfig
+import com.shilapi.xcertplay.engine.airplay.AirPlayDisplayConfig
 import org.junit.Assert.*
 import org.junit.Before
 import org.junit.Test
@@ -48,7 +48,7 @@ class AdbClusterSelectionTest {
         }
         try {
             assertFalse(AdbClusterRouter.enabled(app))
-            assertEquals(com.shilapi.xcertplay.airplay.CarPlayClusterDisplay.Content.MAP,
+            assertEquals(com.shilapi.xcertplay.engine.airplay.CarPlayClusterDisplay.Content.MAP,
                 AirPlayPersistence.loadClusterContent(app))
         }
         finally { ShadowDisplayManager.removeDisplay(id) }
@@ -75,7 +75,7 @@ class AdbClusterSelectionTest {
         assertTrue(AirPlayPersistence.loadClusterMapEnabled(app))
         assertTrue(AirPlayPersistence.loadLegacyClusterEnabled(app))
         assertFalse(AirPlayPersistence.loadAdbClusterEnabled(app))
-        assertEquals(com.shilapi.xcertplay.airplay.CarPlayClusterDisplay.Content.MAP,
+        assertEquals(com.shilapi.xcertplay.engine.airplay.CarPlayClusterDisplay.Content.MAP,
             AirPlayPersistence.loadClusterContent(app))
         AirPlayPersistence.saveAdbClusterEnabled(app, true)
         assertFalse(AirPlayPersistence.loadLegacyClusterEnabled(app))

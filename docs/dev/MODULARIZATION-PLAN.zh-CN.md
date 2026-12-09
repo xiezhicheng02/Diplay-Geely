@@ -328,9 +328,9 @@ vehicle-bridge（独立 APK，不依赖任何模块，AIDL 自带一份）
 
 处理：
 
-- 模块源码移到 `vehicle/src/main/java/com/shilapi/xcertplay/vehicle/contract/`（原 `profile/` 变 `contract/profile/`），package 改为 `com.shilapi.xcertplay.vehicle.contract` 与 `com.shilapi.xcertplay.vehicle.contract.profile`。
-- `vehicle/build.gradle.kts` 的 `namespace` 同步为 `com.shilapi.xcertplay.vehicle.contract`；AIDL 仍是 `com.geely.desktop.vehicle.properties`（桥期望的稳定契约，不能改）。
-- app/engine 内 10 个文件把 `com.shilapi.xcertplay.vehicle.profile.*` / `.VehicleBridgeClient` / `.VehicleProjectionClient` / `.VehicleSteeringClient` / `.VehicleAudioOutputMode` 引用改为 `.vehicle.contract.*`；app 自己的 `com.shilapi.xcertplay.vehicle` 实现包保持不动。
+- 模块源码移到 `vehicle/src/main/java/com/shilapi/xcertplay/vehicle/contract/`（原 `profile/` 变 `contract/profile/`），package 改为 `com.shilapi.xcertplay.engine.vehicle.contract` 与 `com.shilapi.xcertplay.vehicle.contract.profile`。
+- `vehicle/build.gradle.kts` 的 `namespace` 同步为 `com.shilapi.xcertplay.engine.vehicle.contract`；AIDL 仍是 `com.geely.desktop.vehicle.properties`（桥期望的稳定契约，不能改）。
+- app/engine 内 10 个文件把 `com.shilapi.xcertplay.engine.vehicle.profile.*` / `.VehicleBridgeClient` / `.VehicleProjectionClient` / `.VehicleSteeringClient` / `.VehicleAudioOutputMode` 引用改为 `.vehicle.contract.*`；app 自己的 `com.shilapi.xcertplay.vehicle` 实现包保持不动。
 - 约定：`:vehicle` 只放契约与纯数据/客户端；Android UI、服务、资源实现不得进模块；新增车桥能力时 AIDL 与 `VehiclePropertyProfile`/`VehiclePropertyProfiles` 同步演进。
 
 ### 2026-12-08 首页车辆卡接真实数据
@@ -379,4 +379,24 @@ vehicle-bridge ────→ vehicle-api   （唯一实现方，独立 APK）
 - `vehicle-bridge` 实现契约：`VehiclePropertiesService`、`PropertyReader`、`Profiles`、`SteeringBridge`、`ProjectionLease`、`res/raw/*_properties.json` 车型表。它保留独立 APK 身份（`applicationId com.geely.desktop.vehicle.bridge`）与自己的权限/签名，只通过 `vehicle-api` 共享类型。
 - AIDL 只保留一份（在 `vehicle-api`）；删除 `vehicle-bridge` 里的副本，桥通过 `implementation(project(":vehicle-api"))` 使用同一契约，避免两端演化漂移。
 - 约定：`app` / `engine` 不得直接 import `com.geely.*` 或绑定车桥服务；新增车机能力时先改 `vehicle-api`（AIDL + DTO + client），再在 `vehicle-bridge` 实现，最后在 `app` 暴露 UI。
+
+## 2026-12-09 包路径收口（与模块边界一致）
+
+模块目录改名后包路径仍沿用旧布局：`engine` 的代码平铺在 `com.shilapi.xcertplay` 根下（与 app 同包），
+`vehicle-api` 在 `com.shilapi.xcertplay.vehicle.contract`。本次把包路径和模块边界对齐：
+
+| 模块 | 包根 | 说明 |
+| --- | --- | --- |
+| `engine` | `com.shilapi.xcertplay.engine` | 原有 `media` / `hud` / `network` / `airplay` / `transport` 等子包整体移入；`MyCarApp*` 三个类本来就在 `.engine`，保持不动；JNI 符号同步改为 `Java_com_shilapi_xcertplay_engine_*` |
+| `vehicle-api` | `com.shilapi.xcertplay.vehicle.api` | 原 `vehicle.contract` / `.contract.profile` 改为 `.vehicle.api` / `.vehicle.api.profile`；`namespace` 同步；AIDL 仍是 `com.geely.desktop.vehicle.properties` |
+| `app` | `com.shilapi.xcertplay` | 作为组合根保留根包，避免 namespace / applicationId / 外部 adb 类名连锁变化；app 自己的 `hud` / `vehicle` / `orchestration` 包不动 |
+| `vehicle-bridge` | `com.geely.desktop.vehicle.bridge` | 已安装桥 APK 的身份、固件 AIDL 与 app 的 `<package android:name="com.geely.desktop.vehicle.bridge"/>` 都依赖它，保持不动 |
+
+**迁移方式**：按模块/包映射 `git mv` 文件并把 `package` 行改成新包；再用「顶层声明 → 旧/新 FQN」映射做全仓引用替换
+（Kotlin/Java/XML/AIDL/proguard/Gradle 与文档），app 自有同名包（`hud` / `vehicle` / `orchestration`）在替换前先保护；
+`engine/src/main/jni` 三个 C 文件的 `Java_*` 符号同步改名。最后 `:engine` / `:vehicle-api` / `:vehicle-bridge` / `:app`
+全部构建、app 与 engine 单测、app lint 通过。
+
+**约定**：新增代码按模块落包——engine 能力放 `com.shilapi.xcertplay.engine.<域>`，契约只进 `vehicle-api`
+（`com.shilapi.xcertplay.vehicle.api[.profile]`），app 组合根只放应用功能域包，`vehicle-bridge` 的 `com.geely.*` 不变。
 

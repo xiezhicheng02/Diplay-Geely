@@ -5,7 +5,7 @@ import android.content.ComponentName
 import android.content.pm.PackageManager
 import android.hardware.usb.UsbDevice
 import android.hardware.usb.UsbManager
-import com.shilapi.xcertplay.transport.IphoneUsbMatcher
+import com.shilapi.xcertplay.engine.transport.IphoneUsbMatcher
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test

@@ -65,13 +65,13 @@
         </service>
 
         <service
-            android:name="com.shilapi.xcertplay.network.CarPlayVpnService"
+            android:name="com.shilapi.xcertplay.engine.network.CarPlayVpnService"
             android:permission="android.permission.BIND_VPN_SERVICE"
             android:exported="false" />
 
         <!-- Only Telecom can bind it; it carries no UI or audio, see PhoneAudioRoute. -->
         <service
-            android:name="com.shilapi.xcertplay.telecom.PhoneAudioConnectionService"
+            android:name="com.shilapi.xcertplay.engine.telecom.PhoneAudioConnectionService"
             android:permission="android.permission.BIND_TELECOM_CONNECTION_SERVICE"
             android:exported="true">
             <intent-filter>

@@ -4,8 +4,8 @@ import com.shilapi.xcertplay.ui.carplay.CarPlayHostActivity
 import android.content.Context
 import android.hardware.display.DisplayManager
 import android.view.Display
-import com.shilapi.xcertplay.airplay.CarPlayClusterDisplay
-import com.shilapi.xcertplay.airplay.SafeAreaRect
+import com.shilapi.xcertplay.engine.airplay.CarPlayClusterDisplay
+import com.shilapi.xcertplay.engine.airplay.SafeAreaRect
 import java.util.concurrent.ExecutorService
 import org.junit.After
 import org.junit.Assert.*
@@ -144,7 +144,7 @@ class GeelyClusterDisplayTest {
         val host = Robolectric.buildActivity(CarPlayHostActivity::class.java).get()
         try {
             val config = CarPlayHostActivity::class.java.getDeclaredMethod("clusterDisplayConfig")
-                .apply { isAccessible = true }.invoke(host) as com.shilapi.xcertplay.airplay.AirPlayDisplayConfig
+                .apply { isAccessible = true }.invoke(host) as com.shilapi.xcertplay.engine.airplay.AirPlayDisplayConfig
             assertEquals(2880, config.widthPixels)
             assertEquals(1080, config.heightPixels)
             assertEquals(2880.0 / 1080.0, MapMirrors.streamAspect, 0.00001)

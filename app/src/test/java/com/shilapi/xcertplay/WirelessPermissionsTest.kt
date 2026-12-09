@@ -2,7 +2,7 @@ package com.shilapi.xcertplay
 
 import android.Manifest
 import com.shilapi.xcertplay.R
-import com.shilapi.xcertplay.orchestration.WirelessHotspotMode
+import com.shilapi.xcertplay.engine.orchestration.WirelessHotspotMode
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import com.shilapi.xcertplay.connection.WirelessPermissions

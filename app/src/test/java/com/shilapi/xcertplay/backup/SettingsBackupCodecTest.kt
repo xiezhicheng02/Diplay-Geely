@@ -7,7 +7,7 @@ import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
-import com.shilapi.xcertplay.network.CarHotspotSettings
+import com.shilapi.xcertplay.engine.network.CarHotspotSettings
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner

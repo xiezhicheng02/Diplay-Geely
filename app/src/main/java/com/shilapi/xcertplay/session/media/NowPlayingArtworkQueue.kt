@@ -1,6 +1,6 @@
 package com.shilapi.xcertplay.session.media
 
-import com.shilapi.xcertplay.transport.Iap2FileTransferReceiver
+import com.shilapi.xcertplay.engine.transport.Iap2FileTransferReceiver
 import java.util.concurrent.Executor
 
 /** Bounds compressed artwork waiting for decode and decoded images waiting for the main thread. */

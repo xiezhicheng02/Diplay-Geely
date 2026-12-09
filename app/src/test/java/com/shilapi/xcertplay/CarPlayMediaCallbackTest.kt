@@ -5,8 +5,8 @@ import android.graphics.Bitmap
 import android.graphics.Color
 import android.media.MediaMetadata
 import android.view.KeyEvent
-import com.shilapi.xcertplay.airplay.CarPlayMediaButton
-import com.shilapi.xcertplay.media.CarPlayNowPlaying
+import com.shilapi.xcertplay.engine.airplay.CarPlayMediaButton
+import com.shilapi.xcertplay.engine.media.CarPlayNowPlaying
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame

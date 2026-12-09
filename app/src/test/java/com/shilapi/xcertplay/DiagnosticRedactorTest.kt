@@ -2,9 +2,9 @@ package com.shilapi.xcertplay
 
 import org.junit.Assert.*
 import org.junit.Test
-import com.shilapi.xcertplay.iap2.message.Iap2ControlMessages
-import com.shilapi.xcertplay.iap2.trace.Iap2FrameFormatter
-import com.shilapi.xcertplay.iap2.trace.Iap2TraceDirection
+import com.shilapi.xcertplay.engine.iap2.message.Iap2ControlMessages
+import com.shilapi.xcertplay.engine.iap2.trace.Iap2FrameFormatter
+import com.shilapi.xcertplay.engine.iap2.trace.Iap2TraceDirection
 import java.nio.file.Files
 import com.shilapi.xcertplay.diagnostics.SessionLogFile
 import com.shilapi.xcertplay.diagnostics.DiagnosticRedactor

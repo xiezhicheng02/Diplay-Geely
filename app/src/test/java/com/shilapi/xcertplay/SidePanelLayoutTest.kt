@@ -9,7 +9,7 @@ import android.view.View
 import android.widget.FrameLayout
 import android.widget.LinearLayout
 import com.shilapi.xcertplay.session.core.CarPlayController
-import com.shilapi.xcertplay.media.AndroidMediaSink
+import com.shilapi.xcertplay.engine.media.AndroidMediaSink
 import java.util.concurrent.ExecutorService
 import org.junit.After
 import org.junit.Assert.*

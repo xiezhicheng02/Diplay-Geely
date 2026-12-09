@@ -6,12 +6,12 @@ import android.media.AudioManager
 import android.os.Looper
 import android.view.KeyEvent
 import android.widget.Button
-import com.shilapi.xcertplay.airplay.CarPlayMediaButton
-import com.shilapi.xcertplay.hud.BydOutputSettings
-import com.shilapi.xcertplay.hud.BydCarPlayCall
-import com.shilapi.xcertplay.hud.CarPlayCallState
-import com.shilapi.xcertplay.iap2.message.Iap2Messages
-import com.shilapi.xcertplay.media.AndroidMediaSink
+import com.shilapi.xcertplay.engine.airplay.CarPlayMediaButton
+import com.shilapi.xcertplay.engine.hud.BydOutputSettings
+import com.shilapi.xcertplay.engine.hud.BydCarPlayCall
+import com.shilapi.xcertplay.engine.hud.CarPlayCallState
+import com.shilapi.xcertplay.engine.iap2.message.Iap2Messages
+import com.shilapi.xcertplay.engine.media.AndroidMediaSink
 import com.shilapi.xcertplay.session.core.CarPlayController
 import java.time.Duration
 import org.junit.After
@@ -59,7 +59,7 @@ class WheelKeyServiceTest {
         CarPlayBackgroundSession.clear()
     }
 
-    private val knobs = mutableListOf<com.shilapi.xcertplay.airplay.AirPlayKnobState>()
+    private val knobs = mutableListOf<com.shilapi.xcertplay.engine.airplay.AirPlayKnobState>()
     private var phone: Any? = "phone-one"
     private var routeStarted = false
 
@@ -483,7 +483,7 @@ class WheelKeyServiceTest {
         assertTrue(key(KeyEvent.KEYCODE_F9, true))
         assertTrue(key(KeyEvent.KEYCODE_F9, true, repeat = 1))
         assertTrue(key(KeyEvent.KEYCODE_F9, false))
-        assertEquals(listOf(com.shilapi.xcertplay.airplay.CarPlayMediaButton.PLAY_PAUSE), actions)
+        assertEquals(listOf(com.shilapi.xcertplay.engine.airplay.CarPlayMediaButton.PLAY_PAUSE), actions)
         assertEquals(1, actions.size)
         assertEquals(false to false, press(KeyEvent.KEYCODE_F8))
         assertEquals(1, actions.size)
@@ -588,7 +588,7 @@ class WheelKeyServiceTest {
     fun guidanceChangesOnlyNavigationAndStopsNewCapturesAfterGuidance() {
         WheelZoomSettings.setEnabled(service, false)
         service.session = { "phone" }
-        var playback = com.shilapi.xcertplay.media.NavigationPlaybackSnapshot(true, AudioManager.STREAM_NOTIFICATION)
+        var playback = com.shilapi.xcertplay.engine.media.NavigationPlaybackSnapshot(true, AudioManager.STREAM_NOTIFICATION)
         service.navigationPlayback = { playback }
         val audio = service.getSystemService(AudioManager::class.java)
         audio.setStreamVolume(AudioManager.STREAM_NOTIFICATION, 2, 0)
@@ -605,16 +605,16 @@ class WheelKeyServiceTest {
         assertTrue(dispatch(event(KeyEvent.ACTION_DOWN, 2)))
         assertEquals(3, audio.getStreamVolume(AudioManager.STREAM_NOTIFICATION))
         assertEquals(3, audio.getStreamVolume(AudioManager.STREAM_MUSIC))
-        playback = com.shilapi.xcertplay.media.NavigationPlaybackSnapshot(false, null)
+        playback = com.shilapi.xcertplay.engine.media.NavigationPlaybackSnapshot(false, null)
         assertTrue(dispatch(event(KeyEvent.ACTION_DOWN, 2, 1)))
         assertTrue(dispatch(event(KeyEvent.ACTION_UP, 2)))
         assertEquals(3, audio.getStreamVolume(AudioManager.STREAM_NOTIFICATION))
         assertFalse(dispatch(event(KeyEvent.ACTION_DOWN, 3)))
-        playback = com.shilapi.xcertplay.media.NavigationPlaybackSnapshot(true, AudioManager.STREAM_MUSIC)
+        playback = com.shilapi.xcertplay.engine.media.NavigationPlaybackSnapshot(true, AudioManager.STREAM_MUSIC)
         assertFalse(dispatch(event(KeyEvent.ACTION_DOWN, 4)))
-        playback = com.shilapi.xcertplay.media.NavigationPlaybackSnapshot(true, null)
+        playback = com.shilapi.xcertplay.engine.media.NavigationPlaybackSnapshot(true, null)
         assertFalse(dispatch(event(KeyEvent.ACTION_DOWN, 5)))
-        playback = com.shilapi.xcertplay.media.NavigationPlaybackSnapshot(true, AudioManager.STREAM_NOTIFICATION, true)
+        playback = com.shilapi.xcertplay.engine.media.NavigationPlaybackSnapshot(true, AudioManager.STREAM_NOTIFICATION, true)
         assertFalse(dispatch(event(KeyEvent.ACTION_DOWN, 6)))
         assertEquals(3, audio.getStreamVolume(AudioManager.STREAM_MUSIC))
     }

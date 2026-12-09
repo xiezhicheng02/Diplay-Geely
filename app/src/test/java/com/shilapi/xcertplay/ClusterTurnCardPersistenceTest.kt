@@ -1,6 +1,6 @@
 package com.shilapi.xcertplay
 
-import com.shilapi.xcertplay.airplay.ClusterTurnCardOverlay
+import com.shilapi.xcertplay.engine.airplay.ClusterTurnCardOverlay
 import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Test

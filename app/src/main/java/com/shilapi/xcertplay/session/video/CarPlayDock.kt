@@ -1,7 +1,7 @@
 package com.shilapi.xcertplay.session.video
 
 import android.content.Context
-import com.shilapi.xcertplay.airplay.AirPlayInfoPlist
+import com.shilapi.xcertplay.engine.airplay.AirPlayInfoPlist
 
 /**
  * Where CarPlay puts its dock (app shortcuts, clock and status). Automatic leaves it to the iPhone,

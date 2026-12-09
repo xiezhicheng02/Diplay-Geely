@@ -7,10 +7,10 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import com.shilapi.xcertplay.R
-import com.shilapi.xcertplay.network.WirelessStartupFailure
+import com.shilapi.xcertplay.engine.network.WirelessStartupFailure
 import com.shilapi.xcertplay.session.core.CarPlayStatus
-import com.shilapi.xcertplay.orchestration.ConnectionFailureCause
-import com.shilapi.xcertplay.orchestration.WirelessHotspotMode
+import com.shilapi.xcertplay.engine.orchestration.ConnectionFailureCause
+import com.shilapi.xcertplay.engine.orchestration.WirelessHotspotMode
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue

@@ -5,9 +5,10 @@ import android.graphics.BitmapFactory
 import android.media.AudioAttributes
 import android.media.MediaRecorder
 import android.os.Build
-import com.shilapi.xcertplay.airplay.AirPlayIcon
+import com.shilapi.xcertplay.engine.airplay.AirPlayIcon
 import org.json.JSONObject
 import java.io.File
+import com.shilapi.xcertplay.engine.vehicle.FactoryAudioProfile
 
 /** Public routing and artwork from the installed Geely CarPlay configuration. */
 class GeelyFactoryCarPlay private constructor(private val config: JSONObject?) : FactoryAudioProfile {

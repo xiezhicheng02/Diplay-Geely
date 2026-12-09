@@ -10,10 +10,10 @@ import android.net.NetworkRequest
 import android.net.wifi.WifiInfo
 import android.net.wifi.WifiManager
 import android.os.Build
-import com.shilapi.xcertplay.network.ExistingWifiManager
-import com.shilapi.xcertplay.network.WirelessHotspotBackend
-import com.shilapi.xcertplay.network.WirelessHotspotInfo
-import com.shilapi.xcertplay.transport.Iap2WirelessSecurity
+import com.shilapi.xcertplay.engine.network.ExistingWifiManager
+import com.shilapi.xcertplay.engine.network.WirelessHotspotBackend
+import com.shilapi.xcertplay.engine.network.WirelessHotspotInfo
+import com.shilapi.xcertplay.engine.transport.Iap2WirelessSecurity
 import java.io.IOException
 import java.net.Inet6Address
 import java.net.InetAddress

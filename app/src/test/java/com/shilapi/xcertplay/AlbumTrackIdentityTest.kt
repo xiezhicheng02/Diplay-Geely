@@ -1,6 +1,6 @@
 package com.shilapi.xcertplay
 
-import com.shilapi.xcertplay.media.CarPlayNowPlaying
+import com.shilapi.xcertplay.engine.media.CarPlayNowPlaying
 import org.junit.Assert.*
 import org.junit.Test
 import com.shilapi.xcertplay.session.media.albumTrackChanged

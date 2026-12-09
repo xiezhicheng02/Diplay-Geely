@@ -1,7 +1,7 @@
 package com.shilapi.xcertplay
 
 import android.content.Context
-import com.shilapi.xcertplay.media.NavigationAudioGain
+import com.shilapi.xcertplay.engine.media.NavigationAudioGain
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.junit.runner.RunWith

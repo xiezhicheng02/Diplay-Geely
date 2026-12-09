@@ -12,7 +12,7 @@ import android.text.TextUtils
 import android.view.MotionEvent
 import android.view.View
 import com.shilapi.xcertplay.R
-import com.shilapi.xcertplay.hud.CarPlayHudGuidance
+import com.shilapi.xcertplay.engine.hud.CarPlayHudGuidance
 import org.json.JSONArray
 import org.json.JSONObject
 import java.text.SimpleDateFormat

@@ -2,7 +2,7 @@ package com.shilapi.xcertplay
 
 import android.media.session.MediaSession
 import android.os.Looper
-import com.shilapi.xcertplay.media.CarPlayNowPlaying
+import com.shilapi.xcertplay.engine.media.CarPlayNowPlaying
 import com.shilapi.xcertplay.session.core.CarPlayController
 import org.junit.After
 import org.junit.Before

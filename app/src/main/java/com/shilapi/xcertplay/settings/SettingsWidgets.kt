@@ -16,7 +16,7 @@ import android.widget.SeekBar
 import android.widget.Switch
 import android.widget.TextView
 import androidx.core.graphics.ColorUtils
-import com.shilapi.xcertplay.airplay.CarPlayDisplayScale
+import com.shilapi.xcertplay.engine.airplay.CarPlayDisplayScale
 import com.shilapi.xcertplay.R
 import kotlin.math.roundToInt
 

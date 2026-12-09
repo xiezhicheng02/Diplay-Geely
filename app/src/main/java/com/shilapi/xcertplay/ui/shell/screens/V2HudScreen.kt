@@ -29,7 +29,7 @@ import androidx.compose.ui.unit.dp
 import com.shilapi.xcertplay.R
 import com.shilapi.xcertplay.cluster.display.GeelyClusterDisplay
 import com.shilapi.xcertplay.core.AirPlayPersistence
-import com.shilapi.xcertplay.hud.DimNaviClient
+import com.shilapi.xcertplay.engine.hud.DimNaviClient
 import com.shilapi.xcertplay.ui.shell.components.V2GhostButton
 import com.shilapi.xcertplay.ui.shell.components.V2IconBadge
 import com.shilapi.xcertplay.ui.shell.components.V2IconButton

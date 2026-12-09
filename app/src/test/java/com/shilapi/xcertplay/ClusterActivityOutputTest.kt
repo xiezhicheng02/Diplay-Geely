@@ -94,8 +94,8 @@ class ClusterActivityOutputTest {
     @Test fun staleEditorsCannotChangeOrClearANewerCalibrationPreview() {
         val first = Any()
         val second = Any()
-        val a = com.shilapi.xcertplay.airplay.SafeAreaRect(300, 100, 1500, 620)
-        val b = com.shilapi.xcertplay.airplay.SafeAreaRect(200, 80, 1600, 640)
+        val a = com.shilapi.xcertplay.engine.airplay.SafeAreaRect(300, 100, 1500, 620)
+        val b = com.shilapi.xcertplay.engine.airplay.SafeAreaRect(200, 80, 1600, 640)
         ClusterActivityOutput.beginSafeAreaPreview(first, a)
         ClusterActivityOutput.updateSafeAreaPreview(first, b)
         assertEquals(b, ClusterActivityOutput.previewRect)
@@ -110,7 +110,7 @@ class ClusterActivityOutputTest {
     @Test fun overlayStateSurvivesHandoffAndOnlyItsOwnerCanClearIt() {
         val host = Any()
         val newerHost = Any()
-        val guidance = com.shilapi.xcertplay.hud.ClusterTurnGuidance(2, 0, 80, "Road",
+        val guidance = com.shilapi.xcertplay.engine.hud.ClusterTurnGuidance(2, 0, 80, "Road",
             remainingMeters = 4200L, remainingSeconds = 630L)
         ClusterActivityOutput.bind(host, 4) { }
         ClusterActivityOutput.setTurnCard(guidance, 20, 50, 70, 60, true)

@@ -1,8 +1,8 @@
 package com.shilapi.xcertplay.cluster.display
 
-import com.shilapi.xcertplay.airplay.CarPlayClusterDisplay
-import com.shilapi.xcertplay.airplay.AirPlaySafeArea
-import com.shilapi.xcertplay.airplay.SafeAreaRect
+import com.shilapi.xcertplay.engine.airplay.CarPlayClusterDisplay
+import com.shilapi.xcertplay.engine.airplay.AirPlaySafeArea
+import com.shilapi.xcertplay.engine.airplay.SafeAreaRect
 
 /** 2022 Seal / DiLink 4.0: 1920x720 logical display, 1920x624 observed activity area. */
 object DiLink4ClusterDisplay {
@@ -31,7 +31,7 @@ object DiLink4ClusterDisplay {
     // A marker placed in percent (the settings sliders) takes precedence over the legacy steps.
     fun streamConfig(content: CarPlayClusterDisplay.Content, horizontalStep: Int = 0, verticalStep: Int = 0,
         safeAreaRect: SafeAreaRect? = null, markerXPercent: Int? = null,
-        markerYPercent: Int? = null): com.shilapi.xcertplay.airplay.AirPlayDisplayConfig {
+        markerYPercent: Int? = null): com.shilapi.xcertplay.engine.airplay.AirPlayDisplayConfig {
         val config = CarPlayClusterDisplay.config(STREAM_WIDTH, STREAM_HEIGHT, scalePercent = 100,
             horizontalStep = horizontalStep, verticalStep = verticalStep, content = content,
             markerXPercent = markerXPercent, markerYPercent = markerYPercent)

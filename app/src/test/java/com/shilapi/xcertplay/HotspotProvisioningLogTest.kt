@@ -1,7 +1,7 @@
 package com.shilapi.xcertplay
 
 import com.shilapi.xcertplay.ui.settings.DiPlayActivity
-import com.shilapi.xcertplay.network.CarHotspotSettings
+import com.shilapi.xcertplay.engine.network.CarHotspotSettings
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

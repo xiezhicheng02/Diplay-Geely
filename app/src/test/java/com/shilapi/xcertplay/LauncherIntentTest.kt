@@ -6,7 +6,7 @@ import android.content.ContextWrapper
 import android.content.Intent
 import android.os.Bundle
 import android.os.Looper
-import com.shilapi.xcertplay.orchestration.WirelessHotspotMode
+import com.shilapi.xcertplay.engine.orchestration.WirelessHotspotMode
 import org.junit.Assert.*
 import org.junit.Before
 import org.junit.After

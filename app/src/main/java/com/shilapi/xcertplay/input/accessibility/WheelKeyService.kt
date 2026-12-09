@@ -14,16 +14,16 @@ import android.view.KeyEvent
 import android.view.accessibility.AccessibilityEvent
 import android.widget.Toast
 import java.util.concurrent.atomic.AtomicBoolean
-import com.shilapi.xcertplay.adb.AdbKeys
-import com.shilapi.xcertplay.adb.LocalAdb
-import com.shilapi.xcertplay.telecom.PhoneAudioRoute
-import com.shilapi.xcertplay.airplay.AirPlayKnobState
-import com.shilapi.xcertplay.airplay.CarPlayMediaButton
-import com.shilapi.xcertplay.glance.CarPlayGlance
+import com.shilapi.xcertplay.engine.adb.AdbKeys
+import com.shilapi.xcertplay.engine.adb.LocalAdb
+import com.shilapi.xcertplay.engine.telecom.PhoneAudioRoute
+import com.shilapi.xcertplay.engine.airplay.AirPlayKnobState
+import com.shilapi.xcertplay.engine.airplay.CarPlayMediaButton
+import com.shilapi.xcertplay.engine.glance.CarPlayGlance
 import com.shilapi.xcertplay.R
-import com.shilapi.xcertplay.media.NavigationPlayback
-import com.shilapi.xcertplay.hud.BydNavigationOutputs
-import com.shilapi.xcertplay.hud.BydOutputSettings
+import com.shilapi.xcertplay.engine.media.NavigationPlayback
+import com.shilapi.xcertplay.engine.hud.BydNavigationOutputs
+import com.shilapi.xcertplay.engine.hud.BydOutputSettings
 import com.shilapi.xcertplay.session.core.CarPlayBackgroundSession
 import com.shilapi.xcertplay.connection.UsbPermissionSetup
 import com.shilapi.xcertplay.input.wheel.NavigationWheelKeyPolicy
@@ -83,7 +83,7 @@ class WheelKeyService : AccessibilityService() {
         if (keys.timeOut() && eligibleRoute() != null) announce(zoomOn = false)
     }
     // This read is nonblocking: no ADB, input-device query or network lock in the periodic poll.
-    var navigationPlayback: () -> com.shilapi.xcertplay.media.NavigationPlaybackSnapshot = { NavigationPlayback.snapshot() }
+    var navigationPlayback: () -> com.shilapi.xcertplay.engine.media.NavigationPlaybackSnapshot = { NavigationPlayback.snapshot() }
     var mapRoute: () -> Any? = { CarPlayBackgroundSession.snapshot()?.controller?.dashboardMapRoute() }
     var session: () -> Any? = { CarPlayBackgroundSession.snapshot()?.controller?.activeAirPlaySessionToken() }
     var knob: (AirPlayKnobState) -> Boolean = { CarPlayBackgroundSession.snapshot()?.controller?.sendKnob(it) == true }

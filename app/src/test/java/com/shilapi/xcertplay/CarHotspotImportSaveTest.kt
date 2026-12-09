@@ -8,10 +8,10 @@ import android.view.ViewGroup
 import android.widget.Button
 import android.widget.EditText
 import android.widget.LinearLayout
-import com.shilapi.xcertplay.network.CarHotspotSavedCredentials
-import com.shilapi.xcertplay.network.CarHotspotSettings
-import com.shilapi.xcertplay.orchestration.ManualHotspotSecurity
-import com.shilapi.xcertplay.orchestration.WirelessHotspotMode
+import com.shilapi.xcertplay.engine.network.CarHotspotSavedCredentials
+import com.shilapi.xcertplay.engine.network.CarHotspotSettings
+import com.shilapi.xcertplay.engine.orchestration.ManualHotspotSecurity
+import com.shilapi.xcertplay.engine.orchestration.WirelessHotspotMode
 import org.junit.Assert.*
 import org.junit.Before
 import org.junit.Test

@@ -5,7 +5,7 @@ import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.TextView
 import com.shilapi.xcertplay.R
-import com.shilapi.xcertplay.network.HotspotJoinRepair
+import com.shilapi.xcertplay.engine.network.HotspotJoinRepair
 import java.util.concurrent.atomic.AtomicBoolean
 import com.shilapi.xcertplay.core.appDialogBuilder
 

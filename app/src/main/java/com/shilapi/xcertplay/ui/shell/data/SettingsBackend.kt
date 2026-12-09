@@ -5,8 +5,8 @@ import com.shilapi.xcertplay.core.AirPlayPersistence
 import com.shilapi.xcertplay.core.AppLocale
 import com.shilapi.xcertplay.connection.DefaultConnectionMode
 import com.shilapi.xcertplay.connection.DiPlayPreferences
-import com.shilapi.xcertplay.network.WifiP2pChannels
-import com.shilapi.xcertplay.orchestration.ManualHotspotBand
+import com.shilapi.xcertplay.engine.network.WifiP2pChannels
+import com.shilapi.xcertplay.engine.orchestration.ManualHotspotBand
 import android.os.Build
 import android.os.StatFs
 import androidx.core.content.edit

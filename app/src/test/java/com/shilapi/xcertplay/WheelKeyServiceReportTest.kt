@@ -5,7 +5,7 @@ import android.content.Context
 import android.content.Intent
 import android.media.AudioManager
 import android.view.KeyEvent
-import com.shilapi.xcertplay.media.NavigationPlaybackSnapshot
+import com.shilapi.xcertplay.engine.media.NavigationPlaybackSnapshot
 import org.junit.After
 import org.junit.Assert.*
 import org.junit.Before

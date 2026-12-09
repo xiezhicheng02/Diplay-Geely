@@ -9,7 +9,7 @@ import android.content.pm.PackageManager
 import android.os.Build
 import com.shilapi.xcertplay.core.AirPlayPersistence
 import com.shilapi.xcertplay.connection.DiPlayPreferences
-import com.shilapi.xcertplay.orchestration.WirelessHotspotMode
+import com.shilapi.xcertplay.engine.orchestration.WirelessHotspotMode
 import com.shilapi.xcertplay.ui.shell.model.NetworkChoice
 
 /**

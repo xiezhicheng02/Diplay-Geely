@@ -1,8 +1,8 @@
 package com.shilapi.xcertplay
 
 import android.view.KeyEvent
-import com.shilapi.xcertplay.airplay.AirPlayHid
-import com.shilapi.xcertplay.airplay.AirPlayKnobState
+import com.shilapi.xcertplay.engine.airplay.AirPlayHid
+import com.shilapi.xcertplay.engine.airplay.AirPlayKnobState
 import org.junit.Assert.*
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -29,8 +29,8 @@ class CarPlayRemoteKeysTest {
             KeyEvent.KEYCODE_MEDIA_PAUSE, KeyEvent.KEYCODE_MEDIA_NEXT,
             KeyEvent.KEYCODE_MEDIA_PREVIOUS, KeyEvent.KEYCODE_MEDIA_FAST_FORWARD,
             KeyEvent.KEYCODE_MEDIA_REWIND, KeyEvent.KEYCODE_POWER,
-            com.shilapi.xcertplay.airplay.CarPlayMediaButton.KEYCODE_BYD_CARPLAY_VOICE,
-            com.shilapi.xcertplay.airplay.CarPlayMediaButton.KEYCODE_BYD_AUTO_MEDIA_PLAY_PAUSE,
+            com.shilapi.xcertplay.engine.airplay.CarPlayMediaButton.KEYCODE_BYD_CARPLAY_VOICE,
+            com.shilapi.xcertplay.engine.airplay.CarPlayMediaButton.KEYCODE_BYD_AUTO_MEDIA_PLAY_PAUSE,
         )
         for (code in reserved) {
             assertTrue("existing remote control changed for keycode $code",

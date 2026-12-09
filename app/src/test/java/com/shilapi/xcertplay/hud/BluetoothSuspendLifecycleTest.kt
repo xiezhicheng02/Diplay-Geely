@@ -1,5 +1,10 @@
 package com.shilapi.xcertplay.hud
 
+import com.shilapi.xcertplay.engine.hud.BluetoothRestoreJournal
+
+import com.shilapi.xcertplay.engine.hud.BydBluetoothSuspend
+import com.shilapi.xcertplay.engine.hud.BluetoothSuspendLease
+
 import android.content.Context
 import android.bluetooth.BluetoothAdapter
 import android.bluetooth.BluetoothManager
@@ -7,9 +12,9 @@ import android.content.ContextWrapper
 import android.content.Intent
 import android.content.ServiceConnection
 import android.content.SharedPreferences
-import com.shilapi.xcertplay.airplay.*
-import com.shilapi.xcertplay.orchestration.*
-import com.shilapi.xcertplay.transport.Iap2IdentificationConfig
+import com.shilapi.xcertplay.engine.airplay.*
+import com.shilapi.xcertplay.engine.orchestration.*
+import com.shilapi.xcertplay.engine.transport.Iap2IdentificationConfig
 import org.junit.After
 import org.junit.Assert.*
 import org.junit.Test

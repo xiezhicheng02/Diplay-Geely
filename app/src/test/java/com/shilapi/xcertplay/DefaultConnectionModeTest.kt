@@ -10,7 +10,7 @@ import android.view.ViewGroup
 import android.widget.Button
 import android.widget.LinearLayout
 import com.shilapi.xcertplay.R
-import com.shilapi.xcertplay.orchestration.WirelessHotspotMode
+import com.shilapi.xcertplay.engine.orchestration.WirelessHotspotMode
 import org.junit.Assert.*
 import org.junit.After
 import org.junit.Before

@@ -257,7 +257,7 @@ class ClusterMapPresentationTest {
         AirPlayPersistence.saveClusterMapEnabled(context, false)
         val id = display(DiLink4ClusterDisplay.NAME, "w1920dp-h720dp-mdpi")
         try {
-            assertFalse(com.shilapi.xcertplay.hud.BydOutputSettings.navigationAvailable(context))
+            assertFalse(com.shilapi.xcertplay.engine.hud.BydOutputSettings.navigationAvailable(context))
             val report = ClusterMapPresentation.diagnosticReport(context)
             assertTrue(report.contains("clusterEnabled=false"))
             assertTrue(report.contains("navigationReceiverAvailable=false"))
@@ -343,7 +343,7 @@ class ClusterMapPresentationTest {
             val count = reported.size
             repeat(10) { index ->
                 val art = android.graphics.Bitmap.createBitmap(16, 16, android.graphics.Bitmap.Config.ARGB_8888)
-                ClusterMusicState.publish(com.shilapi.xcertplay.media.CarPlayNowPlaying(
+                ClusterMusicState.publish(com.shilapi.xcertplay.engine.media.CarPlayNowPlaying(
                     title = "Track $index", artworkTransferId = index), art)
                 ClusterMusicSettings.save(context, "size", 291 + index)
                 shadowOf(android.os.Looper.getMainLooper()).idleFor(java.time.Duration.ofMillis(200))
@@ -361,7 +361,7 @@ class ClusterMapPresentationTest {
             org.mockito.Mockito.verify(surface, org.mockito.Mockito.never()).release()
         } finally {
             presentation.dismiss()
-            ClusterMusicState.publish(com.shilapi.xcertplay.media.CarPlayNowPlaying(), null)
+            ClusterMusicState.publish(com.shilapi.xcertplay.engine.media.CarPlayNowPlaying(), null)
             context.getSharedPreferences("xcertplay_airplay", 0).edit().clear().commit()
             shadowOf(android.os.Looper.getMainLooper()).idle()
             ShadowDisplayManager.removeDisplay(id)

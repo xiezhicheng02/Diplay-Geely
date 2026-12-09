@@ -18,15 +18,15 @@ import android.os.SystemClock
 import android.util.Log
 import android.view.KeyEvent
 import androidx.core.graphics.drawable.toBitmap
-import com.shilapi.xcertplay.airplay.CarPlayMediaButton
-import com.shilapi.xcertplay.compat.AudioFocusRequestCompat
+import com.shilapi.xcertplay.engine.airplay.CarPlayMediaButton
+import com.shilapi.xcertplay.engine.compat.AudioFocusRequestCompat
 import com.shilapi.xcertplay.R
-import com.shilapi.xcertplay.hud.BydOutputSettings
-import com.shilapi.xcertplay.media.CarPlayNowPlaying
+import com.shilapi.xcertplay.engine.hud.BydOutputSettings
+import com.shilapi.xcertplay.engine.media.CarPlayNowPlaying
 import com.shilapi.xcertplay.session.core.CarPlayController
 import com.shilapi.xcertplay.vehicle.GeelyFactoryCarPlay
-import com.shilapi.xcertplay.vehicle.contract.VehicleSteeringClient
-import com.shilapi.xcertplay.vehicle.contract.VehicleProjectionClient
+import com.shilapi.xcertplay.vehicle.api.VehicleSteeringClient
+import com.shilapi.xcertplay.vehicle.api.VehicleProjectionClient
 import java.util.concurrent.Executors
 import java.util.concurrent.Executor
 import kotlin.math.roundToInt
@@ -147,9 +147,9 @@ object CarPlayMediaKeys {
         GeelyWheelKeys.start(context)
         this.manageAudioFocus = manageAudioFocus
         steeringProfile = SteeringProfiles.loadEnabled(context)
-        com.shilapi.xcertplay.media.AmbientMusicController.claimPlaybackOwner(next)
+        com.shilapi.xcertplay.engine.media.AmbientMusicController.claimPlaybackOwner(next)
         next.playbackListener = { playing ->
-            com.shilapi.xcertplay.media.AmbientMusicController.phonePlaybackChanged(next, playing)
+            com.shilapi.xcertplay.engine.media.AmbientMusicController.phonePlaybackChanged(next, playing)
             onMediaPlaying(playing)
             onIphonePlaying(next, playing)
         }
@@ -165,7 +165,7 @@ object CarPlayMediaKeys {
     @Synchronized
     fun detach(expected: CarPlayController?) {
         if (expected == null || controller !== expected) return
-        com.shilapi.xcertplay.media.AmbientMusicController.releasePlaybackOwner(expected)
+        com.shilapi.xcertplay.engine.media.AmbientMusicController.releasePlaybackOwner(expected)
         expected.playbackListener = null
         expected.nowPlayingListener = null
         expected.artworkListener = null
@@ -227,7 +227,7 @@ object CarPlayMediaKeys {
                         // cancelling it here loses a valid in-flight cover for a reused reference.
                         initialAlbumRecovery = InitialAlbumRecovery()
                     }
-                    com.shilapi.xcertplay.media.AmbientMusicController.albumColorChanged(expected,
+                    com.shilapi.xcertplay.engine.media.AmbientMusicController.albumColorChanged(expected,
                         update.artworkTransferId?.let { ambientColorCache[it] })
                 }
                 if (nowPlaying.artworkTransferId != update.artworkTransferId) {
@@ -277,7 +277,7 @@ object CarPlayMediaKeys {
         if (nowPlaying.artworkTransferId == id) {
             artwork = decoded
             ClusterMusicState.publish(nowPlaying, artwork)
-            controller?.let { com.shilapi.xcertplay.media.AmbientMusicController.albumColorChanged(it, result?.color) }
+            controller?.let { com.shilapi.xcertplay.engine.media.AmbientMusicController.albumColorChanged(it, result?.color) }
             controller?.let(::updateInitialAlbumRecovery)
             session?.setMetadata(androidMetadata(nowPlaying, shownArtworkLocked()))
         }
@@ -289,8 +289,8 @@ object CarPlayMediaKeys {
     private fun albumRecoveryEnabled(): Boolean {
         val context = appContext ?: return false
         if (ClusterMusicSettings.enabled(context)) return true
-        val settings = com.shilapi.xcertplay.media.AmbientMusicSettings.load(context)
-        return settings.enabled && settings.colorSource == com.shilapi.xcertplay.media.AmbientColorSource.ALBUM
+        val settings = com.shilapi.xcertplay.engine.media.AmbientMusicSettings.load(context)
+        return settings.enabled && settings.colorSource == com.shilapi.xcertplay.engine.media.AmbientColorSource.ALBUM
     }
 
     private fun logAlbumRecoveryEvents(recovery: InitialAlbumRecovery) {
@@ -767,7 +767,7 @@ object CarPlayMediaKeys {
         monitorGeneration++
         lastSystemTrigger.clear()
         focusOwner = null
-        controller?.let(com.shilapi.xcertplay.media.AmbientMusicController::releasePlaybackOwner)
+        controller?.let(com.shilapi.xcertplay.engine.media.AmbientMusicController::releasePlaybackOwner)
         artworkOwner = null
         initialAlbumRetry?.let(mainHandler::removeCallbacks)
         initialAlbumRetry = null
@@ -905,7 +905,7 @@ object CarPlayMediaKeys {
         val pixels = IntArray(24 * 24)
         val color = try {
             small.getPixels(pixels, 0, 24, 0, 0, 24, 24)
-            com.shilapi.xcertplay.media.AmbientAlbumPalette.albumColor(pixels)
+            com.shilapi.xcertplay.engine.media.AmbientAlbumPalette.albumColor(pixels)
         } finally { if (small !== bitmap) small.recycle() }
         return AmbientArtwork(bitmap, color)
     }

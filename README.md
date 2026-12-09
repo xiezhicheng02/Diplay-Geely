@@ -81,7 +81,7 @@
 - 引擎层新增能力先加接口，再在 `app` 适配，最后才在页面暴露开关。
 - 不要新增 `common` / `shared` / `utils` / `base` 之类的兜底模块（模块化已把这些目录合并）；新类型放哪一层必须在 PR 说明理由。
 - 模块化改造（`shared → engine`、`common → app`、`vehicle-probe` 恢复为 `vehicle` 库）已于 2026-12-07 收口，`vehicle` 于 2026-12-09 更名为 `vehicle-api` 并收敛为纯契约模块，执行记录见 [模块化计划](docs/dev/MODULARIZATION-PLAN.zh-CN.md)。
-- `:vehicle-api` 模块的契约使用独立包 `com.shilapi.xcertplay.vehicle.contract`（含 `contract.profile`），与 app 内 `com.shilapi.xcertplay.vehicle` 实现包分开，避免跨模块同包（split package）；车桥 AIDL 仍是 `com.geely.desktop.vehicle.properties`（AIDL 单一来源在 `vehicle-api`，桥模块不得再放副本）。
+- 包路径与模块边界一致：`engine` 的代码在 `com.shilapi.xcertplay.engine.*` 下（含 `media` / `hud` / `network` / `airplay` / `transport` 等子包），`vehicle-api` 的契约在 `com.shilapi.xcertplay.vehicle.api`（含 `.api.profile`），与 app 内 `com.shilapi.xcertplay.vehicle` 实现包分开，避免跨模块同包（split package）；app 保留根包 `com.shilapi.xcertplay` 作为组合根；车桥 AIDL 仍是 `com.geely.desktop.vehicle.properties`（AIDL 单一来源在 `vehicle-api`，桥模块不得再放副本）。
 - `app` 内部按功能域分包（`core` / `platform` / `connection` / `session` / `cluster` / `input` / `vehicle` / `ambient` / `diagnostics` / `settings` / `integration` / `ui`），包根不再新增 .kt；`session`/`cluster`/`input` 再按职责拆子包（`core/video/media/service`、`hud/display/music/ui/service`、`wheel/carplay/steering/accessibility`），服务与纯逻辑分离；新增页面放 `ui/<域>/`，跨页跳转统一走 `ui/nav/PageIntents.kt` 的类型化入口，包表与约定见 [模块化计划](docs/dev/MODULARIZATION-PLAN.zh-CN.md#2026-12-08-app-包结构按功能域)。
 - 车桥隔离（把车型差异继续从 `app` 收进车桥）仍在推进：`vehicle-api` 定义抽象、`vehicle-bridge` 实现，目标与迁移清单见 [车桥隔离改造计划](docs/dev/VEHICLE-BRIDGE-ISOLATION.md)。
 
@@ -110,9 +110,9 @@
 
 本项目基于 [shihabal3amri/DiPlay](https://github.com/shihabal3amri/DiPlay)（GPL-3.0），其上游源于 [xcertplay](https://github.com/shilapi/xcertplay)；主界面 / 设置与网站改编自 [DiAuto](https://github.com/shihabal3amri/DiAuto)（AGPL-3.0，许可见 `docs/licenses`）。
 
-来源声明：吉利适配中的车辆属性读取（现 `vehicle` 模块）、车辆地图投屏与吉利方控支持（现 `app`）、ECARX 热点读取与音频协调（现 `engine`）及方向盘配置上传接口，代码取自 [carlito12345/DiPlay](https://github.com/carlito12345/DiPlay) fork（GPL-3.0，同样基于 shihabal3amri/DiPlay），源码中的 `carlito |` 注释与车辆 profile 作者标记按许可要求予以保留。单独安装的 `vehicle-bridge` APK 为独立实现，不含该 fork 代码。
+来源声明：吉利适配中的车辆属性读取（现 `vehicle-api` 契约 + `vehicle-bridge` 实现）、车辆地图投屏与吉利方控支持（现 `app`）、ECARX 热点读取与音频协调（现 `engine`）及方向盘配置上传接口，代码取自 [carlito12345/DiPlay](https://github.com/carlito12345/DiPlay) fork（GPL-3.0，同样基于 shihabal3amri/DiPlay），源码中的 `carlito |` 注释与车辆 profile 作者标记按许可要求予以保留。单独安装的 `vehicle-bridge` APK 为独立实现，不含该 fork 代码。
 
-吉利相关新增：ECARX 原厂热点处理、吉利方向盘按键映射与按键识别、HUD / 仪表导航投屏及可编辑布局、全屏地图投至仪表、吉利音频路由，以及用于读取原厂车辆属性的车况桥接（已并入 `host/vehicle`）。
+吉利相关新增：ECARX 原厂热点处理、吉利方向盘按键映射与按键识别、HUD / 仪表导航投屏及可编辑布局、全屏地图投至仪表、吉利音频路由，以及用于读取原厂车辆属性的车况桥接（契约在 `vehicle-api`、实现在 `vehicle-bridge`）。
 
 ## 09 免责声明
 

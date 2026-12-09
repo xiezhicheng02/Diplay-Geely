@@ -2,10 +2,10 @@ package com.shilapi.xcertplay
 
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageInfo
-import com.shilapi.xcertplay.adb.LocalAdb
-import com.shilapi.xcertplay.hud.BydOutputSettings
-import com.shilapi.xcertplay.network.CarHotspotSettings
-import com.shilapi.xcertplay.orchestration.WirelessHotspotMode
+import com.shilapi.xcertplay.engine.adb.LocalAdb
+import com.shilapi.xcertplay.engine.hud.BydOutputSettings
+import com.shilapi.xcertplay.engine.network.CarHotspotSettings
+import com.shilapi.xcertplay.engine.orchestration.WirelessHotspotMode
 import org.junit.Assert.*
 import org.junit.Before
 import org.junit.Test

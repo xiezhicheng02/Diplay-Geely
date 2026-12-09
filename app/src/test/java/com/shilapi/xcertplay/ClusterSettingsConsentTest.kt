@@ -9,7 +9,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Switch
 import com.shilapi.xcertplay.R
-import com.shilapi.xcertplay.media.AndroidMediaSink
+import com.shilapi.xcertplay.engine.media.AndroidMediaSink
 import com.shilapi.xcertplay.session.core.CarPlayController
 import org.junit.After
 import org.junit.Assert.*

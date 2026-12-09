@@ -10,7 +10,7 @@ import android.graphics.Color
 import android.os.Looper
 import android.view.View
 import android.widget.LinearLayout
-import com.shilapi.xcertplay.media.CarPlayNowPlaying
+import com.shilapi.xcertplay.engine.media.CarPlayNowPlaying
 import java.io.File
 import java.time.Duration
 import org.junit.Assert.*
@@ -160,7 +160,7 @@ class ClusterMusicTest {
     }
 
     @Test fun squareMatchesDefaultSpeedometerHeightAndFitsNarrowProjection() {
-        val speed = com.shilapi.xcertplay.airplay.ClusterSpeedometerOverlay.rect(1280, 480, 82, 30, 50)
+        val speed = com.shilapi.xcertplay.engine.airplay.ClusterSpeedometerOverlay.rect(1280, 480, 82, 30, 50)
         assertEquals(speed.height.toFloat(), ClusterMusicView.tileSide(1280, 480, 100), 0.01f)
         assertTrue(ClusterMusicView.tileSide(60, 200, 150) <= 60f)
     }

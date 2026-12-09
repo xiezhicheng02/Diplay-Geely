@@ -2,8 +2,8 @@ package com.shilapi.xcertplay.ambient
 
 import android.content.Context
 import com.shilapi.xcertplay.R
-import com.shilapi.xcertplay.media.AmbientIdleBehavior
-import com.shilapi.xcertplay.media.AmbientMusicSettings
+import com.shilapi.xcertplay.engine.media.AmbientIdleBehavior
+import com.shilapi.xcertplay.engine.media.AmbientMusicSettings
 
 /**
  * Plain-language lines for what the lamps do under the given settings, mirroring AmbientMusicActivityPolicy:

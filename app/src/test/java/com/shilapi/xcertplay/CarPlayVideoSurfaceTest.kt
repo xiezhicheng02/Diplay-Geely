@@ -1,6 +1,6 @@
 package com.shilapi.xcertplay
 
-import com.shilapi.xcertplay.media.CarPlayVideoLayout
+import com.shilapi.xcertplay.engine.media.CarPlayVideoLayout
 import org.junit.Assert.*
 import org.junit.Test
 import com.shilapi.xcertplay.session.video.CarPlayVideoSurfaceMode

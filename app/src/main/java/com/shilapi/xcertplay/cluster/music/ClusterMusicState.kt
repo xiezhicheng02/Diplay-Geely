@@ -4,7 +4,7 @@ import android.graphics.Bitmap
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
-import com.shilapi.xcertplay.media.CarPlayNowPlaying
+import com.shilapi.xcertplay.engine.media.CarPlayNowPlaying
 
 /** Main-thread snapshots reuse the bounded media artwork cache; they never own/recycle its bitmap. */
 object ClusterMusicState {

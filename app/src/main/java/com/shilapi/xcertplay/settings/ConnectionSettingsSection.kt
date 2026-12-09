@@ -3,8 +3,8 @@ package com.shilapi.xcertplay.settings
 import android.content.Context
 import android.os.Build
 import com.shilapi.xcertplay.R
-import com.shilapi.xcertplay.orchestration.MfiTarget
-import com.shilapi.xcertplay.orchestration.WirelessHotspotMode
+import com.shilapi.xcertplay.engine.orchestration.MfiTarget
+import com.shilapi.xcertplay.engine.orchestration.WirelessHotspotMode
 
 object ConnectionSettingsSection {
 

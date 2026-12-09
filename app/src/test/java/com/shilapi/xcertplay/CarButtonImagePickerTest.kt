@@ -24,7 +24,7 @@ import androidx.activity.result.contract.ActivityResultContract
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.app.ActivityOptionsCompat
 import com.shilapi.xcertplay.R
-import com.shilapi.xcertplay.media.AndroidMediaSink
+import com.shilapi.xcertplay.engine.media.AndroidMediaSink
 import com.shilapi.xcertplay.session.core.CarPlayController
 import java.util.concurrent.ExecutorService
 import org.junit.Assert.*

@@ -5,13 +5,13 @@ import android.content.Context
 import android.os.Handler
 import android.os.Looper
 import android.widget.TextView
-import com.shilapi.xcertplay.airplay.AirPlaySession
-import com.shilapi.xcertplay.airplay.AirPlaySessionListener
+import com.shilapi.xcertplay.engine.airplay.AirPlaySession
+import com.shilapi.xcertplay.engine.airplay.AirPlaySessionListener
 import com.shilapi.xcertplay.settings.backup.SettingsBackupCodec
 import com.shilapi.xcertplay.R
-import com.shilapi.xcertplay.network.WirelessStartupFailure
+import com.shilapi.xcertplay.engine.network.WirelessStartupFailure
 import com.shilapi.xcertplay.session.core.CarPlayStatus
-import com.shilapi.xcertplay.orchestration.ConnectionFailureCause
+import com.shilapi.xcertplay.engine.orchestration.ConnectionFailureCause
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.atomic.AtomicBoolean
 import org.junit.After

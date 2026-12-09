@@ -1,6 +1,6 @@
 package com.shilapi.xcertplay.session.media
 
-import com.shilapi.xcertplay.media.CarPlayNowPlaying
+import com.shilapi.xcertplay.engine.media.CarPlayNowPlaying
 
 /** Lyrics can occupy title. A title change alone must not invalidate the decoded cover. */
 fun albumTrackChanged(previous: CarPlayNowPlaying, next: CarPlayNowPlaying): Boolean {

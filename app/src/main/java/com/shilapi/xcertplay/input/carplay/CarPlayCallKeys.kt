@@ -7,9 +7,9 @@ import android.content.IntentFilter
 import android.os.Handler
 import android.os.Looper
 import android.util.Log
-import com.shilapi.xcertplay.hud.BydNavigationOutputs
-import com.shilapi.xcertplay.hud.BydOutputSettings
-import com.shilapi.xcertplay.hud.CarPlayCallKeyPolicy
+import com.shilapi.xcertplay.engine.hud.BydNavigationOutputs
+import com.shilapi.xcertplay.engine.hud.BydOutputSettings
+import com.shilapi.xcertplay.engine.hud.CarPlayCallKeyPolicy
 import com.shilapi.xcertplay.session.core.CarPlayController
 import com.shilapi.xcertplay.ui.nav.PageIntents
 import com.shilapi.xcertplay.session.core.CarPlayBackgroundSession

@@ -22,7 +22,7 @@ import android.view.Gravity
 import android.view.View
 import android.view.WindowManager
 import com.shilapi.xcertplay.R
-import com.shilapi.xcertplay.hud.CarPlayHudGuidance
+import com.shilapi.xcertplay.engine.hud.CarPlayHudGuidance
 import java.lang.ref.WeakReference
 import java.text.SimpleDateFormat
 import java.util.Date

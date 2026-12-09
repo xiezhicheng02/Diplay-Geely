@@ -1,9 +1,9 @@
 package com.shilapi.xcertplay.vehicle
 
 import android.content.Context
-import com.shilapi.xcertplay.hud.BydAdbAccess
-import com.shilapi.xcertplay.hud.BydVehicleCapabilityProbe
-import com.shilapi.xcertplay.hud.BydVehicleProbeOutcome
+import com.shilapi.xcertplay.engine.hud.BydAdbAccess
+import com.shilapi.xcertplay.engine.hud.BydVehicleCapabilityProbe
+import com.shilapi.xcertplay.engine.hud.BydVehicleProbeOutcome
 
 /** Test seam for the blocking ADB work launched by the host settings page. */
 interface BydVehicleSettingsBackend {

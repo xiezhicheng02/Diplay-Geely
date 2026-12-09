@@ -1,7 +1,9 @@
 package com.shilapi.xcertplay.orchestration
 
-import com.shilapi.xcertplay.airplay.*
-import com.shilapi.xcertplay.transport.Iap2IdentificationConfig
+import com.shilapi.xcertplay.engine.orchestration.*
+
+import com.shilapi.xcertplay.engine.airplay.*
+import com.shilapi.xcertplay.engine.transport.Iap2IdentificationConfig
 import java.net.Socket
 import org.junit.Assert.*
 import org.junit.Test

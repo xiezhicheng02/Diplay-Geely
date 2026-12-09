@@ -6,11 +6,11 @@ import android.content.ContextWrapper
 import android.content.Intent
 import android.content.ServiceConnection
 import android.os.Looper
-import com.shilapi.xcertplay.airplay.*
-import com.shilapi.xcertplay.network.WirelessHotspotInfo
-import com.shilapi.xcertplay.network.WirelessHotspotManager
-import com.shilapi.xcertplay.orchestration.*
-import com.shilapi.xcertplay.transport.Iap2IdentificationConfig
+import com.shilapi.xcertplay.engine.airplay.*
+import com.shilapi.xcertplay.engine.network.WirelessHotspotInfo
+import com.shilapi.xcertplay.engine.network.WirelessHotspotManager
+import com.shilapi.xcertplay.engine.orchestration.*
+import com.shilapi.xcertplay.engine.transport.Iap2IdentificationConfig
 import java.net.Socket
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit

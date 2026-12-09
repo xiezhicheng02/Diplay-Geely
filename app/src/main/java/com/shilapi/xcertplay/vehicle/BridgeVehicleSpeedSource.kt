@@ -3,10 +3,10 @@ package com.shilapi.xcertplay.vehicle
 
 import android.content.Context
 import android.os.SystemClock
-import com.shilapi.xcertplay.transport.VehicleGear
-import com.shilapi.xcertplay.transport.VehicleSpeedReading
-import com.shilapi.xcertplay.transport.VehicleSpeedSample
-import com.shilapi.xcertplay.transport.VehicleSpeedSource
+import com.shilapi.xcertplay.engine.transport.VehicleGear
+import com.shilapi.xcertplay.engine.transport.VehicleSpeedReading
+import com.shilapi.xcertplay.engine.transport.VehicleSpeedSample
+import com.shilapi.xcertplay.engine.transport.VehicleSpeedSource
 import com.shilapi.xcertplay.cluster.hud.ProjectionVehicleReader
 import com.shilapi.xcertplay.cluster.hud.ProjectionVehicleFrame
 

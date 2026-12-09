@@ -4,7 +4,7 @@ import com.shilapi.xcertplay.ui.settings.DiPlayActivity
 import android.app.AlertDialog
 import android.os.Looper
 import android.provider.Settings
-import com.shilapi.xcertplay.adb.LocalAdb
+import com.shilapi.xcertplay.engine.adb.LocalAdb
 import java.io.File
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit

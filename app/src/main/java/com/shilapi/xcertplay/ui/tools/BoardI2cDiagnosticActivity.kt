@@ -20,10 +20,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.shilapi.xcertplay.mfi.MfiProtocolMajorResult
-import com.shilapi.xcertplay.mfi.MfiSelfCheck
-import com.shilapi.xcertplay.mfi.MfiSelfCheckResult
-import com.shilapi.xcertplay.transport.LinuxI2cTransport
+import com.shilapi.xcertplay.engine.mfi.MfiProtocolMajorResult
+import com.shilapi.xcertplay.engine.mfi.MfiSelfCheck
+import com.shilapi.xcertplay.engine.mfi.MfiSelfCheckResult
+import com.shilapi.xcertplay.engine.transport.LinuxI2cTransport
 import com.shilapi.xcertplay.ui.theme.XcertplayTheme
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors

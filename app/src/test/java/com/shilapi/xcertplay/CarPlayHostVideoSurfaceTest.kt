@@ -7,7 +7,7 @@ import android.view.TextureView
 import android.view.View
 import android.view.ViewTreeObserver
 import android.widget.FrameLayout
-import com.shilapi.xcertplay.media.CarPlayVideoLayout
+import com.shilapi.xcertplay.engine.media.CarPlayVideoLayout
 import org.junit.Assert.*
 import org.junit.Test
 import org.junit.runner.RunWith

@@ -27,9 +27,9 @@ import android.view.TextureView
 import android.content.res.ColorStateList
 import android.widget.FrameLayout
 import android.widget.ProgressBar
-import com.shilapi.xcertplay.airplay.CarPlayClusterDisplay
+import com.shilapi.xcertplay.engine.airplay.CarPlayClusterDisplay
 import com.shilapi.xcertplay.R
-import com.shilapi.xcertplay.hud.ClusterTurnGuidance
+import com.shilapi.xcertplay.engine.hud.ClusterTurnGuidance
 import com.shilapi.xcertplay.core.AirPlayPersistence
 import com.shilapi.xcertplay.core.resolveAppNightNow
 import com.shilapi.xcertplay.cluster.ui.ClusterTurnCardView
@@ -290,7 +290,7 @@ class ClusterMapPresentation(
 
         fun diagnosticReport(context: Context): String = buildString {
             appendLine("clusterEnabled=${AirPlayPersistence.loadClusterMapEnabled(context)}")
-            appendLine("navigationReceiverAvailable=${com.shilapi.xcertplay.hud.BydOutputSettings.navigationAvailable(context)}")
+            appendLine("navigationReceiverAvailable=${com.shilapi.xcertplay.engine.hud.BydOutputSettings.navigationAvailable(context)}")
             appendLine("allDisplays=${describeDisplays(context)}")
             val presentations = context.getSystemService(DisplayManager::class.java)
                 ?.getDisplays(DisplayManager.DISPLAY_CATEGORY_PRESENTATION).orEmpty()

@@ -3,8 +3,8 @@ package com.shilapi.xcertplay.input.steering
 import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
-import com.shilapi.xcertplay.adb.AdbKeys
-import com.shilapi.xcertplay.adb.LocalAdb
+import com.shilapi.xcertplay.engine.adb.AdbKeys
+import com.shilapi.xcertplay.engine.adb.LocalAdb
 
 /** Uses DiPlay's existing local car connection to grant access to its own log reader. */
 object SteeringLogAccess {

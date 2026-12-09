@@ -10,8 +10,8 @@ import android.os.Handler
 import android.os.Looper
 import android.util.Log
 import com.shilapi.xcertplay.vehicle.GeelyFactoryCarPlay
-import com.shilapi.xcertplay.media.AudioOutputDevice
-import com.shilapi.xcertplay.compat.AudioFocusRequestCompat
+import com.shilapi.xcertplay.engine.media.AudioOutputDevice
+import com.shilapi.xcertplay.engine.compat.AudioFocusRequestCompat
 import java.io.Closeable
 import java.util.concurrent.Executors
 import java.util.concurrent.Future

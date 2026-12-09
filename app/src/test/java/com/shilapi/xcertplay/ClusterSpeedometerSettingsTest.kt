@@ -121,7 +121,7 @@ class ClusterSpeedometerSettingsTest {
     }
 
     @Test fun albumBackgroundFadesRetainsOpacityAndRestoresDefaultWithoutRestartingSpeed() {
-        ClusterMusicState.publish(com.shilapi.xcertplay.media.CarPlayNowPlaying(), null)
+        ClusterMusicState.publish(com.shilapi.xcertplay.engine.media.CarPlayNowPlaying(), null)
         shadowOf(Looper.getMainLooper()).idle()
         AirPlayPersistence.saveClusterSpeedometerEnabled(context, true)
         AirPlayPersistence.saveClusterSpeedometerOpacity(context, 40)
@@ -141,7 +141,7 @@ class ClusterSpeedometerSettingsTest {
         val red = Bitmap.createBitmap(24, 24, Bitmap.Config.ARGB_8888).apply { eraseColor(Color.RED) }
         val blue = Bitmap.createBitmap(24, 24, Bitmap.Config.ARGB_8888).apply { eraseColor(Color.BLUE) }
         fun publish(art: Bitmap?) {
-            ClusterMusicState.publish(com.shilapi.xcertplay.media.CarPlayNowPlaying(title = "Track"), art)
+            ClusterMusicState.publish(com.shilapi.xcertplay.engine.media.CarPlayNowPlaying(title = "Track"), art)
             shadowOf(Looper.getMainLooper()).idle()
         }
         publish(red)
@@ -166,7 +166,7 @@ class ClusterSpeedometerSettingsTest {
         assertEquals(Color.WHITE, ReflectionHelpers.getField<android.graphics.Paint>(view, "speedPaint").color)
         AirPlayPersistence.saveClusterSpeedometerAlbumColor(context, true)
         shadowOf(Looper.getMainLooper()).idle()
-        ClusterMusicState.publish(com.shilapi.xcertplay.media.CarPlayNowPlaying(), null)
+        ClusterMusicState.publish(com.shilapi.xcertplay.engine.media.CarPlayNowPlaying(), null)
         shadowOf(Looper.getMainLooper()).idle()
         shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofMillis(400))
         assertEquals(original, color())
@@ -182,7 +182,7 @@ class ClusterSpeedometerSettingsTest {
                 val view = ClusterSpeedometerView(context) { { } }
                 view.setLayout(82, 30, size)
                 view.layout(0, 0, width, height)
-                val rect = com.shilapi.xcertplay.airplay.ClusterSpeedometerOverlay.rect(width, height, 82, 30, size)
+                val rect = com.shilapi.xcertplay.engine.airplay.ClusterSpeedometerOverlay.rect(width, height, 82, 30, size)
                 assertEquals(rect.width, rect.height)
                 assertTrue(rect.left >= 0 && rect.top >= 0)
                 assertTrue(rect.left + rect.width <= width && rect.top + rect.height <= height)

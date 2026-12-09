@@ -3,9 +3,9 @@ package com.shilapi.xcertplay
 import com.shilapi.xcertplay.ui.carplay.CarPlayHostActivity
 import com.shilapi.xcertplay.ui.settings.DiPlayActivity
 import android.content.Context
-import com.shilapi.xcertplay.airplay.AirPlayIdentity
-import com.shilapi.xcertplay.orchestration.CarPlayRuntimeConfig
-import com.shilapi.xcertplay.orchestration.WirelessHotspotMode
+import com.shilapi.xcertplay.engine.airplay.AirPlayIdentity
+import com.shilapi.xcertplay.engine.orchestration.CarPlayRuntimeConfig
+import com.shilapi.xcertplay.engine.orchestration.WirelessHotspotMode
 import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Test

@@ -12,7 +12,7 @@ import android.os.SystemClock
 import android.text.format.DateFormat
 import android.view.View
 import android.widget.RemoteViews
-import com.shilapi.xcertplay.glance.CarPlayGlance
+import com.shilapi.xcertplay.engine.glance.CarPlayGlance
 import com.shilapi.xcertplay.R
 import java.util.Date
 import com.shilapi.xcertplay.ui.nav.PageIntents

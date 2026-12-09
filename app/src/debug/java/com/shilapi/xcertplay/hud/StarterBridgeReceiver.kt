@@ -3,6 +3,7 @@ package com.shilapi.xcertplay.hud
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import com.shilapi.xcertplay.engine.hud.BydStarterBridge
 
 /** Only the shell (DUMP permission) can provision this temporary test bridge. */
 class StarterBridgeReceiver : BroadcastReceiver() {

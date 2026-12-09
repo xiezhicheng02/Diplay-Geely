@@ -2,10 +2,10 @@ package com.shilapi.xcertplay.cluster.display
 
 import android.os.Build
 import android.view.Display
-import com.shilapi.xcertplay.airplay.AirPlayDisplayConfig
-import com.shilapi.xcertplay.airplay.AirPlaySafeArea
-import com.shilapi.xcertplay.airplay.CarPlayClusterDisplay
-import com.shilapi.xcertplay.airplay.SafeAreaRect
+import com.shilapi.xcertplay.engine.airplay.AirPlayDisplayConfig
+import com.shilapi.xcertplay.engine.airplay.AirPlaySafeArea
+import com.shilapi.xcertplay.engine.airplay.CarPlayClusterDisplay
+import com.shilapi.xcertplay.engine.airplay.SafeAreaRect
 
 /**
  * Geely 博越L 23款 (FX11 / FX11_LOW) head unit identifiers.
@@ -17,7 +17,7 @@ import com.shilapi.xcertplay.airplay.SafeAreaRect
  * DiPlay force-stopped that display screen-captures as blank. The panel the driver sees is not in
  * SurfaceFlinger's display list at all: it is driven by ECARX DIM, and its navigation card is fed
  * through `com.autolink.diminteraction/.DIMNaviInteractioncService` - see
- * `com.shilapi.xcertplay.hud.DimNaviClient`. Displays 3 and 4 (internal 1920x532) are equally not
+ * `com.shilapi.xcertplay.engine.hud.DimNaviClient`. Displays 3 and 4 (internal 1920x532) are equally not
  * it: they carry no windows and capture as black.
  *
  * So this route's Presentation is only meaningful on a Geely head unit whose cluster really is an

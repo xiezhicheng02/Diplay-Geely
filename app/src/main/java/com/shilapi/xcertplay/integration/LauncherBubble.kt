@@ -26,7 +26,7 @@ import android.view.WindowInsets
 import android.view.WindowManager
 import android.widget.Toast
 import androidx.core.content.ContextCompat
-import com.shilapi.xcertplay.glance.CarPlayGlance
+import com.shilapi.xcertplay.engine.glance.CarPlayGlance
 import com.shilapi.xcertplay.R
 import kotlin.math.roundToInt
 import com.shilapi.xcertplay.ui.nav.PageIntents

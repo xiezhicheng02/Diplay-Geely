@@ -7,7 +7,7 @@ import android.graphics.Color
 import android.graphics.Paint
 import android.os.Looper
 import androidx.core.graphics.ColorUtils
-import com.shilapi.xcertplay.media.CarPlayNowPlaying
+import com.shilapi.xcertplay.engine.media.CarPlayNowPlaying
 import java.io.File
 import java.time.Duration
 import org.junit.Assert.*

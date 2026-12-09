@@ -1,6 +1,6 @@
 package com.shilapi.xcertplay
 
-import com.shilapi.xcertplay.airplay.SafeAreaRect
+import com.shilapi.xcertplay.engine.airplay.SafeAreaRect
 import org.junit.Assert.*
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -28,10 +28,10 @@ class ClusterSafeAreaPersistenceTest {
     @Test fun mapWithBuiltInTurnCardDefaultsButSavedChoicesRemain() {
         val context = RuntimeEnvironment.getApplication()
         AirPlayPersistence.saveAdbClusterEnabled(context, true)
-        assertEquals(com.shilapi.xcertplay.airplay.CarPlayClusterDisplay.Content.INSTRUMENTS,
+        assertEquals(com.shilapi.xcertplay.engine.airplay.CarPlayClusterDisplay.Content.INSTRUMENTS,
             AirPlayPersistence.loadClusterContent(context))
-        AirPlayPersistence.saveClusterContent(context, com.shilapi.xcertplay.airplay.CarPlayClusterDisplay.Content.MAP)
-        assertEquals(com.shilapi.xcertplay.airplay.CarPlayClusterDisplay.Content.MAP,
+        AirPlayPersistence.saveClusterContent(context, com.shilapi.xcertplay.engine.airplay.CarPlayClusterDisplay.Content.MAP)
+        assertEquals(com.shilapi.xcertplay.engine.airplay.CarPlayClusterDisplay.Content.MAP,
             AirPlayPersistence.loadClusterContent(context))
     }
 

@@ -3,9 +3,9 @@ package com.shilapi.xcertplay
 import android.media.AudioManager
 import android.os.Looper
 import android.view.Surface
-import com.shilapi.xcertplay.compat.AudioFocusRequestCompat
-import com.shilapi.xcertplay.media.AndroidMediaSink
-import com.shilapi.xcertplay.media.CarPlayNowPlaying
+import com.shilapi.xcertplay.engine.compat.AudioFocusRequestCompat
+import com.shilapi.xcertplay.engine.media.AndroidMediaSink
+import com.shilapi.xcertplay.engine.media.CarPlayNowPlaying
 import com.shilapi.xcertplay.session.core.CarPlayController
 import org.junit.After
 import org.junit.Before

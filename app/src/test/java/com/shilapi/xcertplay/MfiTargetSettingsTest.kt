@@ -10,7 +10,7 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
 import com.shilapi.xcertplay.R
-import com.shilapi.xcertplay.orchestration.MfiTarget
+import com.shilapi.xcertplay.engine.orchestration.MfiTarget
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue

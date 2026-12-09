@@ -8,7 +8,7 @@ import android.graphics.RectF
 import android.graphics.Typeface
 import android.view.View
 import androidx.core.graphics.ColorUtils
-import com.shilapi.xcertplay.airplay.ClusterSpeedometerOverlay
+import com.shilapi.xcertplay.engine.airplay.ClusterSpeedometerOverlay
 import com.shilapi.xcertplay.core.AirPlayPersistence
 import com.shilapi.xcertplay.cluster.music.ClusterMusicState
 import com.shilapi.xcertplay.cluster.music.ClusterMusicView
@@ -23,7 +23,7 @@ import com.shilapi.xcertplay.cluster.music.ClusterMusicView
 class ClusterSpeedometerView(
     context: Context,
     private val observeSpeed: ((Int?) -> Unit) -> (() -> Unit) = { changed ->
-        com.shilapi.xcertplay.hud.BydClusterSpeedReader.observe(context, changed)
+        com.shilapi.xcertplay.engine.hud.BydClusterSpeedReader.observe(context, changed)
     },
 ) : View(context) {
 

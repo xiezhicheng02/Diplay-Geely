@@ -8,11 +8,11 @@ import android.os.Handler
 import android.os.Looper
 import android.view.Surface
 import android.view.SurfaceHolder
-import com.shilapi.xcertplay.airplay.AirPlayIdentity
-import com.shilapi.xcertplay.media.AndroidMediaSink
-import com.shilapi.xcertplay.media.CarPlayNowPlaying
+import com.shilapi.xcertplay.engine.airplay.AirPlayIdentity
+import com.shilapi.xcertplay.engine.media.AndroidMediaSink
+import com.shilapi.xcertplay.engine.media.CarPlayNowPlaying
 import com.shilapi.xcertplay.session.core.CarPlayController
-import com.shilapi.xcertplay.orchestration.MfiTarget
+import com.shilapi.xcertplay.engine.orchestration.MfiTarget
 import java.nio.ByteBuffer
 import java.time.Duration
 import java.util.concurrent.CountDownLatch
@@ -79,7 +79,7 @@ class SmoothVideoHostLifecycleTest {
         (getField("shuttingDown") as AtomicBoolean).set(true)
         (getField("mainHandler") as Handler).removeCallbacksAndMessages(null)
         AirPlayPersistence.overlaySettingsListener = null
-        com.shilapi.xcertplay.hud.BydNavigationOutputs.setTurnOverlayListener(null)
+        com.shilapi.xcertplay.engine.hud.BydNavigationOutputs.setTurnOverlayListener(null)
         (getField("controller") as? CarPlayController)?.let { CarPlayMediaKeys.detach(it) }
         blockedCodecs.forEach { it.release() }
         (getField("sink") as? AndroidMediaSink)?.close()

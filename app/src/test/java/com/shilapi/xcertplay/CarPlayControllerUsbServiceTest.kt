@@ -11,11 +11,11 @@ import android.hardware.usb.UsbDevice
 import android.hardware.usb.UsbInterface
 import android.hardware.usb.UsbManager
 import android.os.Looper
-import com.shilapi.xcertplay.airplay.*
-import com.shilapi.xcertplay.hud.BydNavigationOutputs
-import com.shilapi.xcertplay.orchestration.*
-import com.shilapi.xcertplay.transport.Iap2IdentificationConfig
-import com.shilapi.xcertplay.transport.UsbDeviceId
+import com.shilapi.xcertplay.engine.airplay.*
+import com.shilapi.xcertplay.engine.hud.BydNavigationOutputs
+import com.shilapi.xcertplay.engine.orchestration.*
+import com.shilapi.xcertplay.engine.transport.Iap2IdentificationConfig
+import com.shilapi.xcertplay.engine.transport.UsbDeviceId
 import org.junit.After
 import org.junit.Assert.*
 import org.junit.Test

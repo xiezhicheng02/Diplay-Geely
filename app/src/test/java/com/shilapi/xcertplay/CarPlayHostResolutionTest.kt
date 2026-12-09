@@ -4,8 +4,8 @@ import com.shilapi.xcertplay.ui.carplay.CarPlayHostActivity
 import android.media.MediaCodecInfo
 import android.media.MediaFormat
 import android.os.Handler
-import com.shilapi.xcertplay.airplay.AirPlayConfig
-import com.shilapi.xcertplay.airplay.AirPlayIdentity
+import com.shilapi.xcertplay.engine.airplay.AirPlayConfig
+import com.shilapi.xcertplay.engine.airplay.AirPlayIdentity
 import org.junit.After
 import org.junit.Assert.*
 import org.junit.Before

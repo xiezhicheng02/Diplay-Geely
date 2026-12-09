@@ -1,6 +1,6 @@
 package com.shilapi.xcertplay
 
-import com.shilapi.xcertplay.airplay.SafeAreaRect
+import com.shilapi.xcertplay.engine.airplay.SafeAreaRect
 import android.view.MotionEvent
 import org.junit.Assert.*
 import org.junit.Test

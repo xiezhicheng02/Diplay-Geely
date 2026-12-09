@@ -1,6 +1,6 @@
 package com.shilapi.xcertplay
 
-import com.shilapi.xcertplay.airplay.CarPlayClusterDisplay
+import com.shilapi.xcertplay.engine.airplay.CarPlayClusterDisplay
 import org.junit.Assert.*
 import org.junit.Test
 import com.shilapi.xcertplay.cluster.display.DiLink4ClusterDisplay
@@ -28,11 +28,11 @@ class DiLink4ClusterDisplayTest {
     }
 
     @Test fun customBoxOverridesMarkerOffsetsWithoutChangingStreamSize() {
-        val rect = com.shilapi.xcertplay.airplay.SafeAreaRect(300, 100, 1500, 620)
+        val rect = com.shilapi.xcertplay.engine.airplay.SafeAreaRect(300, 100, 1500, 620)
         val config = DiLink4ClusterDisplay.streamConfig(CarPlayClusterDisplay.Content.INSTRUMENTS, 4, 3, rect)
         assertEquals(1920, config.widthPixels)
         assertEquals(720, config.heightPixels)
-        assertEquals(com.shilapi.xcertplay.airplay.AirPlayInsets(100, 100, 300, 420), config.safeArea)
+        assertEquals(com.shilapi.xcertplay.engine.airplay.AirPlayInsets(100, 100, 300, 420), config.safeArea)
         assertEquals(CarPlayClusterDisplay.Content.INSTRUMENTS.url, config.initialUrl)
         assertEquals(true, config.safeAreaDrawOutside)
         assertEquals(config.safeArea,

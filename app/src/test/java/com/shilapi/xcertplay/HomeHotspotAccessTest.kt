@@ -12,9 +12,9 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import com.shilapi.xcertplay.R
-import com.shilapi.xcertplay.network.CarHotspotSettings
-import com.shilapi.xcertplay.network.CarHotspotTethering
-import com.shilapi.xcertplay.orchestration.WirelessHotspotMode
+import com.shilapi.xcertplay.engine.network.CarHotspotSettings
+import com.shilapi.xcertplay.engine.network.CarHotspotTethering
+import com.shilapi.xcertplay.engine.orchestration.WirelessHotspotMode
 import java.util.concurrent.atomic.AtomicInteger
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -161,7 +161,7 @@ class HomeHotspotAccessTest {
     }
 
     /** The platform's tethering call, which turns the car hotspot on. */
-    @Implements(className = "com.shilapi.xcertplay.network.PlatformTetheringStart", isInAndroidSdk = false)
+    @Implements(className = "com.shilapi.xcertplay.engine.network.PlatformTetheringStart", isInAndroidSdk = false)
     class PlatformStart {
         @Implementation fun start(context: Context, receiver: ResultReceiver, log: (String) -> Unit) {
             calls.incrementAndGet()
@@ -174,7 +174,7 @@ class HomeHotspotAccessTest {
     }
 
     /** Whether the car hotspot is on, as Android's Wi-Fi state reports it. */
-    @Implements(className = "com.shilapi.xcertplay.network.CarHotspotStatus", isInAndroidSdk = false)
+    @Implements(className = "com.shilapi.xcertplay.engine.network.CarHotspotStatus", isInAndroidSdk = false)
     class HotspotState {
         @Implementation fun isEnabled(context: Context): Boolean? = on
 

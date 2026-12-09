@@ -6,7 +6,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
 import com.shilapi.xcertplay.R
-import com.shilapi.xcertplay.network.HotspotJoinRepair
+import com.shilapi.xcertplay.engine.network.HotspotJoinRepair
 import org.junit.Assert.*
 import org.junit.Test
 import org.junit.runner.RunWith

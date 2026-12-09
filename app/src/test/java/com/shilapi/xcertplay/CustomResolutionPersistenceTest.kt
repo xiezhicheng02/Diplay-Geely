@@ -1,7 +1,7 @@
 package com.shilapi.xcertplay
 
 import android.content.Context
-import com.shilapi.xcertplay.airplay.CarPlayDisplayScale
+import com.shilapi.xcertplay.engine.airplay.CarPlayDisplayScale
 import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Test

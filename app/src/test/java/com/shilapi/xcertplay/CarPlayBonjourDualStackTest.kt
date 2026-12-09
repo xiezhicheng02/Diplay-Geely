@@ -2,14 +2,14 @@ package com.shilapi.xcertplay
 
 import android.content.Context
 import android.net.wifi.WifiManager
-import com.shilapi.xcertplay.airplay.AirPlayConfig
-import com.shilapi.xcertplay.airplay.AirPlayDisplayConfig
-import com.shilapi.xcertplay.airplay.AirPlayIdentity
-import com.shilapi.xcertplay.network.CarPlayBonjour
-import com.shilapi.xcertplay.network.CarPlayVpnService
-import com.shilapi.xcertplay.airplay.AirPlaySessionListener
-import com.shilapi.xcertplay.airplay.AirPlayMediaHandler
-import com.shilapi.xcertplay.airplay.PairingStore
+import com.shilapi.xcertplay.engine.airplay.AirPlayConfig
+import com.shilapi.xcertplay.engine.airplay.AirPlayDisplayConfig
+import com.shilapi.xcertplay.engine.airplay.AirPlayIdentity
+import com.shilapi.xcertplay.engine.network.CarPlayBonjour
+import com.shilapi.xcertplay.engine.network.CarPlayVpnService
+import com.shilapi.xcertplay.engine.airplay.AirPlaySessionListener
+import com.shilapi.xcertplay.engine.airplay.AirPlayMediaHandler
+import com.shilapi.xcertplay.engine.airplay.PairingStore
 import java.net.ServerSocket
 import java.io.IOException
 import java.net.Inet6Address
@@ -127,7 +127,7 @@ class CarPlayBonjourDualStackTest {
                     InetAddress.getByName("::1"), config.copy(port = 0), identity, PairingStore(), null,
                     object : AirPlaySessionListener {
                         override fun onDebugLog(message: String) { events.add(message) }
-                        override fun onSessionActive(session: com.shilapi.xcertplay.airplay.AirPlaySession) { activeSessions++ }
+                        override fun onSessionActive(session: com.shilapi.xcertplay.engine.airplay.AirPlaySession) { activeSessions++ }
                     }, object : AirPlayMediaHandler {}, extras))
                 for (address in listOf(InetAddress.getByName("::1")) + extras) {
                     java.net.Socket(address, service.boundPort()!!).use { socket ->

@@ -11,19 +11,19 @@ import android.widget.LinearLayout
 import android.widget.Switch
 import android.widget.TextView
 import com.shilapi.xcertplay.R
-import com.shilapi.xcertplay.adb.LocalAdb
-import com.shilapi.xcertplay.hud.BydAdbAccess
-import com.shilapi.xcertplay.hud.BydFieldProbeResult
-import com.shilapi.xcertplay.hud.BydFieldSource
-import com.shilapi.xcertplay.hud.BydOutputSettings
-import com.shilapi.xcertplay.hud.BydReadAddress
-import com.shilapi.xcertplay.hud.BydVehicleCapabilities
-import com.shilapi.xcertplay.hud.BydVehicleField
-import com.shilapi.xcertplay.hud.BydVehicleFieldStore
-import com.shilapi.xcertplay.hud.BydVehicleProbeOutcome
-import com.shilapi.xcertplay.transport.VehicleGear
-import com.shilapi.xcertplay.orchestration.WirelessHotspotMode
-import com.shilapi.xcertplay.transport.VehicleStatusProvider
+import com.shilapi.xcertplay.engine.adb.LocalAdb
+import com.shilapi.xcertplay.engine.hud.BydAdbAccess
+import com.shilapi.xcertplay.engine.hud.BydFieldProbeResult
+import com.shilapi.xcertplay.engine.hud.BydFieldSource
+import com.shilapi.xcertplay.engine.hud.BydOutputSettings
+import com.shilapi.xcertplay.engine.hud.BydReadAddress
+import com.shilapi.xcertplay.engine.hud.BydVehicleCapabilities
+import com.shilapi.xcertplay.engine.hud.BydVehicleField
+import com.shilapi.xcertplay.engine.hud.BydVehicleFieldStore
+import com.shilapi.xcertplay.engine.hud.BydVehicleProbeOutcome
+import com.shilapi.xcertplay.engine.transport.VehicleGear
+import com.shilapi.xcertplay.engine.orchestration.WirelessHotspotMode
+import com.shilapi.xcertplay.engine.transport.VehicleStatusProvider
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -414,7 +414,7 @@ class BydVehicleDataSettingsTest {
 
     private fun publishedBatteryPercent(): Double {
         // Read the provider without starting its real ADB polling executor.
-        val provider = Class.forName("com.shilapi.xcertplay.hud.BydBatteryStatus")
+        val provider = Class.forName("com.shilapi.xcertplay.engine.hud.BydBatteryStatus")
             .getField("INSTANCE").get(null) as VehicleStatusProvider
         return requireNotNull(provider.snapshot()).batteryPercent
     }

@@ -5,7 +5,7 @@ import android.content.Context
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
-import com.shilapi.xcertplay.vehicle.contract.VehicleBridgeClient
+import com.shilapi.xcertplay.vehicle.api.VehicleBridgeClient
 import java.io.Closeable
 import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit

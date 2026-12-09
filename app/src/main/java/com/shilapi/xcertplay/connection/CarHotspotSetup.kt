@@ -4,11 +4,11 @@ import android.content.Context
 import android.content.pm.ApplicationInfo
 import android.provider.Settings
 import android.util.Log
-import com.shilapi.xcertplay.adb.AdbKeys
-import com.shilapi.xcertplay.adb.LocalAdb
-import com.shilapi.xcertplay.hud.BydOutputSettings
-import com.shilapi.xcertplay.network.CarHotspotSettings
-import com.shilapi.xcertplay.orchestration.ManualHotspotValidation
+import com.shilapi.xcertplay.engine.adb.AdbKeys
+import com.shilapi.xcertplay.engine.adb.LocalAdb
+import com.shilapi.xcertplay.engine.hud.BydOutputSettings
+import com.shilapi.xcertplay.engine.network.CarHotspotSettings
+import com.shilapi.xcertplay.engine.orchestration.ManualHotspotValidation
 import com.shilapi.xcertplay.core.AirPlayPersistence
 
 /** Each grant is requested explicitly from settings; startup never calls this authorization path. */

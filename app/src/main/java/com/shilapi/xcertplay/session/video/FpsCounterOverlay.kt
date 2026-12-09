@@ -7,9 +7,9 @@ import android.os.Handler
 import android.view.View
 import android.widget.TextView
 import com.shilapi.xcertplay.R
-import com.shilapi.xcertplay.media.LiveVideoCounters
-import com.shilapi.xcertplay.media.LiveVideoMeter
-import com.shilapi.xcertplay.media.LiveVideoReading
+import com.shilapi.xcertplay.engine.media.LiveVideoCounters
+import com.shilapi.xcertplay.engine.media.LiveVideoMeter
+import com.shilapi.xcertplay.engine.media.LiveVideoReading
 
 /** The counter's colour for [shownFps]: green from 50 fps, yellow from 30, red below. */
 fun fpsCounterColor(shownFps: Int): Int = when {

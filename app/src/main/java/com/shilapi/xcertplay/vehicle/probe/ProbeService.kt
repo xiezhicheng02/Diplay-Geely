@@ -24,14 +24,13 @@ import java.util.Locale
 import com.shilapi.xcertplay.R
 import com.shilapi.xcertplay.diagnostics.DiagnosticExportStore
 import com.shilapi.xcertplay.diagnostics.VehicleReportDelivery
-import com.shilapi.xcertplay.vehicle.probe.ACTION_VEHICLE_PROBE
 import com.shilapi.xcertplay.platform.EXTRA_HIDE_BOTTOM_BAR
 import com.shilapi.xcertplay.platform.EXTRA_HIDE_TOP_BAR
-import com.shilapi.xcertplay.vehicle.contract.profile.AutomaticVehicleProfile
-import com.shilapi.xcertplay.vehicle.contract.profile.ProbeSummary
-import com.shilapi.xcertplay.vehicle.contract.profile.ProfileApplication
-import com.shilapi.xcertplay.vehicle.contract.profile.VehicleScanReport
-import com.shilapi.xcertplay.vehicle.contract.VehicleBridgeClient
+import com.shilapi.xcertplay.vehicle.api.profile.AutomaticVehicleProfile
+import com.shilapi.xcertplay.vehicle.api.profile.ProbeSummary
+import com.shilapi.xcertplay.vehicle.api.profile.ProfileApplication
+import com.shilapi.xcertplay.vehicle.api.profile.VehicleScanReport
+import com.shilapi.xcertplay.vehicle.api.VehicleBridgeClient
 
 data class ProbeState(
     val loading: Boolean = true,

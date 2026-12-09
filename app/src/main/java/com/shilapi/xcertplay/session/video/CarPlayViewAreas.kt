@@ -1,8 +1,8 @@
 package com.shilapi.xcertplay.session.video
 
 import android.content.Context
-import com.shilapi.xcertplay.airplay.AirPlayInfoPlist
-import com.shilapi.xcertplay.airplay.AirPlayViewArea
+import com.shilapi.xcertplay.engine.airplay.AirPlayInfoPlist
+import com.shilapi.xcertplay.engine.airplay.AirPlayViewArea
 import kotlin.math.abs
 import kotlin.math.ln
 

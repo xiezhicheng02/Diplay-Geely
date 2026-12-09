@@ -1,6 +1,6 @@
 package com.shilapi.xcertplay
 
-import com.shilapi.xcertplay.network.WifiP2pGroupManager
+import com.shilapi.xcertplay.engine.network.WifiP2pGroupManager
 import java.net.Inet6Address
 import java.net.InetAddress
 import java.net.NetworkInterface
@@ -40,7 +40,7 @@ class WifiP2pAddressWaitTest {
     private fun waitWith(snapshots: List<List<InetAddress>>): InetAddress? {
         val manager = WifiP2pGroupManager(RuntimeEnvironment.getApplication())
         val attemptClass = Class.forName(
-            "com.shilapi.xcertplay.network.WifiP2pGroupManager\$StartAttempt")
+            "com.shilapi.xcertplay.engine.network.WifiP2pGroupManager\$StartAttempt")
         val attempt = attemptClass.getDeclaredConstructor().apply { isAccessible = true }.newInstance()
         ReflectionHelpers.setField(manager, "startAttempt", attempt)
         val network = mock(NetworkInterface::class.java)

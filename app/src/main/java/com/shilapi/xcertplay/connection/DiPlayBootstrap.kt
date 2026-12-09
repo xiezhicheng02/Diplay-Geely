@@ -1,9 +1,9 @@
 package com.shilapi.xcertplay.connection
 
 import android.content.Context
-import com.shilapi.xcertplay.airplay.AirPlayIdentity
-import com.shilapi.xcertplay.mfi.LocalMfiAuthenticationClient
-import com.shilapi.xcertplay.orchestration.MfiTarget
+import com.shilapi.xcertplay.engine.airplay.AirPlayIdentity
+import com.shilapi.xcertplay.engine.mfi.LocalMfiAuthenticationClient
+import com.shilapi.xcertplay.engine.orchestration.MfiTarget
 import java.io.File
 import java.security.MessageDigest
 import com.shilapi.xcertplay.core.AirPlayPersistence

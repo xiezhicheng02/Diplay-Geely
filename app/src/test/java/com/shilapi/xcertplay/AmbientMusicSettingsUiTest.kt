@@ -7,8 +7,8 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Switch
 import com.shilapi.xcertplay.R
-import com.shilapi.xcertplay.media.AmbientColorSource
-import com.shilapi.xcertplay.media.AmbientMusicSettings
+import com.shilapi.xcertplay.engine.media.AmbientColorSource
+import com.shilapi.xcertplay.engine.media.AmbientMusicSettings
 import java.util.concurrent.CompletableFuture
 import org.junit.Assert.*
 import org.junit.Before

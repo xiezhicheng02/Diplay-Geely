@@ -10,12 +10,12 @@ import android.view.View
 import android.widget.Button
 import android.widget.TextView
 import com.shilapi.xcertplay.R
-import com.shilapi.xcertplay.network.WirelessStartupException
-import com.shilapi.xcertplay.network.WirelessStartupFailure
+import com.shilapi.xcertplay.engine.network.WirelessStartupException
+import com.shilapi.xcertplay.engine.network.WirelessStartupFailure
 import com.shilapi.xcertplay.session.core.CarPlayStatus
-import com.shilapi.xcertplay.orchestration.ConnectionFailureCause
-import com.shilapi.xcertplay.transport.BluetoothLinkCheck
-import com.shilapi.xcertplay.transport.BluetoothRadioCheck
+import com.shilapi.xcertplay.engine.orchestration.ConnectionFailureCause
+import com.shilapi.xcertplay.engine.transport.BluetoothLinkCheck
+import com.shilapi.xcertplay.engine.transport.BluetoothRadioCheck
 import org.junit.After
 import org.junit.Assert.*
 import org.junit.Before

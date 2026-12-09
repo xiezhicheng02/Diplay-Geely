@@ -12,10 +12,10 @@ import java.util.Date
 import java.util.Locale
 import android.view.View
 import androidx.core.content.ContextCompat
-import com.shilapi.xcertplay.airplay.CarPlayClusterDisplay
+import com.shilapi.xcertplay.engine.airplay.CarPlayClusterDisplay
 import com.shilapi.xcertplay.R
-import com.shilapi.xcertplay.airplay.ClusterTurnCardOverlay
-import com.shilapi.xcertplay.hud.ClusterTurnGuidance
+import com.shilapi.xcertplay.engine.airplay.ClusterTurnCardOverlay
+import com.shilapi.xcertplay.engine.hud.ClusterTurnGuidance
 
 /**
  * Instruction card drawn by DiPlay on top of the dashboard map.

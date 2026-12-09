@@ -1,6 +1,6 @@
 package com.shilapi.xcertplay.session.media
 
-import com.shilapi.xcertplay.media.CarPlayNowPlaying
+import com.shilapi.xcertplay.engine.media.CarPlayNowPlaying
 
 /** One send attempt for each identifiable playing media of a playback owner. */
 class InitialAlbumRecovery {

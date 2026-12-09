@@ -1,6 +1,6 @@
 package com.shilapi.xcertplay.connection
 
-import com.shilapi.xcertplay.network.WirelessStartupPolicy
+import com.shilapi.xcertplay.engine.network.WirelessStartupPolicy
 
 class WirelessStartupRetryBudget {
     var retries = 0

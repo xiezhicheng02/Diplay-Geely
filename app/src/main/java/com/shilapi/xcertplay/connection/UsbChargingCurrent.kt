@@ -1,6 +1,6 @@
 package com.shilapi.xcertplay.connection
 
-import com.shilapi.xcertplay.orchestration.CarPlayRuntimeConfig
+import com.shilapi.xcertplay.engine.orchestration.CarPlayRuntimeConfig
 
 /**
  * The charging current DiPlay offers the iPhone over wired iAP2. The offer tells the iPhone how much it

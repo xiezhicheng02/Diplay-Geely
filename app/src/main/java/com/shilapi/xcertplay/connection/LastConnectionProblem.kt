@@ -5,9 +5,9 @@ import android.content.res.Configuration
 import android.text.format.DateUtils
 import androidx.annotation.StringRes
 import com.shilapi.xcertplay.R
-import com.shilapi.xcertplay.network.WirelessStartupFailure
+import com.shilapi.xcertplay.engine.network.WirelessStartupFailure
 import com.shilapi.xcertplay.session.core.CarPlayStatus
-import com.shilapi.xcertplay.orchestration.ConnectionFailureCause
+import com.shilapi.xcertplay.engine.orchestration.ConnectionFailureCause
 import java.text.DateFormat
 import java.text.SimpleDateFormat
 import java.util.Date

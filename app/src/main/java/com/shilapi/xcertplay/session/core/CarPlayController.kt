@@ -20,85 +20,85 @@ import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
 import android.os.SystemClock
-import com.shilapi.xcertplay.BluetoothDiagnosticSnapshot
+import com.shilapi.xcertplay.engine.BluetoothDiagnosticSnapshot
 import android.provider.Settings
 import android.util.Log
-import com.shilapi.xcertplay.airplay.AirPlayListenerIdentity
-import com.shilapi.xcertplay.airplay.AirPlayTcpAccepted
-import com.shilapi.xcertplay.airplay.AirPlayConfig
-import com.shilapi.xcertplay.airplay.AirPlayContact
-import com.shilapi.xcertplay.airplay.AirPlayKnobState
-import com.shilapi.xcertplay.airplay.AirPlayDeviceInfo
-import com.shilapi.xcertplay.airplay.AirPlayIdentity
-import com.shilapi.xcertplay.airplay.AirPlayMediaHandler
-import com.shilapi.xcertplay.airplay.AirPlaySession
-import com.shilapi.xcertplay.airplay.AirPlaySessionListener
-import com.shilapi.xcertplay.airplay.PairingStore
-import com.shilapi.xcertplay.airplay.VideoInCar
-import com.shilapi.xcertplay.airplay.VideoPlaybackDelivery
-import com.shilapi.xcertplay.hud.BydBluetoothSuspend
-import com.shilapi.xcertplay.hud.BydNavigationOutputs
-import com.shilapi.xcertplay.hud.BydHudRouteChange
-import com.shilapi.xcertplay.hud.BydHudRouteState
-import com.shilapi.xcertplay.hud.CarPlayHudGuidance
-import com.shilapi.xcertplay.iap2.session.Iap2Session
-import com.shilapi.xcertplay.mfi.Iap2MfiAuthenticationClient
-import com.shilapi.xcertplay.mfi.MfiAuthenticationClient
-import com.shilapi.xcertplay.mfi.RemoteMfiAuthenticationClient
-import com.shilapi.xcertplay.mfi.LocalMfiAuthenticationClient
-import com.shilapi.xcertplay.network.CarPlayBonjour
-import com.shilapi.xcertplay.network.diagnosticSummary
-import com.shilapi.xcertplay.network.CarPlayVpnService
-import com.shilapi.xcertplay.network.LocalOnlyHotspotManager
-import com.shilapi.xcertplay.network.ManualHotspotManager
-import com.shilapi.xcertplay.network.ExistingWifiManager
-import com.shilapi.xcertplay.network.HotspotAddressPolicy
-import com.shilapi.xcertplay.network.HotspotAddressRecovery
-import com.shilapi.xcertplay.network.WifiP2pGroupManager
-import com.shilapi.xcertplay.network.WifiScanPause
-import com.shilapi.xcertplay.network.WirelessHotspotInfo
-import com.shilapi.xcertplay.network.WirelessHotspotBackend
-import com.shilapi.xcertplay.network.WirelessHotspotManager
-import com.shilapi.xcertplay.network.WirelessInterfaceDiagnostics
-import com.shilapi.xcertplay.network.WirelessReceiveDiagnostics
-import com.shilapi.xcertplay.network.WirelessStartupPolicy
-import com.shilapi.xcertplay.network.WirelessStartupException
-import com.shilapi.xcertplay.network.WirelessStartupFailure
-import com.shilapi.xcertplay.network.WirelessStartupDiagnostics
-import com.shilapi.xcertplay.transport.BlockingDuplexByteStream
-import com.shilapi.xcertplay.transport.BluetoothLinkCheck
-import com.shilapi.xcertplay.transport.BluetoothRadioCheck
-import com.shilapi.xcertplay.transport.BluetoothRfcommDuplexStream
-import com.shilapi.xcertplay.transport.Ch341DeviceMatcher
-import com.shilapi.xcertplay.transport.Ch341I2cTransport
-import com.shilapi.xcertplay.transport.Ch341UsbHost
-import com.shilapi.xcertplay.transport.Ch341UsbSession
-import com.shilapi.xcertplay.transport.Iap2IdentificationConfig
-import com.shilapi.xcertplay.transport.Iap2LocationProvider
-import com.shilapi.xcertplay.transport.Iap2UsbMuxHost
-import com.shilapi.xcertplay.transport.Iap2UsbSession
-import com.shilapi.xcertplay.transport.Iap2WiredCarPlayEndpoint
-import com.shilapi.xcertplay.transport.Iap2WiredControlClient
-import com.shilapi.xcertplay.transport.Iap2WiredControlTerminal
-import com.shilapi.xcertplay.transport.Iap2WirelessCarPlayEndpoint
-import com.shilapi.xcertplay.transport.Iap2WirelessControlClient
-import com.shilapi.xcertplay.transport.Iap2WirelessControlTerminal
-import com.shilapi.xcertplay.transport.Iap2WirelessIdentification
-import com.shilapi.xcertplay.transport.Iap2WirelessLinkRole
-import com.shilapi.xcertplay.transport.forWirelessLink
-import com.shilapi.xcertplay.transport.I2cTransport
-import com.shilapi.xcertplay.transport.I2cTransportException
-import com.shilapi.xcertplay.transport.IphoneCarPlayConfiguration
-import com.shilapi.xcertplay.transport.IphoneUsbAdbGrant
-import com.shilapi.xcertplay.transport.IphoneUsbException
-import com.shilapi.xcertplay.transport.IphoneUsbHost
-import com.shilapi.xcertplay.transport.IphoneUsbMatcher
-import com.shilapi.xcertplay.transport.LinuxI2cTransport
-import com.shilapi.xcertplay.transport.LockdownCarKitClient
-import com.shilapi.xcertplay.transport.LockdownPairingClient
-import com.shilapi.xcertplay.transport.LockdownPairRecord
-import com.shilapi.xcertplay.transport.NcmFunctionDiscovery
-import com.shilapi.xcertplay.transport.NcmUsbBridge
+import com.shilapi.xcertplay.engine.airplay.AirPlayListenerIdentity
+import com.shilapi.xcertplay.engine.airplay.AirPlayTcpAccepted
+import com.shilapi.xcertplay.engine.airplay.AirPlayConfig
+import com.shilapi.xcertplay.engine.airplay.AirPlayContact
+import com.shilapi.xcertplay.engine.airplay.AirPlayKnobState
+import com.shilapi.xcertplay.engine.airplay.AirPlayDeviceInfo
+import com.shilapi.xcertplay.engine.airplay.AirPlayIdentity
+import com.shilapi.xcertplay.engine.airplay.AirPlayMediaHandler
+import com.shilapi.xcertplay.engine.airplay.AirPlaySession
+import com.shilapi.xcertplay.engine.airplay.AirPlaySessionListener
+import com.shilapi.xcertplay.engine.airplay.PairingStore
+import com.shilapi.xcertplay.engine.airplay.VideoInCar
+import com.shilapi.xcertplay.engine.airplay.VideoPlaybackDelivery
+import com.shilapi.xcertplay.engine.hud.BydBluetoothSuspend
+import com.shilapi.xcertplay.engine.hud.BydNavigationOutputs
+import com.shilapi.xcertplay.engine.hud.BydHudRouteChange
+import com.shilapi.xcertplay.engine.hud.BydHudRouteState
+import com.shilapi.xcertplay.engine.hud.CarPlayHudGuidance
+import com.shilapi.xcertplay.engine.iap2.session.Iap2Session
+import com.shilapi.xcertplay.engine.mfi.Iap2MfiAuthenticationClient
+import com.shilapi.xcertplay.engine.mfi.MfiAuthenticationClient
+import com.shilapi.xcertplay.engine.mfi.RemoteMfiAuthenticationClient
+import com.shilapi.xcertplay.engine.mfi.LocalMfiAuthenticationClient
+import com.shilapi.xcertplay.engine.network.CarPlayBonjour
+import com.shilapi.xcertplay.engine.network.diagnosticSummary
+import com.shilapi.xcertplay.engine.network.CarPlayVpnService
+import com.shilapi.xcertplay.engine.network.LocalOnlyHotspotManager
+import com.shilapi.xcertplay.engine.network.ManualHotspotManager
+import com.shilapi.xcertplay.engine.network.ExistingWifiManager
+import com.shilapi.xcertplay.engine.network.HotspotAddressPolicy
+import com.shilapi.xcertplay.engine.network.HotspotAddressRecovery
+import com.shilapi.xcertplay.engine.network.WifiP2pGroupManager
+import com.shilapi.xcertplay.engine.network.WifiScanPause
+import com.shilapi.xcertplay.engine.network.WirelessHotspotInfo
+import com.shilapi.xcertplay.engine.network.WirelessHotspotBackend
+import com.shilapi.xcertplay.engine.network.WirelessHotspotManager
+import com.shilapi.xcertplay.engine.network.WirelessInterfaceDiagnostics
+import com.shilapi.xcertplay.engine.network.WirelessReceiveDiagnostics
+import com.shilapi.xcertplay.engine.network.WirelessStartupPolicy
+import com.shilapi.xcertplay.engine.network.WirelessStartupException
+import com.shilapi.xcertplay.engine.network.WirelessStartupFailure
+import com.shilapi.xcertplay.engine.network.WirelessStartupDiagnostics
+import com.shilapi.xcertplay.engine.transport.BlockingDuplexByteStream
+import com.shilapi.xcertplay.engine.transport.BluetoothLinkCheck
+import com.shilapi.xcertplay.engine.transport.BluetoothRadioCheck
+import com.shilapi.xcertplay.engine.transport.BluetoothRfcommDuplexStream
+import com.shilapi.xcertplay.engine.transport.Ch341DeviceMatcher
+import com.shilapi.xcertplay.engine.transport.Ch341I2cTransport
+import com.shilapi.xcertplay.engine.transport.Ch341UsbHost
+import com.shilapi.xcertplay.engine.transport.Ch341UsbSession
+import com.shilapi.xcertplay.engine.transport.Iap2IdentificationConfig
+import com.shilapi.xcertplay.engine.transport.Iap2LocationProvider
+import com.shilapi.xcertplay.engine.transport.Iap2UsbMuxHost
+import com.shilapi.xcertplay.engine.transport.Iap2UsbSession
+import com.shilapi.xcertplay.engine.transport.Iap2WiredCarPlayEndpoint
+import com.shilapi.xcertplay.engine.transport.Iap2WiredControlClient
+import com.shilapi.xcertplay.engine.transport.Iap2WiredControlTerminal
+import com.shilapi.xcertplay.engine.transport.Iap2WirelessCarPlayEndpoint
+import com.shilapi.xcertplay.engine.transport.Iap2WirelessControlClient
+import com.shilapi.xcertplay.engine.transport.Iap2WirelessControlTerminal
+import com.shilapi.xcertplay.engine.transport.Iap2WirelessIdentification
+import com.shilapi.xcertplay.engine.transport.Iap2WirelessLinkRole
+import com.shilapi.xcertplay.engine.transport.forWirelessLink
+import com.shilapi.xcertplay.engine.transport.I2cTransport
+import com.shilapi.xcertplay.engine.transport.I2cTransportException
+import com.shilapi.xcertplay.engine.transport.IphoneCarPlayConfiguration
+import com.shilapi.xcertplay.engine.transport.IphoneUsbAdbGrant
+import com.shilapi.xcertplay.engine.transport.IphoneUsbException
+import com.shilapi.xcertplay.engine.transport.IphoneUsbHost
+import com.shilapi.xcertplay.engine.transport.IphoneUsbMatcher
+import com.shilapi.xcertplay.engine.transport.LinuxI2cTransport
+import com.shilapi.xcertplay.engine.transport.LockdownCarKitClient
+import com.shilapi.xcertplay.engine.transport.LockdownPairingClient
+import com.shilapi.xcertplay.engine.transport.LockdownPairRecord
+import com.shilapi.xcertplay.engine.transport.NcmFunctionDiscovery
+import com.shilapi.xcertplay.engine.transport.NcmUsbBridge
 import java.io.Closeable
 import java.io.IOException
 import java.net.InetAddress
@@ -113,25 +113,25 @@ import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicInteger
 import java.util.concurrent.atomic.AtomicReference
-import com.shilapi.xcertplay.orchestration.ConnectionFailureCause
-import com.shilapi.xcertplay.orchestration.CarPlayRuntimeConfig
-import com.shilapi.xcertplay.orchestration.MfiSession
-import com.shilapi.xcertplay.orchestration.CarPlayVideoListener
-import com.shilapi.xcertplay.orchestration.VideoInCarGate
-import com.shilapi.xcertplay.orchestration.FirstTcpWatchdog
-import com.shilapi.xcertplay.orchestration.WiredStartWatchdog
-import com.shilapi.xcertplay.orchestration.WirelessConnectionProof
-import com.shilapi.xcertplay.orchestration.CarPlayTransport
-import com.shilapi.xcertplay.orchestration.DashboardMapEligibility
-import com.shilapi.xcertplay.orchestration.MfiTarget
-import com.shilapi.xcertplay.orchestration.MfiRuntime
-import com.shilapi.xcertplay.orchestration.MfiCoprocessorNotFoundException
-import com.shilapi.xcertplay.orchestration.WiredSessionMemory
-import com.shilapi.xcertplay.orchestration.WiredConfigurationAction
-import com.shilapi.xcertplay.orchestration.ConnectionIoDiagnostics
-import com.shilapi.xcertplay.orchestration.WiredStartAgain
-import com.shilapi.xcertplay.orchestration.WirelessHotspotMode
-import com.shilapi.xcertplay.orchestration.ConnectionFailureException
+import com.shilapi.xcertplay.engine.orchestration.ConnectionFailureCause
+import com.shilapi.xcertplay.engine.orchestration.CarPlayRuntimeConfig
+import com.shilapi.xcertplay.engine.orchestration.MfiSession
+import com.shilapi.xcertplay.engine.orchestration.CarPlayVideoListener
+import com.shilapi.xcertplay.engine.orchestration.VideoInCarGate
+import com.shilapi.xcertplay.engine.orchestration.FirstTcpWatchdog
+import com.shilapi.xcertplay.engine.orchestration.WiredStartWatchdog
+import com.shilapi.xcertplay.engine.orchestration.WirelessConnectionProof
+import com.shilapi.xcertplay.engine.orchestration.CarPlayTransport
+import com.shilapi.xcertplay.engine.orchestration.DashboardMapEligibility
+import com.shilapi.xcertplay.engine.orchestration.MfiTarget
+import com.shilapi.xcertplay.engine.orchestration.MfiRuntime
+import com.shilapi.xcertplay.engine.orchestration.MfiCoprocessorNotFoundException
+import com.shilapi.xcertplay.engine.orchestration.WiredSessionMemory
+import com.shilapi.xcertplay.engine.orchestration.WiredConfigurationAction
+import com.shilapi.xcertplay.engine.orchestration.ConnectionIoDiagnostics
+import com.shilapi.xcertplay.engine.orchestration.WiredStartAgain
+import com.shilapi.xcertplay.engine.orchestration.WirelessHotspotMode
+import com.shilapi.xcertplay.engine.orchestration.ConnectionFailureException
 
 sealed class CarPlayStatus {
     data object DiscoveringMfi : CarPlayStatus()
@@ -194,7 +194,7 @@ class CarPlayController(
     private val savePairRecord: (LockdownPairRecord) -> Unit = {},
     private val clearPairRecord: () -> Unit = {},
     private val locationProvider: Iap2LocationProvider? = null,
-    private val vehicleStatusProvider: com.shilapi.xcertplay.transport.VehicleStatusProvider? = null,
+    private val vehicleStatusProvider: com.shilapi.xcertplay.engine.transport.VehicleStatusProvider? = null,
     private val onNativeBluetoothPlaying: (Boolean) -> Unit = {},
 ) : Closeable {
     init {
@@ -210,7 +210,7 @@ class CarPlayController(
 
     private val appContext = context.applicationContext
     private val geelyFactory = com.shilapi.xcertplay.vehicle.GeelyFactoryCarPlay.load(appContext)
-    private val bluetoothAudioOutput = com.shilapi.xcertplay.vehicle.contract.VehicleAudioOutputMode.bluetooth(appContext)
+    private val bluetoothAudioOutput = com.shilapi.xcertplay.vehicle.api.VehicleAudioOutputMode.bluetooth(appContext)
     // carlito | Generic audio ownership follows granted focus; explicit phone handoff remains supported.
     private var bluetoothAudioOwnership = false
     private var bluetoothAudioCommand = false
@@ -291,18 +291,18 @@ class CarPlayController(
     @Volatile private var projectionUiOwner: Any? = null
     @Volatile private var dashboardMapOutputVisible = false
     private val dashboardMapEpoch = AtomicInteger()
-    private val playbackStatus = com.shilapi.xcertplay.media.CarPlayPlaybackStatus()
+    private val playbackStatus = com.shilapi.xcertplay.engine.media.CarPlayPlaybackStatus()
     private val hudRouteLock = Any()
     private val hudRouteState = BydHudRouteState()
 
     private val albumReplayLock = Any()
-    private var initialArtworkReplay: com.shilapi.xcertplay.transport.Iap2ArtworkTransfer? = null
+    private var initialArtworkReplay: com.shilapi.xcertplay.engine.transport.Iap2ArtworkTransfer? = null
 
-    fun nowPlayingSnapshot(): com.shilapi.xcertplay.media.CarPlayNowPlaying =
+    fun nowPlayingSnapshot(): com.shilapi.xcertplay.engine.media.CarPlayNowPlaying =
         synchronized(playbackStatus) { playbackStatus.nowPlaying }
 
     /** One bounded payload, never a nearest-cover guess when a reference is absent. */
-    fun matchingArtworkSnapshot(id: Int?): com.shilapi.xcertplay.transport.Iap2ArtworkTransfer? =
+    fun matchingArtworkSnapshot(id: Int?): com.shilapi.xcertplay.engine.transport.Iap2ArtworkTransfer? =
         synchronized(albumReplayLock) { initialArtworkReplay?.takeIf { id != null && it.id == id } }
 
 
@@ -311,7 +311,7 @@ class CarPlayController(
     @Volatile private var hudNavigationListener: ((CarPlayHudGuidance?) -> Unit)? = null
 
     /** Told when retained iPhone now-playing metadata changes; may run on any thread. */
-    @Volatile var nowPlayingListener: ((com.shilapi.xcertplay.media.CarPlayNowPlaying) -> Unit)? = null
+    @Volatile var nowPlayingListener: ((com.shilapi.xcertplay.engine.media.CarPlayNowPlaying) -> Unit)? = null
 
     /** Told when an iAP2 Now Playing artwork transfer completes; may run on the link worker. */
     @Volatile var artworkListener: ((Int, ByteArray) -> Unit)? = null
@@ -415,7 +415,7 @@ class CarPlayController(
             if (replacement) {
                 BydNavigationOutputs.start(appContext)
                 BydNavigationOutputs.carPlaySessionStarted()
-                com.shilapi.xcertplay.glance.CarPlayGlance.setConnected(true)
+                com.shilapi.xcertplay.engine.glance.CarPlayGlance.setConnected(true)
                 // The gear may have changed since /info.
                 if (videoListener != null) {
                     val delivery = session.setVideoPlaybackAllowed(VideoInCar.allowed)
@@ -458,7 +458,7 @@ class CarPlayController(
                 BydNavigationOutputs.endNow(preserveTurnOverlay = !closed && config.transport == CarPlayTransport.WIRELESS)
                 clearHudGuidance()
                 BydBluetoothSuspend.resume(appContext, this@CarPlayController) { debugLog(it) }
-                com.shilapi.xcertplay.glance.CarPlayGlance.setConnected(false)
+                com.shilapi.xcertplay.engine.glance.CarPlayGlance.setConnected(false)
                 videoListener?.onVideoSessionEnded()
                 synchronized(playbackStatus) {
                     val wasPlaying = playbackStatus.playing
@@ -697,7 +697,7 @@ class CarPlayController(
         }
     }
 
-    /** Sends one CarPlay media-button press (an [com.shilapi.xcertplay.airplay.AirPlayHid] media index). */
+    /** Sends one CarPlay media-button press (an [com.shilapi.xcertplay.engine.airplay.AirPlayHid] media index). */
     /** The host reports its physical cluster surface independently of the centre-map pause policy. */
     fun setDashboardMapOutputVisible(visible: Boolean) {
         val next = visible && !closed
@@ -823,7 +823,7 @@ class CarPlayController(
         connectionDiagnostic("teardown begin transport=${config.transport}")
         videoGate?.close()
         BydNavigationOutputs.endNow()
-        com.shilapi.xcertplay.glance.CarPlayGlance.setConnected(false)
+        com.shilapi.xcertplay.engine.glance.CarPlayGlance.setConnected(false)
         BydNavigationOutputs.clearClusterStreamControl(::applyClusterUi)
         clearHudGuidance()
         closeReceivers()
@@ -994,7 +994,7 @@ class CarPlayController(
     }
 
     // Vehicle output and the secondary-display HUD keep independent route state.
-    private fun onRouteFrame(frame: com.shilapi.xcertplay.iap2.wire.Iap2Frame) {
+    private fun onRouteFrame(frame: com.shilapi.xcertplay.engine.iap2.wire.Iap2Frame) {
         BydNavigationOutputs.onFrame(frame)
         var changed = false
         val guidance = synchronized(hudRouteLock) {
@@ -1007,7 +1007,7 @@ class CarPlayController(
         if (changed) {
             mainHandler.post { hudNavigationListener?.invoke(guidance) }
         }
-        com.shilapi.xcertplay.glance.CarPlayGlance.onFrame(frame)
+        com.shilapi.xcertplay.engine.glance.CarPlayGlance.onFrame(frame)
         synchronized(playbackStatus) {
             val previousPlaying = playbackStatus.playing
             playbackStatus.acceptUpdate(frame)?.let { it to (it.playing != previousPlaying) }
@@ -1042,7 +1042,7 @@ class CarPlayController(
                 if (!stillNeeded() || !beforeSend()) return@run
                 // Claim only at the send boundary; preflight skips leave the budget intact.
                 result = InitialAlbumRefreshResult.FAILED
-                channel.send(com.shilapi.xcertplay.iap2.message.Iap2ControlMessages.startNowPlayingUpdates(), 250)
+                channel.send(com.shilapi.xcertplay.engine.iap2.message.Iap2ControlMessages.startNowPlayingUpdates(), 250)
                 result = InitialAlbumRefreshResult.SENT
                 debugLog("album recovery subscription sent")
             } catch (error: Exception) {
@@ -1053,7 +1053,7 @@ class CarPlayController(
         }
     }
 
-    private fun onArtworkTransfer(transfer: com.shilapi.xcertplay.transport.Iap2ArtworkTransfer) {
+    private fun onArtworkTransfer(transfer: com.shilapi.xcertplay.engine.transport.Iap2ArtworkTransfer) {
         if (closed) return
         synchronized(albumReplayLock) {
             initialArtworkReplay = transfer.takeIf { it.bytes.size <= 1024 * 1024 }
@@ -2459,7 +2459,7 @@ class CarPlayController(
                 return "bytes=${bytes.size} length=${(value(2) shl 8) or value(3)} " +
                     "flags=${value(4)} seq=${value(5)} ack=${value(6)} session=${value(7)}"
             }
-            val tracedCarkit = object : com.shilapi.xcertplay.transport.BlockingDuplexByteStream {
+            val tracedCarkit = object : com.shilapi.xcertplay.engine.transport.BlockingDuplexByteStream {
                 private val io = ConnectionIoDiagnostics(::connectionDiagnostic)
                 override fun send(data: ByteArray) {
                     val started = System.nanoTime()
@@ -2642,29 +2642,29 @@ class CarPlayController(
     private fun startWirelessHotspot(generation: Int): WirelessHotspotInfo {
         val readyDeadline = System.nanoTime() + WirelessStartupPolicy.HOTSPOT_READY_MILLIS * 1_000_000
         val hotspotMode = config.wirelessHotspotMode
-        if (com.shilapi.xcertplay.network.CarHotspotSettings.shouldEnable(
+        if (com.shilapi.xcertplay.engine.network.CarHotspotSettings.shouldEnable(
                 appContext, config.transport == CarPlayTransport.WIRELESS, hotspotMode,
             )
         ) {
-            val result = com.shilapi.xcertplay.network.CarHotspotTethering.enable(
+            val result = com.shilapi.xcertplay.engine.network.CarHotspotTethering.enable(
                 appContext,
                 isCancelled = { isStaleWirelessRun(generation) ||
-                    !com.shilapi.xcertplay.network.CarHotspotSettings.enabled(appContext) },
+                    !com.shilapi.xcertplay.engine.network.CarHotspotSettings.enabled(appContext) },
                 timeoutMillis = ((readyDeadline - System.nanoTime()) / 1_000_000).coerceAtLeast(1),
                 log = { debugLog("generation=$generation atNs=${System.nanoTime()} $it; awaiting hotspot interface") },
             )
-            val manualFallback = result == com.shilapi.xcertplay.network.CarHotspotTethering.Result.UNSUPPORTED &&
-                com.shilapi.xcertplay.network.CarHotspotStatus.isEnabled(appContext) == null
-            if (result != com.shilapi.xcertplay.network.CarHotspotTethering.Result.READY && !manualFallback) {
+            val manualFallback = result == com.shilapi.xcertplay.engine.network.CarHotspotTethering.Result.UNSUPPORTED &&
+                com.shilapi.xcertplay.engine.network.CarHotspotStatus.isEnabled(appContext) == null
+            if (result != com.shilapi.xcertplay.engine.network.CarHotspotTethering.Result.READY && !manualFallback) {
                 throw WirelessStartupException(
-                    if (result == com.shilapi.xcertplay.network.CarHotspotTethering.Result.TIMED_OUT ||
-                        result == com.shilapi.xcertplay.network.CarHotspotTethering.Result.FAILED)
+                    if (result == com.shilapi.xcertplay.engine.network.CarHotspotTethering.Result.TIMED_OUT ||
+                        result == com.shilapi.xcertplay.engine.network.CarHotspotTethering.Result.FAILED)
                         WirelessStartupFailure.HOTSPOT_NOT_READY else WirelessStartupFailure.HOTSPOT_CONFIGURATION,
                     "${result.diagnostic}. Open the car hotspot settings and connect again.",
                     when (result) {
-                        com.shilapi.xcertplay.network.CarHotspotTethering.Result.TIMED_OUT ->
+                        com.shilapi.xcertplay.engine.network.CarHotspotTethering.Result.TIMED_OUT ->
                             ConnectionFailureCause.CAR_HOTSPOT_START_TIMED_OUT
-                        com.shilapi.xcertplay.network.CarHotspotTethering.Result.FAILED ->
+                        com.shilapi.xcertplay.engine.network.CarHotspotTethering.Result.FAILED ->
                             ConnectionFailureCause.CAR_HOTSPOT_START_FAILED
                         else -> null
                     })
@@ -2672,8 +2672,8 @@ class CarPlayController(
         }
         var pastOffReport = false
         if (hotspotMode == WirelessHotspotMode.MANUAL) {
-            val state = com.shilapi.xcertplay.network.CarHotspotStatus.isEnabled(appContext)
-            if (com.shilapi.xcertplay.network.CarHotspotSettings.reportedOff(appContext, state)) {
+            val state = com.shilapi.xcertplay.engine.network.CarHotspotStatus.isEnabled(appContext)
+            if (com.shilapi.xcertplay.engine.network.CarHotspotSettings.reportedOff(appContext, state)) {
                 throw WirelessStartupException(WirelessStartupFailure.HOTSPOT_CONFIGURATION,
                     "The car hotspot is off. Turn it on in the car settings and connect again.",
                     ConnectionFailureCause.CAR_HOTSPOT_OFF)
@@ -2729,8 +2729,8 @@ class CarPlayController(
             closeBestEffort(hotspotMode.name) { manager.close() }
             if (isStaleWirelessRun(generation)) throw failure
             if (pastOffReport && (failure as? WirelessStartupException)?.reason == WirelessStartupFailure.HOTSPOT_NOT_READY &&
-                com.shilapi.xcertplay.network.CarHotspotSettings.hotspotNeverCameUp(
-                    appContext, com.shilapi.xcertplay.network.CarHotspotStatus.isEnabled(appContext))) {
+                com.shilapi.xcertplay.engine.network.CarHotspotSettings.hotspotNeverCameUp(
+                    appContext, com.shilapi.xcertplay.engine.network.CarHotspotStatus.isEnabled(appContext))) {
                 debugLog("car hotspot: Android still reports it off and no hotspot came up; the off warning is back")
             }
             throw IOException(
@@ -3272,7 +3272,7 @@ class CarPlayController(
             }
             val causes = generateSequence(error) { it.cause }.toList()
             onStatus(CarPlayStatus.Failed(error.message ?: error.javaClass.simpleName,
-                causes.any { it is com.shilapi.xcertplay.network.P2pResetRequiredException },
+                causes.any { it is com.shilapi.xcertplay.engine.network.P2pResetRequiredException },
                 causes.filterIsInstance<WirelessStartupException>().firstOrNull()?.reason,
                 causes.firstNotNullOfOrNull {
                     (it as? ConnectionFailureException)?.reason ?: (it as? WirelessStartupException)?.knownCause
