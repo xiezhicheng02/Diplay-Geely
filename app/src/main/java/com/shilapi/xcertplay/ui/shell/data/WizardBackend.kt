@@ -86,7 +86,7 @@ class WizardBackend(context: Context) {
         AirPlayPersistence.saveWirelessHotspotMode(
             context,
             when (choice) {
-                NetworkChoice.HOTSPOT -> WirelessHotspotMode.MANUAL
+                NetworkChoice.HOTSPOT -> WirelessHotspotMode.LOCAL_ONLY_HOTSPOT
                 NetworkChoice.DIRECT -> WirelessHotspotMode.WIFI_P2P
             },
         )

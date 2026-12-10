@@ -33,7 +33,9 @@ object DiPlaySession {
         }.exceptionOrNull()
         if (authentication != null) return Outcome.Authentication
 
-        if (wireless && AirPlayPersistence.loadWirelessHotspotMode(activity) == WirelessHotspotMode.MANUAL) {
+        if (wireless &&
+            AirPlayPersistence.loadWirelessHotspotMode(activity) == WirelessHotspotMode.MANUAL
+        ) {
             val ssid = AirPlayPersistence.loadManualHotspotSsid(activity)
             val passphrase = AirPlayPersistence.loadManualHotspotPassphrase(activity)
             if (ssid.isBlank() || passphrase.isBlank()) return Outcome.HotspotDetails

@@ -179,7 +179,7 @@ private fun ColumnScope.WizardBody(
                 Column(verticalArrangement = Arrangement.spacedBy(size.w(6f, 0.6f, 9f))) {
                     NetworkRow(
                         title = "车载热点",
-                        description = "由 Diplay 开启 5GHz 热点，手机作为客户端接入。",
+                        description = "由 Diplay 打开车机热点并自动识别，手机作为客户端接入。",
                         selected = state.network == NetworkChoice.HOTSPOT,
                         recommended = true,
                         onClick = { onNetwork(NetworkChoice.HOTSPOT) },
@@ -197,14 +197,22 @@ private fun ColumnScope.WizardBody(
                 V2Text("正在建立连接", size = size.w(20f, 2.3f, 30f), weight = FontWeight.SemiBold)
                 Spacer(Modifier.height(size.w(4f, 0.4f, 6f)))
                 V2WideText(
-                    "请勿关闭设备电源，此过程约需 3 秒",
+                    if (state.network == NetworkChoice.HOTSPOT) {
+                        "正在打开车机热点，随后通过蓝牙通知 iPhone"
+                    } else {
+                        "请勿关闭设备电源，此过程约需 3 秒"
+                    },
                     size = size.w(10.5f, 1.0f, 13.5f),
                     color = colors.text2,
                 )
                 Spacer(Modifier.height(size.h(12f, 1.6f, 18f)))
                 ProgressBar(fraction = state.progress / 3f)
                 Spacer(Modifier.height(size.h(10f, 1.3f, 16f)))
-                val stages = listOf("蓝牙配对与身份校验", "建立网络通道", "启动 CarPlay 会话")
+                val stages = when (state.network) {
+                    NetworkChoice.HOTSPOT -> listOf("打开车机系统热点", "自动识别热点信息", "通过蓝牙通知 iPhone")
+                    NetworkChoice.DIRECT -> listOf("建立 Wi-Fi 直连", "交换网络信息", "启动 CarPlay 会话")
+                    null -> listOf("蓝牙配对与身份校验", "建立网络通道", "启动 CarPlay 会话")
+                }
                 Column(verticalArrangement = Arrangement.spacedBy(size.w(8f, 0.8f, 12f))) {
                     stages.forEachIndexed { index, label ->
                         StageRow(
