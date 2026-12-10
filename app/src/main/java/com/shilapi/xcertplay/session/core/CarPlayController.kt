@@ -1,5 +1,7 @@
 package com.shilapi.xcertplay.session.core
 
+import android.annotation.SuppressLint
+
 import android.Manifest
 import android.bluetooth.BluetoothAdapter
 import android.bluetooth.BluetoothA2dp
@@ -181,6 +183,8 @@ fun isWirelessHandoffInProgress(
  * All blocking USB/I2C work runs on one worker executor. Status callbacks are delivered on the
  * main thread. This class is the integration seam only and is not evidence of hardware operation.
  */
+@SuppressLint("MissingPermission")
+// Permission is requested by the app shell; these paths also catch SecurityException.
 class CarPlayController(
     context: Context,
     private val config: CarPlayRuntimeConfig,

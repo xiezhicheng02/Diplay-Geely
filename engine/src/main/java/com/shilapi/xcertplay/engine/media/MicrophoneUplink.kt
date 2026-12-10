@@ -1,4 +1,6 @@
 package com.shilapi.xcertplay.engine.media
+
+import android.annotation.SuppressLint
 import android.media.AudioFormat as AndroidAudioFormat
 import android.media.AudioManager
 import android.media.AudioRecord
@@ -26,6 +28,8 @@ import com.shilapi.xcertplay.engine.telecom.PhoneAudioRoute
  * The recorder runs only while the matching audio stream is active, so callers start this after
  * the first downlink audio packet and close it on stream teardown.
  */
+@SuppressLint("MissingPermission")
+// Permission is requested by the app shell; these paths also catch SecurityException.
 class MicrophoneUplink(
     private val config: MicrophoneConfig,
     private val onDiagnostic: (String) -> Unit = {},

@@ -1,10 +1,14 @@
 package com.shilapi.xcertplay.connection
 
+import android.annotation.SuppressLint
+
 import android.bluetooth.BluetoothAdapter
 import android.bluetooth.BluetoothManager
 import android.content.Context
 import android.provider.Settings
 
+@SuppressLint("MissingPermission")
+// Permission is requested by the app shell; these paths also catch SecurityException.
 object DiPlayBluetooth {
     fun localAddress(context: Context): String? {
         val adapter = runCatching { (context.getSystemService(BluetoothManager::class.java)?.adapter ?: BluetoothAdapter.getDefaultAdapter())?.address }.getOrNull()

@@ -1,0 +1,1331 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<issues format="6" by="lint 9.5.3" type="baseline" client="gradle" dependencies="false" name="AGP (9.5.3)" variant="all" version="9.5.3">
+
+    <issue
+        id="ApplySharedPref"
+        message="Consider using `apply()` instead; `commit` writes its data to persistent storage immediately, whereas `apply` will handle it in the background"
+        errorLine1="        prefs(context).edit().putBoolean(KEY_BATTERY_TO_IPHONE, enabled).commit()"
+        errorLine2="                                                                         ~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/hud/BydOutputSettings.kt"
+            line="67"
+            column="74"/>
+    </issue>
+
+    <issue
+        id="ApplySharedPref"
+        message="Consider using `apply()` instead; `commit` writes its data to persistent storage immediately, whereas `apply` will handle it in the background"
+        errorLine1="        prefs(context).edit().putString(KEY_CHARGING_CONNECTORS, connectors.name).commit()"
+        errorLine2="                                                                                  ~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/hud/BydOutputSettings.kt"
+            line="81"
+            column="83"/>
+    </issue>
+
+    <issue
+        id="ApplySharedPref"
+        message="Consider using `apply()` instead; `commit` writes its data to persistent storage immediately, whereas `apply` will handle it in the background"
+        errorLine1="        prefs(context).edit().putBoolean(KEY_WHEEL_SPEED_TO_IPHONE, enabled).commit()"
+        errorLine2="                                                                             ~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/hud/BydOutputSettings.kt"
+            line="88"
+            column="78"/>
+    </issue>
+
+    <issue
+        id="ApplySharedPref"
+        message="Consider using `apply()` instead; `commit` writes its data to persistent storage immediately, whereas `apply` will handle it in the background"
+        errorLine1="        prefs(context).edit().putBoolean(KEY_VIDEO_WHILE_PARKED, enabled).commit()"
+        errorLine2="                                                                          ~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/hud/BydOutputSettings.kt"
+            line="97"
+            column="75"/>
+    </issue>
+
+    <issue
+        id="ApplySharedPref"
+        message="Consider using `apply()` instead; `commit` writes its data to persistent storage immediately, whereas `apply` will handle it in the background"
+        errorLine1="        else prefs.edit().remove(&quot;confirmed&quot;).commit()"
+        errorLine2="                                              ~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/network/P2pConfigurationMemory.kt"
+            line="34"
+            column="47"/>
+    </issue>
+
+    <issue
+        id="BlockedPrivateApi"
+        message="Reflective access to TRANSACTION_onCapabilityChanged is forbidden when targeting API 37 and above"
+        errorLine1="            val code = stubType.getDeclaredField(&quot;TRANSACTION_onCapabilityChanged&quot;)"
+        errorLine2="                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/network/HotspotJoinCapability.kt"
+            line="44"
+            column="24"/>
+    </issue>
+
+    <issue
+        id="InlinedApi"
+        message="Field requires API level 34 (current min is 28): `android.net.wifi.WifiConfiguration.KeyMgmt#WPA2_PSK`"
+        errorLine1="            config.allowedKeyManagement.set(WifiConfiguration.KeyMgmt.WPA2_PSK)"
+        errorLine2="                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/network/CarHotspotConfigWrite.kt"
+            line="145"
+            column="45"/>
+    </issue>
+
+    <issue
+        id="InlinedApi"
+        message="Field requires API level 34 (current min is 28): `android.net.wifi.WifiConfiguration.KeyMgmt#WPA2_PSK`"
+        errorLine1="            ManualHotspotSecurity.WPA2 -> saved.allowedKeyManagement.get(WifiConfiguration.KeyMgmt.WPA2_PSK) &amp;&amp;"
+        errorLine2="                                                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/network/CarHotspotConfigWrite.kt"
+            line="158"
+            column="74"/>
+    </issue>
+
+    <issue
+        id="InlinedApi"
+        message="Field requires API level 30 (current min is 28): `android.net.wifi.WifiManager#UNKNOWN_SSID`"
+        errorLine1="        ?.takeUnless { it == WifiManager.UNKNOWN_SSID || it.isEmpty() }"
+        errorLine2="                             ~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/network/ExistingWifiManager.kt"
+            line="196"
+            column="30"/>
+    </issue>
+
+    <issue
+        id="InlinedApi"
+        message="Field requires API level 36 (current min is 33): `android.net.wifi.SoftApConfiguration#BAND_5GHZ`"
+        errorLine1="                        .invoke(builder, preferredChannel, SoftApConfiguration.BAND_5GHZ)"
+        errorLine2="                                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/network/LocalOnlyHotspotManager.kt"
+            line="206"
+            column="60"/>
+    </issue>
+
+    <issue
+        id="InlinedApi"
+        message="Field requires API level 36 (current min is 33): `android.net.wifi.SoftApConfiguration#BAND_5GHZ`"
+        errorLine1="                        .invoke(builder, SoftApConfiguration.BAND_5GHZ)"
+        errorLine2="                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/network/LocalOnlyHotspotManager.kt"
+            line="211"
+            column="42"/>
+    </issue>
+
+    <issue
+        id="InlinedApi"
+        message="Field requires API level 34 (current min is 28): `android.net.wifi.WifiConfiguration.KeyMgmt#WPA2_PSK`"
+        errorLine1="        val wpa2 = keyManagement.get(WifiConfiguration.KeyMgmt.WPA2_PSK)"
+        errorLine2="                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/network/LocalOnlyHotspotManager.kt"
+            line="715"
+            column="38"/>
+    </issue>
+
+    <issue
+        id="InlinedApi"
+        message="Field requires API level 29 (current min is 28): `android.net.wifi.WifiConfiguration.KeyMgmt#SAE`"
+        errorLine1="        val sae = keyManagement.get(WifiConfiguration.KeyMgmt.SAE)"
+        errorLine2="                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/network/LocalOnlyHotspotManager.kt"
+            line="716"
+            column="37"/>
+    </issue>
+
+    <issue
+        id="InlinedApi"
+        message="Field requires API level 29 (current min is 28): `android.net.wifi.WifiConfiguration.KeyMgmt#OWE`"
+        errorLine1="        val owe = keyManagement.get(WifiConfiguration.KeyMgmt.OWE)"
+        errorLine2="                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/network/LocalOnlyHotspotManager.kt"
+            line="717"
+            column="37"/>
+    </issue>
+
+    <issue
+        id="InlinedApi"
+        message="Field requires API level 34 (current min is 28): `android.net.wifi.WifiConfiguration.KeyMgmt#WPA2_PSK`"
+        errorLine1="        val wpa2 = keyManagement.get(WifiConfiguration.KeyMgmt.WPA2_PSK)"
+        errorLine2="                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/network/ManualHotspotManager.kt"
+            line="358"
+            column="38"/>
+    </issue>
+
+    <issue
+        id="InlinedApi"
+        message="Field requires API level 29 (current min is 28): `android.net.wifi.WifiConfiguration.KeyMgmt#SAE`"
+        errorLine1="        val sae = keyManagement.get(WifiConfiguration.KeyMgmt.SAE)"
+        errorLine2="                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/network/ManualHotspotManager.kt"
+            line="359"
+            column="37"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 31 (current min is 28): `android.media.AudioManager#getAvailableCommunicationDevices`"
+        errorLine1="                val speaker = manager.availableCommunicationDevices"
+        errorLine2="                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/media/CallSpeaker.kt"
+            line="20"
+            column="39"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 31 (current min is 28): `android.media.AudioManager#setCommunicationDevice`"
+        errorLine1="                if (!manager.setCommunicationDevice(speaker)) return null"
+        errorLine2="                             ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/media/CallSpeaker.kt"
+            line="22"
+            column="30"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 31 (current min is 28): `android.media.AudioManager#clearCommunicationDevice`"
+        errorLine1="                CallSpeaker { manager.clearCommunicationDevice() }"
+        errorLine2="                                      ~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/media/CallSpeaker.kt"
+            line="23"
+            column="39"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 33 (current min is 28): `android.os.Parcel#enforceNoDataAvail`"
+        errorLine1="                        data.enforceNoDataAvail()"
+        errorLine2="                             ~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/network/HotspotJoinCapability.kt"
+            line="60"
+            column="30"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 36 (current min is 33): `android.net.wifi.SoftApConfiguration.Builder()`"
+        errorLine1="                val builder = SoftApConfiguration.Builder()"
+        errorLine2="                                                  ~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/network/LocalOnlyHotspotManager.kt"
+            line="192"
+            column="51"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Class requires API level 36 (current min is 33): `android.net.wifi.SoftApConfiguration.Builder`"
+        errorLine1="                SoftApConfiguration.Builder::class.java.getMethod(&quot;setSsid&quot;, String::class.java)"
+        errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/network/LocalOnlyHotspotManager.kt"
+            line="193"
+            column="17"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Class requires API level 36 (current min is 33): `android.net.wifi.SoftApConfiguration.Builder`"
+        errorLine1="                SoftApConfiguration.Builder::class.java.getMethod(&quot;setPassphrase&quot;, String::class.java, Int::class.javaPrimitiveType)"
+        errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/network/LocalOnlyHotspotManager.kt"
+            line="195"
+            column="17"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Class requires API level 36 (current min is 33): `android.net.wifi.SoftApConfiguration.Builder`"
+        errorLine1="                    SoftApConfiguration.Builder::class.java.getMethod(&quot;setChannel&quot;, Int::class.javaPrimitiveType, Int::class.javaPrimitiveType)"
+        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/network/LocalOnlyHotspotManager.kt"
+            line="205"
+            column="21"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Class requires API level 36 (current min is 33): `android.net.wifi.SoftApConfiguration.Builder`"
+        errorLine1="                    SoftApConfiguration.Builder::class.java.getMethod(&quot;setBand&quot;, Int::class.javaPrimitiveType)"
+        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/network/LocalOnlyHotspotManager.kt"
+            line="210"
+            column="21"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 36 (current min is 33): `android.net.wifi.SoftApConfiguration.Builder#build`"
+        errorLine1="                    WifiManager.LocalOnlyHotspotCallback::class.java).invoke(wifiManager, builder.build(), executor, callback)"
+        errorLine2="                                                                                                  ~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/network/LocalOnlyHotspotManager.kt"
+            line="215"
+            column="99"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Field requires API level 36 (current min is 28): `getInterfaces`"
+        errorLine1="            observed = publicTethering?.interfaces ?: legacyApInterfaces(),"
+        errorLine2="                                        ~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/network/ManualHotspotInterfaces.kt"
+            line="56"
+            column="41"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 36 (current min is 28): `close`"
+        errorLine1="        publicTethering?.close()"
+        errorLine2="                         ~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/network/ManualHotspotInterfaces.kt"
+            line="152"
+            column="26"/>
+    </issue>
+
+    <issue
+        id="PrivateApi"
+        message="Accessing internal APIs via reflection is not supported and may not work on all devices or in the future"
+        errorLine1="        Class&lt;?> activityThread = Class.forName(&quot;android.app.ActivityThread&quot;);"
+        errorLine2="                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/hud/BydCallPopupTool.java"
+            line="68"
+            column="35"/>
+    </issue>
+
+    <issue
+        id="PrivateApi"
+        message="Accessing internal APIs via reflection is not supported and may not work on all devices or in the future"
+        errorLine1="        val binder = Class.forName(&quot;android.os.ServiceManager&quot;).getMethod(&quot;getService&quot;, String::class.java)"
+        errorLine2="                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/hud/BydCarMusicRhythm.kt"
+            line="263"
+            column="22"/>
+    </issue>
+
+    <issue
+        id="PrivateApi"
+        message="Accessing internal APIs via reflection is not supported and may not work on all devices or in the future"
+        errorLine1="        val service = checkNotNull(Class.forName(&quot;android.media.IAudioService\$Stub&quot;)"
+        errorLine2="                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/hud/BydCarMusicRhythm.kt"
+            line="265"
+            column="36"/>
+    </issue>
+
+    <issue
+        id="PrivateApi"
+        message="Accessing internal APIs via reflection is not supported and may not work on all devices or in the future"
+        errorLine1="            val thread = Class.forName(&quot;android.app.ActivityThread&quot;)"
+        errorLine2="                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/hud/BydCarMusicRhythm.kt"
+            line="345"
+            column="26"/>
+    </issue>
+
+    <issue
+        id="PrivateApi"
+        message="Accessing internal APIs via reflection is not supported and may not work on all devices or in the future"
+        errorLine1="            val managerClass = Class.forName(&quot;android.hardware.bydauto.BYDAutoDeviceManager&quot;)"
+        errorLine2="                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/hud/BydCarMusicRhythm.kt"
+            line="349"
+            column="32"/>
+    </issue>
+
+    <issue
+        id="PrivateApi"
+        message="Accessing internal APIs via reflection is not supported and may not work on all devices or in the future"
+        errorLine1="            val audio = Class.forName(&quot;android.hardware.bydauto.audio.BYDAutoAudioDevice&quot;)"
+        errorLine2="                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/hud/BydCarMusicRhythm.kt"
+            line="355"
+            column="25"/>
+    </issue>
+
+    <issue
+        id="PrivateApi"
+        message="Accessing internal APIs via reflection is not supported and may not work on all devices or in the future"
+        errorLine1="            val sdk = device ?: Class.forName(&quot;android.hardware.bydauto.instrument.BYDAutoInstrumentDevice&quot;)"
+        errorLine2="                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/hud/BydFactoryNavigationOutput.kt"
+            line="18"
+            column="33"/>
+    </issue>
+
+    <issue
+        id="PrivateApi"
+        message="Accessing internal APIs via reflection is not supported and may not work on all devices or in the future"
+        errorLine1="            val idsClass = Class.forName(&quot;android.hardware.bydauto.BYDAutoFeatureIds\$Instrument&quot;)"
+        errorLine2="                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/hud/BydFactoryNavigationOutput.kt"
+            line="24"
+            column="28"/>
+    </issue>
+
+    <issue
+        id="PrivateApi"
+        message="Accessing internal APIs via reflection is not supported and may not work on all devices or in the future"
+        errorLine1="            val valueClass = Class.forName(&quot;android.hardware.bydauto.BYDAutoEventValue&quot;)"
+        errorLine2="                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/hud/BydFactoryNavigationOutput.kt"
+            line="27"
+            column="30"/>
+    </issue>
+
+    <issue
+        id="PrivateApi"
+        message="Accessing internal APIs via reflection is not supported and may not work on all devices or in the future"
+        errorLine1="    private fun service(name: String): IBinder? = Class.forName(&quot;android.os.ServiceManager&quot;)"
+        errorLine2="                                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/network/CarHotspotStartMain.kt"
+            line="65"
+            column="51"/>
+    </issue>
+
+    <issue
+        id="PrivateApi"
+        message="Accessing internal APIs via reflection is not supported and may not work on all devices or in the future"
+        errorLine1="        val wifi = Class.forName(&quot;android.net.wifi.IWifiManager\$Stub&quot;)"
+        errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/network/CarHotspotStartMain.kt"
+            line="77"
+            column="20"/>
+    </issue>
+
+    <issue
+        id="PrivateApi"
+        message="Accessing internal APIs via reflection is not supported and may not work on all devices or in the future"
+        errorLine1="        val wifi = Class.forName(&quot;android.net.wifi.IWifiManager\$Stub&quot;)"
+        errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/network/CarHotspotStartMain.kt"
+            line="152"
+            column="20"/>
+    </issue>
+
+    <issue
+        id="PrivateApi"
+        message="Accessing internal APIs via reflection is not supported and may not work on all devices or in the future"
+        errorLine1="        val service = Class.forName(&quot;android.net.IConnectivityManager\$Stub&quot;)"
+        errorLine2="                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/network/CarHotspotStartMain.kt"
+            line="180"
+            column="23"/>
+    </issue>
+
+    <issue
+        id="PrivateApi"
+        message="Accessing internal APIs via reflection is not supported and may not work on all devices or in the future"
+        errorLine1="            Class.forName(&quot;android.os.ServiceManager&quot;)"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/hud/FceCarPropertyWriter.kt"
+            line="63"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="PrivateApi"
+        message="Accessing internal APIs via reflection is not supported and may not work on all devices or in the future"
+        errorLine1="        val callbackType = Class.forName(&quot;android.net.wifi.ISoftApCallback&quot;)"
+        errorLine2="                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/network/HotspotJoinCapability.kt"
+            line="25"
+            column="28"/>
+    </issue>
+
+    <issue
+        id="PrivateApi"
+        message="Accessing internal APIs via reflection is not supported and may not work on all devices or in the future"
+        errorLine1="            val callbackType = Class.forName(&quot;android.net.wifi.ISoftApCallback&quot;)"
+        errorLine2="                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/network/HotspotJoinCapability.kt"
+            line="41"
+            column="32"/>
+    </issue>
+
+    <issue
+        id="PrivateApi"
+        message="Accessing internal APIs via reflection is not supported and may not work on all devices or in the future"
+        errorLine1="            val stubType = Class.forName(&quot;android.net.wifi.ISoftApCallback\$Stub&quot;)"
+        errorLine2="                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/network/HotspotJoinCapability.kt"
+            line="42"
+            column="28"/>
+    </issue>
+
+    <issue
+        id="PrivateApi"
+        message="Accessing internal APIs via reflection is not supported and may not work on all devices or in the future"
+        errorLine1="            val capabilityType = Class.forName(&quot;android.net.wifi.SoftApCapability&quot;)"
+        errorLine2="                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/network/HotspotJoinCapability.kt"
+            line="43"
+            column="34"/>
+    </issue>
+
+    <issue
+        id="PrivateApi"
+        message="Accessing internal APIs via reflection is not supported and may not work on all devices or in the future"
+        errorLine1="        val get = Class.forName(&quot;android.os.SystemProperties&quot;).getMethod(&quot;get&quot;, String::class.java)"
+        errorLine2="                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/network/HotspotJoinFirmware.kt"
+            line="17"
+            column="19"/>
+    </issue>
+
+    <issue
+        id="PrivateApi"
+        message="Accessing internal APIs via reflection is not supported and may not work on all devices or in the future"
+        errorLine1="            val service = Class.forName(&quot;android.os.ServiceManager&quot;)"
+        errorLine2="                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/network/HotspotJoinPlatform.kt"
+            line="83"
+            column="27"/>
+    </issue>
+
+    <issue
+        id="PrivateApi"
+        message="Accessing internal APIs via reflection is not supported and may not work on all devices or in the future"
+        errorLine1="            val wifi = Class.forName(&quot;android.net.wifi.IWifiManager\$Stub&quot;)"
+        errorLine2="                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/network/HotspotJoinPlatform.kt"
+            line="85"
+            column="24"/>
+    </issue>
+
+    <issue
+        id="PrivateApi"
+        message="Accessing internal APIs via reflection is not supported and may not work on all devices or in the future"
+        errorLine1="            val type = Class.forName(&quot;android.net.wifi.WifiManager\$SoftApCallback&quot;)"
+        errorLine2="                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/network/LocalOnlyHotspotRadioInfo.kt"
+            line="36"
+            column="24"/>
+    </issue>
+
+    <issue
+        id="PrivateApi"
+        message="Accessing internal APIs via reflection is not supported and may not work on all devices or in the future"
+        errorLine1="                runCatching { Class.forName(&quot;android.net.IConnectivityManager&quot;) }"
+        errorLine2="                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/network/PlatformTetheringStart.kt"
+            line="50"
+            column="31"/>
+    </issue>
+
+    <issue
+        id="PrivateApi"
+        message="Accessing internal APIs via reflection is not supported and may not work on all devices or in the future"
+        errorLine1="            val binder = Class.forName(&quot;android.os.ServiceManager&quot;)"
+        errorLine2="                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/network/PlatformTetheringStart.kt"
+            line="124"
+            column="26"/>
+    </issue>
+
+    <issue
+        id="PrivateApi"
+        message="Accessing internal APIs via reflection is not supported and may not work on all devices or in the future"
+        errorLine1="            Class.forName(&quot;android.net.IConnectivityManager\$Stub&quot;)"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/network/PlatformTetheringStart.kt"
+            line="126"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="PrivateApi"
+        message="Accessing internal APIs via reflection is not supported and may not work on all devices or in the future"
+        errorLine1="        val service = Class.forName(&quot;android.os.ServiceManager&quot;)"
+        errorLine2="                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/network/WifiScanPauseMain.kt"
+            line="45"
+            column="23"/>
+    </issue>
+
+    <issue
+        id="PrivateApi"
+        message="Accessing internal APIs via reflection is not supported and may not work on all devices or in the future"
+        errorLine1="        return Class.forName(&quot;android.net.wifi.IWifiManager\$Stub&quot;)"
+        errorLine2="               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/network/WifiScanPauseMain.kt"
+            line="47"
+            column="16"/>
+    </issue>
+
+    <issue
+        id="PrivateApi"
+        message="Accessing internal APIs via reflection is not supported and may not work on all devices or in the future"
+        errorLine1="    listenerType: Class&lt;*>? = runCatching { Class.forName(LISTENER) }.getOrNull(),"
+        errorLine2="                                            ~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/network/WifiScanPauseMain.kt"
+            line="62"
+            column="45"/>
+    </issue>
+
+    <issue
+        id="SoonBlockedPrivateApi"
+        message="Reflective access to mService will throw an exception when targeting API 37 and above"
+        errorLine1="            val service = ConnectivityManager::class.java.getDeclaredField(&quot;mService&quot;)"
+        errorLine2="                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/network/PlatformTetheringStart.kt"
+            line="114"
+            column="27"/>
+    </issue>
+
+    <issue
+        id="UnusedAttribute"
+        message="Attribute `usesPermissionFlags` is only used in API level 31 and higher (current min is 28)"
+        errorLine1="        android:usesPermissionFlags=&quot;neverForLocation&quot; />"
+        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/AndroidManifest.xml"
+            line="18"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="WrongConstant"
+        message="Must be one or more of: Intent.FLAG_GRANT_READ_URI_PERMISSION, Intent.FLAG_GRANT_WRITE_URI_PERMISSION, Intent.FLAG_FROM_BACKGROUND, Intent.FLAG_DEBUG_LOG_RESOLUTION, Intent.FLAG_EXCLUDE_STOPPED_PACKAGES, Intent.FLAG_INCLUDE_STOPPED_PACKAGES, Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION, Intent.FLAG_GRANT_PREFIX_URI_PERMISSION, Intent.FLAG_ACTIVITY_MATCH_EXTERNAL, Intent.FLAG_ACTIVITY_NO_HISTORY, Intent.FLAG_ACTIVITY_SINGLE_TOP, Intent.FLAG_ACTIVITY_NEW_TASK, Intent.FLAG_ACTIVITY_MULTIPLE_TASK, Intent.FLAG_ACTIVITY_CLEAR_TOP, Intent.FLAG_ACTIVITY_FORWARD_RESULT, Intent.FLAG_ACTIVITY_PREVIOUS_IS_TOP, Intent.FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS, Intent.FLAG_ACTIVITY_BROUGHT_TO_FRONT, Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED, Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY, Intent.FLAG_ACTIVITY_CLEAR_WHEN_TASK_RESET, Intent.FLAG_ACTIVITY_NEW_DOCUMENT, Intent.FLAG_ACTIVITY_CLEAR_WHEN_TASK_RESET, Intent.FLAG_ACTIVITY_NO_USER_ACTION, Intent.FLAG_ACTIVITY_REORDER_TO_FRONT, Intent.FLAG_ACTIVITY_NO_ANIMATION, Intent.FLAG_ACTIVITY_CLEAR_TASK, Intent.FLAG_ACTIVITY_TASK_ON_HOME, Intent.FLAG_ACTIVITY_RETAIN_IN_RECENTS, Intent.FLAG_ACTIVITY_LAUNCH_ADJACENT, Intent.FLAG_ACTIVITY_REQUIRE_NON_BROWSER, Intent.FLAG_ACTIVITY_REQUIRE_DEFAULT, Intent.FLAG_RECEIVER_REGISTERED_ONLY, Intent.FLAG_RECEIVER_REPLACE_PENDING, Intent.FLAG_RECEIVER_FOREGROUND, Intent.FLAG_RECEIVER_NO_ABORT, Intent.FLAG_RECEIVER_VISIBLE_TO_INSTANT_APPS"
+        errorLine1="        addFlags(FLAG_RECEIVER_INCLUDE_BACKGROUND)"
+        errorLine2="                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/hud/BydClusterBridge.kt"
+            line="197"
+            column="18"/>
+    </issue>
+
+    <issue
+        id="UnspecifiedRegisterReceiverFlag"
+        message="`receiver` is missing `RECEIVER_EXPORTED` or `RECEIVER_NOT_EXPORTED` flag for unprotected broadcasts registered for an IntentFilter that cannot be inspected by lint"
+        errorLine1="            appContext.registerReceiver(receiver, filter)"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/transport/IphoneUsbHost.kt"
+            line="381"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnspecifiedRegisterReceiverFlag"
+        message="`receiver` is missing `RECEIVER_EXPORTED` or `RECEIVER_NOT_EXPORTED` flag for unprotected broadcasts registered for an IntentFilter that cannot be inspected by lint"
+        errorLine1="            context.registerReceiver(receiver, filter, senderPermission(context), null)"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/transport/UsbPermissionBroadcast.kt"
+            line="20"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="NewerVersionAvailable"
+        message="A newer version of org.robolectric:robolectric than 4.17 is available: 4.18.1"
+        errorLine1="    testImplementation &apos;org.robolectric:robolectric:4.17&apos;"
+        errorLine2="                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="build.gradle"
+            line="51"
+            column="24"/>
+    </issue>
+
+    <issue
+        id="DiscouragedApi"
+        message="Use of `scheduleAtFixedRate` is strongly discouraged because it can lead to unexpected behavior when Android processes become cached (tasks may unexpectedly execute hundreds or thousands of times in quick succession when a process changes from cached to uncached); prefer using `scheduleWithFixedDelay`"
+        errorLine1="        watchdog.scheduleAtFixedRate({"
+        errorLine2="        ^">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/hud/BydAmbientLightWorker.kt"
+            line="85"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="DiscouragedApi"
+        message="Use of `scheduleAtFixedRate` is strongly discouraged because it can lead to unexpected behavior when Android processes become cached (tasks may unexpectedly execute hundreds or thousands of times in quick succession when a process changes from cached to uncached); prefer using `scheduleWithFixedDelay`"
+        errorLine1="            Executors.newSingleThreadScheduledExecutor { runnable ->"
+        errorLine2="            ^">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/hud/BydClusterBridge.kt"
+            line="56"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="DiscouragedApi"
+        message="Use of `scheduleAtFixedRate` is strongly discouraged because it can lead to unexpected behavior when Android processes become cached (tasks may unexpectedly execute hundreds or thousands of times in quick succession when a process changes from cached to uncached); prefer using `scheduleWithFixedDelay`"
+        errorLine1="            Executors.newSingleThreadScheduledExecutor { runnable ->"
+        errorLine2="            ^">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/hud/BydClusterMapPause.kt"
+            line="46"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="DiscouragedApi"
+        message="Use of `scheduleAtFixedRate` is strongly discouraged because it can lead to unexpected behavior when Android processes become cached (tasks may unexpectedly execute hundreds or thousands of times in quick succession when a process changes from cached to uncached); prefer using `scheduleWithFixedDelay`"
+        errorLine1="            Executors.newSingleThreadScheduledExecutor { runnable ->"
+        errorLine2="            ^">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/hud/FceClusterBridge.kt"
+            line="33"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="HardwareIds"
+        message="Using `getString` to get device identifiers is not recommended"
+        errorLine1="        val id = runCatching { Settings.Secure.getString(appContext.contentResolver, Settings.Secure.ANDROID_ID) }"
+        errorLine2="                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/network/WifiP2pGroupManager.kt"
+            line="68"
+            column="32"/>
+    </issue>
+
+    <issue
+        id="ExportedService"
+        message="Exported service does not require permission"
+        errorLine1="        &lt;service"
+        errorLine2="         ~~~~~~~">
+        <location
+            file="src/main/AndroidManifest.xml"
+            line="57"
+            column="10"/>
+    </issue>
+
+    <issue
+        id="ObsoleteSdkInt"
+        message="Unnecessary; `SDK_INT` is always >= 28"
+        errorLine1="        AudioChannel.ASSISTANT -> if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {"
+        errorLine2="                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/media/AndroidMediaSink.kt"
+            line="2378"
+            column="39"/>
+    </issue>
+
+    <issue
+        id="ObsoleteSdkInt"
+        message="Unnecessary; `SDK_INT` is always >= 28"
+        errorLine1="            if (Build.VERSION.SDK_INT >= 26) AudioAttributes.USAGE_ASSISTANT else AudioAttributes.USAGE_MEDIA)"
+        errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/media/AudioFocusCoordinator.kt"
+            line="142"
+            column="17"/>
+    </issue>
+
+    <issue
+        id="ObsoleteSdkInt"
+        message="Unnecessary; `SDK_INT` is always >= 28"
+        errorLine1="    private val platformRequest: Any? = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {"
+        errorLine2="                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/compat/AudioFocusRequestCompat.kt"
+            line="20"
+            column="45"/>
+    </issue>
+
+    <issue
+        id="ObsoleteSdkInt"
+        message="Unnecessary; `SDK_INT` is always >= 28"
+        errorLine1="        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/compat/AudioFocusRequestCompat.kt"
+            line="35"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ObsoleteSdkInt"
+        message="Unnecessary; `SDK_INT` is always >= 28"
+        errorLine1="        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/compat/AudioFocusRequestCompat.kt"
+            line="43"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ObsoleteSdkInt"
+        message="Unnecessary; `SDK_INT` is always >= 28"
+        errorLine1="        if (Build.VERSION.SDK_INT >= 28 &amp;&amp; address.isNotBlank()) devices.firstOrNull { it.id == id &amp;&amp; it.type == type &amp;&amp; it.routingAddress() == address &amp;&amp; it.productName.toString() == name }"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/media/AudioOutputDevice.kt"
+            line="15"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ObsoleteSdkInt"
+        message="Unnecessary; `SDK_INT` is always >= 28"
+        errorLine1="private fun AudioDeviceInfo.routingAddress(): String = if (Build.VERSION.SDK_INT >= 28) address else &quot;&quot;"
+        errorLine2="                                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/media/AudioOutputDevice.kt"
+            line="43"
+            column="60"/>
+    </issue>
+
+    <issue
+        id="ObsoleteSdkInt"
+        message="Unnecessary; `SDK_INT` is never &lt; 28"
+        errorLine1="            if (Build.VERSION.SDK_INT &lt; Build.VERSION_CODES.P) return@buildString"
+        errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/hud/BydStandaloneHudOutput.kt"
+            line="51"
+            column="17"/>
+    </issue>
+
+    <issue
+        id="ObsoleteSdkInt"
+        message="Unnecessary; `SDK_INT` is never &lt; 28"
+        errorLine1="            if (Build.VERSION.SDK_INT &lt; Build.VERSION_CODES.P) return false"
+        errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/hud/BydStandaloneHudOutput.kt"
+            line="66"
+            column="17"/>
+    </issue>
+
+    <issue
+        id="ObsoleteSdkInt"
+        message="Unnecessary; `SDK_INT` is always >= 26"
+        errorLine1="@RequiresApi(Build.VERSION_CODES.O)"
+        errorLine2="~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/network/LocalOnlyHotspotManager.kt"
+            line="32"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="ObsoleteSdkInt"
+        message="Unnecessary; `SDK_INT` is always >= 28"
+        errorLine1="        val wantWatcher = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O &amp;&amp; BydOutputSettings.phoneAudioRouteApps(context)"
+        errorLine2="                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/telecom/PhoneAudioRoute.kt"
+            line="193"
+            column="27"/>
+    </issue>
+
+    <issue
+        id="ObsoleteSdkInt"
+        message="Unnecessary; `SDK_INT` is always >= 28"
+        errorLine1="    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) close()"
+        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/compat/PlatformCompat.kt"
+            line="8"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="ObsoleteSdkInt"
+        message="Unnecessary; `SDK_INT` is always >= 28"
+        errorLine1="    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {"
+        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/compat/PlatformCompat.kt"
+            line="13"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="ObsoleteSdkInt"
+        message="Unnecessary; `SDK_INT` is never &lt; 28"
+        errorLine1="        if (Build.VERSION.SDK_INT &lt; 26) {"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/network/TcpLiveness.kt"
+            line="18"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ObsoleteSdkInt"
+        message="Unnecessary; `SDK_INT` is always >= 26"
+        errorLine1="    @RequiresApi(26)"
+        errorLine2="    ~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/network/TcpLiveness.kt"
+            line="36"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="ObsoleteSdkInt"
+        message="Unnecessary; `SDK_INT` is never &lt; 28"
+        errorLine1="        if (Build.VERSION.SDK_INT &lt; Build.VERSION_CODES.O) {"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/telecom/TelecomPhoneAudioBackend.kt"
+            line="28"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ObsoleteSdkInt"
+        message="Unnecessary; `SDK_INT` is always >= 26"
+        errorLine1="    @RequiresApi(Build.VERSION_CODES.O)"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/telecom/TelecomPhoneAudioBackend.kt"
+            line="35"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="ObsoleteSdkInt"
+        message="Unnecessary; `SDK_INT` is always >= 26"
+        errorLine1="    @RequiresApi(Build.VERSION_CODES.O)"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/telecom/TelecomPhoneAudioBackend.kt"
+            line="78"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="ObsoleteSdkInt"
+        message="Unnecessary; `SDK_INT` is always >= 26"
+        errorLine1="@RequiresApi(Build.VERSION_CODES.O)"
+        errorLine2="~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/telecom/TelecomPhoneAudioBackend.kt"
+            line="108"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="ObsoleteSdkInt"
+        message="Unnecessary; `SDK_INT` is always >= 26"
+        errorLine1="@RequiresApi(Build.VERSION_CODES.O)"
+        errorLine2="~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/telecom/TelecomPhoneAudioBackend.kt"
+            line="131"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="ObsoleteSdkInt"
+        message="Unnecessary; `SDK_INT` is never &lt; 28"
+        errorLine1="            if (Build.VERSION.SDK_INT in Build.VERSION_CODES.O until Build.VERSION_CODES.P) {"
+        errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/transport/UsbReadQueuePolicy.kt"
+            line="79"
+            column="17"/>
+    </issue>
+
+    <issue
+        id="ObsoleteSdkInt"
+        message="Unnecessary; `SDK_INT` is always >= 28"
+        errorLine1="    private val reaper = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) null else {"
+        errorLine2="                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/transport/UsbRequestQueue.kt"
+            line="20"
+            column="30"/>
+    </issue>
+
+    <issue
+        id="ObsoleteSdkInt"
+        message="Unnecessary; `SDK_INT` is always >= 28"
+        errorLine1="        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) return request.queue(buffer)"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/transport/UsbRequestQueue.kt"
+            line="26"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ObsoleteSdkInt"
+        message="Unnecessary; `SDK_INT` is always >= 28"
+        errorLine1="        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/transport/UsbRequestQueue.kt"
+            line="41"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ObsoleteSdkInt"
+        message="Unnecessary; `SDK_INT` is always >= 26"
+        errorLine1="@RequiresApi(Build.VERSION_CODES.O)"
+        errorLine2="~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/telecom/VoipCallWatcher.kt"
+            line="24"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="ObsoleteSdkInt"
+        message="This folder configuration (`v26`) is unnecessary; `minSdkVersion` is 28. Merge all the resources in this folder into `mipmap-anydpi`.">
+        <location
+            file="src/main/res/mipmap-anydpi-v26"/>
+    </issue>
+
+    <issue
+        id="StaticFieldLeak"
+        message="Do not place Android context classes in static fields (static reference to `AmbientMusicController` which has field `context` pointing to `Context`); this is a memory leak"
+        errorLine1="/** The sole scheduler owns lamp I/O; audio writes only append small envelope metadata. */"
+        errorLine2="^">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/media/AmbientMusicController.kt"
+            line="12"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="StaticFieldLeak"
+        message="Do not place Android context classes in static fields; this is a memory leak"
+        errorLine1="    private var context: Context? = null"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/media/AmbientMusicController.kt"
+            line="24"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="StaticFieldLeak"
+        message="Do not place Android context classes in static fields (static reference to `BydBatteryStatus` which has field `context` pointing to `Context`); this is a memory leak"
+        errorLine1="/**"
+        errorLine2="^">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/hud/BydBattery.kt"
+            line="114"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="StaticFieldLeak"
+        message="Do not place Android context classes in static fields; this is a memory leak"
+        errorLine1="    @Volatile private var context: Context? = null"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/hud/BydBattery.kt"
+            line="125"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="StaticFieldLeak"
+        message="Do not place Android context classes in static fields (static reference to `BydCallPopupGuard` which has field `app` pointing to `Context`); this is a memory leak"
+        errorLine1="/** Owns only the current connected foreground host; all ADB work stays off the UI thread. */"
+        errorLine2="^">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/hud/BydCallPopupGuard.kt"
+            line="11"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="StaticFieldLeak"
+        message="Do not place Android context classes in static fields; this is a memory leak"
+        errorLine1="    private var app: Context? = null"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/hud/BydCallPopupGuard.kt"
+            line="19"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="StaticFieldLeak"
+        message="Do not place Android context classes in static fields (static reference to `BydCarPlayCall` which has field `context` pointing to `Context`); this is a memory leak"
+        errorLine1="/**"
+        errorLine2="^">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/hud/BydCarPlayCall.kt"
+            line="103"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="StaticFieldLeak"
+        message="Do not place Android context classes in static fields; this is a memory leak"
+        errorLine1="    @Volatile private var context: Context? = null"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/hud/BydCarPlayCall.kt"
+            line="121"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="StaticFieldLeak"
+        message="Do not place Android context classes in static fields (static reference to `BydClusterBridge` which has field `context` pointing to `Context`); this is a memory leak"
+        errorLine1="/**"
+        errorLine2="^">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/hud/BydClusterBridge.kt"
+            line="10"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="StaticFieldLeak"
+        message="Do not place Android context classes in static fields; this is a memory leak"
+        errorLine1="    private var context: Context? = null"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/hud/BydClusterBridge.kt"
+            line="25"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="StaticFieldLeak"
+        message="Do not place Android context classes in static fields (static reference to `BydFactoryNavigationOutput` which has field `context` pointing to `Context`); this is a memory leak"
+        errorLine1="    private var factory: BydFactoryNavigationOutput? = null"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/hud/BydClusterBridge.kt"
+            line="28"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="StaticFieldLeak"
+        message="Do not place Android context classes in static fields (static reference to `BydClusterMapPause` which has field `context` pointing to `Context`); this is a memory leak"
+        errorLine1="/**"
+        errorLine2="^">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/hud/BydClusterMapPause.kt"
+            line="8"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="StaticFieldLeak"
+        message="Do not place Android context classes in static fields; this is a memory leak"
+        errorLine1="    @Volatile private var context: Context? = null"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/hud/BydClusterMapPause.kt"
+            line="22"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="StaticFieldLeak"
+        message="Do not place Android context classes in static fields (static reference to `BydClusterSong` which has field `context` pointing to `Context`); this is a memory leak"
+        errorLine1="/**"
+        errorLine2="^">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/hud/BydClusterSong.kt"
+            line="92"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="StaticFieldLeak"
+        message="Do not place Android context classes in static fields; this is a memory leak"
+        errorLine1="    @Volatile private var context: Context? = null"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/hud/BydClusterSong.kt"
+            line="114"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="StaticFieldLeak"
+        message="Do not place Android context classes in static fields (static reference to `BydDiLink3ClusterOutput` which has field `context` pointing to `Context`); this is a memory leak"
+        errorLine1="/** DiLink 3 cluster modes have their own recovery journal; OEM package holds are independent. */"
+        errorLine2="^">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/hud/BydDiLink3ClusterOutput.kt"
+            line="8"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="StaticFieldLeak"
+        message="Do not place Android context classes in static fields; this is a memory leak"
+        errorLine1="    @Volatile private var context: Context? = null"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/hud/BydDiLink3ClusterOutput.kt"
+            line="18"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="StaticFieldLeak"
+        message="Do not place Android context classes in static fields (static reference to `BydHudBridge` which has field `context` pointing to `Context`); this is a memory leak"
+        errorLine1="/** Publishes CarPlay route arrows, distance and street to BYD&apos;s native windshield HUD. */"
+        errorLine2="^">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/hud/BydHudBridge.kt"
+            line="16"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="StaticFieldLeak"
+        message="Do not place Android context classes in static fields; this is a memory leak"
+        errorLine1="    private var context: Context? = null"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/hud/BydHudBridge.kt"
+            line="36"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="StaticFieldLeak"
+        message="Do not place Android context classes in static fields (static reference to `BydStandaloneNavigationBridge` which has field `context` pointing to `Context`); this is a memory leak"
+        errorLine1="object BydStandaloneNavigationBridge {"
+        errorLine2="^">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/hud/BydStandaloneNavigationBridge.kt"
+            line="8"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="StaticFieldLeak"
+        message="Do not place Android context classes in static fields; this is a memory leak"
+        errorLine1="    private var context: Context? = null"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/hud/BydStandaloneNavigationBridge.kt"
+            line="11"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="StaticFieldLeak"
+        message="Do not place Android context classes in static fields (static reference to `BydStandaloneHudOutput` which has field `app` pointing to `Context`); this is a memory leak"
+        errorLine1="    private var output: BydStandaloneHudOutput? = null"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/hud/BydStandaloneNavigationBridge.kt"
+            line="12"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="StaticFieldLeak"
+        message="Do not place Android context classes in static fields (static reference to `BydWheelSpeedSource` which has field `context` pointing to `Context`); this is a memory leak"
+        errorLine1="/**"
+        errorLine2="^">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/hud/BydWheelSpeed.kt"
+            line="44"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="StaticFieldLeak"
+        message="Do not place Android context classes in static fields; this is a memory leak"
+        errorLine1="    private var context: Context? = null"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/hud/BydWheelSpeed.kt"
+            line="55"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="StaticFieldLeak"
+        message="Do not place Android context classes in static fields (static reference to `FceClusterBridge` which has field `context` pointing to `Context`); this is a memory leak"
+        errorLine1="/**"
+        errorLine2="^">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/hud/FceClusterBridge.kt"
+            line="8"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="StaticFieldLeak"
+        message="Do not place Android context classes in static fields; this is a memory leak"
+        errorLine1="    private var context: Context? = null"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/shilapi/xcertplay/engine/hud/FceClusterBridge.kt"
+            line="20"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="UseTomlInstead"
+        message="Use version catalog instead"
+        errorLine1="    testImplementation &apos;org.robolectric:robolectric:4.17&apos;"
+        errorLine2="                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="build.gradle"
+            line="51"
+            column="24"/>
+    </issue>
+
+</issues>

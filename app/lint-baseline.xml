@@ -9,101 +9,13 @@
     </issue>
 
     <issue
-        id="MissingPermission"
-        message="Call requires permission which may be rejected by user: code should explicitly check to see if permission is available (with `checkPermission`) or explicitly handle a potential `SecurityException`"
-        errorLine1="                &quot;wireless selected Bluetooth target name=${device.name ?: &quot;unknown&quot;} &quot; +"
-        errorLine2="                                                           ~~~~~~~~~~~">
-        <location
-            file="src/main/java/com/shilapi/xcertplay/session/core/CarPlayController.kt"
-            line="1580"
-            column="60"/>
-    </issue>
-
-    <issue
-        id="MissingPermission"
-        message="Call requires permission which may be rejected by user: code should explicitly check to see if permission is available (with `checkPermission`) or explicitly handle a potential `SecurityException`"
-        errorLine1="        val bonded = adapter.bondedDevices.orEmpty()"
-        errorLine2="                     ~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/com/shilapi/xcertplay/session/core/CarPlayController.kt"
-            line="2762"
-            column="22"/>
-    </issue>
-
-    <issue
-        id="MissingPermission"
-        message="Call requires permission which may be rejected by user: code should explicitly check to see if permission is available (with `checkPermission`) or explicitly handle a potential `SecurityException`"
-        errorLine1="            device.name?.contains(&quot;iPhone&quot;, ignoreCase = true) == true"
-        errorLine2="            ~~~~~~~~~~~">
-        <location
-            file="src/main/java/com/shilapi/xcertplay/session/core/CarPlayController.kt"
-            line="2769"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="MissingPermission"
-        message="Call requires permission which may be rejected by user: code should explicitly check to see if permission is available (with `checkPermission`) or explicitly handle a potential `SecurityException`"
-        errorLine1="                    connectedIPhones.joinToString { &quot;${it.name ?: &quot;iPhone&quot;} (${it.address})&quot; },"
-        errorLine2="                                                       ~~~~~~~">
-        <location
-            file="src/main/java/com/shilapi/xcertplay/session/core/CarPlayController.kt"
-            line="2789"
-            column="56"/>
-    </issue>
-
-    <issue
-        id="MissingPermission"
-        message="Call requires permission which may be rejected by user: code should explicitly check to see if permission is available (with `checkPermission`) or explicitly handle a potential `SecurityException`"
-        errorLine1="            val bonded = runCatching { currentBluetoothAdapter()?.bondedDevices?.any { it.address.equals(address, true) } == true }.getOrDefault(false)"
-        errorLine2="                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/com/shilapi/xcertplay/session/core/CarPlayController.kt"
-            line="3012"
-            column="40"/>
-    </issue>
-
-    <issue
-        id="MissingPermission"
-        message="Missing permissions required by BluetoothAdapter.getAddress: android.permission.LOCAL_MAC_ADDRESS"
-        errorLine1="            adapter.address"
-        errorLine2="            ~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/com/shilapi/xcertplay/session/core/CarPlayController.kt"
-            line="3065"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="MissingPermission"
-        message="Call requires permission which may be rejected by user: code should explicitly check to see if permission is available (with `checkPermission`) or explicitly handle a potential `SecurityException`"
-        errorLine1="        val adapter = runCatching { (context.getSystemService(BluetoothManager::class.java)?.adapter ?: BluetoothAdapter.getDefaultAdapter())?.address }.getOrNull()"
-        errorLine2="                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/com/shilapi/xcertplay/connection/DiPlayBluetooth.kt"
-            line="10"
-            column="37"/>
-    </issue>
-
-    <issue
-        id="MissingPermission"
-        message="Missing permissions required by BluetoothAdapter.getAddress: android.permission.LOCAL_MAC_ADDRESS"
-        errorLine1="        val adapter = runCatching { (context.getSystemService(BluetoothManager::class.java)?.adapter ?: BluetoothAdapter.getDefaultAdapter())?.address }.getOrNull()"
-        errorLine2="                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/com/shilapi/xcertplay/connection/DiPlayBluetooth.kt"
-            line="10"
-            column="37"/>
-    </issue>
-
-    <issue
         id="ApplySharedPref"
         message="Consider using `apply()` instead; `commit` writes its data to persistent storage immediately, whereas `apply` will handle it in the background"
         errorLine1="        if (commit) editor.commit() else editor.apply()"
         errorLine2="                           ~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="1799"
+            line="1802"
             column="28"/>
     </issue>
 
@@ -114,7 +26,7 @@
         errorLine2="                           ~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="1813"
+            line="1816"
             column="28"/>
     </issue>
 
@@ -389,7 +301,7 @@
         errorLine2="                                                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/session/core/CarPlayController.kt"
-            line="2994"
+            line="2998"
             column="67"/>
     </issue>
 
@@ -565,7 +477,7 @@
         errorLine2="                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="build.gradle.kts"
-            line="139"
+            line="147"
             column="24"/>
     </issue>
 
@@ -576,7 +488,7 @@
         errorLine2="                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="build.gradle.kts"
-            line="140"
+            line="148"
             column="24"/>
     </issue>
 
@@ -631,7 +543,7 @@
         errorLine2="                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/ui/shell/HomeShellActivity.kt"
-            line="168"
+            line="206"
             column="27"/>
     </issue>
 
@@ -642,7 +554,7 @@
         errorLine2="                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/ui/shell/HomeShellActivity.kt"
-            line="169"
+            line="207"
             column="28"/>
     </issue>
 
@@ -697,7 +609,7 @@
         errorLine2="    ~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/ui/shell/components/V2Common.kt"
-            line="135"
+            line="141"
             column="5"/>
     </issue>
 
@@ -4216,7 +4128,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/session/core/CarPlayController.kt"
-            line="3065"
+            line="3069"
             column="13"/>
     </issue>
 
@@ -4227,7 +4139,7 @@
         errorLine2="                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/connection/DiPlayBluetooth.kt"
-            line="10"
+            line="14"
             column="37"/>
     </issue>
 
@@ -4235,14 +4147,14 @@
         id="TrustAllX509TrustManager"
         message="`checkClientTrusted` is empty, which could cause insecure network traffic due to trusting arbitrary TLS/SSL certificates presented by peers">
         <location
-            file="$GRADLE_USER_HOME/caches/9.6.0/transforms/13512447d171b1616735f08de1dbc02d/transformed/out/jars/classes.jar"/>
+            file="$GRADLE_USER_HOME/caches/9.6.0/transforms/cb56b7e6aa9c595c4edcfdc53d359264/transformed/out/jars/classes.jar"/>
     </issue>
 
     <issue
         id="TrustAllX509TrustManager"
         message="`checkServerTrusted` is empty, which could cause insecure network traffic due to trusting arbitrary TLS/SSL certificates presented by peers">
         <location
-            file="$GRADLE_USER_HOME/caches/9.6.0/transforms/13512447d171b1616735f08de1dbc02d/transformed/out/jars/classes.jar"/>
+            file="$GRADLE_USER_HOME/caches/9.6.0/transforms/cb56b7e6aa9c595c4edcfdc53d359264/transformed/out/jars/classes.jar"/>
     </issue>
 
     <issue
@@ -4516,7 +4428,7 @@
         errorLine2="                                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/session/core/CarPlayController.kt"
-            line="2687"
+            line="2691"
             column="59"/>
     </issue>
 
@@ -4604,7 +4516,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/vehicle/probe/ProbeService.kt"
-            line="61"
+            line="60"
             column="13"/>
     </issue>
 
@@ -4615,7 +4527,7 @@
         errorLine2="                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/vehicle/probe/ProbeService.kt"
-            line="94"
+            line="93"
             column="32"/>
     </issue>
 
@@ -4626,7 +4538,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/debug/java/com/shilapi/xcertplay/hud/StandaloneHudDemoActivity.kt"
-            line="84"
+            line="86"
             column="13"/>
     </issue>
 
@@ -4857,7 +4769,7 @@
         errorLine2="                              ~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/ui/shell/components/V2Common.kt"
-            line="670"
+            line="676"
             column="31"/>
     </issue>
 
@@ -5502,7 +5414,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings_v2.xml"
-            line="40"
+            line="42"
             column="13"/>
     </issue>
 
@@ -5535,7 +5447,7 @@
         errorLine2="                 ~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/ui/shell/components/V2Common.kt"
-            line="610"
+            line="616"
             column="18"/>
     </issue>
 
@@ -5813,7 +5725,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="175"
+            line="176"
             column="9"/>
     </issue>
 
@@ -5824,7 +5736,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="185"
+            line="186"
             column="9"/>
     </issue>
 
@@ -5835,7 +5747,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="221"
+            line="222"
             column="9"/>
     </issue>
 
@@ -5846,7 +5758,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="236"
+            line="237"
             column="9"/>
     </issue>
 
@@ -5857,7 +5769,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="241"
+            line="242"
             column="9"/>
     </issue>
 
@@ -5868,7 +5780,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="251"
+            line="252"
             column="9"/>
     </issue>
 
@@ -5879,7 +5791,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="261"
+            line="262"
             column="9"/>
     </issue>
 
@@ -5890,7 +5802,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="271"
+            line="272"
             column="9"/>
     </issue>
 
@@ -5901,7 +5813,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="281"
+            line="282"
             column="9"/>
     </issue>
 
@@ -5912,7 +5824,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="291"
+            line="292"
             column="9"/>
     </issue>
 
@@ -5923,7 +5835,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="302"
+            line="303"
             column="9"/>
     </issue>
 
@@ -5934,7 +5846,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="313"
+            line="314"
             column="9"/>
     </issue>
 
@@ -5945,7 +5857,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="324"
+            line="325"
             column="9"/>
     </issue>
 
@@ -5956,7 +5868,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="341"
+            line="342"
             column="9"/>
     </issue>
 
@@ -5967,7 +5879,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="353"
+            line="354"
             column="9"/>
     </issue>
 
@@ -5978,7 +5890,7 @@
         errorLine2="        ~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="369"
+            line="370"
             column="9"/>
     </issue>
 
@@ -5989,7 +5901,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="381"
+            line="382"
             column="9"/>
     </issue>
 
@@ -6000,7 +5912,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="390"
+            line="391"
             column="9"/>
     </issue>
 
@@ -6011,7 +5923,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="401"
+            line="402"
             column="9"/>
     </issue>
 
@@ -6022,7 +5934,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="413"
+            line="414"
             column="9"/>
     </issue>
 
@@ -6033,7 +5945,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="425"
+            line="426"
             column="9"/>
     </issue>
 
@@ -6044,7 +5956,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="436"
+            line="437"
             column="9"/>
     </issue>
 
@@ -6055,7 +5967,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="447"
+            line="448"
             column="9"/>
     </issue>
 
@@ -6066,7 +5978,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="465"
+            line="466"
             column="9"/>
     </issue>
 
@@ -6077,7 +5989,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="478"
+            line="479"
             column="9"/>
     </issue>
 
@@ -6088,7 +6000,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="488"
+            line="489"
             column="9"/>
     </issue>
 
@@ -6099,7 +6011,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="501"
+            line="502"
             column="9"/>
     </issue>
 
@@ -6110,7 +6022,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="512"
+            line="513"
             column="9"/>
     </issue>
 
@@ -6121,7 +6033,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="522"
+            line="523"
             column="9"/>
     </issue>
 
@@ -6132,7 +6044,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="533"
+            line="534"
             column="9"/>
     </issue>
 
@@ -6143,7 +6055,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="546"
+            line="547"
             column="9"/>
     </issue>
 
@@ -6154,7 +6066,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="557"
+            line="558"
             column="9"/>
     </issue>
 
@@ -6165,7 +6077,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="574"
+            line="575"
             column="9"/>
     </issue>
 
@@ -6176,7 +6088,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="586"
+            line="587"
             column="9"/>
     </issue>
 
@@ -6187,7 +6099,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="598"
+            line="599"
             column="9"/>
     </issue>
 
@@ -6198,7 +6110,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="608"
+            line="609"
             column="9"/>
     </issue>
 
@@ -6209,7 +6121,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="618"
+            line="619"
             column="9"/>
     </issue>
 
@@ -6220,7 +6132,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="632"
+            line="633"
             column="9"/>
     </issue>
 
@@ -6231,7 +6143,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="637"
+            line="638"
             column="9"/>
     </issue>
 
@@ -6242,7 +6154,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="646"
+            line="647"
             column="9"/>
     </issue>
 
@@ -6253,7 +6165,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="657"
+            line="658"
             column="9"/>
     </issue>
 
@@ -6264,7 +6176,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="667"
+            line="668"
             column="9"/>
     </issue>
 
@@ -6275,7 +6187,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="676"
+            line="677"
             column="9"/>
     </issue>
 
@@ -6286,7 +6198,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="688"
+            line="689"
             column="9"/>
     </issue>
 
@@ -6297,7 +6209,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="700"
+            line="701"
             column="9"/>
     </issue>
 
@@ -6308,7 +6220,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="718"
+            line="719"
             column="9"/>
     </issue>
 
@@ -6319,7 +6231,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="730"
+            line="731"
             column="9"/>
     </issue>
 
@@ -6330,7 +6242,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="740"
+            line="741"
             column="9"/>
     </issue>
 
@@ -6341,7 +6253,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="750"
+            line="751"
             column="9"/>
     </issue>
 
@@ -6352,7 +6264,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="766"
+            line="767"
             column="9"/>
     </issue>
 
@@ -6363,7 +6275,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="803"
+            line="804"
             column="9"/>
     </issue>
 
@@ -6374,7 +6286,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="813"
+            line="814"
             column="9"/>
     </issue>
 
@@ -6385,7 +6297,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="823"
+            line="824"
             column="9"/>
     </issue>
 
@@ -6396,7 +6308,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="833"
+            line="834"
             column="9"/>
     </issue>
 
@@ -6407,7 +6319,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="842"
+            line="843"
             column="9"/>
     </issue>
 
@@ -6418,7 +6330,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="852"
+            line="853"
             column="9"/>
     </issue>
 
@@ -6429,7 +6341,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="861"
+            line="862"
             column="9"/>
     </issue>
 
@@ -6440,7 +6352,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="869"
+            line="870"
             column="9"/>
     </issue>
 
@@ -6451,7 +6363,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="878"
+            line="879"
             column="9"/>
     </issue>
 
@@ -6462,7 +6374,7 @@
         errorLine2="            ~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="886"
+            line="887"
             column="13"/>
     </issue>
 
@@ -6473,7 +6385,7 @@
         errorLine2="            ~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="895"
+            line="896"
             column="13"/>
     </issue>
 
@@ -6484,7 +6396,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="910"
+            line="911"
             column="9"/>
     </issue>
 
@@ -6495,7 +6407,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="920"
+            line="921"
             column="9"/>
     </issue>
 
@@ -6506,7 +6418,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="929"
+            line="930"
             column="9"/>
     </issue>
 
@@ -6517,7 +6429,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="934"
+            line="935"
             column="9"/>
     </issue>
 
@@ -6528,7 +6440,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="948"
+            line="949"
             column="9"/>
     </issue>
 
@@ -6539,7 +6451,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="964"
+            line="965"
             column="9"/>
     </issue>
 
@@ -6550,7 +6462,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="980"
+            line="981"
             column="9"/>
     </issue>
 
@@ -6561,7 +6473,7 @@
         errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="994"
+            line="995"
             column="20"/>
     </issue>
 
@@ -6572,7 +6484,7 @@
         errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="1010"
+            line="1011"
             column="20"/>
     </issue>
 
@@ -6583,7 +6495,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="1018"
+            line="1019"
             column="9"/>
     </issue>
 
@@ -6594,7 +6506,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="1027"
+            line="1029"
             column="9"/>
     </issue>
 
@@ -6605,7 +6517,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="1036"
+            line="1038"
             column="9"/>
     </issue>
 
@@ -6616,7 +6528,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="1051"
+            line="1054"
             column="9"/>
     </issue>
 
@@ -6627,7 +6539,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="1067"
+            line="1070"
             column="9"/>
     </issue>
 
@@ -6638,7 +6550,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="1082"
+            line="1085"
             column="9"/>
     </issue>
 
@@ -6649,7 +6561,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="1098"
+            line="1101"
             column="9"/>
     </issue>
 
@@ -6660,7 +6572,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="1108"
+            line="1111"
             column="9"/>
     </issue>
 
@@ -6671,7 +6583,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="1118"
+            line="1121"
             column="9"/>
     </issue>
 
@@ -6682,7 +6594,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="1129"
+            line="1132"
             column="9"/>
     </issue>
 
@@ -6693,7 +6605,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="1138"
+            line="1141"
             column="9"/>
     </issue>
 
@@ -6704,7 +6616,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="1147"
+            line="1150"
             column="9"/>
     </issue>
 
@@ -6715,7 +6627,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="1169"
+            line="1172"
             column="9"/>
     </issue>
 
@@ -6726,7 +6638,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="1184"
+            line="1187"
             column="9"/>
     </issue>
 
@@ -6737,7 +6649,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="1199"
+            line="1202"
             column="9"/>
     </issue>
 
@@ -6748,7 +6660,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="1216"
+            line="1219"
             column="9"/>
     </issue>
 
@@ -6759,7 +6671,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="1238"
+            line="1241"
             column="9"/>
     </issue>
 
@@ -6770,7 +6682,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="1248"
+            line="1251"
             column="9"/>
     </issue>
 
@@ -6781,7 +6693,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="1268"
+            line="1271"
             column="9"/>
     </issue>
 
@@ -6792,7 +6704,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="1279"
+            line="1282"
             column="9"/>
     </issue>
 
@@ -6803,7 +6715,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="1289"
+            line="1292"
             column="9"/>
     </issue>
 
@@ -6814,7 +6726,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="1312"
+            line="1315"
             column="9"/>
     </issue>
 
@@ -6825,7 +6737,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="1345"
+            line="1348"
             column="9"/>
     </issue>
 
@@ -6836,7 +6748,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="1368"
+            line="1371"
             column="9"/>
     </issue>
 
@@ -6847,7 +6759,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="1393"
+            line="1396"
             column="9"/>
     </issue>
 
@@ -6858,7 +6770,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="1414"
+            line="1417"
             column="9"/>
     </issue>
 
@@ -6869,7 +6781,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="1428"
+            line="1431"
             column="9"/>
     </issue>
 
@@ -6880,7 +6792,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="1457"
+            line="1460"
             column="9"/>
     </issue>
 
@@ -6891,7 +6803,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="1484"
+            line="1487"
             column="9"/>
     </issue>
 
@@ -6902,7 +6814,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="1510"
+            line="1513"
             column="9"/>
     </issue>
 
@@ -6913,7 +6825,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="1528"
+            line="1531"
             column="9"/>
     </issue>
 
@@ -6924,7 +6836,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="1539"
+            line="1542"
             column="9"/>
     </issue>
 
@@ -6935,7 +6847,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="1545"
+            line="1548"
             column="9"/>
     </issue>
 
@@ -6946,7 +6858,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="1563"
+            line="1566"
             column="9"/>
     </issue>
 
@@ -6957,7 +6869,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="1586"
+            line="1589"
             column="9"/>
     </issue>
 
@@ -6968,7 +6880,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="1603"
+            line="1606"
             column="9"/>
     </issue>
 
@@ -6979,7 +6891,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="1612"
+            line="1615"
             column="9"/>
     </issue>
 
@@ -6990,7 +6902,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="1622"
+            line="1625"
             column="9"/>
     </issue>
 
@@ -7001,7 +6913,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="1633"
+            line="1636"
             column="9"/>
     </issue>
 
@@ -7012,7 +6924,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="1643"
+            line="1646"
             column="9"/>
     </issue>
 
@@ -7023,7 +6935,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="1656"
+            line="1659"
             column="9"/>
     </issue>
 
@@ -7034,7 +6946,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="1671"
+            line="1674"
             column="9"/>
     </issue>
 
@@ -7045,7 +6957,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="1677"
+            line="1680"
             column="9"/>
     </issue>
 
@@ -7056,7 +6968,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="1686"
+            line="1689"
             column="9"/>
     </issue>
 
@@ -7067,7 +6979,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="1696"
+            line="1699"
             column="9"/>
     </issue>
 
@@ -7078,7 +6990,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="1706"
+            line="1709"
             column="9"/>
     </issue>
 
@@ -7089,7 +7001,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="1717"
+            line="1720"
             column="9"/>
     </issue>
 
@@ -7100,7 +7012,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="1727"
+            line="1730"
             column="9"/>
     </issue>
 
@@ -7111,7 +7023,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="1738"
+            line="1741"
             column="9"/>
     </issue>
 
@@ -7122,7 +7034,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="1748"
+            line="1751"
             column="9"/>
     </issue>
 
@@ -7133,7 +7045,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="1759"
+            line="1762"
             column="9"/>
     </issue>
 
@@ -7144,7 +7056,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="1772"
+            line="1775"
             column="9"/>
     </issue>
 
@@ -7155,7 +7067,7 @@
         errorLine2="            ~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="1848"
+            line="1851"
             column="13"/>
     </issue>
 
@@ -7166,7 +7078,7 @@
         errorLine2="        ~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="1870"
+            line="1873"
             column="9"/>
     </issue>
 
@@ -7177,7 +7089,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="1905"
+            line="1908"
             column="9"/>
     </issue>
 
@@ -7188,7 +7100,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/shilapi/xcertplay/core/AirPlayPersistence.kt"
-            line="1919"
+            line="1922"
             column="9"/>
     </issue>
 
@@ -7254,7 +7166,7 @@
         errorLine2="        ^">
         <location
             file="src/main/java/com/shilapi/xcertplay/session/core/CarPlayController.kt"
-            line="3097"
+            line="3101"
             column="9"/>
     </issue>
 
@@ -8464,7 +8376,7 @@
         errorLine2="                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="build.gradle.kts"
-            line="139"
+            line="147"
             column="24"/>
     </issue>
 
@@ -8475,7 +8387,7 @@
         errorLine2="                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="build.gradle.kts"
-            line="140"
+            line="148"
             column="24"/>
     </issue>
 
@@ -8772,7 +8684,7 @@
         errorLine2="                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/debug/java/com/shilapi/xcertplay/hud/StandaloneHudDemoActivity.kt"
-            line="41"
+            line="43"
             column="31"/>
     </issue>
 
@@ -8783,7 +8695,7 @@
         errorLine2="                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/debug/java/com/shilapi/xcertplay/hud/StandaloneHudDemoActivity.kt"
-            line="41"
+            line="43"
             column="31"/>
     </issue>
 
@@ -8794,7 +8706,7 @@
         errorLine2="                                                                ~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/debug/java/com/shilapi/xcertplay/hud/StandaloneHudDemoActivity.kt"
-            line="52"
+            line="54"
             column="65"/>
     </issue>
 
@@ -8805,7 +8717,7 @@
         errorLine2="                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/debug/java/com/shilapi/xcertplay/hud/StandaloneHudDemoActivity.kt"
-            line="58"
+            line="60"
             column="25"/>
     </issue>
 
@@ -8816,7 +8728,7 @@
         errorLine2="                        ~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/debug/java/com/shilapi/xcertplay/hud/StandaloneHudDemoActivity.kt"
-            line="62"
+            line="64"
             column="25"/>
     </issue>
 
@@ -8827,7 +8739,7 @@
         errorLine2="                        ~~~~~~~~~">
         <location
             file="src/debug/java/com/shilapi/xcertplay/hud/StandaloneHudDemoActivity.kt"
-            line="66"
+            line="68"
             column="25"/>
     </issue>
 
@@ -8838,7 +8750,7 @@
         errorLine2="                                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/debug/java/com/shilapi/xcertplay/hud/StandaloneHudDemoActivity.kt"
-            line="69"
+            line="71"
             column="62"/>
     </issue>
 
@@ -8849,7 +8761,7 @@
         errorLine2="                                                              ~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/debug/java/com/shilapi/xcertplay/hud/StandaloneHudDemoActivity.kt"
-            line="69"
+            line="71"
             column="63"/>
     </issue>
 
@@ -8860,7 +8772,7 @@
         errorLine2="                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/debug/java/com/shilapi/xcertplay/hud/StandaloneHudDemoActivity.kt"
-            line="78"
+            line="80"
             column="27"/>
     </issue>
 
@@ -8871,7 +8783,7 @@
         errorLine2="                           ~~~~~~~~~~~~~~~~~~">
         <location
             file="src/debug/java/com/shilapi/xcertplay/hud/StandaloneHudDemoActivity.kt"
-            line="78"
+            line="80"
             column="28"/>
     </issue>
 
@@ -8882,7 +8794,7 @@
         errorLine2="                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/debug/java/com/shilapi/xcertplay/hud/StandaloneHudDemoActivity.kt"
-            line="116"
+            line="118"
             column="27"/>
     </issue>
 
@@ -8893,7 +8805,7 @@
         errorLine2="                           ~~~~~~~~~~~~~~~~~~">
         <location
             file="src/debug/java/com/shilapi/xcertplay/hud/StandaloneHudDemoActivity.kt"
-            line="116"
+            line="118"
             column="28"/>
     </issue>
 
@@ -8904,7 +8816,7 @@
         errorLine2="                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/debug/java/com/shilapi/xcertplay/hud/StandaloneHudDemoActivity.kt"
-            line="135"
+            line="137"
             column="32"/>
     </issue>
 
@@ -8915,7 +8827,7 @@
         errorLine2="                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/debug/java/com/shilapi/xcertplay/hud/StandaloneHudDemoActivity.kt"
-            line="138"
+            line="140"
             column="32"/>
     </issue>
 

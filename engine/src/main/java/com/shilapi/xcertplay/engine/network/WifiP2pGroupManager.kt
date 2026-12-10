@@ -1,4 +1,6 @@
 package com.shilapi.xcertplay.engine.network
+
+import android.annotation.SuppressLint
 import android.Manifest
 import android.app.AppOpsManager
 import android.content.Context
@@ -37,6 +39,8 @@ import java.util.concurrent.atomic.AtomicReference
  * Android 10+ creates a temporary group. Android 9's public overload can create or reuse a
  * persistent system profile; [close] removes the active group without deleting saved profiles.
  */
+@SuppressLint("MissingPermission")
+// Permission is requested by the app shell; these paths also catch SecurityException.
 class WifiP2pGroupManager(
     context: Context,
     private val diagnostic: (String) -> Unit = {},

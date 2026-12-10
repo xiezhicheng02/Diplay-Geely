@@ -1,4 +1,6 @@
 package com.shilapi.xcertplay.engine.network
+
+import android.annotation.SuppressLint
 import android.content.Context
 import android.net.ConnectivityManager
 import android.net.wifi.SoftApConfiguration
@@ -28,6 +30,8 @@ import java.util.concurrent.TimeUnit
  * until [close].
  */
 @RequiresApi(Build.VERSION_CODES.O)
+@SuppressLint("MissingPermission")
+// Permission is requested by the app shell; these paths also catch SecurityException.
 class LocalOnlyHotspotManager(context: Context, private val onDiagnostic: (String) -> Unit = {}) : WirelessHotspotManager {
     private val connectivityManager =
         context.applicationContext.getSystemService(ConnectivityManager::class.java)

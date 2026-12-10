@@ -32,6 +32,10 @@ android {
         // Geely/Lynk head-unit input API (com.geely.inputservice); declarations in src/main/aidl.
         aidl true
     }
+    lint {
+        // Legacy engine code keeps its historical findings; new code must be clean.
+        baseline file('lint-baseline.xml')
+    }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
