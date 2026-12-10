@@ -227,4 +227,10 @@
     <string name="v2_hud_test_sent">Test card sent</string>
     <string name="v2_hud_note">The card updates automatically while CarPlay navigation is active.</string>
     <string name="v2_setting_not_saved">This setting is not wired yet and will not be saved</string>
+    <string name="v2_bt_permission_missing">Allow Bluetooth access to list your paired phones</string>
+    <string name="v2_bt_permission_action">Allow Bluetooth</string>
+    <string name="v2_bt_disabled">Turn on Bluetooth on the head unit first</string>
+    <string name="v2_bt_empty">No paired phone found</string>
+    <string name="v2_bt_empty_hint">Pair your iPhone in the system Bluetooth settings, then refresh.</string>
+    <string name="v2_bt_refresh">Refresh</string>
 </resources>

@@ -66,6 +66,9 @@ interface DiplayRepository {
     fun setWizardStage(stage: Int)
     fun completeWizard()
     fun cancelWizard()
+
+    /** Re-reads Bluetooth permission, adapter state and bonded phones for step one. */
+    fun refreshWizardDevices()
 }
 
 /**
@@ -294,6 +297,8 @@ class MockDiplayRepository(
                 visible = true,
                 step = WizardStep.DEVICE,
                 devices = wizardDevices(),
+                bluetoothPermission = wizardBackend?.hasBluetoothPermission() ?: true,
+                bluetoothEnabled = wizardBackend?.bluetoothEnabled() ?: true,
                 selectedDevice = null,
                 network = null,
                 progress = 0,
@@ -347,6 +352,19 @@ class MockDiplayRepository(
         mutableWizard.update { it.copy(visible = false, progress = 0, outcome = WizardOutcome.NONE) }
     }
 
+    override fun refreshWizardDevices() {
+        val current = mutableWizard.value
+        if (!current.visible || current.step != WizardStep.DEVICE) return
+        mutableWizard.update {
+            it.copy(
+                devices = wizardDevices(),
+                bluetoothPermission = wizardBackend?.hasBluetoothPermission() ?: true,
+                bluetoothEnabled = wizardBackend?.bluetoothEnabled() ?: true,
+                selectedDevice = null,
+            )
+        }
+    }
+
     // ---------------------------------------------------------------------------------------
     // Wizard device list
     // ---------------------------------------------------------------------------------------
@@ -357,8 +375,9 @@ class MockDiplayRepository(
      * state for the pairing list.
      */
     private fun wizardDevices(): List<BluetoothDevice> {
-        val bonded = wizardBackend?.bondedPhones().orEmpty()
-        if (bonded.isEmpty()) return mockWizardDevices()
+        // The wizard must never invent phones: only previews (no backend) use the sample list.
+        val backend = wizardBackend ?: return mockWizardDevices()
+        val bonded = backend.bondedPhones()
         return bonded.mapIndexed { index, phone ->
             BluetoothDevice(
                 name = phone.name,

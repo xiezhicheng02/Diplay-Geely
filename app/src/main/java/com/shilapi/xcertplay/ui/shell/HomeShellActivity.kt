@@ -83,6 +83,10 @@ import com.shilapi.xcertplay.ui.tools.GeelyProjectionEditorActivity
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.isActive
+import android.Manifest
+import android.content.pm.PackageManager
+import android.os.Build
+import androidx.core.content.ContextCompat
 
 /**
  * Primary DiPlay interface: the Compose redesign, launched from the home screen.
@@ -95,7 +99,17 @@ import kotlinx.coroutines.isActive
  */
 class HomeShellActivity : ComponentActivity() {
 
+    // String form keeps minSdk 28 happy (the Manifest constant is API 31+).
+    private val bluetoothConnectPermission = "android.permission.BLUETOOTH_CONNECT"
+
+
     private val viewModel: DiplayViewModel by viewModels { DiplayViewModel.factory(application) }
+
+    /** BLUETOOTH_CONNECT is runtime on Android 12+; the wizard re-reads bonds after the answer. */
+    private val bluetoothPermissionLauncher =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) {
+            viewModel.refreshWizardDevices()
+        }
     private val steeringViewModel: SteeringKeysViewModel by viewModels()
     private val projectionViewModel: ProjectionEditorViewModel by viewModels()
 
@@ -220,7 +234,7 @@ class HomeShellActivity : ComponentActivity() {
                                     )
                                 },
                                 // The wireless card opens the pairing wizard; its last step starts CarPlay.
-                                onWireless = { viewModel.connectWireless() },
+                                onWireless = ::openWirelessWizard,
                                 onUsb = { launchSession(wireless = false) {} },
                                 onDisconnect = { confirmDisconnect = true },
                                 onSettings = {
@@ -324,6 +338,10 @@ class HomeShellActivity : ComponentActivity() {
                                     viewModel.cancelWizard()
                                 },
                                 onEnterCarPlay = { enterCarPlay() },
+                                onRequestBluetooth = {
+                                    bluetoothPermissionLauncher.launch(bluetoothConnectPermission)
+                                },
+                                onRefreshDevices = viewModel::refreshWizardDevices,
                             )
                         }
 
@@ -460,6 +478,17 @@ class HomeShellActivity : ComponentActivity() {
             )
         } else {
             launchSession(wireless = true) {}
+        }
+    }
+
+    private fun openWirelessWizard() {
+        val needsGrant = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
+            ContextCompat.checkSelfPermission(this, bluetoothConnectPermission) !=
+            PackageManager.PERMISSION_GRANTED
+        if (needsGrant) {
+            bluetoothPermissionLauncher.launch(bluetoothConnectPermission)
+        } else {
+            viewModel.connectWireless()
         }
     }
 

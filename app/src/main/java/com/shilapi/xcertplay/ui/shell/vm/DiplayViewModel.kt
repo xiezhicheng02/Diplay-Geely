@@ -97,6 +97,8 @@ class DiplayViewModel(
         }
     }
 
+    fun refreshWizardDevices() = repository.refreshWizardDevices()
+
     fun cancelWizard() {
         repository.cancelWizard()
         wizardJob?.cancel()

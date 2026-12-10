@@ -54,6 +54,23 @@ class WizardBackend(context: Context) {
         return runCatching { adapter.bondedDevices.orEmpty().toList() }.getOrDefault(emptyList())
     }
 
+    /** True when this process may read the bonded device list. */
+    fun hasBluetoothPermission(): Boolean =
+        Build.VERSION.SDK_INT < Build.VERSION_CODES.S ||
+            context.checkSelfPermission(Manifest.permission.BLUETOOTH_CONNECT) ==
+            PackageManager.PERMISSION_GRANTED
+
+    /** True when the head unit Bluetooth radio is switched on. */
+    fun bluetoothEnabled(): Boolean {
+        val adapter = runCatching {
+            context.getSystemService(BluetoothManager::class.java)?.adapter
+                ?: BluetoothAdapter.getDefaultAdapter()
+        }.getOrNull() ?: return false
+        @SuppressLint("MissingPermission") // Read-only state; SecurityException is caught below.
+        val enabled = runCatching { adapter.isEnabled }.getOrDefault(false)
+        return enabled
+    }
+
     /** Remembers the picked phone; the legacy activity reads the same record for auto-connect. */
     fun savePhone(phone: BondedPhone) {
         DiPlayPreferences.savePhone(context, phone.address, phone.name)

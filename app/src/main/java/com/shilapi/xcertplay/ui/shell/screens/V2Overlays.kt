@@ -55,6 +55,7 @@ import com.shilapi.xcertplay.ui.shell.model.NetworkChoice
 import com.shilapi.xcertplay.ui.shell.model.WizardOutcome
 import com.shilapi.xcertplay.ui.shell.model.WizardStep
 import com.shilapi.xcertplay.ui.shell.model.WizardUiState
+import androidx.compose.ui.res.stringResource
 
 /**
  * Wireless pairing flow: pick a phone, pick a network path, then watch the three connection
@@ -70,6 +71,8 @@ fun WizardOverlay(
     onNext: () -> Unit,
     onFinish: () -> Unit,
     onEnterCarPlay: () -> Unit,
+    onRequestBluetooth: () -> Unit = {},
+    onRefreshDevices: () -> Unit = {},
 ) {
     V2ModalDialog(onDismiss = if (state.connecting) null else onCancel) {
         if (state.outcome == WizardOutcome.CONNECTED) {
@@ -82,7 +85,7 @@ fun WizardOverlay(
                 SuccessBody(state, onFinish, onEnterCarPlay)
             }
         } else {
-            WizardBody(state, onCancel, onDevice, onNetwork, onNext)
+            WizardBody(state, onCancel, onDevice, onNetwork, onNext, onRequestBluetooth, onRefreshDevices)
         }
     }
 }
@@ -94,6 +97,8 @@ private fun ColumnScope.WizardBody(
     onDevice: (String) -> Unit,
     onNetwork: (NetworkChoice) -> Unit,
     onNext: () -> Unit,
+    onRequestBluetooth: () -> Unit,
+    onRefreshDevices: () -> Unit,
 ) {
     val colors = LocalV2Colors.current
     val size = LocalV2Size.current
@@ -131,13 +136,34 @@ private fun ColumnScope.WizardBody(
                     V2Text("正在搜索附近可配对的设备…", size = size.w(10f, 0.95f, 13f), color = colors.accent)
                 }
                 Spacer(Modifier.height(size.h(8f, 1f, 12f)))
-                Column(verticalArrangement = Arrangement.spacedBy(size.w(6f, 0.6f, 9f))) {
-                    state.devices.forEach { device ->
-                        DeviceRow(
-                            device = device,
-                            selected = device.name == state.selectedDevice,
-                            onClick = { onDevice(device.name) },
-                        )
+                if (!state.bluetoothPermission) {
+                    BluetoothNotice(
+                        text = stringResource(R.string.v2_bt_permission_missing),
+                        action = stringResource(R.string.v2_bt_permission_action),
+                        onAction = onRequestBluetooth,
+                    )
+                } else if (!state.bluetoothEnabled) {
+                    BluetoothNotice(
+                        text = stringResource(R.string.v2_bt_disabled),
+                        action = null,
+                        onAction = null,
+                    )
+                } else if (state.devices.isEmpty()) {
+                    BluetoothNotice(
+                        text = stringResource(R.string.v2_bt_empty),
+                        hint = stringResource(R.string.v2_bt_empty_hint),
+                        action = stringResource(R.string.v2_bt_refresh),
+                        onAction = onRefreshDevices,
+                    )
+                } else {
+                    Column(verticalArrangement = Arrangement.spacedBy(size.w(6f, 0.6f, 9f))) {
+                        state.devices.forEach { device ->
+                            DeviceRow(
+                                device = device,
+                                selected = device.name == state.selectedDevice,
+                                onClick = { onDevice(device.name) },
+                            )
+                        }
                     }
                 }
             }
@@ -593,3 +619,34 @@ private fun stringRes(id: Int): String =
     androidx.compose.ui.res.stringResource(id = id)
 
 
+
+
+/**
+ * Empty / permission / radio-off notice for the pairing wizard. The driver gets one concrete
+ * action instead of a dead list, and the sample list is never shown on device.
+ */
+@Composable
+private fun BluetoothNotice(
+    text: String,
+    hint: String? = null,
+    action: String? = null,
+    onAction: (() -> Unit)? = null,
+) {
+    val colors = LocalV2Colors.current
+    val size = LocalV2Size.current
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(size.w(12f, 1.4f, 18f)))
+            .background(colors.surface2)
+            .border(1.dp, colors.hairline, RoundedCornerShape(size.w(12f, 1.4f, 18f)))
+            .padding(horizontal = size.w(14f, 1.6f, 20f), vertical = size.h(14f, 1.6f, 20f)),
+        verticalArrangement = Arrangement.spacedBy(size.h(8f, 0.9f, 12f)),
+    ) {
+        V2WideText(text, size = size.w(12f, 1.1f, 15f), color = colors.text)
+        hint?.let { V2WideText(it, size = size.w(10.5f, 1.0f, 13.5f), color = colors.text2) }
+        if (action != null && onAction != null) {
+            V2GhostButton(text = action, modifier = Modifier.fillMaxWidth(), onClick = onAction)
+        }
+    }
+}

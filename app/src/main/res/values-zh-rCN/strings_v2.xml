@@ -216,4 +216,10 @@
     <string name="v2_hud_test_sent">测试卡片已发送</string>
     <string name="v2_hud_note">CarPlay 导航时仪表卡片会自动更新。</string>
     <string name="v2_setting_not_saved">该设置尚未接入，暂不会保存</string>
+    <string name="v2_bt_permission_missing">需要蓝牙权限才能读取已配对的手机</string>
+    <string name="v2_bt_permission_action">授权蓝牙</string>
+    <string name="v2_bt_disabled">请先打开车机蓝牙</string>
+    <string name="v2_bt_empty">未发现已配对的手机</string>
+    <string name="v2_bt_empty_hint">请先在系统蓝牙设置里与 iPhone 完成配对，再点重新扫描。</string>
+    <string name="v2_bt_refresh">重新扫描</string>
 </resources>

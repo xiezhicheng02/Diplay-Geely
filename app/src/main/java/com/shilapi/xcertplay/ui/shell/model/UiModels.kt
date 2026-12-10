@@ -129,6 +129,10 @@ data class WizardUiState(
     /** Number of completed connection stages, 0..3. */
     val progress: Int = 0,
     val outcome: WizardOutcome = WizardOutcome.NONE,
+    /** False when the app has not been granted BLUETOOTH_CONNECT (Android 12+). */
+    val bluetoothPermission: Boolean = true,
+    /** False when the head unit Bluetooth adapter is off. */
+    val bluetoothEnabled: Boolean = true,
     val hotspotSsid: String = "Diplay-5G-A1B2",
 ) {
     val connecting: Boolean get() = step == WizardStep.CONNECT && outcome == WizardOutcome.NONE
