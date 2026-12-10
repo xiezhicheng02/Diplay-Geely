@@ -39,6 +39,19 @@ class V2Size internal constructor(val width: Dp, val height: Dp) {
             else -> 1.0f
         }
 
+    /**
+     * Extra scale for text only. Car screens are read at a glance from the driver seat while the
+     * layout geometry (gaps, paddings, icon boxes) must stay as authored, so typography gets its own
+     * multiplier: fonts grow while the surrounding layout does not.
+     */
+    val fontScale: Float
+        get() = when {
+            portraitLarge -> 1.22f
+            landscapeWide -> 1.10f
+            aspect <= 1.05f -> 1.08f
+            else -> 1.02f
+        }
+
     private val refWidth = if (portrait) 1440f else 1920f
     private val refHeight = if (portrait) 1920f else 1080f
     private val xScale = width.value / refWidth
