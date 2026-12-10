@@ -46,6 +46,25 @@ object DiPlaySession {
         return Outcome.Started(wireless)
     }
 
+    /**
+     * Brings a CarPlay session that is already running back to the front without restarting it.
+     *
+     * The host screen adopts a live background session in its own onCreate, so starting it again is
+     * enough to show the video; the session itself is untouched. Returns false when no session is
+     * running, so the caller can fall back to [start].
+     */
+    fun reopen(activity: Activity): Boolean {
+        if (!CarPlayBackgroundSession.hasSession() && !CarPlayBackgroundSession.active) return false
+        val screen = CarPlayScreen.current()
+        val intent = if (screen != null) {
+            Intent(activity, screen.javaClass)
+        } else {
+            CarPlayScreen.intent(activity)
+        }
+        OwnScreenStart.start(activity, intent.addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT))
+        return true
+    }
+
     /** Stops the session in the background; [onStopped] runs on the main thread. */
     fun stop(activity: Activity, onStopped: () -> Unit) {
         if (!CarPlayBackgroundSession.hasSession()) {

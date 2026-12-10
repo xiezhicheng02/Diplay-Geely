@@ -65,6 +65,7 @@ import com.shilapi.xcertplay.ui.shell.design.LocalV2Size
 import com.shilapi.xcertplay.ui.shell.data.SettingsBackend
 import com.shilapi.xcertplay.ui.shell.design.V2Canvas
 import com.shilapi.xcertplay.ui.shell.design.V2Theme
+import com.shilapi.xcertplay.ui.shell.model.ConnectionKind
 import com.shilapi.xcertplay.ui.shell.model.SettingsTab
 import com.shilapi.xcertplay.ui.shell.model.WizardOutcome
 import com.shilapi.xcertplay.ui.shell.model.WizardStep
@@ -233,13 +234,27 @@ class HomeShellActivity : ComponentActivity() {
                                         if (nightState) AppAppearance.DARK else AppAppearance.LIGHT,
                                     )
                                 },
-                                // The wireless card opens the pairing wizard; its last step starts CarPlay.
-                                onWireless = ::openWirelessWizard,
-                                onUsb = { launchSession(wireless = false) {} },
+                                // While a session is running the transport cards re-open the live
+                                // CarPlay screen; the host activity adopts the background session.
+                                onWireless = {
+                                    // A live session wins over a fresh connect: return to the video.
+                                    if (!DiPlaySession.reopen(this@HomeShellActivity)) openWirelessWizard()
+                                },
+                                onUsb = {
+                                    if (!DiPlaySession.reopen(this@HomeShellActivity)) {
+                                        launchSession(wireless = false) {}
+                                    }
+                                },
                                 onDisconnect = { confirmDisconnect = true },
                                 onSettings = {
                                     viewModel.openSettings()
                                     screen = V2Screen.SETTINGS
+                                },
+                                onReopenSession = {
+                                    if (!DiPlaySession.reopen(this@HomeShellActivity)) {
+                                        val wireless = viewModel.home.value.kind != ConnectionKind.USB
+                                        launchSession(wireless = wireless) {}
+                                    }
                                 },
                             )
 

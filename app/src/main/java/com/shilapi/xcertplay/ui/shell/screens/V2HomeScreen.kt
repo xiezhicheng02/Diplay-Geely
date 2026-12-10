@@ -1,6 +1,7 @@
 package com.shilapi.xcertplay.ui.shell.screens
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -68,6 +69,7 @@ fun HomeContent(
     onUsb: () -> Unit,
     onDisconnect: () -> Unit,
     onSettings: () -> Unit,
+    onReopenSession: () -> Unit = {},
 ) {
     val colors = LocalV2Colors.current
     val size = LocalV2Size.current
@@ -96,7 +98,7 @@ fun HomeContent(
                 if (size.portraitLarge) size.h(16f, 2.2f, 24f) else size.h(10f, 1.6f, 18f)
             ),
         ) {
-            HeroCard(state)
+            HeroCard(state, onReopenSession)
             if (state.showVehicle) {
                 VehicleCard(state)
             }
@@ -187,7 +189,7 @@ private fun ClockLabels(use24h: Boolean) {
 }
 
 @Composable
-private fun HeroCard(state: HomeUiState) {
+private fun HeroCard(state: HomeUiState, onReopenSession: () -> Unit) {
     val colors = LocalV2Colors.current
     val size = LocalV2Size.current
     val accent = if (state.connected) colors.ok else colors.accent
@@ -201,7 +203,10 @@ private fun HeroCard(state: HomeUiState) {
             delay(1_000)
         }
     }
-    V2Panel(glow = colors.cyan.copy(alpha = 0.42f)) {
+    V2Panel(
+        modifier = Modifier.clickable(enabled = state.connected) { onReopenSession() },
+        glow = colors.cyan.copy(alpha = 0.42f),
+    ) {
         Column(
             Modifier
                 .fillMaxWidth()
@@ -267,6 +272,22 @@ private fun HeroCard(state: HomeUiState) {
                         ),
                         weight = FontWeight.Bold,
                         maxLines = 1,
+                    )
+                }
+                if (state.connected) {
+                    Spacer(Modifier.weight(1f))
+                    V2Text(
+                        "进入投屏",
+                        size = if (size.portraitLarge) size.w(12f, 1.45f, 20f) else size.w(10.5f, 0.95f, 13f),
+                        color = colors.ok,
+                        weight = FontWeight.Medium,
+                    )
+                    Spacer(Modifier.width(size.w(4f, 0.4f, 6f)))
+                    Icon(
+                        V2Icons.of(V2Icon.Chevron),
+                        contentDescription = null,
+                        tint = colors.ok,
+                        modifier = Modifier.size(size.w(11f, 0.95f, 14f)),
                     )
                 }
             }
@@ -460,32 +481,42 @@ private fun EntryGrid(
     val colors = LocalV2Colors.current
     val size = LocalV2Size.current
     val gap = size.w(10f, 1.5f, 16f)
-    val wirelessSub = if (state.connected) {
-        "已连接 · ${state.phoneName}"
+    val connected = state.connected
+    val wirelessTitle = transportEntryTitle(connected, wireless = true)
+    val usbTitle = transportEntryTitle(connected, wireless = false)
+    val wirelessSub = if (connected) {
+        transportConnectedSubtitle(state.phoneName)
     } else {
         "上次：${state.lastPhone} · ${lastConnectedLabel(state)}"
+    }
+    val usbSub = if (connected) {
+        transportConnectedSubtitle(state.phoneName)
+    } else {
+        "插入数据线，自动启动 CarPlay"
     }
     if (size.portraitLarge) {
         Column(modifier, verticalArrangement = Arrangement.spacedBy(gap)) {
             Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(gap)) {
                 V2EntryTile(
                     icon = V2Icon.Wifi,
-                    title = "无线连接",
+                    title = wirelessTitle,
                     subtitle = wirelessSub,
                     tint = colors.accent,
                     modifier = Modifier.weight(1f),
                     fillHeight = true,
-                    badge = if (state.connected) "已连接" else "推荐",
-                    highlight = !state.connected,
+                    badge = if (connected) "已连接" else "推荐",
+                    highlight = !connected || state.kind != ConnectionKind.USB,
                     onClick = onWireless,
                 )
                 V2EntryTile(
                     icon = V2Icon.Usb,
-                    title = "有线 USB 连接",
-                    subtitle = "插入数据线，自动启动 CarPlay",
+                    title = usbTitle,
+                    subtitle = usbSub,
                     tint = colors.cyan,
                     modifier = Modifier.weight(1f),
                     fillHeight = true,
+                    badge = if (connected && state.kind == ConnectionKind.USB) "已连接" else null,
+                    highlight = connected && state.kind == ConnectionKind.USB,
                     onClick = onUsb,
                 )
             }
@@ -515,25 +546,28 @@ private fun EntryGrid(
         Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(gap)) {
             V2EntryTile(
                 icon = V2Icon.Wifi,
-                title = "无线连接",
+                title = wirelessTitle,
                 subtitle = wirelessSub,
                 tint = colors.accent,
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxHeight(),
                 fillHeight = fillHeight,
-                badge = if (state.connected) "已连接" else "上次连接",
+                badge = if (connected) "已连接" else "上次连接",
+                highlight = connected && state.kind != ConnectionKind.USB,
                 onClick = onWireless,
             )
             V2EntryTile(
                 icon = V2Icon.Usb,
-                title = "有线 USB 连接",
-                subtitle = "插入数据线，自动启动 CarPlay",
+                title = usbTitle,
+                subtitle = usbSub,
                 tint = colors.cyan,
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxHeight(),
                 fillHeight = fillHeight,
+                badge = if (connected && state.kind == ConnectionKind.USB) "已连接" else null,
+                highlight = connected && state.kind == ConnectionKind.USB,
                 onClick = onUsb,
             )
             V2EntryTile(
@@ -564,23 +598,26 @@ private fun EntryGrid(
         Column(modifier, verticalArrangement = Arrangement.spacedBy(gap)) {
             V2EntryTile(
                 icon = V2Icon.Wifi,
-                title = "无线连接",
+                title = wirelessTitle,
                 subtitle = wirelessSub,
                 tint = colors.accent,
                 modifier = Modifier.fillMaxWidth(),
                 horizontal = true,
                 fillHeight = fillHeight,
-                badge = if (state.connected) "已连接" else "上次连接",
+                badge = if (connected) "已连接" else "上次连接",
+                highlight = connected && state.kind != ConnectionKind.USB,
                 onClick = onWireless,
             )
             V2EntryTile(
                 icon = V2Icon.Usb,
-                title = "有线 USB 连接",
-                subtitle = "插入数据线，自动启动 CarPlay",
+                title = usbTitle,
+                subtitle = usbSub,
                 tint = colors.cyan,
                 modifier = Modifier.fillMaxWidth(),
                 horizontal = true,
                 fillHeight = fillHeight,
+                badge = if (connected && state.kind == ConnectionKind.USB) "已连接" else null,
+                highlight = connected && state.kind == ConnectionKind.USB,
                 onClick = onUsb,
             )
             V2EntryTile(
@@ -692,3 +729,16 @@ private fun clockDateText(at: Long = System.currentTimeMillis()): String {
     }
     return week + " " + SimpleDateFormat("MM/dd", Locale.getDefault()).format(Date(at))
 }
+
+
+/** Title of a transport card: while a session runs the card re-opens the video. */
+internal fun transportEntryTitle(connected: Boolean, wireless: Boolean): String = when {
+    connected && wireless -> "无线投屏"
+    connected -> "USB 投屏"
+    wireless -> "无线连接"
+    else -> "有线 USB 连接"
+}
+
+/** Subtitle shown on both transport cards while a session is running. */
+internal fun transportConnectedSubtitle(phoneName: String): String =
+    "已连接 ${phoneName} · 点击返回投屏"
