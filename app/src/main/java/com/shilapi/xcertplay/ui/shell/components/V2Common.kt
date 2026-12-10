@@ -222,12 +222,18 @@ fun V2Brand(modifier: Modifier = Modifier) {
 }
 
 @Composable
-fun V2StatusPill(text: String, connected: Boolean, modifier: Modifier = Modifier) {
+fun V2StatusPill(
+    text: String,
+    connected: Boolean,
+    modifier: Modifier = Modifier,
+    height: Dp? = null,
+) {
     val colors = LocalV2Colors.current
     val size = LocalV2Size.current
     val fg = if (connected) colors.ok else colors.text2
     Row(
         modifier = modifier
+            .then(if (height != null) Modifier.height(height) else Modifier)
             .clip(CircleShape)
             .background(if (connected) colors.okSoft else colors.surface2)
             .border(1.dp, if (connected) colors.ok.copy(alpha = 0.24f) else colors.stroke, CircleShape)
@@ -254,11 +260,12 @@ fun V2IconButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     tint: Color = LocalV2Colors.current.text,
+    height: Dp? = null,
 ) {
     val colors = LocalV2Colors.current
     val size = LocalV2Size.current
     val press = rememberV2Press()
-    val button = if (size.portraitLarge) size.h(42f, 4.6f, 54f) else size.w(38f, 2.8f, 46f)
+    val button = height ?: if (size.portraitLarge) size.h(42f, 4.6f, 54f) else size.w(38f, 2.8f, 46f)
     Box(
         modifier = modifier
             .size(button)

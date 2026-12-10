@@ -80,7 +80,7 @@ fun HomeContent(
                 .weight(1f)
                 .fillMaxWidth()
                 .then(
-                    if (size.portraitLarge) Modifier else Modifier.verticalScroll(
+                    if (size.portraitLarge || size.landscapeWide) Modifier else Modifier.verticalScroll(
                         rememberScrollState()
                     )
                 )
@@ -101,7 +101,8 @@ fun HomeContent(
                 VehicleCard(state)
             }
             EntryGrid(
-                modifier = if (size.portraitLarge) Modifier.weight(1f) else Modifier,
+                modifier = if (size.portraitLarge || size.landscapeWide) Modifier.weight(1f) else Modifier,
+                fillHeight = size.landscapeWide,
                 state = state,
                 onWireless = onWireless,
                 onUsb = onUsb,
@@ -121,6 +122,12 @@ private fun HomeStatusBar(state: HomeUiState, night: Boolean, onToggleTheme: () 
     val colors = LocalV2Colors.current
     val size = LocalV2Size.current
     val gutter = size.w(14f, 2.4f, 30f)
+    // Status pill and theme button share one height so the bar reads as a single row.
+    val controlHeight = when {
+        size.portraitLarge -> size.h(52f, 6.2f, 66f)
+        size.landscapeWide -> size.h(42f, 5.0f, 52f)
+        else -> size.h(38f, 4.6f, 48f)
+    }
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -140,11 +147,13 @@ private fun HomeStatusBar(state: HomeUiState, night: Boolean, onToggleTheme: () 
                 else -> "等待连接"
             },
             connected = connected,
+            height = controlHeight,
         )
         Spacer(Modifier.width(size.w(8f, 0.8f, 12f)))
         V2IconButton(
             icon = if (night) V2Icon.Sun else V2Icon.Moon,
             onClick = onToggleTheme,
+            height = controlHeight,
         )
         Spacer(Modifier.width(size.w(8f, 0.8f, 12f)))
         ClockLabels(state.clock24h)
@@ -441,6 +450,7 @@ private fun VehicleCard(state: HomeUiState) {
 @Composable
 private fun EntryGrid(
     modifier: Modifier = Modifier,
+    fillHeight: Boolean = false,
     state: HomeUiState,
     onWireless: () -> Unit,
     onUsb: () -> Unit,
@@ -502,7 +512,7 @@ private fun EntryGrid(
             }
         }
     } else if (size.landscapeWide) {
-        Row(modifier.fillMaxHeight(), horizontalArrangement = Arrangement.spacedBy(gap)) {
+        Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(gap)) {
             V2EntryTile(
                 icon = V2Icon.Wifi,
                 title = "无线连接",
@@ -511,7 +521,7 @@ private fun EntryGrid(
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxHeight(),
-                horizontal = true,
+                fillHeight = fillHeight,
                 badge = if (state.connected) "已连接" else "上次连接",
                 onClick = onWireless,
             )
@@ -523,7 +533,7 @@ private fun EntryGrid(
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxHeight(),
-                horizontal = true,
+                fillHeight = fillHeight,
                 onClick = onUsb,
             )
             V2EntryTile(
@@ -534,7 +544,7 @@ private fun EntryGrid(
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxHeight(),
-                horizontal = true,
+                fillHeight = fillHeight,
                 enabled = state.connected,
                 onClick = onDisconnect,
             )
@@ -546,7 +556,7 @@ private fun EntryGrid(
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxHeight(),
-                horizontal = true,
+                fillHeight = fillHeight,
                 onClick = onSettings,
             )
         }
@@ -559,6 +569,7 @@ private fun EntryGrid(
                 tint = colors.accent,
                 modifier = Modifier.fillMaxWidth(),
                 horizontal = true,
+                fillHeight = fillHeight,
                 badge = if (state.connected) "已连接" else "上次连接",
                 onClick = onWireless,
             )
@@ -569,6 +580,7 @@ private fun EntryGrid(
                 tint = colors.cyan,
                 modifier = Modifier.fillMaxWidth(),
                 horizontal = true,
+                fillHeight = fillHeight,
                 onClick = onUsb,
             )
             V2EntryTile(
@@ -578,6 +590,7 @@ private fun EntryGrid(
                 tint = colors.danger,
                 modifier = Modifier.fillMaxWidth(),
                 horizontal = true,
+                fillHeight = fillHeight,
                 enabled = state.connected,
                 onClick = onDisconnect,
             )
@@ -588,6 +601,7 @@ private fun EntryGrid(
                 tint = colors.accent,
                 modifier = Modifier.fillMaxWidth(),
                 horizontal = true,
+                fillHeight = fillHeight,
                 onClick = onSettings,
             )
         }
