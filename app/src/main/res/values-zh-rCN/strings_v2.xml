@@ -154,6 +154,8 @@
     <string name="v2_dialog_reset_body">偏好设置、已配对手机与热点设置会被清空，连接立即断开。</string>
     <string name="v2_dialog_reset_confirm">确认重置</string>
     <string name="v2_toast_session_auth">CarPlay 认证未就绪，请先在旧版设置中完成初始化。</string>
+    <string name="v2_toast_saved_phone_missing">上次使用的 iPhone 已不在配对列表，请重新选择</string>
+    <string name="v2_toast_reconnecting">正在使用上次的 %1$s 连接</string>
     <string name="v2_toast_session_hotspot">请先在「网络」里填写热点名称与密码。</string>
     <!-- Advanced page -->
     <string name="v2_setting_advanced">高级</string>

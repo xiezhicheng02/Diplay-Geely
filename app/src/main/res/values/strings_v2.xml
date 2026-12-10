@@ -165,6 +165,8 @@
     <string name="v2_dialog_reset_body">Preferences, paired phones and hotspot settings are cleared. The connection ends immediately.</string>
     <string name="v2_dialog_reset_confirm">Reset</string>
     <string name="v2_toast_session_auth">CarPlay authentication is not ready; finish the setup in the legacy settings first.</string>
+    <string name="v2_toast_saved_phone_missing">The last iPhone is not paired any more. Pick it again.</string>
+    <string name="v2_toast_reconnecting">Connecting to %1$s again</string>
     <string name="v2_toast_session_hotspot">Fill in the hotspot name and password under Network first.</string>
     <!-- Advanced page -->
     <string name="v2_setting_advanced">Advanced</string>

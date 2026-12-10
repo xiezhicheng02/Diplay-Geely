@@ -81,6 +81,18 @@ class WizardBackend(context: Context) {
         bondedPhones().firstOrNull { it.name == name }?.let(::savePhone)
     }
 
+    /**
+     * True when the saved phone can still be used for a direct reconnect.
+     *
+     * A missing Bluetooth permission cannot be answered here, so it returns true and lets the
+     * normal connect path ask for it instead of sending the driver through the wizard again.
+     */
+    fun savedPhoneIsBonded(): Boolean {
+        if (!hasBluetoothPermission()) return true
+        val address = DiPlayPreferences.phoneAddress(context) ?: return false
+        return bondedPhones().any { it.address == address }
+    }
+
     /** Stores the network transport the CarPlay screen should use. */
     fun saveNetwork(choice: NetworkChoice) {
         AirPlayPersistence.saveWirelessHotspotMode(

@@ -32,6 +32,10 @@ class SettingsBackend(context: Context) {
     /** Current value of the display switch that shows the vehicle card on Home. */
     fun showVehicleCard(): Boolean = AirPlayPersistence.loadShowVehicleCard(context)
 
+    /** Name of the iPhone saved by the pairing wizard, or null before the first pairing. */
+    fun savedPhoneName(): String? =
+        if (DiPlayPreferences.phoneAddress(context) == null) null else DiPlayPreferences.phoneName(context)
+
     fun overlay(row: SettingRow): SettingRow = when (row.id) {
         ID_WIFI -> row.copy(checked = AirPlayPersistence.loadWirelessEnabled(context))
         ID_SSID -> row.copy(value = AirPlayPersistence.loadManualHotspotSsid(context).ifBlank { row.value })

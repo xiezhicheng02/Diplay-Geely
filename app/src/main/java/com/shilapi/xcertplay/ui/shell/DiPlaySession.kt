@@ -42,6 +42,7 @@ object DiPlaySession {
         }
 
         AirPlayPersistence.saveWirelessEnabled(activity, wireless)
+        if (wireless) AirPlayPersistence.saveWirelessPairingSaved(activity, true)
         open(activity)
         return Outcome.Started(wireless)
     }
@@ -64,6 +65,10 @@ object DiPlaySession {
         OwnScreenStart.start(activity, intent.addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT))
         return true
     }
+
+    /** True once a wireless pairing completed, so the card can reconnect without the wizard. */
+    fun hasSavedWirelessPairing(activity: Activity): Boolean =
+        AirPlayPersistence.loadWirelessPairingSaved(activity)
 
     /** Stops the session in the background; [onStopped] runs on the main thread. */
     fun stop(activity: Activity, onStopped: () -> Unit) {

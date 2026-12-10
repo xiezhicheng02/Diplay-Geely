@@ -101,6 +101,7 @@ class MockDiplayRepository(
                     hotspotBand = store.hotspotBandLabel(),
                     showVehicle = store.showVehicleCard(),
                     clock24h = store.clock24h(),
+                    lastPhone = store.savedPhoneName() ?: it.lastPhone,
                 )
             }
         }
@@ -138,10 +139,12 @@ class MockDiplayRepository(
 
     override fun completeConnection(kind: ConnectionKind) {
         mutableHome.update {
+            val phone = it.phoneName.ifBlank { it.lastPhone }
             it.copy(
                 phase = ConnectionPhase.CONNECTED,
                 kind = kind,
-                phoneName = it.phoneName.ifBlank { it.lastPhone },
+                phoneName = phone,
+                lastPhone = phone,
                 connectedSinceMillis = System.currentTimeMillis(),
             )
         }
@@ -153,6 +156,7 @@ class MockDiplayRepository(
                 phase = ConnectionPhase.DISCONNECTED,
                 kind = ConnectionKind.NONE,
                 phoneName = "",
+                lastPhone = it.phoneName.ifBlank { it.lastPhone },
                 connectedSinceMillis = 0L,
             )
         }
@@ -342,6 +346,7 @@ class MockDiplayRepository(
                 phase = ConnectionPhase.CONNECTED,
                 kind = ConnectionKind.WIRELESS,
                 phoneName = device,
+                lastPhone = device,
                 connectedSinceMillis = System.currentTimeMillis(),
             )
         }

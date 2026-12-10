@@ -63,6 +63,7 @@ import com.shilapi.xcertplay.ui.shell.components.V2WideText
 import com.shilapi.xcertplay.ui.shell.design.LocalV2Colors
 import com.shilapi.xcertplay.ui.shell.design.LocalV2Size
 import com.shilapi.xcertplay.ui.shell.data.SettingsBackend
+import com.shilapi.xcertplay.ui.shell.data.WizardBackend
 import com.shilapi.xcertplay.ui.shell.design.V2Canvas
 import com.shilapi.xcertplay.ui.shell.design.V2Theme
 import com.shilapi.xcertplay.ui.shell.model.ConnectionKind
@@ -238,7 +239,31 @@ class HomeShellActivity : ComponentActivity() {
                                 // CarPlay screen; the host activity adopts the background session.
                                 onWireless = {
                                     // A live session wins over a fresh connect: return to the video.
-                                    if (!DiPlaySession.reopen(this@HomeShellActivity)) openWirelessWizard()
+                                    if (!DiPlaySession.reopen(this@HomeShellActivity)) {
+                                        val wizardBackend = WizardBackend(this@HomeShellActivity)
+                                        if (DiPlaySession.hasSavedWirelessPairing(this@HomeShellActivity) &&
+                                            wizardBackend.savedPhoneIsBonded()
+                                        ) {
+                                            val saved = SettingsBackend(this@HomeShellActivity)
+                                                .savedPhoneName()
+                                            if (saved != null) {
+                                                Toast.makeText(
+                                                    this@HomeShellActivity,
+                                                    getString(R.string.v2_toast_reconnecting, saved),
+                                                    Toast.LENGTH_SHORT,
+                                                ).show()
+                                            }
+                                            launchSession(wireless = true) {
+                                                viewModel.openSettings(SettingsTab.NETWORK)
+                                                screen = V2Screen.SETTINGS
+                                            }
+                                        } else {
+                                            if (DiPlaySession.hasSavedWirelessPairing(this@HomeShellActivity)) {
+                                                toast(R.string.v2_toast_saved_phone_missing)
+                                            }
+                                            openWirelessWizard()
+                                        }
+                                    }
                                 },
                                 onUsb = {
                                     if (!DiPlaySession.reopen(this@HomeShellActivity)) {

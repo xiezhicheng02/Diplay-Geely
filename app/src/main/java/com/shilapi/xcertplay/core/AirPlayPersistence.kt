@@ -65,6 +65,7 @@ object AirPlayPersistence {
     private const val KEY_NAVIGATION_AUDIO_ATTENUATION = "navigation_audio_attenuation_db"
     private const val KEY_NAVIGATION_STREAM_TYPE = "navigation_stream_type"
     private const val KEY_WIRELESS_ENABLED = "wireless_enabled"
+    private const val KEY_WIRELESS_PAIRING_SAVED = "wireless_pairing_saved"
     private const val KEY_SHOW_VEHICLE_CARD = "show_vehicle_card"
     private const val KEY_WIRELESS_HOTSPOT_MODE = "wireless_hotspot_mode"
     private const val KEY_WIFI_P2P_PREFERRED_CHANNEL = "wifi_p2p_preferred_channel"
@@ -386,6 +387,17 @@ object AirPlayPersistence {
     fun loadWirelessEnabled(context: Context): Boolean =
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
             .getBoolean(KEY_WIRELESS_ENABLED, true)
+
+    /** True once a wireless pairing completed, so the wireless card can reconnect without the wizard. */
+    fun loadWirelessPairingSaved(context: Context): Boolean =
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            .getBoolean(KEY_WIRELESS_PAIRING_SAVED, false)
+
+    fun saveWirelessPairingSaved(context: Context, saved: Boolean) {
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
+            .putBoolean(KEY_WIRELESS_PAIRING_SAVED, saved)
+            .apply()
+    }
 
     fun saveWirelessEnabled(context: Context, enabled: Boolean) {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
