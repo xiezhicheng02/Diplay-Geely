@@ -52,6 +52,20 @@ class V2Size internal constructor(val width: Dp, val height: Dp) {
             else -> 1.02f
         }
 
+    /**
+     * Text-only boost that grows the small copy (labels, subtitles, badges) more than headlines.
+     *
+     * Drivers read the 9-14dp labels from the seat, while the hero title is already large enough;
+     * scaling everything by the same factor made small text stay small and big text overflow.
+     */
+    fun fontBoost(sizeDp: Float): Float = when {
+        sizeDp <= 12f -> 1.42f
+        sizeDp <= 16f -> 1.36f
+        sizeDp <= 20f -> 1.30f
+        sizeDp <= 28f -> 1.26f
+        else -> 1.22f
+    }
+
     private val refWidth = if (portrait) 1440f else 1920f
     private val refHeight = if (portrait) 1920f else 1080f
     private val xScale = width.value / refWidth

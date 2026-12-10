@@ -145,8 +145,8 @@ fun V2Text(
         modifier = modifier,
         text = text,
         color = color,
-        fontSize = (size.value * LocalV2Size.current.fontScale).sp,
-        lineHeight = (size.value * LocalV2Size.current.fontScale * 1.25f).sp,
+        fontSize = (size.value * LocalV2Size.current.fontBoost(size.value)).sp,
+        lineHeight = (size.value * LocalV2Size.current.fontBoost(size.value) * 1.25f).sp,
         fontWeight = weight,
         maxLines = maxLines,
         overflow = TextOverflow.Ellipsis,
@@ -165,8 +165,8 @@ fun V2WideText(
     Text(
         text = text,
         color = color,
-        fontSize = (size.value * LocalV2Size.current.fontScale).sp,
-        lineHeight = (size.value * LocalV2Size.current.fontScale * 1.4f).sp,
+        fontSize = (size.value * LocalV2Size.current.fontBoost(size.value)).sp,
+        lineHeight = (size.value * LocalV2Size.current.fontBoost(size.value) * 1.4f).sp,
         fontWeight = weight,
         maxLines = maxLines,
         overflow = TextOverflow.Ellipsis,
@@ -305,13 +305,13 @@ fun V2IconBadge(
     val iconSize = iconOverride ?: (circle * 0.52f)
     val dark = LocalV2Colors.current.background.luminance() < 0.5f
     val shape = RoundedCornerShape(circle * 0.30f)
-      val iconTint = if (dark) lerp(tint, Color.White, 0.22f) else tint
+      val iconTint = if (dark) lerp(tint, Color.White, 0.36f) else tint
     Box(
         modifier = modifier
             .size(circle)
             .clip(shape)
-            .background(tint.copy(alpha = if (dark) 0.30f else 0.13f))
-              .border(1.dp, tint.copy(alpha = if (dark) 0.42f else 0.18f), shape),
+            .background(tint.copy(alpha = if (dark) 0.20f else 0.13f))
+              .border(1.dp, tint.copy(alpha = if (dark) 0.58f else 0.18f), shape),
         contentAlignment = Alignment.Center,
     ) {
         Icon(
@@ -357,7 +357,7 @@ fun V2MonoText(text: String, modifier: Modifier = Modifier, size: Dp) {
         maxLines = 1,
         softWrap = false,
         style = TextStyle(
-            fontSize = (size.value * LocalV2Size.current.fontScale).sp,
+            fontSize = (size.value * LocalV2Size.current.fontBoost(size.value)).sp,
             fontWeight = FontWeight.SemiBold,
             letterSpacing = 0.3.sp,
             // Tabular figures keep the readout from jittering without the wide mono glyphs.
