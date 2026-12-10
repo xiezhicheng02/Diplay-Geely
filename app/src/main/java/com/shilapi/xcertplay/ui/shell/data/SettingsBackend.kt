@@ -1,17 +1,23 @@
 package com.shilapi.xcertplay.ui.shell.data
 
+import android.annotation.SuppressLint
 import android.content.Context
+import com.shilapi.xcertplay.R
 import com.shilapi.xcertplay.core.AirPlayPersistence
 import com.shilapi.xcertplay.core.AppLocale
 import com.shilapi.xcertplay.connection.DefaultConnectionMode
 import com.shilapi.xcertplay.connection.DiPlayPreferences
 import com.shilapi.xcertplay.engine.network.WifiP2pChannels
 import com.shilapi.xcertplay.engine.orchestration.ManualHotspotBand
+import android.bluetooth.BluetoothAdapter
+import android.bluetooth.BluetoothManager
+import android.media.AudioManager
 import android.os.Build
 import android.os.StatFs
 import androidx.core.content.edit
 import com.shilapi.xcertplay.cluster.music.ClusterMusicSettings
 import com.shilapi.xcertplay.session.video.CarPlayPicture
+import com.shilapi.xcertplay.core.AppAppearance
 import com.shilapi.xcertplay.ui.shell.model.SettingRow
 import java.util.Locale
 import kotlin.math.roundToInt
@@ -59,6 +65,16 @@ class SettingsBackend(context: Context) {
         ID_DASH_MUSIC -> row.copy(checked = ClusterMusicSettings.enabled(context))
         ID_DEVICE_NAME -> row.copy(value = deviceName())
         ID_STORAGE -> row.copy(value = storageText())
+        ID_THEME -> row.copy(segmentValue = appearanceKey())
+        ID_AUTO_CONNECT -> row.copy(checked = DiPlayPreferences.autoConnect(context))
+        ID_BACK_HOME -> row.copy(checked = AirPlayPersistence.loadBackHome(context))
+        ID_VOLUME -> row.copy(progress = AirPlayPersistence.loadMediaVolumePercent(context) / 100f)
+        ID_UI_SOUND -> row.copy(checked = AirPlayPersistence.loadUiSound(context))
+        ID_BOOT_SOUND -> row.copy(checked = AirPlayPersistence.loadBootSound(context))
+        ID_KEY_SOUND -> row.copy(checked = AirPlayPersistence.loadKeySound(context))
+        ID_P2P -> row.copy(checked = AirPlayPersistence.loadWifiDirectEnabled(context))
+        ID_BT -> row.copy(valueRes = if (bluetoothEnabled()) R.string.v2_value_on else R.string.v2_value_off)
+        ID_BT_NAME -> row.copy(value = bluetoothName())
         else -> row
     }
 
@@ -94,6 +110,30 @@ class SettingsBackend(context: Context) {
         }
         ID_DASH_MUSIC -> {
             ClusterMusicSettings.saveEnabled(context, checked)
+            true
+        }
+        ID_AUTO_CONNECT -> {
+            DiPlayPreferences.saveAutoConnect(context, checked)
+            true
+        }
+        ID_BACK_HOME -> {
+            AirPlayPersistence.saveBackHome(context, checked)
+            true
+        }
+        ID_UI_SOUND -> {
+            AirPlayPersistence.saveUiSound(context, checked)
+            true
+        }
+        ID_BOOT_SOUND -> {
+            AirPlayPersistence.saveBootSound(context, checked)
+            true
+        }
+        ID_KEY_SOUND -> {
+            AirPlayPersistence.saveKeySound(context, checked)
+            true
+        }
+        ID_P2P -> {
+            AirPlayPersistence.saveWifiDirectEnabled(context, checked)
             true
         }
         else -> false
@@ -146,6 +186,17 @@ class SettingsBackend(context: Context) {
             AirPlayPersistence.saveScreenSleepMinutes(context, value.toIntOrNull() ?: 0)
             true
         }
+        ID_THEME -> {
+            AirPlayPersistence.saveAppAppearance(
+                context,
+                when (value) {
+                    "light" -> AppAppearance.LIGHT
+                    "dark" -> AppAppearance.DARK
+                    else -> AppAppearance.AUTO
+                },
+            )
+            true
+        }
         else -> false
     }
 
@@ -180,14 +231,33 @@ class SettingsBackend(context: Context) {
                 }
                 true
             }
+            ID_VOLUME -> {
+                val percent = (fraction * 100).roundToInt()
+                AirPlayPersistence.saveMediaVolumePercent(context, percent)
+                applyMediaVolume(percent)
+                true
+            }
             else -> false
         }
+    }
+
+    /** Applies the stored media volume to the music stream. */
+    fun applyStoredMediaVolume() {
+        applyMediaVolume(AirPlayPersistence.loadMediaVolumePercent(context))
     }
 
     /** Writes a literal value (currently the device name). */
     fun setValue(rowId: String, value: String): Boolean = when (rowId) {
         ID_DEVICE_NAME -> {
             AirPlayPersistence.saveDeviceName(context, value)
+            true
+        }
+        ID_SSID -> {
+            AirPlayPersistence.saveManualHotspotSsid(context, value.trim().take(32))
+            true
+        }
+        ID_HOTSPOT_PASSWORD -> {
+            AirPlayPersistence.saveManualHotspotPassphrase(context, value.trim().take(63))
             true
         }
         else -> false
@@ -215,6 +285,35 @@ class SettingsBackend(context: Context) {
     }
 
     private fun picturePrefs() = CarPlayPicture.preferences(context)
+
+    /** "auto", "light" or "dark": the value the settings segment shows. */
+    private fun appearanceKey(): String = when (AirPlayPersistence.loadAppAppearance(context)) {
+        AppAppearance.DARK -> "dark"
+        AppAppearance.LIGHT -> "light"
+        else -> "auto"
+    }
+
+    private fun bluetoothAdapter(): BluetoothAdapter? =
+        runCatching {
+            context.getSystemService(BluetoothManager::class.java)?.adapter
+                ?: BluetoothAdapter.getDefaultAdapter()
+        }.getOrNull()
+
+    private fun bluetoothEnabled(): Boolean =
+        runCatching { bluetoothAdapter()?.isEnabled == true }.getOrDefault(false)
+
+    @SuppressLint("MissingPermission")
+    private fun bluetoothName(): String =
+        runCatching { bluetoothAdapter()?.name }.getOrNull().orEmpty()
+
+    private fun applyMediaVolume(percent: Int) {
+        runCatching {
+            val audio = context.getSystemService(AudioManager::class.java) ?: return
+            val max = audio.getStreamMaxVolume(AudioManager.STREAM_MUSIC)
+            val index = (max * (percent.coerceIn(0, 100) / 100f)).roundToInt()
+            audio.setStreamVolume(AudioManager.STREAM_MUSIC, index, 0)
+        }
+    }
 
     private fun warmthKey(): String = when {
         CarPlayPicture.value(picturePrefs(), CarPlayPicture.WARMTH) > 10 -> "warm"
@@ -270,6 +369,16 @@ class SettingsBackend(context: Context) {
         const val ID_DASH_MUSIC = "dashMusic"
         const val ID_DEVICE_NAME = "deviceName"
         const val ID_STORAGE = "storage"
+        const val ID_THEME = "theme"
+        const val ID_AUTO_CONNECT = "autoConnect"
+        const val ID_BACK_HOME = "backHome"
+        const val ID_VOLUME = "volume"
+        const val ID_UI_SOUND = "uiSound"
+        const val ID_BOOT_SOUND = "bootSound"
+        const val ID_KEY_SOUND = "keySound"
+        const val ID_P2P = "p2p"
+        const val ID_BT = "bt"
+        const val ID_BT_NAME = "btName"
 
         const val BAND_2_4 = "2.4"
         const val BAND_5 = "5"

@@ -224,4 +224,8 @@
     <string name="v2_bt_empty">未发现已配对的手机</string>
     <string name="v2_bt_empty_hint">请先在系统蓝牙设置里与 iPhone 完成配对，再点重新扫描。</string>
     <string name="v2_bt_refresh">重新扫描</string>
+    <string name="v2_value_on">开</string>
+    <string name="v2_value_off">关</string>
+    <string name="v2_value_system_assigned">由系统管理</string>
+    <string name="v2_edit_hint_optional">留空则使用默认值</string>
 </resources>

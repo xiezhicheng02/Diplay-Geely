@@ -1952,6 +1952,12 @@ object AirPlayPersistence {
     private const val KEY_SCREEN_SLEEP_MINUTES = "screen_sleep_minutes"
     private const val KEY_CLOCK_24H = "clock_24h"
     private const val KEY_DEVICE_NAME = "device_name"
+    private const val KEY_BACK_HOME = "back_home_on_disconnect"
+    private const val KEY_WIFI_DIRECT_ENABLED = "wifi_direct_enabled"
+    private const val KEY_MEDIA_VOLUME_PERCENT = "media_volume_percent"
+    private const val KEY_UI_SOUND = "ui_sound"
+    private const val KEY_BOOT_SOUND = "boot_sound"
+    private const val KEY_KEY_SOUND = "key_sound"
 
     /** 0 means the screen never dims on idle; any other value is minutes. */
     const val SCREEN_SLEEP_NEVER = 0
@@ -2017,6 +2023,69 @@ object AirPlayPersistence {
     fun saveDeviceName(context: Context, name: String) {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit {
             putString(KEY_DEVICE_NAME, name.trim().take(40))
+        }
+    }
+
+    /** When true, leaving CarPlay returns to the shell home card. */
+    fun loadBackHome(context: Context): Boolean =
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            .getBoolean(KEY_BACK_HOME, true)
+
+    fun saveBackHome(context: Context, enabled: Boolean) {
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit {
+            putBoolean(KEY_BACK_HOME, enabled)
+        }
+    }
+
+    /** Whether the connection wizard may offer the Wi-Fi Direct transport. */
+    fun loadWifiDirectEnabled(context: Context): Boolean =
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            .getBoolean(KEY_WIFI_DIRECT_ENABLED, true)
+
+    fun saveWifiDirectEnabled(context: Context, enabled: Boolean) {
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit {
+            putBoolean(KEY_WIFI_DIRECT_ENABLED, enabled)
+        }
+    }
+
+    /** Media volume the shell applies to the music stream, 0-100. */
+    fun loadMediaVolumePercent(context: Context): Int =
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            .getInt(KEY_MEDIA_VOLUME_PERCENT, 62).coerceIn(0, 100)
+
+    fun saveMediaVolumePercent(context: Context, percent: Int) {
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit {
+            putInt(KEY_MEDIA_VOLUME_PERCENT, percent.coerceIn(0, 100))
+        }
+    }
+
+    fun loadUiSound(context: Context): Boolean =
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            .getBoolean(KEY_UI_SOUND, true)
+
+    fun saveUiSound(context: Context, enabled: Boolean) {
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit {
+            putBoolean(KEY_UI_SOUND, enabled)
+        }
+    }
+
+    fun loadBootSound(context: Context): Boolean =
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            .getBoolean(KEY_BOOT_SOUND, false)
+
+    fun saveBootSound(context: Context, enabled: Boolean) {
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit {
+            putBoolean(KEY_BOOT_SOUND, enabled)
+        }
+    }
+
+    fun loadKeySound(context: Context): Boolean =
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            .getBoolean(KEY_KEY_SOUND, false)
+
+    fun saveKeySound(context: Context, enabled: Boolean) {
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit {
+            putBoolean(KEY_KEY_SOUND, enabled)
         }
     }
 

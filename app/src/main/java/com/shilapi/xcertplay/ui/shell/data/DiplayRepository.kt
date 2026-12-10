@@ -243,11 +243,19 @@ class MockDiplayRepository(
         val next = !row.checked
         if (!persist(rowId) { it.setChecked(rowId, next) }) return
         updateRow(rowId) { it.copy(checked = next) }
-        if (rowId == SettingsBackend.ID_SHOW_CAR) {
-            mutableHome.update { it.copy(showVehicle = next) }
-        }
-        if (rowId == SettingsBackend.ID_H24) {
-            mutableHome.update { it.copy(clock24h = next) }
+        when (rowId) {
+            SettingsBackend.ID_SHOW_CAR -> mutableHome.update { it.copy(showVehicle = next) }
+            SettingsBackend.ID_H24 -> mutableHome.update { it.copy(clock24h = next) }
+            SettingsBackend.ID_AUTO_RECONNECT, SettingsBackend.ID_AUTO_CONNECT -> {
+                // The Bluetooth tab and the Connection tab edit the same auto-connect preference.
+                val other = if (rowId == SettingsBackend.ID_AUTO_CONNECT) {
+                    SettingsBackend.ID_AUTO_RECONNECT
+                } else {
+                    SettingsBackend.ID_AUTO_CONNECT
+                }
+                updateRow(other) { it.copy(checked = next) }
+                mutableHome.update { it.copy(autoReconnect = next) }
+            }
         }
     }
 
@@ -263,7 +271,12 @@ class MockDiplayRepository(
 
     override fun setValueSetting(rowId: String, value: String) {
         if (!persist(rowId) { it.setValue(rowId, value) }) return
-        updateRow(rowId) { row -> row.copy(value = value) }
+        updateRow(rowId) { row ->
+            if (rowId == SettingsBackend.ID_HOTSPOT_PASSWORD) row.copy(value = "••••••") else row.copy(value = value)
+        }
+        if (rowId == SettingsBackend.ID_SSID) {
+            mutableHome.update { it.copy(hotspotSsid = value) }
+        }
     }
 
     override fun resetAll() {
@@ -425,25 +438,43 @@ class MockDiplayRepository(
             checked = checked,
         )
 
-    private fun valueRow(id: String, title: Int, value: String, description: Int = 0) =
-        SettingRow(
-            id = id,
-            titleRes = title,
-            descriptionRes = description,
-            kind = RowKind.VALUE,
-            value = value,
-            chevron = true,
-        )
+    private fun valueRow(
+        id: String,
+        title: Int,
+        value: String,
+        description: Int = 0,
+        chevron: Boolean = true,
+    ) = SettingRow(
+        id = id,
+        titleRes = title,
+        descriptionRes = description,
+        kind = RowKind.VALUE,
+        value = value,
+        chevron = chevron,
+    )
 
-    private fun resValueRow(id: String, title: Int, valueRes: Int, description: Int = 0) =
-        SettingRow(
-            id = id,
-            titleRes = title,
-            descriptionRes = description,
-            kind = RowKind.VALUE,
-            valueRes = valueRes,
-            chevron = true,
-        )
+    private fun resValueRow(
+        id: String,
+        title: Int,
+        valueRes: Int,
+        description: Int = 0,
+        chevron: Boolean = true,
+    ) = SettingRow(
+        id = id,
+        titleRes = title,
+        descriptionRes = description,
+        kind = RowKind.VALUE,
+        valueRes = valueRes,
+        chevron = chevron,
+    )
+
+    /** A read-only value row: no chevron, so it does not look editable. */
+    private fun statusRow(id: String, title: Int, valueRes: Int) = SettingRow(
+        id = id,
+        titleRes = title,
+        kind = RowKind.VALUE,
+        valueRes = valueRes,
+    )
 
     private fun sliderRow(id: String, title: Int, progress: Float) =
         SettingRow(id = id, titleRes = title, kind = RowKind.SLIDER, progress = progress)
@@ -570,7 +601,7 @@ class MockDiplayRepository(
                         title = R.string.v2_setting_clients,
                         valueRes = if (mutableHome.value.connected) R.string.v2_value_one else R.string.v2_value_zero,
                     ),
-                    valueRow("gateway", R.string.v2_setting_gateway, "192.168.4.1"),
+                    valueRow("gateway", R.string.v2_setting_gateway, "192.168.4.1", chevron = false),
                 ),
             ),
             SettingsGroup(
@@ -581,8 +612,8 @@ class MockDiplayRepository(
                 chipOk = true,
                 rows = listOf(
                     switchRow("p2p", R.string.v2_setting_p2p, R.string.v2_setting_p2p_desc, true),
-                    valueRow("p2pName", R.string.v2_setting_p2p_name, "Diplay-Direct-A1B2"),
-                    valueRow("p2pPwd", R.string.v2_setting_p2p_pwd, "••••••••"),
+                    statusRow("p2pName", R.string.v2_setting_p2p_name, R.string.v2_value_system_assigned),
+                    statusRow("p2pPwd", R.string.v2_setting_p2p_pwd, R.string.v2_value_system_assigned),
                     segmentRow(
                         id = "p2pChannel",
                         title = R.string.v2_setting_channel,
@@ -602,6 +633,7 @@ class MockDiplayRepository(
                         id = "coexist",
                         title = R.string.v2_setting_coexist,
                         valueRes = R.string.v2_value_allowed,
+                        chevron = false,
                     ),
                 ),
             ),
@@ -616,9 +648,14 @@ class MockDiplayRepository(
             chipRes = R.string.v2_chip_connected,
             chipOk = true,
             rows = listOf(
-                switchRow("bt", R.string.v2_setting_bt, R.string.v2_setting_bt_desc, true),
-                valueRow("btName", R.string.v2_setting_bt_name, "Diplay-A1B2"),
-                resValueRow("btPaired", R.string.v2_setting_paired, R.string.v2_value_paired_count),
+                    SettingRow(
+                    id = "bt",
+                    titleRes = R.string.v2_setting_bt,
+                    kind = RowKind.VALUE,
+                    valueRes = R.string.v2_value_off,
+                ),
+                valueRow("btName", R.string.v2_setting_bt_name, "", chevron = false),
+                resValueRow("btPaired", R.string.v2_setting_paired, R.string.v2_value_paired_count, chevron = false),
                 switchRow("autoConnect", R.string.v2_setting_auto_connect, R.string.v2_setting_auto_connect_desc, true),
             ),
         ),
@@ -691,8 +728,13 @@ class MockDiplayRepository(
                     kind = RowKind.VALUE,
                     chevron = true,
                 ),
-                valueRow("firmware", R.string.v2_setting_firmware, "v$versionName (build 308)"),
-                resValueRow("storage", R.string.v2_setting_storage, R.string.v2_value_storage),
+                valueRow("firmware", R.string.v2_setting_firmware, "v$versionName (build 308)", chevron = false),
+                resValueRow(
+                    "storage",
+                    R.string.v2_setting_storage,
+                    R.string.v2_value_storage,
+                    chevron = false,
+                ),
                 SettingRow(
                     id = "advanced",
                     titleRes = R.string.v2_setting_advanced,

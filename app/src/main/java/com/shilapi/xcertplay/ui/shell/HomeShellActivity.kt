@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -40,6 +41,9 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.sp
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
@@ -128,6 +132,7 @@ class HomeShellActivity : ComponentActivity() {
         val night = this@HomeShellActivity.resolveAppNightNow()
         applyImmersiveMode(night)
         applyUiOrientation(AirPlayPersistence.loadUiOrientation(this))
+        SettingsBackend(this).applyStoredMediaVolume()
 
         setContent {
             var nightState by remember { mutableStateOf(night) }
@@ -140,7 +145,7 @@ class HomeShellActivity : ComponentActivity() {
             var screen by rememberSaveable { mutableStateOf(V2Screen.HOME) }
             var confirmDisconnect by rememberSaveable { mutableStateOf(false) }
             var confirmReset by rememberSaveable { mutableStateOf(false) }
-            var editDeviceName by remember { mutableStateOf<String?>(null) }
+            var editTarget by remember { mutableStateOf<EditTarget?>(null) }
 
             val pendingPage by requestedPage
             LaunchedEffect(pendingPage) {
@@ -305,9 +310,31 @@ class HomeShellActivity : ComponentActivity() {
                                         "reset" -> confirmReset = true
                                         "hudTuning" -> screen = V2Screen.HUD
                                         "projectionLayout" -> screen = V2Screen.PROJECTION
-                                        "deviceName" -> editDeviceName = AirPlayPersistence
-                                            .loadDeviceName(this@HomeShellActivity)
-                                            .ifBlank { android.os.Build.MODEL ?: "Diplay" }
+                                        "deviceName" -> editTarget = EditTarget(
+                                            rowId = SettingsBackend.ID_DEVICE_NAME,
+                                            titleRes = R.string.v2_device_name_title,
+                                            value = AirPlayPersistence
+                                                .loadDeviceName(this@HomeShellActivity)
+                                                .ifBlank { android.os.Build.MODEL ?: "Diplay" },
+                                            hintRes = R.string.v2_device_name_hint,
+                                        )
+
+                                        "ssid" -> editTarget = EditTarget(
+                                            rowId = SettingsBackend.ID_SSID,
+                                            titleRes = R.string.v2_setting_ssid,
+                                            value = AirPlayPersistence
+                                                .loadManualHotspotSsid(this@HomeShellActivity),
+                                            hintRes = R.string.v2_edit_hint_optional,
+                                        )
+
+                                        "hotspotPwd" -> editTarget = EditTarget(
+                                            rowId = SettingsBackend.ID_HOTSPOT_PASSWORD,
+                                            titleRes = R.string.v2_setting_hotspot_pwd,
+                                            value = AirPlayPersistence
+                                                .loadManualHotspotPassphrase(this@HomeShellActivity),
+                                            secret = true,
+                                            hintRes = R.string.v2_edit_hint_optional,
+                                        )
                                     }
                                 },
                             )
@@ -400,14 +427,15 @@ class HomeShellActivity : ComponentActivity() {
                                 onCancel = { confirmDisconnect = false },
                             )
                         }
-                        if (editDeviceName != null) {
-                            DeviceNameDialog(
-                                value = editDeviceName.orEmpty(),
-                                onValueChange = { editDeviceName = it },
-                                onDismiss = { editDeviceName = null },
-                                onSave = { name ->
-                                    viewModel.onValueSetting(SettingsBackend.ID_DEVICE_NAME, name)
-                                    editDeviceName = null
+                        if (editTarget != null) {
+                            val target = editTarget!!
+                            EditSettingDialog(
+                                target = target,
+                                onValueChange = { editTarget = target.copy(value = it) },
+                                onDismiss = { editTarget = null },
+                                onSave = { value ->
+                                    viewModel.onValueSetting(target.rowId, value)
+                                    editTarget = null
                                 },
                             )
                         }
@@ -630,9 +658,17 @@ private enum class V2Screen { HOME, SETTINGS, ADVANCED, STEERING, PROJECTION, HU
 
 private val Int.dp get() = androidx.compose.ui.unit.Dp(this.toFloat())
 
+private data class EditTarget(
+    val rowId: String,
+    @StringRes val titleRes: Int,
+    val value: String,
+    val secret: Boolean = false,
+    @StringRes val hintRes: Int = 0,
+)
+
 @Composable
-private fun DeviceNameDialog(
-    value: String,
+private fun EditSettingDialog(
+    target: EditTarget,
     onValueChange: (String) -> Unit,
     onDismiss: () -> Unit,
     onSave: (String) -> Unit,
@@ -641,19 +677,27 @@ private fun DeviceNameDialog(
     val size = LocalV2Size.current
     V2ModalDialog(minHeightFraction = 0f, onDismiss = onDismiss) {
         V2Text(
-            stringResource(R.string.v2_device_name_title),
+            stringResource(target.titleRes),
             size = size.w(18f, 2.0f, 26f),
             weight = FontWeight.SemiBold,
         )
         Spacer(Modifier.height(size.h(12f, 1.4f, 18f)))
         BasicTextField(
-            value = value,
-            onValueChange = { onValueChange(it.take(40)) },
+            value = target.value,
+            onValueChange = { onValueChange(it.take(if (target.secret) 63 else 40)) },
             singleLine = true,
             textStyle = TextStyle(
                 color = colors.text,
                 fontSize = size.w(13f, 1.4f, 17f).value.sp,
             ),
+            keyboardOptions = KeyboardOptions(
+                keyboardType = if (target.secret) KeyboardType.Password else KeyboardType.Text,
+            ),
+            visualTransformation = if (target.secret) {
+                PasswordVisualTransformation()
+            } else {
+                VisualTransformation.None
+            },
             cursorBrush = SolidColor(colors.accent),
             modifier = Modifier
                 .fillMaxWidth()
@@ -664,12 +708,14 @@ private fun DeviceNameDialog(
                     vertical = size.w(11f, 1.3f, 16f),
                 ),
         )
-        Spacer(Modifier.height(size.h(8f, 0.9f, 12f)))
-        V2WideText(
-            stringResource(R.string.v2_device_name_hint),
-            size = size.w(10.5f, 1.05f, 14f),
-            color = colors.text3,
-        )
+        if (target.hintRes != 0) {
+            Spacer(Modifier.height(size.h(8f, 0.9f, 12f)))
+            V2WideText(
+                stringResource(target.hintRes),
+                size = size.w(10.5f, 1.05f, 14f),
+                color = colors.text3,
+            )
+        }
         Spacer(Modifier.height(size.h(16f, 1.8f, 24f)))
         Row(horizontalArrangement = Arrangement.spacedBy(size.w(10f, 1.0f, 14f))) {
             V2GhostButton(
@@ -679,7 +725,7 @@ private fun DeviceNameDialog(
             V2PrimaryButton(
                 text = stringResource(R.string.v2_action_save),
                 modifier = Modifier.weight(1f),
-            ) { onSave(value.trim()) }
+            ) { onSave(target.value.trim()) }
         }
     }
 }

@@ -235,4 +235,8 @@
     <string name="v2_bt_empty">No paired phone found</string>
     <string name="v2_bt_empty_hint">Pair your iPhone in the system Bluetooth settings, then refresh.</string>
     <string name="v2_bt_refresh">Refresh</string>
+    <string name="v2_value_on">On</string>
+    <string name="v2_value_off">Off</string>
+    <string name="v2_value_system_assigned">Managed by the system</string>
+    <string name="v2_edit_hint_optional">Leave blank to use the default</string>
 </resources>

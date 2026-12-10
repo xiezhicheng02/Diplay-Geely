@@ -745,7 +745,9 @@ fun V2SettingRowView(
         modifier = Modifier
             .fillMaxWidth()
             .clickable(
-                enabled = row.kind == RowKind.VALUE || row.kind == RowKind.ACTION || row.kind == RowKind.DANGER,
+                enabled = row.kind == RowKind.ACTION ||
+                    row.kind == RowKind.DANGER ||
+                    (row.kind == RowKind.VALUE && row.chevron),
                 onClick = {
                     if (row.kind == RowKind.ACTION || row.kind == RowKind.DANGER || row.kind == RowKind.VALUE) {
                         onAction()
